@@ -224,6 +224,12 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     if (zustand.current.einladungSichtbar) beendeEinladung();
   }, [bildschirm]); // eslint-disable-line react-hooks/exhaustive-deps
   zustand.current.einladungSichtbar = einladung;
+  // Kommt die Fehler-Leiste dazu, das Feld mit Fokus samt Fehlertext über die nun höhere Leiste holen.
+  useEffect(() => {
+    if (!zeileSichtbar) return undefined;
+    const bild = window.requestAnimationFrame(() => document.activeElement?.closest?.('[data-fehlerblock]')?.scrollIntoView({ block: 'nearest' }));
+    return () => window.cancelAnimationFrame(bild);
+  }, [zeileSichtbar]);
   // Eine gezeigte Fehler-Zeile zählt wie eine gezeigte Einladung (danach keine Einladung mehr in der Sitzung).
   useEffect(() => { if (zeileSichtbar) beendeEinladung(); }, [zeileSichtbar, beendeEinladung]);
   // Was die Einladung verbietet, beendet sie auch.
