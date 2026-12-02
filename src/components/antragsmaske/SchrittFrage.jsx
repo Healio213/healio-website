@@ -9,6 +9,7 @@ import {
 import { UKV_URL } from '@/components/sections/dental/dentalLinks';
 import { HEALIO_ANTRAGSMASKE_UKV_ZAHN_AKTIV, antragTelefonAktiv, antragsmaskeAktiv } from '@/config/contactChannels';
 import { TERMIN_LINK, telefonLink } from './teile';
+import { HilfeTeil, useHilfe } from './hilfe/kontext';
 import { WARUM_GESUNDHEIT } from './anzeige';
 
 const wortlautVon = (definition) => `Wortlaut ${definition.versicherer.beiDer || `der ${definition.versicherer.kurz}`}`;
@@ -311,10 +312,12 @@ function RueckweicheHinweis({ rueckweiche, wirkung, sparte }) {
         )}
         {!rueckweiche.nurTelefon && !rueckweiche.href && <button type="button" onClick={rueckweiche.onKlick} className={knopf} data-rueckweiche-knopf="">{rueckweiche.knopf}</button>}
         {/* Nachbesserung 22.11.2026 (M6): Die Terminbuchung öffnet wie die übrigen Termin-Knöpfe einen neuen Tab, die Eingaben bleiben stehen. */}
-        <a href={telefon.href} {...(telefon.href === TERMIN_LINK ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-zaehler-ignorieren="" data-ausweg="" className={buttonClass('secondary')}>
-          Lieber am Telefon
-          {telefon.href === TERMIN_LINK && <span className="sr-only"> (öffnet in neuem Tab)</span>}
-        </a>
+        <HilfeTeil teil="statt" label="Lieber am Telefon" variante="secondary">
+          <a href={telefon.href} {...(telefon.href === TERMIN_LINK ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-zaehler-ignorieren="" data-ausweg="" className={buttonClass('secondary')}>
+            Lieber am Telefon
+            {telefon.href === TERMIN_LINK && <span className="sr-only"> (öffnet in neuem Tab)</span>}
+          </a>
+        </HilfeTeil>
       </div>
     </Callout>
   );
@@ -322,9 +325,12 @@ function RueckweicheHinweis({ rueckweiche, wirkung, sparte }) {
 
 // ohneUkv (Weiche, Ergänzung 1.7): Der statische Ausweg „UKV“ ist ein Neuanfang ohne Prüfung der Lage; auf dem Weg über die Weiche gilt
 // stattdessen die Rückweiche, sonst Telefon und Termin.
+// Mit Hilfe im Antrag (Schalter): Telefon und Termin werden zu genau einem Knopf „Hilfe holen“, die UKV bleibt.
 function PruefungHinweis({ wirkung, sparte, ohneUkv = false }) {
-  const arten = (wirkung.auswege || ['telefon', 'termin']).filter((art) => !(ohneUkv && art === 'ukv'));
-  const auswege = (arten.length ? arten : ['telefon', 'termin']).map((art) => AUSWEGE[art]?.(sparte)).filter(Boolean)
+  const hilfe = useHilfe();
+  let arten = (wirkung.auswege || ['telefon', 'termin']).filter((art) => !(ohneUkv && art === 'ukv'));
+  if (hilfe) arten = arten.filter((art) => art === 'ukv');
+  const auswege = (arten.length || hilfe ? arten : ['telefon', 'termin']).map((art) => AUSWEGE[art]?.(sparte)).filter(Boolean)
     .filter((weg, stelle, alle) => alle.findIndex((anderer) => anderer.href === weg.href) === stelle);
   return (
     <Callout tone="hinweis" title={wirkung.art === 'keineAufnahme' ? 'Hier geht es online leider nicht weiter.' : 'Das schauen wir uns am besten zusammen an.'} data-pruefung="">
@@ -336,6 +342,7 @@ function PruefungHinweis({ wirkung, sparte, ohneUkv = false }) {
             {weg.extern && <span className="sr-only"> (öffnet in neuem Tab)</span>}
           </a>
         ))}
+        {hilfe && <HilfeTeil teil="statt" variante={auswege.length ? 'secondary' : 'primary'} />}
       </div>
     </Callout>
   );

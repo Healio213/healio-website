@@ -9,6 +9,7 @@ import {
 } from '@/components/antrag/ui';
 import { antragTelefonAktiv } from '@/config/contactChannels';
 import { TERMIN_LINK, telefonLink } from './teile';
+import { HilfeTeil } from './hilfe/kontext';
 import {
   ALLE_STUFEN_HINWEIS, NICHT, anzeigeZeilen, feldHinweis, feldLabel,
 } from './anzeige';
@@ -89,9 +90,11 @@ function DienstBeitrag({
         <p>{PREIS_NICHT_BESTAETIGT.text}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={dienst.nochmal} className={buttonClass('secondary')}>Später noch einmal versuchen</button>
-          <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('secondary')}>
-            Termin vereinbaren<NeuerTab />
-          </a>
+          <HilfeTeil teil="statt" variante="secondary">
+            <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('secondary')}>
+              Termin vereinbaren<NeuerTab />
+            </a>
+          </HilfeTeil>
         </div>
       </Callout>
     );
@@ -103,13 +106,15 @@ function DienstBeitrag({
         <p>{antragTelefonAktiv(sparte) ? 'Versuch es gleich noch einmal oder mach den Antrag zusammen mit uns am Telefon.' : 'Versuch es gleich noch einmal oder vereinbare einen Termin mit uns.'}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={dienst.nochmal} className={buttonClass('secondary')}>Noch einmal versuchen</button>
-          {antragTelefonAktiv(sparte)
-            ? <a href={telefonLink(sparte)} data-zaehler-ignorieren="" className={buttonClass('secondary')}>Zusammen am Telefon</a>
-            : (
-              <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('secondary')}>
-                Termin vereinbaren<NeuerTab />
-              </a>
-            )}
+          <HilfeTeil teil="statt" variante="secondary">
+            {antragTelefonAktiv(sparte)
+              ? <a href={telefonLink(sparte)} data-zaehler-ignorieren="" className={buttonClass('secondary')}>Zusammen am Telefon</a>
+              : (
+                <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('secondary')}>
+                  Termin vereinbaren<NeuerTab />
+                </a>
+              )}
+          </HilfeTeil>
         </div>
       </Callout>
     );
@@ -316,12 +321,14 @@ export default function SchrittTarif({
                   (Nachbesserung 20.11.2026, sonst landete Stationär in Nitas Antrag für ambulant). Sonst ist
                   der Termin der Hauptknopf. */}
               <div className="mt-2 flex flex-wrap gap-2">
-                {antragTelefonAktiv(definition.sparte) && (
-                  <a href={telefonLink(definition.sparte)} data-zaehler-ignorieren="" className={buttonClass('primary')}>Zusammen am Telefon</a>
-                )}
-                <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass(antragTelefonAktiv(definition.sparte) ? 'secondary' : 'primary')}>
-                  Termin vereinbaren<NeuerTab />
-                </a>
+                <HilfeTeil teil="statt">
+                  {antragTelefonAktiv(definition.sparte) && (
+                    <a href={telefonLink(definition.sparte)} data-zaehler-ignorieren="" className={buttonClass('primary')}>Zusammen am Telefon</a>
+                  )}
+                  <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass(antragTelefonAktiv(definition.sparte) ? 'secondary' : 'primary')}>
+                    Termin vereinbaren<NeuerTab />
+                  </a>
+                </HilfeTeil>
               </div>
             </Callout>
           )}

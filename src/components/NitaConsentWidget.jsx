@@ -81,7 +81,11 @@ export const requestNitaConsent = (entryPoint = 'delayed_prompt') => {
   return true;
 };
 
-const ActiveNitaConsentWidget = ({ whatsapp = false, mobileHidden = false }) => {
+// renderPanel (02.12.2026, Hilfe im Antrag): eigene Darstellung des Sprachfensters auf den Antragsseiten. Ablauf,
+// Einwilligung und Wortlaut (copy) bleiben dieselben; ohne renderPanel ist alles wie bisher. onPanelClose: Fokusziel.
+const ActiveNitaConsentWidget = ({
+  whatsapp = false, mobileHidden = false, renderPanel = null, onPanelClose = null,
+}) => {
   const { pathname } = useLocation();
   const [consent, setConsent] = useState(() => getConsentState());
   const [panelOpen, setPanelOpen] = useState(false);
@@ -173,6 +177,7 @@ const ActiveNitaConsentWidget = ({ whatsapp = false, mobileHidden = false }) => 
   const closePanel = () => {
     stopConnection();
     setPanelOpen(false);
+    if (onPanelClose) { onPanelClose(); return; }
     window.requestAnimationFrame(() => launcherRef.current?.focus());
   };
 
@@ -327,6 +332,18 @@ const ActiveNitaConsentWidget = ({ whatsapp = false, mobileHidden = false }) => 
     setPanelOpen(true);
   };
 
+  if (renderPanel) {
+    return (
+      <>
+        {panelOpen && renderPanel({
+          copy, providerAllowed, sessionEndpoint, connectionStatus, connectionEndReason, connect, closePanel, closeButtonRef,
+          allow: () => updateConsentPurpose('openai', true, 'provider'),
+        })}
+        <audio ref={remoteAudioRef} autoPlay className="hidden" />
+      </>
+    );
+  }
+
   return (
     <>
       <style>{`
@@ -439,9 +456,11 @@ export const isNitaHiddenRoute = (pathname = '/') => {
   );
 };
 
-export const NitaConsentWidget = ({ whatsapp = false, mobileHidden = false }) => {
+export const NitaConsentWidget = ({
+  whatsapp = false, mobileHidden = false, renderPanel = null, onPanelClose = null,
+}) => {
   const { pathname } = useLocation();
   if (!HEALIO_VOICE_CONTACT_ENABLED || isNitaHiddenRoute(pathname)) return null;
-  return <ActiveNitaConsentWidget whatsapp={whatsapp} mobileHidden={mobileHidden} />;
+  return <ActiveNitaConsentWidget whatsapp={whatsapp} mobileHidden={mobileHidden} renderPanel={renderPanel} onPanelClose={onPanelClose} />;
 };
 export default NitaConsentWidget;

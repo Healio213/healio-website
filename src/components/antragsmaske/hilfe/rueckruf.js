@@ -9,6 +9,8 @@ import { SPARTEN_NAMEN } from './texte';
 
 const SCHRITT_MAX = 60;
 const SEND_TIMEOUT_MS = 15_000;
+// Nach einem Fehler oder Zeitablauf ist ein zweiter Versand so lange gesperrt (gegen doppelte Anfragen).
+export const RUECKRUF_SPERRE_MS = 20_000;
 
 // Nur im Entwicklungsmodus (Vorschau): Rückruf an eine Attrappe statt an EmailJS und Zentrale. Im Build nie.
 const ATTRAPPE = (() => {
@@ -53,7 +55,8 @@ export function baueHilfeRueckruf({
 
 function mitZeitgrenze(versprechen) {
   return new Promise((fertig, fehler) => {
-    const uhr = window.setTimeout(() => fehler(new Error('Zeit abgelaufen')), SEND_TIMEOUT_MS);
+    // Zeitablauf heißt nicht „nicht angekommen“: EmailJS oder die Zentrale können noch liefern (eigener Text, zweiter Versand gesperrt).
+    const uhr = window.setTimeout(() => fehler(Object.assign(new Error('Zeit abgelaufen'), { zeit: true })), SEND_TIMEOUT_MS);
     versprechen.then((wert) => { window.clearTimeout(uhr); fertig(wert); }, (grund) => { window.clearTimeout(uhr); fehler(grund); });
   });
 }

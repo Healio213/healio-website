@@ -7,8 +7,7 @@ import {
 } from '@/components/antrag/ui';
 import Antwortenliste from './Antwortenliste';
 import { Haken, TERMIN_LINK, TeilKopf } from './teile';
-import { useHilfe } from './hilfe/HilfeKontext';
-import { TEXTE as HILFE_TEXTE } from './hilfe/texte';
+import { HilfeTeil, useHilfe } from './hilfe/kontext';
 
 // Schritt 7: alles auf einen Blick, „ändern“ an jeder Angabe, dann Absenden.
 
@@ -117,14 +116,7 @@ export default function SchrittZusammenfassung({
       {sendeFehler && (
         <Callout tone="hinweis" title={hilfe ? String(sendeFehler.titel || '').replace(/\s*Ruf uns[^.]*\./, '') : sendeFehler.titel} data-sendefehler="" role="alert">
           {/* Hilfe im Antrag (02.12.2026, nur mit Schalter): klarer Text und Hilfe statt „ruf uns kurz an“ und Termin. */}
-          {hilfe && !sendeFehler.felder?.length && (
-            <>
-              <p data-sendefehler-hilfe="">{HILFE_TEXTE.sendefehler.text} {HILFE_TEXTE.sendefehler.hilfe}</p>
-              <div className="mt-3">
-                <button type="button" onClick={hilfe.oeffne} aria-haspopup="dialog" className={buttonClass('secondary')} data-sendefehler-hilfe-knopf="">{HILFE_TEXTE.zeile.knopf}</button>
-              </div>
-            </>
-          )}
+          {hilfe && !sendeFehler.felder?.length && <HilfeTeil teil="sendefehler" />}
           {!hilfe && sendeFehler.text && <p>{sendeFehler.text}</p>}
           {!hilfe && sendeFehler.termin && (
             <>

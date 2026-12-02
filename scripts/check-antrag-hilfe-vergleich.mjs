@@ -1,0 +1,181 @@
+// Hilfe im Antrag (02.12.2026): echter Vergleich „alle Schalter aus“ gegen den Ausgangsstand (Standard fe7a42c).
+// Baut beide Stände als Produktionsbau (vite build, der neue mit allen Vorschau-Werten der Hilfe, die dort nicht wirken
+// dürfen), liefert sie nacheinander auf Port 3078 aus (Attrappe auf 8842) und vergleicht den DOM in 14 Zuständen je
+// Breite (390 und 1280) samt Verhalten am Logo, Zählung und fremden Anfragen. Erlaubt sind nur die Unterschiede aus
+// BEKANNT (Abschnitt F, eigener Commit). Dazu die Größe des Bausteins der Maske (AntragsmaskePage, gzip): höchstens
+// 2 Prozent mehr.
+//
+// Aufruf: node scripts/check-antrag-hilfe-vergleich.mjs [--basis fe7a42c]
+import assert from 'node:assert/strict';
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+import { VORSCHAU_ENV } from './vorschau-antrag-hilfe-env.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const BASIS = args.includes('--basis') ? args[args.indexOf('--basis') + 1] : 'fe7a42c';
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'healio-hilfe-vergleich-'));
+const API = 'http://127.0.0.1:8842';
+const AN = 'http://127.0.0.1:3078';
+const require = createRequire(import.meta.url);
+const { chromium } = (() => {
+  try { return require('playwright'); } catch { /* nicht im Repo */ }
+  return require(process.env.PLAYWRIGHT_PFAD || '/Users/franksteinfurt/Frank AI/GKV-Vergleichskampagne/website/node_modules/playwright');
+})();
+
+// Bekannte, gewollte Unterschiede (Abschnitt F, ohne Schalter): [Beschreibung, alt, neu]. Beide Seiten werden
+// vor dem Vergleich auf „alt“ gebracht; jeder Eintrag muss im neuen Stand mindestens einmal vorkommen.
+export const BEKANNT = [];
+
+const prozesse = [];
+const stoppe = () => prozesse.splice(0).forEach((kind) => { try { kind.kill('SIGTERM'); } catch { /* weg */ } });
+const pause = (ms) => new Promise((fertig) => { setTimeout(fertig, ms); });
+async function warteAuf(url, ms = 60000) {
+  const ende = Date.now() + ms;
+  while (Date.now() < ende) {
+    try { if ((await fetch(url)).status < 500) return; } catch { /* noch nicht da */ }
+    await pause(250);
+  }
+  throw new Error(`Server antwortet nicht: ${url}`);
+}
+
+function baue(ordner, ziel, env) {
+  execFileSync(path.join(ROOT, 'node_modules/.bin/vite'), ['build', '--outDir', ziel, '--emptyOutDir', '--logLevel', 'error'], {
+    cwd: ordner, env: { ...process.env, VITE_ANTRAG_API: `${API}/antrag/api`, VITE_ANFRAGEN_ZENTRALE_URL: 'aus', ...env }, stdio: 'inherit',
+  });
+}
+
+const TYPEN = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
+function liefere(dist) {
+  const server = http.createServer((anfrage, antwort) => {
+    const pfad = decodeURIComponent(new URL(anfrage.url, AN).pathname);
+    let datei = path.join(dist, pfad);
+    if (!datei.startsWith(dist) || !fs.existsSync(datei) || fs.statSync(datei).isDirectory()) datei = path.join(dist, 'index.html');
+    antwort.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] || 'application/octet-stream' });
+    fs.createReadStream(datei).pipe(antwort);
+  });
+  return new Promise((fertig) => { server.listen(3078, '127.0.0.1', () => fertig(server)); });
+}
+
+const norm = (html) => {
+  let text = html
+    .replace(/\/assets\/[A-Za-z0-9_.-]+-[0-9a-f]{8}\.(js|css|webp|png|jpg|svg)/g, '/assets/X')
+    .replace(/:r[0-9a-z]+:/g, ':r:')
+    .replace(/style="[^"]*bottom: \d+px[^"]*"/g, 'style="bottom"');
+  BEKANNT.forEach(([, alt, neu]) => { text = text.split(neu).join(alt); });
+  return text;
+};
+
+async function sammle(browser, breite) {
+  const context = await browser.newContext({ viewport: { width: breite, height: breite < 600 ? 844 : 800 }, isMobile: breite < 600, hasTouch: breite < 600 });
+  await context.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); });
+  const fremd = []; const zaehler = []; const fehler = [];
+  await context.route('**/api/zaehler', async (route) => { zaehler.push(JSON.parse(route.request().postData() || '{}')); await route.fulfill({ status: 204, body: '' }); });
+  await context.route((url) => !['127.0.0.1', 'localhost'].includes(url.hostname), async (route) => { fremd.push(new URL(route.request().url()).hostname); await route.abort(); });
+  const page = await context.newPage();
+  page.on('pageerror', (f) => fehler.push(String(f.message)));
+  const erg = {};
+  const roh = {};
+  const snap = async (name) => {
+    await page.waitForTimeout(700);
+    roh[name] = await page.evaluate(() => document.body.innerHTML);
+    erg[name] = norm(roh[name]);
+  };
+  for (const pfad of ['/antrag/ambulant', '/antrag/stationaer', '/antrag/zahn-ukv']) {
+    await page.goto(`${AN}${pfad}`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-bildschirm="tarif"]', { timeout: 15000 });
+    await snap(`${pfad} start`);
+    await page.locator('[data-weiter]').click();
+    await snap(`${pfad} fehler1`);
+    await page.locator('[data-weiter]').click();
+    await snap(`${pfad} fehler2`);
+    await page.fill('#feld-geburtsdatum', '05.03.1990');
+    await page.locator('#feld-geburtsdatum').blur();
+    const tarif = await page.locator('input[name="tarif"]').first().getAttribute('value');
+    await page.locator(`label:has(input[name="tarif"][value="${tarif}"])`).click();
+    await page.waitForTimeout(800);
+    await snap(`${pfad} tarif-gewaehlt`);
+    await page.locator('[data-weiter]').click();
+    await page.waitForSelector('[data-bildschirm="person"]', { timeout: 10000 });
+    await snap(`${pfad} person`);
+    let dialogArt = 'keiner';
+    page.once('dialog', async (d) => { dialogArt = d.type(); await d.dismiss(); });
+    await page.click('header a').catch(() => {});
+    await page.waitForTimeout(1200);
+    erg[`${pfad} logo`] = `${dialogArt} | ${new URL(page.url()).pathname} | eigenesFenster=${await page.locator('dialog[open]').count()}`;
+  }
+  await page.goto(`${AN}/antrag/zahn`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('[data-vorab-frage="V1"]', { timeout: 15000 });
+  await snap('/antrag/zahn start');
+  erg.kopf = await page.evaluate(() => document.querySelector('header').innerText.replace(/\s+/g, ' '));
+  erg.fehler = fehler.join(';');
+  erg.fremd = [...new Set(fremd)].sort().join(',');
+  erg.zaehler = zaehler.map((z) => `${z.ereignis}:${z.ziel}:${z.von_pfad}`).join(',');
+  await context.close();
+  return { erg, roh };
+}
+
+function bausteinGroesse(dist) {
+  const dateien = fs.readdirSync(path.join(dist, 'assets')).filter((name) => /^AntragsmaskePage-[0-9a-f]{8}\.js$/.test(name));
+  assert.equal(dateien.length, 1, `genau ein Baustein AntragsmaskePage in ${dist}`);
+  return zlib.gzipSync(fs.readFileSync(path.join(dist, 'assets', dateien[0]))).length;
+}
+
+const basisOrdner = path.join(TMP, `basis-${BASIS}`);
+let punkte = 0;
+const pruefe = (bedingung, text) => { assert.ok(bedingung, text); punkte += 1; };
+let browser;
+try {
+  execFileSync('git', ['worktree', 'add', '--detach', basisOrdner, BASIS], { cwd: ROOT, stdio: 'ignore' });
+  fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(basisOrdner, 'node_modules'));
+  baue(basisOrdner, path.join(TMP, 'dist-basis'), {});
+  baue(ROOT, path.join(TMP, 'dist-neu'), Object.fromEntries(Object.entries(VORSCHAU_ENV).filter(([name]) => name.startsWith('VITE_ANTRAG_HILFE'))));
+  const groesse = { basis: bausteinGroesse(path.join(TMP, 'dist-basis')), neu: bausteinGroesse(path.join(TMP, 'dist-neu')) };
+  const zuwachs = (groesse.neu - groesse.basis) / groesse.basis;
+  console.log(`Baustein AntragsmaskePage (gzip): ${BASIS} ${groesse.basis} Bytes, jetzt ${groesse.neu} Bytes (${(zuwachs * 100).toFixed(2)} %)`);
+  pruefe(zuwachs <= 0.02, `Baustein der Maske wächst höchstens 2 % (${(zuwachs * 100).toFixed(2)} %)`);
+
+  prozesse.push(spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
+    cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8842', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
+  }));
+  await warteAuf(`${API}/antrag/gesund`);
+  const ladeShell = () => {
+    const ordner = path.join(os.homedir(), 'Library/Caches/ms-playwright');
+    return fs.existsSync(ordner) ? fs.readdirSync(ordner).filter((n) => n.startsWith('chromium_headless_shell-')).sort().reverse()
+      .map((n) => path.join(ordner, n, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')).find((d) => fs.existsSync(d)) : undefined;
+  };
+  try { browser = await chromium.launch({ headless: true }); } catch { browser = await chromium.launch({ headless: true, executablePath: ladeShell() }); }
+  const ergebnisse = {};
+  for (const stand of ['basis', 'neu']) {
+    const server = await liefere(path.join(TMP, `dist-${stand}`));
+    ergebnisse[stand] = {};
+    for (const breite of [390, 1280]) ergebnisse[stand][breite] = await sammle(browser, breite);
+    await new Promise((fertig) => { server.close(fertig); });
+  }
+  for (const breite of [390, 1280]) {
+    const a = ergebnisse.basis[breite].erg;
+    const b = ergebnisse.neu[breite].erg;
+    for (const key of Object.keys(a)) {
+      let stelle = 0;
+      while (stelle < a[key].length && a[key][stelle] === b[key][stelle]) stelle += 1;
+      pruefe(a[key] === b[key], `${breite} ${key}: gleich wie ${BASIS}${a[key] === b[key] ? '' : `\n  alt: …${a[key].slice(Math.max(0, stelle - 120), stelle + 200)}\n  neu: …${String(b[key]).slice(Math.max(0, stelle - 120), stelle + 200)}`}`);
+    }
+    pruefe(!b.fehler, `${breite}: keine Fehler in der Seite`);
+    pruefe(!/voice-pilot|emailjs|anfragen\.healio/.test(b.fremd), `${breite}: nichts an voice-pilot, EmailJS oder Zentrale (${b.fremd})`);
+  }
+  BEKANNT.forEach(([beschreibung, , neu]) => {
+    const da = [390, 1280].some((breite) => Object.values(ergebnisse.neu[breite].roh).some((html) => html.includes(neu)));
+    pruefe(da, `bekannter Unterschied kommt im neuen Stand vor: ${beschreibung}`);
+  });
+  console.log(`OK: ${punkte} Prüfpunkte (alle Schalter aus gleich wie ${BASIS}, bekannte Unterschiede: ${BEKANNT.length})`);
+} finally {
+  if (browser) await browser.close();
+  stoppe();
+  try { execFileSync('git', ['worktree', 'remove', '--force', basisOrdner], { cwd: ROOT, stdio: 'ignore' }); } catch { /* schon weg */ }
+}

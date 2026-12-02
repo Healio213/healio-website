@@ -15,6 +15,7 @@
 //   POST /__test/zuruecksetzen
 //   GET  /__test/letzter             der zuletzt angenommene Datensatz
 //   POST /__test/absenden-fehler     das nächste Absenden scheitert mit 503 (Sendefehler der Maske, Hilfe im Antrag)
+//   POST /__test/rueckruf-fehler     der nächste Rückruf scheitert mit 500
 //   POST /hilfe/rueckruf             Rückruf aus der Hilfe im Antrag (Vorschau, VITE_ANTRAG_HILFE_RUECKRUF_ATTRAPPE)
 //   GET  /__test/letzter-rueckruf    der zuletzt angenommene Rückruf (nur Feldnamen und Inhalt, nichts gespeichert)
 
@@ -273,6 +274,7 @@ function pruefeZahn(body, heute) {
 
 let absendenFehler = 0;
 let letzterRueckruf = null;
+let rueckrufFehler = 0;
 const server = http.createServer((anfrage, antwort) => {
   const herkunft = anfrage.headers.origin;
   const pfad = new URL(anfrage.url, 'http://x').pathname;
@@ -288,6 +290,8 @@ const server = http.createServer((anfrage, antwort) => {
   if (pfad === '/__test/region-weg') { regionWeg = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
   if (pfad === '/__test/absenden-fehler') { absendenFehler = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
   if (pfad === '/__test/letzter-rueckruf') { senden(antwort, 200, { ok: true, rueckruf: letzterRueckruf }, herkunft); return; }
+  if (pfad === '/__test/rueckruf-fehler') { rueckrufFehler = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
+  if (pfad === '/hilfe/rueckruf' && anfrage.method === 'POST' && rueckrufFehler > 0) { rueckrufFehler -= 1; senden(antwort, 500, { ok: false }, herkunft); return; }
   if (pfad === '/hilfe/rueckruf' && anfrage.method === 'POST') {
     let text = '';
     anfrage.on('data', (stueck) => { text += stueck; });
@@ -297,7 +301,7 @@ const server = http.createServer((anfrage, antwort) => {
     });
     return;
   }
-  if (pfad === '/__test/zuruecksetzen') { absendenFehler = 0; letzterRueckruf = null; regionWeg = 0; unterlagenLeer = 0; aufschlag = 0; letzter = null; preisAnfragen = []; senden(antwort, 200, { ok: true }, herkunft); return; }
+  if (pfad === '/__test/zuruecksetzen') { absendenFehler = 0; letzterRueckruf = null; rueckrufFehler = 0; regionWeg = 0; unterlagenLeer = 0; aufschlag = 0; letzter = null; preisAnfragen = []; senden(antwort, 200, { ok: true }, herkunft); return; }
   // Unterlagen wie der Dienst (SCHNITTSTELLE.md 12.6): Liste und Datei. NUR TEST:
   // Platzhalter-PDFs mit dem Vermerk „Testdatei der Attrappe“, keine echten Unterlagen.
   if ((pfad === '/antrag/api/unterlagen' || pfad === '/antrag/api/unterlagen/datei') && anfrage.method === 'GET') {

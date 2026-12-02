@@ -10,6 +10,7 @@ import {
 import {
   Haken, Karte, TERMIN_LINK, TeilKopf, UnterlageLink, Volltext, kurzText,
 } from './teile';
+import { HilfeTeil } from './hilfe/kontext';
 
 // Schritt 6 „Erklärungen und Unterlagen“: ein Bildschirm je Teil der
 // Definition. Pflichttexte im Wortlaut, lange Texte mit Kurzfassung und
@@ -119,7 +120,7 @@ export default function SchrittErklaerungen({
               <div className="min-w-0">
                 <p>{schuetze(eintrag.text)}</p>
                 {(eintrag.absaetze || []).map((absatz) => <p key={absatz.slice(0, 30)} className="mt-2">{schuetze(absatz)}</p>)}
-                {eintrag.terminLink && <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={LINK}>Termin vereinbaren<NeuerTab /></a>}
+                {eintrag.terminLink && <HilfeTeil teil="statt" variante="link"><a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={LINK}>Termin vereinbaren<NeuerTab /></a></HilfeTeil>}
               </div>
             </div>
           );
@@ -227,7 +228,7 @@ export default function SchrittErklaerungen({
           <Karte key={eintrag.key} titel={eintrag.titel} freiwillig={eintrag.pflicht === false}>
             {eintrag.warnung && <p className="rounded-[1rem] bg-amber-50 p-4 text-base leading-7 text-amber-950 ring-1 ring-amber-300">{schuetze(eintrag.warnung)}</p>}
             {eintrag.terminLink && (
-              <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={LINK}>Termin vereinbaren<NeuerTab /></a>
+              <HilfeTeil teil="statt" variante="link"><a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={LINK}>Termin vereinbaren<NeuerTab /></a></HilfeTeil>
             )}
             {eintrag.kurz && kurzText(eintrag.kurz)}
             {eintrag.volltext && <Volltext titel={eintrag.titel} bloecke={eintrag.volltext} />}

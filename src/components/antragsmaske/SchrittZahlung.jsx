@@ -8,6 +8,7 @@ import {
 import {
   Haken, Karte, TERMIN_LINK, TeilKopf, Volltext,
 } from './teile';
+import { HilfeTeil } from './hilfe/kontext';
 
 // Schritt 5 „Zahlung“: Zahlweise, Kontoinhaber, IBAN (nur im Arbeitsspeicher),
 // SEPA-Lastschriftmandat des Versicherers im Wortlaut.
@@ -74,9 +75,11 @@ export default function SchrittZahlung({
       {daten.kontoinhaber === 'andere' && (
         <Callout tone="info" title={z.kontoAndere.titel} data-terminweg="">
           <p>{z.kontoAndere.text}</p>
-          <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={cx(buttonClass('primary'), 'mt-3')}>
-            Termin vereinbaren<NeuerTab />
-          </a>
+          <HilfeTeil teil="statt" className="mt-3">
+            <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={cx(buttonClass('primary'), 'mt-3')}>
+              Termin vereinbaren<NeuerTab />
+            </a>
+          </HilfeTeil>
         </Callout>
       )}
 

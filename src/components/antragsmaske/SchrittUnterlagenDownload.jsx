@@ -9,6 +9,7 @@ import {
 } from '@/components/antrag/ui';
 import { antragTelefonAktiv } from '@/config/contactChannels';
 import { TERMIN_LINK, TeilKopf, telefonLink } from './teile';
+import { HilfeTeil } from './hilfe/kontext';
 import { UNTERLAGEN_HINWEIS, UNTERLAGEN_HINWEIS_TERMIN, unterlagenUnvollstaendig } from './unterlagenPflicht';
 
 // „Ihre Vertragsunterlagen“ wie in der SDK-Strecke: Jedes Dokument muss
@@ -71,9 +72,11 @@ export default function SchrittUnterlagenDownload({
           <p>{antragTelefonAktiv(definition.sparte) ? UNTERLAGEN_HINWEIS : UNTERLAGEN_HINWEIS_TERMIN}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button variant="secondary" onClick={unterlagen.nochmal}>Noch einmal versuchen</Button>
-            {antragTelefonAktiv(definition.sparte)
-              ? <a href={telefonLink(definition.sparte)} data-zaehler-ignorieren="" className={buttonClass('secondary')}>Lieber zusammen am Telefon</a>
-              : <a href={TERMIN_LINK} data-zaehler-ignorieren="" className={buttonClass('secondary')}>Termin vereinbaren</a>}
+            <HilfeTeil teil="statt" variante="secondary">
+              {antragTelefonAktiv(definition.sparte)
+                ? <a href={telefonLink(definition.sparte)} data-zaehler-ignorieren="" className={buttonClass('secondary')}>Lieber zusammen am Telefon</a>
+                : <a href={TERMIN_LINK} data-zaehler-ignorieren="" className={buttonClass('secondary')}>Termin vereinbaren</a>}
+            </HilfeTeil>
           </div>
         </Callout>
       )}

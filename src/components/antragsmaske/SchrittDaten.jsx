@@ -4,6 +4,7 @@ import {
   FehlerText, Field, Gruppe, LINK, NeuerTab, OptionCard, eingabeKlasse, fieldAria,
 } from '@/components/antrag/ui';
 import { TERMIN_LINK, TeilKopf } from './teile';
+import { HilfeTeil } from './hilfe/kontext';
 
 // Schritt 4 „Deine Daten“ in zwei Bildschirmen: Person, dann Anschrift und
 // Kontakt. Felder und Bestätigungen kommen aus der Definition.
@@ -92,9 +93,11 @@ function Bestaetigungen({
           ))}
           <FehlerText id={`fehler-${eintrag.key}`}>{fehler[eintrag.key]}</FehlerText>
           {eintrag.ausweg && daten.bestaetigungen[eintrag.key] !== true && (
-            <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={`${LINK} mt-1`}>
-              {eintrag.ausweg}<NeuerTab />
-            </a>
+            <HilfeTeil teil="statt" label={eintrag.ausweg} variante="link" className="mt-1">
+              <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={`${LINK} mt-1`}>
+                {eintrag.ausweg}<NeuerTab />
+              </a>
+            </HilfeTeil>
           )}
         </div>
   ));

@@ -1,5 +1,6 @@
-// Alle sichtbaren Texte der Hilfe im Antrag (02.12.2026). Du-Form, keine Gedankenstriche, keine Zusage zu Annahme,
-// Beitrag oder Abbuchung, keine Rufnummer. Nita heißt „Nita, unsere digitale Assistentin“.
+// Alle sichtbaren Texte der Hilfe im Antrag (02.12.2026, zweite Fassung nach der Prüfung). Du-Form, keine
+// Gedankenstriche, keine Zusage zu Annahme, Beitrag, Abbuchung oder Erreichbarkeit, keine Rufnummer.
+// Nita heißt „Nita, unsere digitale Assistentin“. Ist kein Nita-Weg eingeschaltet, nennt keine Stelle Nita.
 
 export const HILFE_ICON = '/images/friendly-icons/trust-broker-headset.webp';
 export const NITA_BILD = '/nita-avatar.jpg';
@@ -9,27 +10,46 @@ export const nitaAntragLink = (sparte) => `/antrag/aufnehmen?sparte=${encodeURIC
 
 export const TEXTE = Object.freeze({
   kopf: { kurz: 'Hilfe', lang: 'Hilfe beim Antrag', aria: 'Hilfe beim Antrag öffnen' },
+  // Karte im ersten Schritt (Handy) und Kasten am Rechner: gleiche Überschrift.
+  start: {
+    titel: 'Lieber reden statt tippen?',
+    nitaAntrag: 'Nita, unsere digitale Assistentin, nimmt den Antrag im Gespräch mit dir auf.',
+    nitaFragen: 'Nita, unsere digitale Assistentin, beantwortet deine Fragen zum Antrag.',
+    schliessen: 'Hinweis zu Nita schließen',
+  },
   kasten: {
-    titel: 'Fragen zum Antrag?',
-    text: 'Nita, unsere digitale Assistentin, und unser Team helfen dir gern. Deine Eingaben bleiben dabei erhalten.',
-    knopf: 'Hilfe öffnen',
+    aria: 'Hilfe beim Antrag',
+    titel: {
+      start: 'Lieber reden statt tippen?', fehler: 'Fragen zu einer Angabe?', zahlung: 'Fragen zur Zahlung?', ausweg: 'Noch Fragen dazu?', sonst: 'Fragen zum Antrag?',
+    },
+    team: 'Unser Team hilft dir gern. Deine Eingaben bleiben dabei stehen.',
+    andereWege: 'Andere Wege',
+  },
+  knopf: {
+    hilfe: 'Hilfe holen',
+    mitNita: 'Mit Nita sprechen',
+    nitaFragen: 'Nita fragen',
+    nurFrage: 'Nur eine Frage? Nita fragen',
+    nitaAntrag: 'Antrag mit Nita aufnehmen',
   },
   fenster: {
     titel: 'Wie können wir dir helfen?',
-    erhalten: 'Deine Eingaben bleiben erhalten. Danach machst du einfach hier weiter.',
+    erhalten: 'Deine Eingaben bleiben hier stehen, solange die Seite offen ist.',
     schliessen: 'Hilfe schließen',
     zurueck: 'Weiter ausfüllen',
-    neuerTab: '(öffnet in neuem Tab)',
   },
   nita: {
     titel: 'Mit Nita sprechen',
-    antragKnopf: 'Antrag mit Nita im Gespräch abschließen',
-    antragText: 'Nita ist unsere digitale Assistentin. Sie geht den Antrag im Gespräch mit dir durch. Das dauert etwa fünf bis zehn Minuten.',
-    fragenKnopf: 'Nita fragen',
-    fragenText: 'Nita, unsere digitale Assistentin, beantwortet deine Fragen im Gespräch, direkt hier im Browser.',
+    antragText: 'Nita, unsere digitale Assistentin, geht den Antrag im Gespräch mit dir durch und fragt dafür alles noch einmal ab. Das dauert etwa fünf bis zehn Minuten. Das Gespräch öffnet sich in einem neuen Tab.',
+    fragenText: 'Nita, unsere digitale Assistentin, beantwortet deine Fragen. Du sprichst mit ihr direkt hier im Browser, dein Antrag bleibt offen. Deine Eingaben sieht sie nicht.',
+  },
+  team: {
+    titel: 'Mit unserem Team sprechen',
+    text: 'Wir gehen den Antrag persönlich mit dir durch, per Video oder Telefon.',
+    termin: 'Termin vereinbaren',
   },
   rueckruf: {
-    titel: 'Lieber zurückrufen lassen',
+    titel: 'Rückruf von uns',
     text: 'Wir rufen dich an und gehen deine Fragen mit dir durch.',
     oeffnen: 'Rückruf anfragen',
     vorname: 'Vorname',
@@ -42,41 +62,35 @@ export const TEXTE = Object.freeze({
     fehlerTelefon: 'Bitte gib eine Telefonnummer ein, unter der wir dich erreichen, zum Beispiel 0171 1234567.',
     fehlerEinwilligung: 'Bitte bestätige, dass wir dich anrufen dürfen.',
     fehlerSenden: 'Deine Anfrage ist gerade nicht bei uns angekommen. Bitte versuche es gleich noch einmal.',
+    fehlerZeit: 'Das Senden dauert gerade länger. Vielleicht ist deine Anfrage schon bei uns. Warte bitte einen Moment, bevor du es noch einmal versuchst.',
     dankeTitel: 'Danke, deine Anfrage ist bei uns.',
-    dankeText: 'Wir melden uns bei dir. Deinen Antrag kannst du hier in Ruhe weiter ausfüllen.',
-  },
-  termin: {
-    titel: 'Persönlich besprechen',
-    knopf: 'Termin vereinbaren',
-    text: 'Wir gehen den Antrag persönlich mit dir durch, per Video oder Telefon.',
+    dankeText: 'Wir melden uns bei dir. Deine Eingaben sehen wir nicht. Lass die Seite gern offen, dann gehen wir sie zusammen durch.',
   },
   whatsapp: {
     titel: 'Per WhatsApp schreiben',
     text: 'Nita, unsere digitale Assistentin, antwortet dir dort zuerst.',
   },
   zeile: {
-    fehler: 'Hängst du hier fest? Wir helfen dir weiter.',
-    ausweg: 'Lieber gemeinsam weitermachen? Wir zeigen dir die Wege.',
+    fehler: 'Fragen zu einer Angabe? Wir helfen dir gern.',
     zahlung: 'Fragen zur Zahlung? Frag uns einfach.',
-    knopf: 'Hilfe holen',
   },
-  sendefehler: {
-    text: 'Deine Angaben sind noch da.',
-    hilfe: 'Klappt es wieder nicht, helfen wir dir weiter.',
-  },
+  sendefehler: { text: 'Deine Angaben bleiben hier stehen. Wir helfen dir gern weiter.' },
   einladung: {
-    titel: 'Kommst du nicht weiter?',
-    text: 'Nita, unsere digitale Assistentin, und unser Team helfen dir gern.',
-    knopf: 'Hilfe holen',
+    titelNita: 'Soll Nita dir kurz helfen?',
+    titelTeam: 'Kommst du nicht weiter?',
     schliessen: 'Einladung schließen',
   },
   verlassen: {
     titel: 'Dein Antrag ist noch nicht abgeschickt',
-    text: 'Deine Eingaben stehen nur hier auf der Seite. Wenn du sie verlässt, fängst du später neu an.',
+    text: 'Deine Eingaben werden nicht gespeichert. Verlässt du die Seite, fängst du später von vorn an.',
+    schliessen: 'Fenster schließen und weiter ausfüllen',
     weiter: 'Weiter ausfüllen',
     hilfe: 'Hilfe holen',
     gehen: 'Seite trotzdem verlassen',
   },
+  // Sprachfenster von Nita auf den Antragsseiten (helle Fassung). Der Datenschutzwortlaut kommt unverändert aus
+  // NitaConsentWidget.jsx (COPY.de.text und COPY.de.consentText).
+  sprache: { titel: 'Nita, unsere digitale Assistentin', starten: 'Gespräch starten' },
 });
 
 // Namen der Sparten für die Rückruf-Mail an das Healio-Team.

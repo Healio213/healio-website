@@ -109,21 +109,51 @@ test('Texte: Du-Form, echte Umlaute, keine Gedankenstriche, keine Rufnummer, nie
   assert.doesNotMatch(alle, /\b(Ihnen|Ihr|Ihre[mnrs]?|können Sie|haben Sie)\b/, 'Du-Form');
   assert.doesNotMatch(alle, /\b(fuer|koennen|zurueck|schliessen|Rueckruf|moechtest|ausfuellen|Zusammenhaenge)\b/i, 'echte Umlaute');
   assert.match(alle, /Nita, unsere digitale Assistentin/);
-  assert.match(alle, /Deine Eingaben bleiben erhalten/);
+  assert.match(alle, /Deine Eingaben bleiben hier stehen, solange die Seite offen ist\./);
   assert.doesNotMatch(alle, /angenommen|Annahme|garantiert|sofort|innerhalb von|Vergütung|Provision|Courtage/i, 'keine Zusagen, kein Vergütungshinweis');
 });
 
-test('Aufbau: Fenster, Rückruf und Nita werden nachgeladen, Antragsmaske nur an wenigen Stellen berührt', () => {
-  const kontext = fs.readFileSync(path.join(HILFE, 'HilfeKontext.jsx'), 'utf8');
-  assert.match(kontext, /lazy\(\(\) => import\('\.\/HilfeFenster'\)\)/);
-  assert.match(kontext, /lazy\(\(\) => import\('\.\/NitaFragen'\)\)/);
-  assert.doesNotMatch(kontext, /from '@\/services\/emailjsService'|from '@\/components\/NitaConsentWidget'/, 'kein fester Import von EmailJS oder Nita');
+test('Aufbau: nur Kontext fest geladen, Rahmen, Teile, Fenster, Rückruf und Nita nachgeladen; Zählung nur erlaubte Kanäle', () => {
+  const kontext = fs.readFileSync(path.join(HILFE, 'kontext.js'), 'utf8');
+  assert.match(kontext, /lazy\(\(\) => import\('\.\/HilfeTeile'\)\)/);
+  assert.match(kontext, /lazy\(\(\) => import\('\.\/HilfeRahmen'\)\)/);
+  assert.doesNotMatch(kontext, /from '\.\/(texte|HilfeTeile|HilfeRahmen|HilfeFenster|rueckruf)'/, 'kontext.js lädt nichts Schweres fest');
+  const rahmen = fs.readFileSync(path.join(HILFE, 'HilfeRahmen.jsx'), 'utf8');
+  assert.match(rahmen, /lazy\(\(\) => import\('\.\/HilfeFenster'\)\)/);
+  assert.match(rahmen, /lazy\(\(\) => import\('\.\/NitaFragen'\)\)/);
+  assert.doesNotMatch(rahmen, /from '@\/services\/emailjsService'|from '@\/components\/NitaConsentWidget'/, 'kein fester Import von EmailJS oder Nita');
   const rueckruf = fs.readFileSync(path.join(HILFE, 'rueckruf.js'), 'utf8');
   assert.match(rueckruf, /await import\('@\/services\/emailjsService'\)/);
   assert.match(rueckruf, /track: false/, 'auf den Antragsseiten keine Messung über Google oder Meta');
-  const maske = fs.readFileSync(path.join(SRC, 'components/antragsmaske/Antragsmaske.jsx'), 'utf8');
-  assert.deepEqual([...maske.matchAll(/from '(\.\/hilfe\/[^']+)'/g)].map((treffer) => treffer[1]), ['./hilfe/HilfeKontext'], 'Antragsmaske: ein Import aus der Hilfe');
-  // Zählung nur mit den erlaubten Kanälen.
-  const kanaele = [...`${kontext}\n${fs.readFileSync(path.join(HILFE, 'HilfeFenster.jsx'), 'utf8')}`.matchAll(/zaehle(?:Hilfe\(sparte, |Kanal\()'([a-z]+)'/g)].map((treffer) => treffer[1]);
+  for (const datei of ['Antragsmaske.jsx', 'rahmen.jsx', 'ZahnStrecke.jsx', 'SchrittZusammenfassung.jsx', 'SchrittFrage.jsx', 'SchrittTarif.jsx', 'SchrittZahlung.jsx', 'SchrittDaten.jsx', 'SchrittErklaerungen.jsx', 'SchrittUnterlagenDownload.jsx']) {
+    const text = fs.readFileSync(path.join(SRC, 'components/antragsmaske', datei), 'utf8');
+    const importe = [...text.matchAll(/from '(\.\/hilfe\/[^']+)'/g)].map((treffer) => treffer[1]);
+    assert.ok(importe.every((ziel) => ziel === './hilfe/kontext'), `${datei}: nur ./hilfe/kontext (${importe})`);
+  }
+  const fenster = fs.readFileSync(path.join(HILFE, 'HilfeFenster.jsx'), 'utf8');
+  assert.match(fenster, /data-hilfe-fenster=\{kennung\}\s+data-zaehler-ignorieren=""/, 'Fenster zählt nie als Formular');
+  const kanaele = [...`${rahmen}\n${fenster}`.matchAll(/zaehleKanal\('([a-z]+)'\)/g)].map((treffer) => treffer[1]);
   assert.ok(kanaele.length >= 4 && kanaele.every((kanal) => ['oeffnen', 'nita', 'whatsapp', 'rueckruf', 'termin'].includes(kanal)), `Kanäle: ${kanaele}`);
+});
+
+test('Nita-Wege: erster Schritt Antragsgespräch vorn, danach Nita fragen; stationär und Zahn „Mit Nita sprechen“; ohne Nita die Team-Fassung', async () => {
+  const ergebnis = await build({
+    stdin: { contents: "export { nitaWege } from '@/components/antragsmaske/hilfe/HilfeTeile';", resolveDir: SRC, loader: 'js' },
+    bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent', jsx: 'automatic', loader: { '.js': 'jsx' },
+    alias: { '@': SRC }, define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
+  });
+  lauf += 1;
+  const { nitaWege } = await import(`data:text/javascript;base64,${Buffer.from(ergebnis.outputFiles[0].text).toString('base64')}#lauf-${lauf}`);
+  const h = (teile, sparte, hatEingaben) => ({
+    teile, sparte, hatEingaben, nitaFragen: 'fragen', nitaAntrag: 'antrag', oeffne: 'oeffne',
+  });
+  const beide = { nitaAntrag: true, nitaFragen: true };
+  assert.deepEqual([nitaWege(h(beide, 'ambulant', false)).haupt.label, nitaWege(h(beide, 'ambulant', false)).zweit.label], ['Antrag mit Nita aufnehmen', 'Nur eine Frage? Nita fragen']);
+  assert.equal(nitaWege(h(beide, 'ambulant', true)).haupt.label, 'Nita fragen');
+  assert.equal(nitaWege(h({ nitaAntrag: false, nitaFragen: true }, 'stationaer', false)).haupt.label, 'Mit Nita sprechen');
+  assert.equal(nitaWege(h({ nitaAntrag: false, nitaFragen: true }, 'zahn', true)).haupt.label, 'Mit Nita sprechen');
+  const nurAntrag = nitaWege(h({ nitaAntrag: true, nitaFragen: false }, 'ambulant', true));
+  assert.equal(nurAntrag.haupt.label, 'Antrag mit Nita aufnehmen');
+  assert.match(nurAntrag.text, /fragt dafür alles noch einmal ab/, 'nach Eingaben immer mit dem ehrlichen Satz');
+  assert.equal(nitaWege(h({ nitaAntrag: false, nitaFragen: false }, 'ambulant', false)), null, 'ohne Nita-Weg keine Nita');
 });

@@ -28,7 +28,7 @@ import {
 import Antragsmaske from './Antragsmaske';
 import { GeteilteSeite, NitaDunkel, VertrauenPunkte } from './rahmen';
 import { TERMIN_LINK, telefonLink } from './teile';
-import { HilfeZeile, useHilfe, useHilfeMelden } from './hilfe/HilfeKontext';
+import { HilfeTeil, useHilfe, useHilfeMelden } from './hilfe/kontext';
 
 // Zahn-Strecke /antrag/zahn mit Weiche (Paket C, 20.11.2026; Adresse seit
 // 12.11.2026): Einstieg, neutrale Vorfragen ohne Gesellschaftsnamen,
@@ -166,9 +166,11 @@ function StufenKarte({
   );
 }
 
+// Mit Hilfe im Antrag (Schalter): statt Termin und Rufnummer genau ein Knopf „Hilfe holen“.
 function TelefonKnoepfe() {
   const ziel = telefonZiel();
   return (
+    <HilfeTeil teil="statt">
     <div className="flex flex-wrap gap-2">
       <a href={ziel.href} {...terminTab(ziel.href)} data-zaehler-ignorieren="" className={buttonClass('primary')} data-weiche-telefon="">
         {ziel.text}
@@ -180,6 +182,7 @@ function TelefonKnoepfe() {
         {HEALIO_PHONE_DISPLAY}
       </a>
     </div>
+    </HilfeTeil>
   );
 }
 
@@ -330,7 +333,8 @@ export default function ZahnStrecke({ definition }) {
   const vAktuell = useRef(v);
   vAktuell.current = v;
   useHilfeMelden(hilfe, {
-    schritt: phase === 'fragen' ? 'Vorfragen' : 'Weiche', eingetragen: () => Object.keys(vAktuell.current).length > 0, vorname: '', telefon: '',
+    schritt: phase === 'fragen' ? 'Vorfragen' : 'Weiche', lage: phase === 'fragen' && schritt === 'V1' ? 'start' : null, abgeschickt: false,
+    eingetragen: () => Object.keys(vAktuell.current).length > 0 || Boolean(geburtText), vorname: '', telefon: '', zaehlPfad: '/antrag/zahn',
   }, phase !== 'maske');
 
   // ---- Maske ---------------------------------------------------------------------
@@ -509,6 +513,7 @@ export default function ZahnStrecke({ definition }) {
           </div>
         </div>
         <Fortschritt {...zaehler} />
+        {hilfe && <HilfeTeil teil="karte" className="mt-5" />}
         <div className="mt-5"><Ueberschrift titelRef={titelRef} klein><span id="vorab-V1-text">{VORFRAGEN.V1.text}</span></Ueberschrift></div>
         <p className={cx('mt-2 text-base leading-7 text-home-slate', TRENNUNG)}>{VORFRAGEN.V1.hilfe}</p>
         {/* Bewusst kein Formular-Element: hier wird nichts abgeschickt (check-form-hardening). */}
@@ -552,7 +557,7 @@ export default function ZahnStrecke({ definition }) {
         </div>
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
           <a href={EINWILLIGUNG.datenschutz.href} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={LINK}>{EINWILLIGUNG.datenschutz.label}<NeuerTab /></a>
-          <a href={telefonZiel().href} {...terminTab(telefonZiel().href)} data-zaehler-ignorieren="" className={LINK} data-weiche-telefon="">{EINWILLIGUNG.telefon}{telefonZiel().href === TERMIN_LINK && <NeuerTab />}</a>
+          <HilfeTeil teil="statt" label={EINWILLIGUNG.telefon} variante="link"><a href={telefonZiel().href} {...terminTab(telefonZiel().href)} data-zaehler-ignorieren="" className={LINK} data-weiche-telefon="">{EINWILLIGUNG.telefon}{telefonZiel().href === TERMIN_LINK && <NeuerTab />}</a></HilfeTeil>
         </p>
       </div>
     );
@@ -636,7 +641,7 @@ export default function ZahnStrecke({ definition }) {
             <p className="font-bold">{GRUND_TEXTE.region}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="secondary" onClick={() => setPreisVersuch((alt) => alt + 1)}>Später noch einmal versuchen</Button>
-              <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('primary')}>{WEICHE_TEXTE.telefon.termin}<NeuerTab /></a>
+              <HilfeTeil teil="statt"><a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('primary')}>{WEICHE_TEXTE.telefon.termin}<NeuerTab /></a></HilfeTeil>
             </div>
           </Callout>
         ) : (
@@ -715,7 +720,7 @@ export default function ZahnStrecke({ definition }) {
                   <p className="font-bold">{GRUND_TEXTE.region}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button variant="secondary" onClick={() => setPreisVersuch((alt) => alt + 1)}>Später noch einmal versuchen</Button>
-                    <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('primary')}>{WEICHE_TEXTE.telefon.termin}<NeuerTab /></a>
+                    <HilfeTeil teil="statt"><a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('primary')}>{WEICHE_TEXTE.telefon.termin}<NeuerTab /></a></HilfeTeil>
                   </div>
                 </Callout>
               ) : (
@@ -723,7 +728,7 @@ export default function ZahnStrecke({ definition }) {
               )}
               <p className={cx('mt-6 text-base leading-7 text-home-midnight', TRENNUNG)} data-wechsel-text="">{RUECKWEICHE_TEXTE.zurBayerischen.ergebnisText}</p>
               <p className={cx('mt-3 text-base leading-7 text-home-slate', TRENNUNG)} data-satz-auswahl="">{SATZ_AUSWAHL}</p>
-              <p className="mt-4"><a href={telefonZiel().href} {...terminTab(telefonZiel().href)} data-zaehler-ignorieren="" className={LINK} data-weiche-telefon="">{RUECKWEICHE_TEXTE.telefon}{telefonZiel().href === TERMIN_LINK && <NeuerTab />}</a></p>
+              <p className="mt-4"><HilfeTeil teil="statt" label={RUECKWEICHE_TEXTE.telefon} variante="link"><a href={telefonZiel().href} {...terminTab(telefonZiel().href)} data-zaehler-ignorieren="" className={LINK} data-weiche-telefon="">{RUECKWEICHE_TEXTE.telefon}{telefonZiel().href === TERMIN_LINK && <NeuerTab />}</a></HilfeTeil></p>
             </>
           )}
         </div>
@@ -795,7 +800,6 @@ export default function ZahnStrecke({ definition }) {
     <GeteilteSeite rechts={rechts} data-zahn-vorab="" data-bildschirm={bildschirm}>
       <div className="flex min-w-0 flex-1 flex-col lg:pt-4">
         <div className="pb-6">{inhalt}</div>
-        {hilfe && phase === 'weiche' && ziel?.ziel === 'telefon' && <HilfeZeile art="ausweg" className="mb-6" />}
         {(zeigeZurueck || weiterKnopf) && (
           <div className="sticky bottom-0 z-30 -mx-4 mt-auto border-t border-home-midnight/10 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(7,17,31,0.25)] backdrop-blur sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mb-12 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-6 lg:shadow-none lg:backdrop-blur-none">
             <div className="flex items-center gap-3 lg:justify-between">

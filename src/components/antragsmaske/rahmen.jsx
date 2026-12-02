@@ -1,16 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  Suspense, useEffect, useRef, useState,
+} from 'react';
 import {
   Check, Lock, Phone,
 } from 'lucide-react';
-import { antragTelefonAktiv } from '@/config/contactChannels';
+import { antragHilfeAktiv, antragTelefonAktiv } from '@/config/contactChannels';
 import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import { euro } from '@/lib/antragsmaske/regeln';
 import { FOKUS, cx, schuetze } from '@/components/antrag/ui';
 import { TERMIN_LINK, telefonLink } from './teile';
 import { produktAnzeige } from './anzeige';
-import {
-  HilfeKopfKnopf, HilfeProvider, NitaHell, hilfeImAntragAn, useHilfe,
-} from './hilfe/HilfeKontext';
+import { HilfeRahmen, HilfeTeil, useHilfe } from './hilfe/kontext';
 
 // Rahmen der Antragsmaske (12.11.2026): schlanker Kopf über die ganze Breite
 // mit Logo zurück zur Produktseite, „Sicher übertragen“ und dem Weg ans
@@ -52,7 +52,7 @@ export function MaskenRahmen({ sparte, children, hilfe = false }) {
     root.style.fontSize = SCHRIFT_FLIESSEND;
     return () => { root.style.fontSize = vorher; };
   }, []);
-  const mitHilfe = hilfe && Boolean(sparte) && hilfeImAntragAn();
+  const mitHilfe = hilfe && Boolean(sparte) && antragHilfeAktiv();
   const seite = (
     <div className="flex min-h-screen w-full flex-col bg-home-ice text-home-midnight">
       <header className="bg-home-midnight">
@@ -65,7 +65,7 @@ export function MaskenRahmen({ sparte, children, hilfe = false }) {
               <Lock className="h-4 w-4 text-home-mint" aria-hidden="true" />
               Sicher übertragen
             </p>
-            {mitHilfe ? <HilfeKopfKnopf /> : <TelefonKopf sparte={sparte} />}
+            {mitHilfe ? <HilfeTeil teil="kopf" /> : <TelefonKopf sparte={sparte} />}
           </div>
         </div>
       </header>
@@ -80,7 +80,8 @@ export function MaskenRahmen({ sparte, children, hilfe = false }) {
       </footer>
     </div>
   );
-  return mitHilfe ? <HilfeProvider sparte={sparte}>{seite}</HilfeProvider> : seite;
+  // Mit Schalter: Hilfe nachgeladen, die Seite erscheint mit ihr (kein zweites Einhängen der Maske).
+  return mitHilfe ? <Suspense fallback={null}><HilfeRahmen sparte={sparte}>{seite}</HilfeRahmen></Suspense> : seite;
 }
 
 // Zweigeteilte Seite: links der Arbeitsbereich (hell), rechts ab 1024 px eine
@@ -130,10 +131,11 @@ export function VertrauenPunkte({ definition, className, ohneUnterlagen = false 
   );
 }
 
-// Mit Hilfe im Antrag (Schalter) steht hier der helle Kasten, der das Hilfe-Fenster öffnet (ohneHilfe: Danke-Seite).
+// Mit Hilfe im Antrag (Schalter) steht hier der helle Kasten, der eine Einstieg am Rechner. ohneHilfe (Danke-Seite):
+// mit Hilfe gar kein Kasten, ohne Hilfe der bisherige.
 export function NitaDunkel({ sparte, ohneHilfe = false }) {
   const hilfe = useHilfe();
-  if (hilfe && !ohneHilfe) return <NitaHell />;
+  if (hilfe) return ohneHilfe ? null : <HilfeTeil teil="kasten" />;
   return <NitaDunkelAlt sparte={sparte} />;
 }
 
