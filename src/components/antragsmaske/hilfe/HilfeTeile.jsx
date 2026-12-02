@@ -9,17 +9,20 @@ import { HILFE_ICON, NITA_BILD, TEXTE } from './texte';
 // steht nur Nitas Foto; das 3D-Icon nur ohne Nita-Weg. Mint bleibt „Weiter“ und Nita vorbehalten, „Hilfe holen“ ist
 // überall umrandet.
 
-// Welche Nita-Wege gelten. Solange nichts eingetragen ist, ist bei ambulant das Antragsgespräch der Hauptweg (es geht
-// nichts verloren). Danach überall „Nita fragen“ auf der Seite; das Antragsgespräch bleibt im Fenster.
+// Welche Nita-Wege gelten. Bei ambulant ist im ersten Schritt das Antragsgespräch der Hauptweg, egal was eingetragen
+// ist (dort geht fast nichts verloren, und die Karte wechselt nicht mitten im Tippen). Ab Schritt 2 überall
+// „Nita fragen“ auf der Seite; das Antragsgespräch bleibt im Fenster. Stationär und Zahn wie bisher: nach der ersten
+// Angabe „Nita fragen“.
 export function nitaWege(hilfe) {
-  const { teile, sparte, hatEingaben } = hilfe;
+  const { teile, sparte, hatEingaben, erster } = hilfe;
   if (!teile.nitaAntrag && !teile.nitaFragen) return null;
   const fragen = teile.nitaFragen ? { label: sparte === 'ambulant' ? TEXTE.knopf.nitaFragen : TEXTE.knopf.mitNita, onClick: hilfe.nitaFragen } : null;
-  if (teile.nitaAntrag && (!hatEingaben || !fragen)) {
+  const anfang = sparte === 'ambulant' ? Boolean(erster) : !hatEingaben;
+  if (teile.nitaAntrag && (anfang || !fragen)) {
     return {
       haupt: { label: TEXTE.knopf.nitaAntrag, onClick: hilfe.nitaAntrag, neuerTab: true },
       zweit: fragen ? { label: TEXTE.knopf.nurFrage, onClick: hilfe.nitaFragen } : null,
-      text: hatEingaben ? TEXTE.nita.antragText : TEXTE.start.nitaAntrag,
+      text: anfang ? TEXTE.start.nitaAntrag : TEXTE.nita.antragText,
     };
   }
   return { haupt: fragen, zweit: null, text: TEXTE.start.nitaFragen };

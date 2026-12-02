@@ -1,8 +1,10 @@
 // Hilfe im Antrag (02.12.2026, vierte Runde): Probe am echten Produktionsbau mit eingeschalteten Schaltern.
 // Legt eine Wegwerf-Kopie des aktuellen Stands an (git worktree im Temp-Ordner), schaltet NUR DORT die Schalter der
-// Hilfe ein, baut mit vite, liefert lokal auf 3078 aus (Attrappe 8842) und spielt durch: Rahmen fehlt, Fenster und Nita
-// fehlen beim Laden, Fenster fehlt beim Klick, Netz kommt wieder. Danach wird die Kopie entfernt. Der Zweig bleibt
-// unverändert (Schalter dort aus).
+// Hilfe ein, baut mit vite und liefert lokal auf 3078 aus (Attrappe 8842). Geprüft werden die Bausteine (eigene Dateien,
+// keine festen Querverweise zwischen Fenster, Nita und Teilen, kein nachgeladenes Teil importiert die Rahmen-Datei) und
+// drei Fälle im Browser: 1. Rahmen fehlt, 2. Fenster und Nita fehlen beim Laden und das Netz kommt wieder, 3. Fenster
+// fehlt beim Klick und das Netz kommt wieder. Danach werden Kopie und Temp-Ordner entfernt. Der Zweig bleibt unverändert
+// (Schalter dort aus).
 //
 // Aufruf: node scripts/check-antrag-hilfe-bau.mjs
 import assert from 'node:assert/strict';
@@ -75,6 +77,11 @@ try {
   const verweise = (inhalt) => [...inhalt.matchAll(/from"\.\/([^"]+)"|import\("\.\/([^"]+)"\)/g)].map((t) => t[1] || t[2]);
   console.log('Fenster lädt fest:', verweise(fensterText).join(', '), '| Nita lädt fest:', verweise(nitaText).join(', '));
   pruefe(!nitaText.includes(teile.fenster) && !fensterText.includes(datei('HilfeTeile') || 'xxx') && !nitaText.includes(datei('HilfeTeile') || 'xxx'), 'keine festen Querverweise zwischen Fenster, Nita und Teilen');
+  // Kein nachgeladenes Teil (Teile, Fenster, Nita) importiert die Rahmen-Datei fest; gemeinsame Bausteine liegen in
+  // einer eigenen Datei, die mit dem Rahmen kommt.
+  const nachgeladen = [datei('HilfeTeile'), teile.fenster, teile.nita].filter(Boolean);
+  const holtRahmen = nachgeladen.filter((name) => verweise(fs.readFileSync(path.join(DIST, 'assets', name), 'utf8')).includes(teile.rahmen));
+  pruefe(nachgeladen.length === 3 && holtRahmen.length === 0, `kein nachgeladenes Teil importiert die Rahmen-Datei (${holtRahmen.join(', ') || 'keins'})`);
 
   mock = spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], { cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8842', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore' });
   await warteAuf(`${API}/antrag/gesund`);
@@ -158,4 +165,6 @@ try {
   if (server) await new Promise((fertig) => { server.close(fertig); });
   if (mock) mock.kill('SIGTERM');
   try { execFileSync('git', ['worktree', 'remove', '--force', KOPIE], { cwd: ROOT, stdio: 'ignore' }); } catch { /* schon weg */ }
+  try { execFileSync('git', ['worktree', 'prune'], { cwd: ROOT, stdio: 'ignore' }); } catch { /* egal */ }
+  fs.rmSync(TMP, { recursive: true, force: true });
 }

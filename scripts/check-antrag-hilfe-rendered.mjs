@@ -248,6 +248,29 @@ async function ambulantStart(browser, breite, hoehe) {
   pruefe(!(await page.locator('dialog[data-hilfe-fenster]').count()), `${wo}: Klick daneben schließt`);
   await oeffneHilfe(page, breite);
   await schliesseMitEscape(page, wo);
+  // Fünfte Runde (nach den Fensterprüfungen, die den Stand ohne Eingaben brauchen): Geburtsdatum Zeichen für Zeichen tippen. Karte (Handy) bzw. Kasten (Rechner) bleiben gleich, das Feld
+  // bleibt unter dem Finger an seiner Stelle.
+  {
+    const inhalt = () => page.evaluate((ort) => {
+      const box = document.querySelector(ort);
+      const t = (sel) => box.querySelector(sel)?.textContent.trim() ?? '';
+      return { ganz: box.textContent.replace(/\s+/g, ' ').trim(), knopf: t('[data-nita-karte-knopf], [data-nita-kasten-knopf]') };
+    }, start);
+    const lage = () => page.locator('#feld-geburtsdatum').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    const vorher = await inhalt();
+    await page.locator('#feld-geburtsdatum').focus();
+    const lagen = [await lage()];
+    for (const zeichen of '15051990') { await page.keyboard.type(zeichen); await page.waitForTimeout(60); lagen.push(await lage()); }
+    await page.waitForTimeout(300);
+    lagen.push(await lage());
+    const nachher = await inhalt();
+    pruefe(await page.inputValue('#feld-geburtsdatum') === '15.05.1990', `${wo}: Geburtsdatum Zeichen für Zeichen getippt`);
+    pruefe(new Set(lagen).size === 1, `${wo}: Feld bleibt beim Tippen an seiner Stelle (${[...new Set(lagen)].join(', ')})`);
+    pruefe(vorher.ganz === nachher.ganz && nachher.ganz.includes('Lieber reden statt tippen?') && nachher.knopf.includes('Antrag mit Nita aufnehmen') && nachher.ganz.includes('Nur eine Frage? Nita fragen'), `${wo}: ${handy(breite) ? 'Karte' : 'Kasten'} nach dem Tippen unverändert (Titel, Satz, Knopf, Verweis)`);
+    await page.fill('#feld-geburtsdatum', '');
+    await page.locator('#feld-geburtsdatum').blur();
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   // Erster Schritt, zwei Fehlversuche bei offener Karte: Leiste ohne Foto, Kopf ohne Foto, Karte bleibt, Begrüßung bleibt weg.
   await weiter(page); await page.waitForTimeout(300); await weiter(page); await page.waitForTimeout(400);
   if (handy(breite)) {
@@ -260,11 +283,11 @@ async function ambulantStart(browser, breite, hoehe) {
   }
   await tarifAmbulant(page);
   await page.waitForTimeout(400);
-  // Titel folgt dem Hauptknopf: nach einer Angabe „Fragen zum Antrag?“ mit „Nita fragen“.
+  // Fünfte Runde: im ersten Schritt bleibt es nach Angaben beim Antragsgespräch; „Fragen zum Antrag?“ erst ab Schritt 2.
   {
     const ort = handy(breite) ? '[data-nita-karte]' : '[data-nita-kasten]';
     const nach = await page.textContent(ort);
-    pruefe(nach.includes('Fragen zum Antrag?') && !nach.includes('Lieber reden') && nach.includes('beantwortet deine Fragen zum Antrag') && (await page.textContent(handy(breite) ? '[data-nita-karte-knopf]' : '[data-nita-kasten-knopf]')).includes('Nita fragen'), `${wo}: nach einer Angabe Titel, Satz und Knopf passend`);
+    pruefe(nach.includes('Lieber reden statt tippen?') && !nach.includes('Fragen zum Antrag?') && nach.includes('Nur eine Frage? Nita fragen') && (await page.textContent(handy(breite) ? '[data-nita-karte-knopf]' : '[data-nita-kasten-knopf]')).includes('Antrag mit Nita aufnehmen'), `${wo}: erster Schritt nach Angaben unverändert`);
     await page.locator(ort).scrollIntoViewIfNeeded();
     await foto(page, `${breite}-01b-nach-angabe`);
   }
@@ -282,7 +305,7 @@ async function ambulantStart(browser, breite, hoehe) {
   if (handy(breite)) {
     pruefe(!(await page.locator('[data-nita-karte]').count()) && await page.locator('[data-hilfe-kopf-foto]').count() === 1, `${wo}: Folgeschritt ohne Karte, Kopf mit Foto`);
   } else {
-    pruefe((await page.textContent('[data-nita-kasten]')).includes('Fragen zum Antrag?'), `${wo}: Kasten in Folgeschritten`);
+    pruefe((await page.textContent('[data-nita-kasten]')).includes('Fragen zum Antrag?') && (await page.textContent('[data-nita-kasten-knopf]')).includes('Nita fragen') && !(await page.textContent('[data-nita-kasten]')).includes('Lieber reden'), `${wo}: ab Schritt 2 „Fragen zum Antrag?“ mit „Nita fragen“`);
     await foto(page, `${breite}-12-kasten-spaeterer-schritt`);
   }
   await weiter(page);

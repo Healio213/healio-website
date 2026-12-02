@@ -169,6 +169,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     nitaAn: teile.nitaAntrag || teile.nitaFragen,
     lage,
     hatEingaben,
+    erster,
     abgeschickt,
     einladung: einladung && einladungErlaubt,
     kartZu,
@@ -193,7 +194,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     fehlerVersuch: (schritt) => { fehlerZahl.current[schritt] = (fehlerZahl.current[schritt] || 0) + 1; },
     zweiterFehler: (schritt) => (fehlerZahl.current[schritt] || 0) >= ZWEITER_FEHLER,
     verlassenFrei: () => verlassenFrei.current,
-  }), [sparte, teile, lage, hatEingaben, abgeschickt, einladung, einladungErlaubt, kartZu, karteSichtbar, zeileSichtbar, kastenDa, quelle, rueckruf, ladeFehler,
+  }), [sparte, teile, lage, hatEingaben, erster, abgeschickt, einladung, einladungErlaubt, kartZu, karteSichtbar, zeileSichtbar, kastenDa, quelle, rueckruf, ladeFehler,
     oeffne, nitaFragen, nitaAntrag, zaehleKanal, nutze, sendeRueckruf, beendeEinladung, fokusZurueck, melde]);
 
   useEffect(() => { setzeHilfe(api); }, [api, setzeHilfe]);
@@ -224,11 +225,25 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     if (zustand.current.einladungSichtbar) beendeEinladung();
   }, [bildschirm]); // eslint-disable-line react-hooks/exhaustive-deps
   zustand.current.einladungSichtbar = einladung;
-  // Kommt die Fehler-Leiste dazu, das Feld mit Fokus samt Fehlertext über die nun höhere Leiste holen.
+  // Kommt die Fehler-Leiste dazu, das Feld mit Fokus samt Fehlertext über die nun höhere Leiste holen. Gekoppelt an die
+  // gemessene Höhe der Leiste (ResizeObserver meldet sich, sobald die Leiste mit der Zeile gezeichnet ist), damit es
+  // nicht davon abhängt, in welcher Reihenfolge React die Teile zeichnet.
   useEffect(() => {
-    if (!zeileSichtbar) return undefined;
-    const bild = window.requestAnimationFrame(() => document.activeElement?.closest?.('[data-fehlerblock]')?.scrollIntoView({ block: 'nearest' }));
-    return () => window.cancelAnimationFrame(bild);
+    if (!zeileSichtbar || typeof ResizeObserver === 'undefined') return undefined;
+    const leiste = document.querySelector('[data-leiste]');
+    if (!leiste) return undefined;
+    const nachruecken = () => {
+      if (window.getComputedStyle(leiste).position !== 'sticky') return;
+      const rand = leiste.getBoundingClientRect();
+      document.documentElement.style.scrollPaddingBottom = `${Math.ceil(rand.height) + 12}px`;
+      const block = document.activeElement?.closest?.('[data-fehlerblock]');
+      if (!block) return;
+      const ueber = block.getBoundingClientRect().bottom - (rand.top - 12);
+      if (ueber > 0) window.scrollBy(0, Math.ceil(ueber));
+    };
+    const beobachter = new ResizeObserver(nachruecken);
+    beobachter.observe(leiste);
+    return () => beobachter.disconnect();
   }, [zeileSichtbar]);
   // Eine gezeigte Fehler-Zeile zählt wie eine gezeigte Einladung (danach keine Einladung mehr in der Sitzung).
   useEffect(() => { if (zeileSichtbar) beendeEinladung(); }, [zeileSichtbar, beendeEinladung]);

@@ -233,8 +233,8 @@ try {
   const indexAlt = index(path.join(TMP, 'dist-basis'));
   const indexNeu = index(path.join(TMP, 'dist-groesse'));
   console.log(`Hauptbaustein index (gzip): ${BASIS} ${indexAlt} Bytes, jetzt ${indexNeu} Bytes (${indexNeu - indexAlt >= 0 ? '+' : ''}${indexNeu - indexAlt} Bytes)`);
-  // Dort landen (Stand 02.12.2026, rund 0,7 kB): die Schalter in contactChannels.js, die dünne Hülle kontext.js (Vite legt
-  // kleine geteilte Bausteine in den Hauptbaustein), die Option renderPanel im Nita-Baustein und die Mobilnummer-Regel.
+  // Dort landen (Stand 02.12.2026, rund 0,7 kB, laut Gegenprüfung): die Schalter in contactChannels.js, die Option
+  // renderPanel im Nita-Baustein und die Mobilnummer-Regel. kontext.js und die Hülle liegen im Baustein Antragsmaske.
   pruefe(indexNeu - indexAlt <= 1024, `Hauptbaustein höchstens 1 kB gzip mehr (${indexNeu - indexAlt} Bytes)`);
   // Der Vorschau-Weg des Sprachfensters steht in keiner gebauten Datei.
   const gebaut = fs.readdirSync(path.join(TMP, 'dist-neu', 'assets')).filter((datei) => datei.endsWith('.js')).map((datei) => fs.readFileSync(path.join(TMP, 'dist-neu', 'assets', datei), 'utf8')).join('\n');

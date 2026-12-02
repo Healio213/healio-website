@@ -176,15 +176,22 @@ test('Nita-Wege: erster Schritt Antragsgespräch vorn, danach Nita fragen; stati
   });
   lauf += 1;
   const { nitaWege } = await import(`data:text/javascript;base64,${Buffer.from(ergebnis.outputFiles[0].text).toString('base64')}#lauf-${lauf}`);
-  const h = (teile, sparte, hatEingaben) => ({
-    teile, sparte, hatEingaben, nitaFragen: 'fragen', nitaAntrag: 'antrag', oeffne: 'oeffne',
+  const h = (teile, sparte, hatEingaben, erster = !hatEingaben) => ({
+    teile, sparte, hatEingaben, erster, nitaFragen: 'fragen', nitaAntrag: 'antrag', oeffne: 'oeffne',
   });
   const beide = { nitaAntrag: true, nitaFragen: true };
   assert.deepEqual([nitaWege(h(beide, 'ambulant', false)).haupt.label, nitaWege(h(beide, 'ambulant', false)).zweit.label], ['Antrag mit Nita aufnehmen', 'Nur eine Frage? Nita fragen']);
-  assert.equal(nitaWege(h(beide, 'ambulant', true)).haupt.label, 'Nita fragen');
+  // Fünfte Runde: im ersten Schritt bleibt die Karte gleich, auch nach Eingaben; ab Schritt 2 „Nita fragen“.
+  const ersterMitEingabe = nitaWege(h(beide, 'ambulant', true, true));
+  const ersterLeer = nitaWege(h(beide, 'ambulant', false, true));
+  assert.deepEqual([ersterMitEingabe.haupt.label, ersterMitEingabe.zweit.label, ersterMitEingabe.text], [ersterLeer.haupt.label, ersterLeer.zweit.label, ersterLeer.text], 'erster Schritt: Karte unverändert nach Eingaben');
+  assert.equal(nitaWege(h(beide, 'ambulant', true, false)).haupt.label, 'Nita fragen');
+  assert.equal(nitaWege(h(beide, 'ambulant', false, false)).haupt.label, 'Nita fragen', 'ab Schritt 2 Nita fragen');
+  // Stationär und Zahn unverändert (nach der ersten Angabe Nita fragen), auch mit eingeschaltetem Antragsgespräch.
+  assert.equal(nitaWege(h(beide, 'zahn', true, true)).haupt.label, 'Mit Nita sprechen');
   assert.equal(nitaWege(h({ nitaAntrag: false, nitaFragen: true }, 'stationaer', false)).haupt.label, 'Mit Nita sprechen');
   assert.equal(nitaWege(h({ nitaAntrag: false, nitaFragen: true }, 'zahn', true)).haupt.label, 'Mit Nita sprechen');
-  const nurAntrag = nitaWege(h({ nitaAntrag: true, nitaFragen: false }, 'ambulant', true));
+  const nurAntrag = nitaWege(h({ nitaAntrag: true, nitaFragen: false }, 'ambulant', true, false));
   assert.equal(nurAntrag.haupt.label, 'Antrag mit Nita aufnehmen');
   assert.match(nurAntrag.text, /fragt dafür alles noch einmal ab/, 'nach Eingaben immer mit dem ehrlichen Satz');
   assert.equal(nitaWege(h({ nitaAntrag: false, nitaFragen: false }, 'ambulant', false)), null, 'ohne Nita-Weg keine Nita');
