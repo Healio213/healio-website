@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowRight, CalendarDays, Phone } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import { HEALIO_ANTRAGSMASKE_UKV_ZAHN_AKTIV, antragTelefonAktiv, antragsmaskeAktiv } from '@/config/contactChannels';
@@ -9,6 +9,7 @@ import { MaskenRahmen, PRODUKTSEITE } from '@/components/antragsmaske/rahmen';
 import { TERMIN_LINK, telefonLink } from '@/components/antragsmaske/teile';
 import { schuetze } from '@/components/antrag/ui';
 import { adresseMitHerkunft, herkunftAusAdresse } from '@/lib/antragsmaske/herkunft';
+import { loescheStand } from '@/lib/antragsmaske/merken';
 
 // Eigene Antragsmaske /antrag/ambulant, /antrag/zahn, /antrag/stationaer
 // (12.11.2026). Ohne Layout, noindex, ohne Messung, Nita-Leiste, WhatsApp und
@@ -66,6 +67,14 @@ export default function AntragsmaskePage({ sparte }) {
   const titelRef = useRef(null);
   const produktSchalter = { ukvZahn: HEALIO_ANTRAGSMASKE_UKV_ZAHN_AKTIV };
   const aktiv = Boolean(definition && antragsmaskeAktiv(definition.sparte) && definition.bereit && (!definition.schalter || produktSchalter[definition.schalter]));
+  // „Neu beginnen“ nach dem Wiederherstellen (nur mit Merken): gemerkten Stand der Sparte löschen (bei Zahn samt den
+  // Masken der Weiche) und die Maske frisch aufbauen.
+  const [runde, setRunde] = useState(0);
+  const neuBeginnen = () => {
+    loescheStand(definition?.pfad || sparte, { mitUnterschluesseln: true });
+    setRunde((alt) => alt + 1);
+    window.scrollTo({ top: 0 });
+  };
   return (
     <div className="font-sans text-home-midnight">
       <SEOHead
@@ -74,8 +83,8 @@ export default function AntragsmaskePage({ sparte }) {
         robots="noindex, nofollow"
       />
       <MaskenRahmen sparte={definition?.sparte} hilfe={aktiv}>
-        {aktiv && sparte === 'zahn' && <ZahnStrecke definition={definition} />}
-        {aktiv && sparte !== 'zahn' && <Antragsmaske definition={definition} />}
+        {aktiv && sparte === 'zahn' && <ZahnStrecke key={runde} definition={definition} neuBeginnen={neuBeginnen} />}
+        {aktiv && sparte !== 'zahn' && <Antragsmaske key={runde} definition={definition} neuBeginnen={neuBeginnen} />}
         {!aktiv && <div className="mx-auto w-full max-w-3xl break-words px-4 py-8 sm:py-12"><AndereWege definition={definition} titelRef={titelRef} /></div>}
       </MaskenRahmen>
     </div>

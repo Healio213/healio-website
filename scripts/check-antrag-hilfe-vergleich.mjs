@@ -5,6 +5,10 @@
 // BEKANNT (Abschnitt F, eigener Commit). Dazu die Größe des Bausteins der Maske (AntragsmaskePage, gzip): höchstens
 // 2 Prozent mehr.
 //
+// Seit 03.12.2026 (Der Antrag merkt sich Eingaben): Der neue Stand wird auch mit VITE_ANTRAG_MERKEN gebaut (wirkt im
+// Bau nicht); im Durchlauf bis zum Absenden steht nichts im sessionStorage unter healio.antrag.merken. Für den Vergleich
+// mit dem abgenommenen Stand der Hilfe: --basis b48740e (npm run test:antrag-merken-vergleich).
+//
 // Aufruf: node scripts/check-antrag-hilfe-vergleich.mjs [--basis <commit>]
 // Wichtig: Die Basis ist der Stand unter dem ersten Hilfe-Commit (hilfe-basis.mjs). Nach dem Ausrollen der Hilfe muss
 // sie neu gesetzt (HILFE_BASIS) oder dieser Test entfernt werden, sonst vergleicht er mit einem überholten Stand.
@@ -200,12 +204,13 @@ async function durchlauf(browser, art) {
   await weiter(page);
   await bild(page, 'zusammenfassung');
   await page.locator('label:has(#feld-angabenBestaetigt)').click();
+  const merkenVorher = await page.evaluate(() => Object.keys(sessionStorage).filter((key) => key.startsWith('healio.antrag.merken')));
   await page.click('#knopf-absenden');
   await page.waitForSelector('[data-danke]', { timeout: 15000 });
   const danke = norm(await page.evaluate(() => document.body.innerHTML)).replace(/HS-\d+-T\d+/g, 'KENNUNG');
   const { letzter } = await fetch(`${API}/__test/letzter`).then((antwort) => antwort.json());
   await context.close();
-  return { koerper: koerper(letzter), danke };
+  return { koerper: koerper(letzter), danke, merken: merkenVorher };
 }
 
 const basisOrdner = path.join(TMP, `basis-${BASIS}`);
@@ -220,7 +225,7 @@ try {
   // Hilfe, die dort nicht wirken dürfen (DOM-Vergleich). Vite schreibt gesetzte VITE_-Werte an Stellen mit ?.-Zugriff
   // wörtlich in den Bundle; das bläht nur diesen Testbau auf, darum zählt er nicht für die Größe.
   baue(ROOT, path.join(TMP, 'dist-groesse'), {});
-  baue(ROOT, path.join(TMP, 'dist-neu'), Object.fromEntries(Object.entries(VORSCHAU_ENV).filter(([name]) => name.startsWith('VITE_ANTRAG_HILFE'))));
+  baue(ROOT, path.join(TMP, 'dist-neu'), { ...Object.fromEntries(Object.entries(VORSCHAU_ENV).filter(([name]) => name.startsWith('VITE_ANTRAG_HILFE'))), VITE_ANTRAG_MERKEN: '1' });
   const groesse = { basis: bausteinGroesse(path.join(TMP, 'dist-basis')), neu: bausteinGroesse(path.join(TMP, 'dist-groesse')) };
   const zuwachs = groesse.neu - groesse.basis;
   console.log(`Fest geladen, AntragsmaskePage + Antragsmaske (gzip): ${BASIS} ${groesse.basis} Bytes, jetzt ${groesse.neu} Bytes (+${zuwachs} Bytes, ${((zuwachs / groesse.basis) * 100).toFixed(2)} %)`);
@@ -274,6 +279,7 @@ try {
     const a = ergebnisse.basis.durchlauf[art]; const b = ergebnisse.neu.durchlauf[art];
     pruefe(a.koerper.length > 500 && a.koerper === b.koerper, `${art}: gesendeter Körper bis zum Absenden gleich wie ${BASIS}${a.koerper === b.koerper ? '' : `\n  alt: ${a.koerper.slice(0, 400)}\n  neu: ${b.koerper.slice(0, 400)}`}`);
     pruefe(a.danke === b.danke, `${art}: Danke-Seite gleich wie ${BASIS}`);
+    pruefe(b.merken.length === 0, `${art}: Schalter aus, nichts im sessionStorage gemerkt (${b.merken})`);
   }
   BEKANNT.forEach(([beschreibung, , neu]) => {
     const da = [390, 1280].some((breite) => Object.values(ergebnisse.neu[breite].roh).some((html) => html.includes(neu)));

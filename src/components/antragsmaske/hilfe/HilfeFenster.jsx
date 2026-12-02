@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
-import { HEALIO_WHATSAPP_URL } from '@/config/contactChannels';
+import { HEALIO_WHATSAPP_URL, antragMerkenAktiv } from '@/config/contactChannels';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
 import {
   FOKUS, FehlerText, NeuerTab, buttonClass, cx, eingabeKlasse,
@@ -146,7 +146,7 @@ export default function HilfeFenster({ hilfe, onClose }) {
       {!hilfe.abgeschickt && (
         <p className="flex items-start gap-2.5 rounded-[1rem] bg-home-ice px-3.5 py-2.5 text-base font-semibold leading-6 text-home-midnight ring-1 ring-home-mint/40" data-hilfe-erhalten="">
           <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" strokeWidth={3} aria-hidden="true" />
-          <span>{TEXTE.fenster.erhalten}</span>
+          <span>{antragMerkenAktiv() ? TEXTE.fenster.erhaltenMerken : TEXTE.fenster.erhalten}</span>
         </p>
       )}
       <ul className="mt-3 space-y-3" data-hilfe-wege="">
@@ -170,7 +170,7 @@ export function VerlassenFenster({
     : <img src={HILFE_ICON} alt="" width="96" height="96" className="h-12 w-12 shrink-0 object-contain" />;
   return (
     <Blatt titel={TEXTE.verlassen.titel} schliessenLabel={TEXTE.verlassen.schliessen} onClose={onWeiter} kennung="verlassen" bild={bild}>
-      <p className="text-base leading-6 text-home-midnight">{TEXTE.verlassen.text}</p>
+      <p className="text-base leading-6 text-home-midnight">{antragMerkenAktiv() ? TEXTE.verlassen.textMerken : TEXTE.verlassen.text}</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <button type="button" onClick={onWeiter} className={buttonClass('primary', 'w-full')} data-verlassen-weiter="">{TEXTE.verlassen.weiter}</button>
         <button type="button" onClick={onHilfe} className={buttonClass('secondary', 'w-full')} data-verlassen-hilfe="">{TEXTE.verlassen.hilfe}</button>

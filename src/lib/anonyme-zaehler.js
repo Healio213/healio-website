@@ -123,6 +123,12 @@ export const zaehleEinmal = (schluessel, ereignis, angaben = {}) => {
   return gesendet;
 };
 
+/**
+ * Merkt einen Schlüssel als schon gezählt, ohne etwas zu senden (03.12.2026, Vorgabe „Messung“): Stellt die
+ * Antragsmaske nach einem Neuladen einen Stand wieder her, zählen die damals gezeigten Schritte nicht noch einmal.
+ */
+export const merkeAlsGezaehlt = (schluessel) => { einmalGezaehlt.add(schluessel); };
+
 // Termin-Links (Seite, englische Seite, Kurzadresse und der Google-Kalender selbst).
 const TERMIN_PFADE = new Set(['/terminvereinbarung', '/en/appointment', '/termin']);
 const istTerminLink = (anchor) => {

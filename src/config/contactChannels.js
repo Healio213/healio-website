@@ -132,6 +132,15 @@ export const antragHilfeTeilAktiv = (teil) => {
 export const antragHilfeNitaAntragAktiv = (sparte) => HEALIO_ANTRAG_HILFE_AKTIV && HEALIO_ANTRAG_GESPRAECH_AKTIV
   && HEALIO_ANTRAG_HILFE_NITA_ANTRAG_SPARTEN[sparte] === true;
 
+// Der Antrag merkt sich Eingaben (03.12.2026): Im selben Tab stellt die Maske Eingaben und Schritt wieder her (nach
+// Neuladen, Zurück und Vor, verworfenem Tab, kurzem Seitenwechsel). Nur sessionStorage, nie Bankdaten, Verfall nach
+// 24 Stunden (src/lib/antragsmaske/merken.js). Live erst nach Franks Ja. Vorschau-Wert VITE_ANTRAG_MERKEN ('1' an,
+// '0' aus) nur im Entwicklungsbetrieb und nur auf 127.0.0.1 oder localhost, wie bei der Hilfe.
+const ANTRAG_MERKEN_FREIGABE = false;
+const ANTRAG_MERKEN_LOKAL = hilfeWert('VITE_ANTRAG_MERKEN');
+export const HEALIO_ANTRAG_MERKEN_AKTIV = ANTRAG_MERKEN_LOKAL === '0' ? false : (ANTRAG_MERKEN_LOKAL === '1' || ANTRAG_MERKEN_FREIGABE);
+export const antragMerkenAktiv = () => HEALIO_ANTRAG_MERKEN_AKTIV;
+
 // Zweites Zahn-Produkt UKV ZahnPRIVAT 75/90/100 in der eigenen Maske (/antrag/zahn-ukv, 12.11.2026), Standard aus.
 // Wirkt nur, wenn auch die Sparte zahn (ANTRAGSMASKE_FREIGABE.zahn) an ist.
 // 22.11.2026 an (Frank: „Nein, die Oberfläche bleibt nicht gesperrt. Du machst das.“). Die Direktanbindung klärt

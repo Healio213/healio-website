@@ -11,7 +11,11 @@ import {
 import { baueSelbstantrag, bildschirmFuerFeld, datumText } from '@/lib/antragsmaske/vertrag';
 import { holeVorbelegung } from '@/lib/antragsmaske/vorbelegung';
 import { sammleHerkunft } from '@/lib/antragsmaske/herkunft';
-import { zaehle, zaehleEinmal } from '@/lib/anonyme-zaehler';
+import { merkeAlsGezaehlt, zaehle, zaehleEinmal } from '@/lib/anonyme-zaehler';
+import { antragMerkenAktiv } from '@/config/contactChannels';
+import {
+  abdruck, frageKennungen, liesStand, loescheStand, ohneBank, pruefeDaten, schreibeStand,
+} from '@/lib/antragsmaske/merken';
 import {
   AntragFehler, berechneSelbstBeitrag, fehlerText, ladeSelbstUnterlagen, sendeSelbstantrag,
 } from '@/lib/antragApi';
@@ -33,6 +37,7 @@ import {
 } from './rahmen';
 import { kurzName } from './anzeige';
 import { HilfeTeil, useHilfe, useHilfeMelden } from './hilfe/kontext';
+import WiederDa, { MERKEN_TEXTE } from './WiederDa';
 
 /**
  * Eigene Antragsmaske /antrag/<sparte> (12.11.2026), gesteuert von der
@@ -45,6 +50,9 @@ import { HilfeTeil, useHilfe, useHilfeMelden } from './hilfe/kontext';
  * sessionStorage (außer der einmal gelesenen Vorbelegung Tarif und
  * Geburtsjahr), keine Adressparameter, keine Messung, keine Protokollausgabe.
  * Erst „Absenden“ schickt alles einmal an den Antragsdienst.
+ * Ausnahme seit 03.12.2026, nur mit ANTRAG_MERKEN_FREIGABE: Die Angaben ohne
+ * Bankverbindung stehen zusätzlich im sessionStorage dieses Tabs (Verfall
+ * 24 Stunden, gelöscht nach dem Absenden), siehe src/lib/antragsmaske/merken.js.
  */
 
 // Standardablauf (Bayerische): Tarif, Gesundheitsfragen, Beitrag, Daten,
@@ -256,17 +264,76 @@ function Danke({ definition, ergebnis, titelRef }) {
 // aus der Vorabfrage. daten überschreibt die Startwerte (Tarif, Baustein,
 // Geburtsdatum, PLZ, Antworten); vorbelegt markiert Antworten, die der Kunde
 // im Wortlaut des Versicherers nur noch bestätigt.
-export default function Antragsmaske({ definition, pruefen = null, vorab = null }) {
+// Der Antrag merkt sich Eingaben (03.12.2026): Bildschirme, die es in dieser Definition geben kann (der genaue Ablauf
+// hängt von Tarif und Antworten ab und wird nach dem Wiederherstellen geprüft).
+function moeglicherBildschirm(definition, id) {
+  if (typeof id !== 'string') return false;
+  if (['tarif', 'hinweis', 'beitrag', 'person', 'anschrift', 'zahlung', 'zusammenfassung', 'unterlagenDownload'].includes(id)) return true;
+  if (id.startsWith('frage:')) return frageKennungen(definition).has(id.slice(6));
+  if (id.startsWith('erkl:')) return definition.erklaerungen.some((teil, stelle) => String(teil.id ?? stelle) === id.slice(5));
+  return false;
+}
+
+// Gemerkter Stand der Maske: Angaben ohne Bank, Bildschirm, höchster erreichter Schritt (Obergrenze fürs Vormerken der
+// Zählung), ob die Zahlung schon zu sehen war, Beginn der Bearbeitung (für die Dauer beim Absenden).
+function pruefeMaskenStand(definition, inhalt) {
+  if (!inhalt || typeof inhalt !== 'object') return null;
+  const daten = pruefeDaten(inhalt.daten, definition, startDaten(definition, {}));
+  if (!daten || !moeglicherBildschirm(definition, inhalt.pos)) return null;
+  if (!Number.isInteger(inhalt.hoechster) || inhalt.hoechster < 1 || inhalt.hoechster > 50) return null;
+  if (!Number.isFinite(inhalt.start) || inhalt.start > Date.now()) return null;
+  return {
+    daten, pos: inhalt.pos, hoechster: inhalt.hoechster, zahlungGesehen: inhalt.zahlungGesehen === true, start: inhalt.start,
+  };
+}
+
+export default function Antragsmaske({
+  definition, pruefen = null, vorab = null, neuBeginnen = null,
+}) {
   const heute = useMemo(() => new Date(), []);
-  const startZeit = useRef(Date.now());
+  // Merken nur mit Schalter, nie auf der Prüfseite. Schlüssel je Sparte (über die Zahn-Weiche je Gesellschaft und Runde).
+  const merkenSchluessel = !pruefen && antragMerkenAktiv() ? (vorab?.merkenSchluessel || definition.pfad || definition.sparte) : null;
+  const merkenAbdruck = useMemo(() => (merkenSchluessel ? abdruck(definition) : ''), [merkenSchluessel, definition]);
+  // Der gemerkte Stand ist Startwert des Zustands (nicht nachträglich in einem Effekt). Die damals gezeigten Schritte
+  // werden hier, vor dem ersten Zähl-Effekt, als gezählt vorgemerkt (Vorgabe „Messung“, Obergrenze: höchster erreichter
+  // Schritt aus dem gemerkten Stand).
+  const [gemerkt] = useState(() => {
+    if (!merkenSchluessel) return null;
+    const stand = liesStand(merkenSchluessel, { abdruck: abdruck(definition), pruefe: (inhalt) => pruefeMaskenStand(definition, inhalt) });
+    if (!stand) return null;
+    for (let k = 1; k <= stand.inhalt.hoechster; k += 1) merkeAlsGezaehlt(`antrag_schritt|${definition.sparte}|${k}`);
+    return stand.inhalt;
+  });
+  const startZeit = useRef(gemerkt?.start ?? Date.now());
   const [vorbelegung] = useState(() => (pruefen ? {} : vorab?.vorbelegung || holeVorbelegung(definition.pfad || definition.sparte)));
-  const [daten, setDaten] = useState(() => (pruefen?.daten
-    // Leere Angaben vom Telefon überschreiben keine Vorgabe der Maske (z. B. Zahlweise monatlich, Vorauswahl einer Frage).
-    ? mitPruefDaten(startDaten(definition, {}), Object.fromEntries(Object.entries(pruefen.daten).filter(([, wert]) => wert !== null && wert !== undefined && wert !== '')))
-    : mitVorab(startDaten(definition, vorbelegung), vorab?.daten)));
+  const [daten, setDaten] = useState(() => {
+    if (pruefen?.daten) {
+      // Leere Angaben vom Telefon überschreiben keine Vorgabe der Maske (z. B. Zahlweise monatlich, Vorauswahl einer Frage).
+      return mitPruefDaten(startDaten(definition, {}), Object.fromEntries(Object.entries(pruefen.daten).filter(([, wert]) => wert !== null && wert !== undefined && wert !== '')));
+    }
+    if (gemerkt) {
+      // Ein gemerkter Stand gilt vor Vorgaben aus der Adresse oder der Weiche. Bankdaten sind leer (nie gemerkt).
+      const neu = { ...startDaten(definition, {}), ...gemerkt.daten };
+      // Gewählter Beginn, den es heute nicht mehr gibt (Monatswechsel): der nächstmögliche gilt, ohne Fehlermeldung.
+      if (neu.beginnArt === 'anderer') {
+        const wahl = beginnOptionenAus(definition.beginn, new Date());
+        const erlaubt = vorab?.beginnErlaubt;
+        const da = [...wahl.weitere, wahl.frueher].filter(Boolean).some((option) => option.iso === neu.beginnIso && (!erlaubt || erlaubt(option)));
+        if (!da) { neu.beginnArt = 'naechstmoeglich'; neu.beginnIso = null; }
+      }
+      return neu;
+    }
+    return mitVorab(startDaten(definition, vorbelegung), vorab?.daten);
+  });
   const [dienst, setDienst] = useState({ schluessel: null, antwort: null, fehler: false });
   const [dienstVersuch, setDienstVersuch] = useState(0);
-  const [pos, setPos] = useState({ id: 'tarif', aendern: null, uebersicht: false });
+  const [pos, setPos] = useState(() => ({ id: gemerkt ? gemerkt.pos : 'tarif', aendern: null, uebersicht: false }));
+  // Hinweis nach dem Wiederherstellen (bis zum Wegklicken oder zum nächsten Schritt) und der Hinweis zur Bankverbindung.
+  const [wiederDa, setWiederDa] = useState(() => Boolean(gemerkt || vorab?.wiederDa));
+  const [bankHinweis, setBankHinweis] = useState(() => Boolean(gemerkt?.zahlungGesehen));
+  const wiederPruefen = useRef(Boolean(gemerkt));
+  const hoechsterRef = useRef(gemerkt?.hoechster || 1);
+  const zahlungGesehenRef = useRef(Boolean(gemerkt?.zahlungGesehen));
   const [versucht, setVersucht] = useState({});
   const [fokusAuftrag, setFokusAuftrag] = useState(null);
   const [jaNeinGesperrt, setJaNeinGesperrt] = useState(false);
@@ -292,7 +359,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   const unterRef = useRef(null);
   const leisteRef = useRef(null);
   const timer = useRef(null);
-  const geaendert = useRef(false);
+  const geaendert = useRef(Boolean(gemerkt));
   const tiefeRef = useRef(0);
   const sperreBis = useRef(0);
 
@@ -526,6 +593,8 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   }, []);
 
   const zeige = useCallback((ziel) => {
+    setWiederDa(false);
+    setBankHinweis(false);
     tiefeRef.current += 1;
     window.history.pushState({ ...window.history.state, maskePos: ziel, maskeTiefe: tiefeRef.current }, '');
     wechsle(ziel);
@@ -533,13 +602,19 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
 
   useEffect(() => {
     // Über die Zahn-Weiche (vorab.zurueck) trägt jeder Eintrag der Maske maskeWeiche; ein Eintrag ohne dieses Zeichen gehört zur Weiche.
+    // Nach dem Wiederherstellen bleibt die Tiefe des Eintrags (Neuladen behält den Verlauf), damit Zurück und Vor passen.
+    const start = posRef.current;
+    const tiefe = gemerkt && window.history.state?.maskePos?.id === start.id && Number.isInteger(window.history.state?.maskeTiefe) ? window.history.state.maskeTiefe : 0;
+    tiefeRef.current = tiefe;
     window.history.replaceState({
-      ...window.history.state, maskePos: { id: 'tarif', aendern: null, uebersicht: false }, maskeTiefe: 0, ...(vorab?.zurueck ? { maskeWeiche: true } : {}),
+      ...window.history.state, maskePos: { id: start.id, aendern: null, uebersicht: false }, maskeTiefe: tiefe, ...(vorab?.zurueck ? { maskeWeiche: true } : {}),
     }, '');
     const beiZurueck = (event) => {
       if (vorabRef.current?.zurueck && !event.state?.maskeWeiche) { vorabRef.current.zurueck(datenRef.current); return; }
       const ziel = event.state?.maskePos;
       tiefeRef.current = event.state?.maskeTiefe || 0;
+      setWiederDa(false);
+      setBankHinweis(false);
       if (!ziel) { wechsle({ id: 'tarif', aendern: null, uebersicht: false }); return; }
       const liste = bildschirmeRef.current;
       const grenzeIndex = maxIndexRef.current();
@@ -659,8 +734,10 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
       // Die Prüfseite (Telefonantrag) zählt nicht. Über die Zahn-Weiche zählt immer /antrag/zahn (22.11.2026),
       // damit der Zähler nicht verrät, welche Gesellschaft die Antworten zu den Zähnen ergeben haben.
       if (!pruefen) zaehle('antragsweg', { vonPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || definition.sparte}`, ziel: `${definition.sparte}-allein` });
-      // Nach dem Absenden bleibt nichts im Speicher der Seite.
+      // Nach dem Absenden bleibt nichts im Speicher der Seite, auch kein gemerkter Stand (ein Neuladen der Bestätigung holt
+      // nichts zurück und zählt nichts erneut).
       setDaten(startDaten(definition, {}));
+      if (merkenSchluessel) (vorab?.merkenLoeschen || (() => loescheStand(merkenSchluessel)))();
     } catch (fehler) {
       const code = fehler instanceof AntragFehler ? fehler.code : 'unbekannt';
       // Absenden gescheitert zählen (02.12.2026): nur Sparte, kein Fehlercode, kein Fehlertext. Nicht auf der Prüfseite.
@@ -757,6 +834,32 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
     window.addEventListener('resize', messen);
     return () => { window.removeEventListener('resize', messen); root.style.removeProperty('scroll-padding-bottom'); };
   });
+
+  // ---- Merken (03.12.2026, nur mit Schalter) -----------------------------------------------------------------------
+  // Nach dem Wiederherstellen: Prüfregeln neu. Ist ein früherer Schritt nach heutigem Stand nicht mehr gültig (auch die
+  // leere Bankverbindung), geht es in den ersten ungültigen. Gewartet wird, bis Beitrag und Unterlagen vom Dienst da sind.
+  const wiederBereit = (!dienstJetzt || dienstJetzt.leer || dienstJetzt.antwort || dienstJetzt.fehler)
+    && (!unterlagenSchluessel || unterlagenJetzt.liste || unterlagenJetzt.fehler);
+  useEffect(() => {
+    if (!wiederPruefen.current || !wiederBereit) return;
+    wiederPruefen.current = false;
+    const stelle = indexVon(pos.id);
+    const grenzeIndex = maxIndex();
+    if (stelle >= 0 && stelle <= grenzeIndex) return;
+    const ziel = { id: bildschirme[Math.max(0, grenzeIndex)].id, aendern: null, uebersicht: false };
+    window.history.replaceState({ ...window.history.state, maskePos: ziel }, '');
+    setPos(ziel);
+  });
+  // Speichern: nach jeder Änderung von Angaben oder Bildschirm, sobald der Kunde etwas eingegeben hat oder weiter ist als
+  // der erste Bildschirm (über die Zahn-Weiche kommen Angaben schon mit). Nie nach dem Absenden.
+  useEffect(() => {
+    if (!merkenSchluessel || ergebnis || (!geaendert.current && pos.id === 'tarif')) return;
+    hoechsterRef.current = Math.max(hoechsterRef.current, gezeigterSchritt);
+    if (pos.id === 'zahlung') zahlungGesehenRef.current = true;
+    schreibeStand(merkenSchluessel, {
+      daten: ohneBank(daten, definition), pos: pos.id, hoechster: hoechsterRef.current, zahlungGesehen: zahlungGesehenRef.current, start: startZeit.current,
+    }, { abdruck: merkenAbdruck });
+  }, [daten, pos, ergebnis]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Hilfe (nur mit Schalter): Name des Schritts, Lage, ob etwas eingetragen ist, Vorname und Telefon (Vorbelegung des
   // Rückrufs), Pfad wie bei antrag_schritt. Nie Antworten, Tarif oder Bankdaten.
@@ -867,7 +970,12 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   } else if (pos.id === 'person' || pos.id === 'anschrift') {
     inhalt = <SchrittDaten {...gemeinsam} teil={pos.id} geburtsdatumText={geburtsdatumText} />;
   } else if (pos.id === 'zahlung') {
-    inhalt = <SchrittZahlung {...gemeinsam} />;
+    inhalt = (
+      <>
+        {bankHinweis && merkenSchluessel && <Callout tone="hinweis" className="mb-5" data-merken-bank-hinweis="">{MERKEN_TEXTE.bank}</Callout>}
+        <SchrittZahlung {...gemeinsam} />
+      </>
+    );
   } else if (aktuell.teil) {
     inhalt = <SchrittErklaerungen {...gemeinsam} teil={aktuell.teil} nummer={aktuell.nummer} anzahl={aktuell.anzahl} kontext={kontext} />;
   } else if (pos.id === 'unterlagenDownload') {
@@ -969,6 +1077,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
         </div>
         {(pruefen?.kennzeile || !pruefen) && <p className={cx('mt-1 text-base text-home-slate', TRENNUNG)}>{pruefen?.kennzeile || definition.kennzeile}</p>}
 
+        {wiederDa && merkenSchluessel && <WiederDa className="mt-5" onZu={() => setWiederDa(false)} onNeu={() => { if (neuBeginnen) neuBeginnen(); else { loescheStand(merkenSchluessel); geaendert.current = false; window.location.reload(); } }} />}
         {weicheHinweis && <Callout tone="hinweis" className="mt-5" data-beitrag-geaendert="">{weicheHinweis}</Callout>}
         {hilfeZeile && <HilfeTeil teil="zeile" art={hilfeZeile} className="mt-5" />}
         <div className="mt-5 pb-6 sm:mt-8">{inhalt}</div>

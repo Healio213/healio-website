@@ -37,6 +37,8 @@ export const TEXTE = Object.freeze({
   fenster: {
     titel: 'Wie können wir dir helfen?',
     erhalten: 'Deine Eingaben bleiben hier stehen, solange die Seite offen ist.',
+    // Mit „Der Antrag merkt sich Eingaben“ (ANTRAG_MERKEN_FREIGABE).
+    erhaltenMerken: 'Deine Eingaben bleiben in diesem Tab erhalten, auch wenn du die Seite neu lädst.',
     schliessen: 'Hilfe schließen',
     zurueck: 'Weiter ausfüllen',
   },
@@ -87,6 +89,7 @@ export const TEXTE = Object.freeze({
   verlassen: {
     titel: 'Dein Antrag ist noch nicht abgeschickt',
     text: 'Deine Eingaben werden nicht gespeichert. Verlässt du die Seite, fängst du später von vorn an.',
+    textMerken: 'Deine Eingaben bleiben in diesem Tab erhalten. Schließt du den Tab, fängst du später von vorn an.',
     schliessen: 'Fenster schließen und weiter ausfüllen',
     weiter: 'Weiter ausfüllen',
     hilfe: 'Hilfe holen',
