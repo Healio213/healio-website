@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import {
-  formatiereGeburtsdatum, geburtsdatumEingabeBereinigt, geburtsdatumFehler,
+  geburtsdatumEingabeBereinigt, geburtsdatumFehler, geburtsdatumTippen,
 } from '@/data/sdkAmbulantAntrag';
 import { euro } from '@/lib/antragsmaske/regeln';
 import {
@@ -20,7 +20,7 @@ import {
 
 function geburtsdatumBeimTippen(feld) {
   const amEnde = feld.selectionStart === null || feld.selectionStart === feld.value.length;
-  return amEnde ? formatiereGeburtsdatum(feld.value) : feld.value.replace(/[^0-9./-]/g, '');
+  return amEnde ? geburtsdatumTippen(feld.value) : feld.value.replace(/[^0-9./-]/g, '');
 }
 
 export const brauchtPlz = (definition) => Boolean(definition.beitrag?.regionen || definition.beitrag?.plz);
@@ -36,7 +36,8 @@ export function fehlerTarif(definition, daten, {
   if (datumFehler) fehler.push({ key: 'geburtsdatum', text: datumFehler });
   else if (grenze) fehler.push({ key: 'geburtsdatum', text: grenze.text || 'Für dieses Alter nehmen wir den Antrag gemeinsam auf.' });
   if (brauchtPlz(definition) && !/^\d{5}$/.test(String(daten.plz || '').trim())) fehler.push({ key: 'plzTarif', text: 'Bitte gib deine fünfstellige PLZ ein.' });
-  if (!definition.tarife.some((tarif) => tarif.id === daten.tarif)) fehler.push({ key: 'tarif', text: 'Bitte wähle eine Stufe.' });
+  // Bei einer Altersgrenze sind keine Stufen zu sehen: dann auch keine Meldung zur Stufe (02.12.2026).
+  if (!definition.tarife.some((tarif) => tarif.id === daten.tarif)) { if (!grenze) fehler.push({ key: 'tarif', text: 'Bitte wähle eine Stufe.' }); }
   else if (!grenze && angeboten?.[daten.tarif] === false) fehler.push({ key: 'tarif', text: STUFE_NICHT_ANGEBOTEN });
   if (definition.zahlweiseImTarif && !definition.zahlung.zahlweisen.some((eintrag) => eintrag.id === daten.zahlweise)) fehler.push({ key: 'zahlweise', text: 'Bitte wähle, wie du zahlen möchtest.' });
   if (!beginn) fehler.push({ key: 'beginn', text: 'Bitte wähle, ab wann dein Schutz beginnen soll.' });

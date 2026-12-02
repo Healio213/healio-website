@@ -586,7 +586,35 @@ async function telefonWeg(browser) {
 }
 
 // ---- aus ---------------------------------------------------------------------------------------------------------
+// F1 (ohne Schalter): „Männlich“ und „Weiblich“ brechen bei 360 px nicht mitten im Wort um.
+async function geschlechtEinzeilig(browser) {
+  const { context, page } = await kontext(browser, 360, 780);
+  await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
+  await bildschirm(page, 'tarif');
+  await page.fill('#feld-geburtsdatum', '05.03.1990');
+  await page.locator('#feld-geburtsdatum').blur();
+  await page.locator('label:has(input[name="tarif"][value="SPU"])').click();
+  await weiter(page);
+  await bildschirm(page, 'person');
+  const zeilen = await page.evaluate(() => [...document.querySelectorAll('label:has(input[name="anrede"])')].map((label) => {
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+    const tops = new Set();
+    for (let knoten = walker.nextNode(); knoten; knoten = walker.nextNode()) {
+      if (!knoten.textContent.trim()) continue;
+      const bereich = document.createRange(); bereich.selectNodeContents(knoten);
+      [...bereich.getClientRects()].forEach((r) => tops.add(Math.round(r.top)));
+    }
+    return { text: label.textContent.trim(), zeilen: tops.size };
+  }));
+  pruefe(zeilen.length >= 2 && zeilen.every((z) => z.zeilen === 1), `F1: Geschlecht bei 360 px einzeilig (${JSON.stringify(zeilen)})`);
+  await weiter(page);
+  await page.waitForTimeout(300);
+  pruefe((await page.textContent('#fehler-anrede')).trim() === 'Bitte wähle dein Geschlecht.', 'F2: Meldung am Feld Geschlecht');
+  await context.close();
+}
+
 async function allesAus(browser) {
+  await geschlechtEinzeilig(browser);
   for (const [breite, hoehe] of [[390, 844], [1280, 800]]) {
     const { context, mit, page } = await kontext(browser, breite, hoehe);
     const wo = `aus ${breite}`;

@@ -31,7 +31,9 @@ const { chromium } = (() => {
 
 // Bekannte, gewollte Unterschiede (Abschnitt F, ohne Schalter): [Beschreibung, alt, neu]. Beide Seiten werden
 // vor dem Vergleich auf „alt“ gebracht; jeder Eintrag muss im neuen Stand mindestens einmal vorkommen.
-export const BEKANNT = [];
+export const BEKANNT = [
+  ['F1 Geschlecht am Handy in zwei Spalten (kein „Männlic h“)', 'grid grid-cols-1 gap-2 min-[340px]:grid-cols-3 min-[340px]:gap-1.5', 'grid grid-cols-1 gap-2 min-[340px]:grid-cols-2 min-[340px]:gap-1.5 min-[480px]:grid-cols-3'],
+];
 
 const prozesse = [];
 const stoppe = () => prozesse.splice(0).forEach((kind) => { try { kind.kill('SIGTERM'); } catch { /* weg */ } });

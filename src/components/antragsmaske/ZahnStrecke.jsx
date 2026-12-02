@@ -9,11 +9,11 @@ import {
 } from '@/config/contactChannels';
 import { DEFINITIONEN } from '@/data/antrag';
 import {
-  formatiereGeburtsdatum, geburtsdatumEingabeBereinigt, geburtsdatumFehler,
+  geburtsdatumEingabeBereinigt, geburtsdatumFehler, geburtsdatumTippen,
 } from '@/data/sdkAmbulantAntrag';
 import {
   EINSTIEG, EINWILLIGUNG, GRUND_TEXTE, HINWEIS_BEITRAG, RUECKWEICHE_TEXTE, SATZ_AUSWAHL, UKV_AUS_ZIEL, VORFRAGEN, WEICHE_TEXTE, ZAHN_SOFORT_MONAT,
-  bayerischeAlterOk, bayerischeMitBaustein, definitionFuerWeiche, einstiegPunkte, fortschritt, gestellteFragen, naechsterSchritt, rueckweiche,
+  bayerischeAlterOk, bayerischeMitBaustein, definitionFuerWeiche, einstiegPunkte, fortschritt, gestellteFragen, naechsterSchritt, rueckweiche, stabilerFortschritt,
   seitenspalteFuss, ukvStufen, vorfragenNachWechsel, zielAus, zusatzAnzahl,
 } from '@/data/antrag/zahnWeiche';
 import { UKV_URL } from '@/components/sections/dental/dentalLinks';
@@ -328,6 +328,9 @@ export default function ZahnStrecke({ definition }) {
     window.addEventListener('popstate', beiZurueck);
     return () => window.removeEventListener('popstate', beiZurueck);
   }, []);
+  // Fortschritt der Vorfragen ohne Sprung nach unten (stabilerFortschritt).
+  const fortschrittRef = useRef(null);
+  const zeigeFortschritt = (neu) => { fortschrittRef.current = stabilerFortschritt(fortschrittRef.current, neu); return fortschrittRef.current; };
   // Hilfe im Antrag (02.12.2026, nur mit Schalter): vor der Maske meldet die Zahn-Strecke ihren Schritt, in der Maske die Maske.
   const hilfe = useHilfe();
   const vAktuell = useRef(v);
@@ -490,7 +493,7 @@ export default function ZahnStrecke({ definition }) {
 
   if (phase === 'fragen' && schritt === 'V1') {
     const fehler = versucht ? datumFehler : null;
-    const zaehler = fortschritt(v, { heute });
+    const zaehler = zeigeFortschritt(fortschritt(v, { heute }));
     inhalt = (
       <div data-vorab-frage="V1">
         <div className="mb-7 flex gap-4 rounded-[1.4rem] bg-home-ice p-4 ring-1 ring-emerald-900/10 sm:p-5" data-begruessung="">
@@ -527,7 +530,7 @@ export default function ZahnStrecke({ definition }) {
               maxLength={12}
               placeholder={VORFRAGEN.V1.platzhalter}
               value={geburtText}
-              onChange={(event) => setGeburtText(formatiereGeburtsdatum(event.target.value))}
+              onChange={(event) => setGeburtText(geburtsdatumTippen(event.target.value))}
               onBlur={(event) => setGeburtText(geburtsdatumEingabeBereinigt(event.target.value, heute))}
               className={cx(eingabeKlasse, 'font-display text-lg font-extrabold placeholder:font-sans placeholder:text-base placeholder:font-normal')}
             />
@@ -566,7 +569,7 @@ export default function ZahnStrecke({ definition }) {
     const frage = VORFRAGEN[schritt];
     inhalt = (
       <div data-vorab-frage={schritt}>
-        <Fortschritt {...fortschritt(v, { heute })} />
+        <Fortschritt {...zeigeFortschritt(fortschritt(v, { heute }))} />
         <div className="mt-5"><Ueberschrift titelRef={titelRef} klein><span id={`vorab-${schritt}-text`}>{frage.text}</span></Ueberschrift></div>
         {frage.liste && (
           <ul className="mt-3 space-y-1.5 rounded-[1rem] bg-home-ice p-4 ring-1 ring-emerald-900/10">

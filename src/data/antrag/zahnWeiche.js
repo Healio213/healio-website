@@ -487,6 +487,13 @@ export function fortschritt(v = {}, { heute = new Date() } = {}) {
   return { n: vorher.length + 1, m: vorher.length + rest };
 }
 
+// Anzeige „Frage n von m“ ohne Sprung nach unten (02.12.2026): Steht der Weg fest, wird die Gesamtzahl oft kleiner
+// („Frage 3 von 6“, dann „Frage 4 von 4“). Vorwärts bleibt die größte gezeigte Gesamtzahl stehen; zurück rechnet neu.
+export function stabilerFortschritt(alt, neu) {
+  if (!neu || !alt || neu.n < alt.n) return neu;
+  return { n: neu.n, m: Math.max(neu.m, alt.m) };
+}
+
 // ---------------------------------------------------------------------------
 // Rückweiche (1.7): Führt eine Originalantwort zur Ablehnung, wird die Lage nach der Matrix neu bewertet.
 // Liefert { art: 'telefon' } | { art: 'zusatz', fehlt: [ids] } | { art: 'wechsel', zu, ziel }.

@@ -458,6 +458,12 @@ export function ibanHinweis(text) {
   return null;
 }
 
+// Mobilnummer wie sie Menschen schreiben (0171/1234567, (0171) 1234567, +49 (0) 171 1234567) in die Form, die das
+// Original annimmt (nur Ziffern, +, - und Leerzeichen).
+export function mobilnummerBereinigt(text) {
+  return String(text ?? '').replace(/\(\s*0\s*\)/g, ' ').replace(/[()/.]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 // Prüfung eines Personenfelds nach seinem Typ (Felder siehe aufbau.js).
 export function feldFehler(feld, wert) {
   const text = String(wert ?? '').trim();

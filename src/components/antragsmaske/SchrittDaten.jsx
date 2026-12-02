@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { feldFehler } from '@/lib/antragsmaske/regeln';
+import { feldFehler, mobilnummerBereinigt } from '@/lib/antragsmaske/regeln';
 import {
   FehlerText, Field, Gruppe, LINK, NeuerTab, OptionCard, eingabeKlasse, fieldAria,
 } from '@/components/antrag/ui';
@@ -20,7 +20,8 @@ function fehlerBestaetigungen(definition, daten) {
 export function fehlerPerson(definition, daten) {
   const fehler = [];
   const anreden = definition.person.anreden || [];
-  if (anreden.length && !anreden.some((anrede) => anrede.id === daten.anrede)) fehler.push({ key: 'anrede', text: 'Bitte wähle deine Anrede.' });
+  // Die Meldung nennt das Feld so, wie es heißt (SDK: „Geschlecht“).
+  if (anreden.length && !anreden.some((anrede) => anrede.id === daten.anrede)) fehler.push({ key: 'anrede', text: definition.person.anredeLegend === 'Geschlecht' ? 'Bitte wähle dein Geschlecht.' : 'Bitte wähle deine Anrede.' });
   definition.person.felder.forEach((feld) => {
     const text = feldFehler(feld, daten.formular[feld.id]);
     if (text) fehler.push({ key: feld.id, text });
@@ -62,7 +63,14 @@ function Eingabe({
         maxLength={feld.maxLength || 80}
         value={wert ?? ''}
         onChange={(event) => setze(feld.id, event.target.value)}
-        onBlur={() => beruehre(feld.id)}
+        onBlur={() => {
+          // Mobilnummer: Schrägstrich, Klammern und Punkte werden zu Leerzeichen, „(0)“ nach der Ländervorwahl fällt weg.
+          if (feld.typ === 'mobil' && typeof wert === 'string') {
+            const sauber = mobilnummerBereinigt(wert);
+            if (sauber !== wert) setze(feld.id, sauber);
+          }
+          beruehre(feld.id);
+        }}
         className={eingabeKlasse}
       />
     </Field>
@@ -120,7 +128,7 @@ export default function SchrittDaten({
         <TeilKopf vorTitel={definition.ablauf ? null : 'Teil 1 von 2'} titel="Zu dir" ueberschriftRef={ueberschriftRef} />
         {anreden.length > 0 && (
           <Gruppe legend={definition.person.anredeLegend || 'Anrede'} fehlerId="fehler-anrede" error={fehler.anrede}>
-            <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-3 min-[340px]:gap-1.5">
+            <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-2 min-[340px]:gap-1.5 min-[480px]:grid-cols-3">
               {anreden.map((anrede, stelle) => (
                 <OptionCard
                   key={anrede.id}

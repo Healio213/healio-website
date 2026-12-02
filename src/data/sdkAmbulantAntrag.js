@@ -571,6 +571,16 @@ function zifferTeile(ziffern, start = 0) {
   return teile;
 }
 
+// Beim Tippen (02.12.2026): Wer im Format JJJJ-MM-TT tippt, sieht nach vier Ziffern zunächst „19.90“. Kommt dann ein
+// Bindestrich, wird daraus wieder „1990-“ und bleibt so, bis das Datum vollständig ist („1990-05-15“ wird „15.05.1990“).
+export function geburtsdatumTippen(eingabe) {
+  const roh = String(eingabe ?? '');
+  const zurueck = /^(\d{2})\.(\d{2})-(.*)$/.exec(roh);
+  const text = zurueck ? `${zurueck[1]}${zurueck[2]}-${zurueck[3]}` : roh;
+  if (/^\d{4}-\d{0,2}(-\d{0,2})?$/.test(text) && !/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  return formatiereGeburtsdatum(text);
+}
+
 export function formatiereGeburtsdatum(eingabe) {
   const text = String(eingabe ?? '').trim();
   const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
