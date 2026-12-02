@@ -73,7 +73,7 @@ export default function AntragsmaskePage({ sparte }) {
         description={definition?.beschreibung || 'Dein Antrag bei Healio.'}
         robots="noindex, nofollow"
       />
-      <MaskenRahmen sparte={definition?.sparte}>
+      <MaskenRahmen sparte={definition?.sparte} hilfe={aktiv}>
         {aktiv && sparte === 'zahn' && <ZahnStrecke definition={definition} />}
         {aktiv && sparte !== 'zahn' && <Antragsmaske definition={definition} />}
         {!aktiv && <div className="mx-auto w-full max-w-3xl break-words px-4 py-8 sm:py-12"><AndereWege definition={definition} titelRef={titelRef} /></div>}

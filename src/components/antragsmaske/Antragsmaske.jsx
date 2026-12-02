@@ -32,6 +32,7 @@ import {
   Begruessung, GeteilteSeite, KARTE, NitaDunkel, Schrittleiste, SchutzPanel, VertrauenPunkte,
 } from './rahmen';
 import { kurzName } from './anzeige';
+import { HilfeZeile, useHilfe, useHilfeMelden } from './hilfe/HilfeKontext';
 
 /**
  * Eigene Antragsmaske /antrag/<sparte> (12.11.2026), gesteuert von der
@@ -276,6 +277,8 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   const [falle, setFalle] = useState('');
   const [bestaetigungFehler, setBestaetigungFehler] = useState(false);
   const schlussKey = definition.absenden?.bestaetigung?.key || null;
+  // Hilfe im Antrag (02.12.2026): nur mit Schalter, auf der Prüfseite nie (kein Kontext, dann null).
+  const hilfe = useHilfe();
 
   const posRef = useRef(pos);
   posRef.current = pos;
@@ -433,6 +436,10 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
       vonPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || sparte}`, ziel: `${sparte}-s${gezeigterSchritt}`,
     });
   }, [gezeigterSchritt]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Für die Hilfe: Name des Schritts, ob etwas eingetragen ist, Vorname und Telefon (Vorbelegung des Rückrufs). Sonst nichts.
+  useHilfeMelden(hilfe, {
+    schritt: aktuell?.titel || '', eingetragen: () => geaendert.current, vorname: daten.formular.vorname, telefon: daten.formular.telefon,
+  });
 
   function fehlerListe(id) {
     const eintrag = bildschirme.find((teil) => teil.id === id);
@@ -549,6 +556,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
 
   const zeigeFehler = (id, offen) => {
     setVersucht((alt) => ({ ...alt, [id]: true }));
+    hilfe?.fehlerVersuch(id);
     const erster = offen.find((eintrag) => eintrag.text);
     if (erster) setFokusAuftrag({ key: erster.key, zeit: Date.now() });
   };
@@ -730,7 +738,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
 
   useEffect(() => {
     const warnen = (event) => {
-      if (!geaendert.current) return;
+      if (!geaendert.current || hilfe?.verlassenFrei()) return;
       event.preventDefault();
       event.returnValue = '';
     };
@@ -761,7 +769,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
         rechts={(
           <>
             <VertrauenPunkte definition={definition} />
-            <NitaDunkel sparte={definition.sparte} />
+            <NitaDunkel sparte={definition.sparte} ohneHilfe />
           </>
         )}
       >
@@ -923,6 +931,12 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   }
   const gewaehlteBausteine = (definition.bausteine || []).filter((baustein) => daten.bausteine?.includes(baustein.id));
   const leisteSichtbar = zeigeZurueck || weiterText;
+  // Hilfe dort, wo jemand hängt: Auswege (Ablehnung, Rückweiche, Altersgrenze, Beitrag lädt nicht, fremdes Konto), Fehler nach „Weiter“, Zahlung.
+  const ausweg = (aktuell?.frage && stopWirkungDerFrage(aktuell.frage, kontext)) || (pos.id === 'tarif' && (grenze || (mitDienst && dienstJetzt.fehler))) || (pos.id === 'zahlung' && daten.kontoinhaber === 'andere');
+  let hilfeArt = null;
+  if (hilfe) hilfeArt = (ausweg && 'ausweg') || (Object.values(fehlerJetzt).some(Boolean) && 'fehler') || (pos.id === 'zahlung' && 'zahlung') || null;
+  // Fehler und Zahlung oben am Schritt (dort springt der Fokus hin), Auswege unter dem Hinweis.
+  const hilfeOben = hilfeArt === 'fehler' || hilfeArt === 'zahlung';
 
   const rechts = (
     <>
@@ -948,7 +962,9 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
         {(pruefen?.kennzeile || !pruefen) && <p className={cx('mt-1 text-base text-home-slate', TRENNUNG)}>{pruefen?.kennzeile || definition.kennzeile}</p>}
 
         {weicheHinweis && <Callout tone="hinweis" className="mt-5" data-beitrag-geaendert="">{weicheHinweis}</Callout>}
+        {hilfeOben && <HilfeZeile art={hilfeArt} className="mt-5" />}
         <div className="mt-5 pb-6 sm:mt-8">{inhalt}</div>
+        {hilfeArt === 'ausweg' && <HilfeZeile art={hilfeArt} className="mb-6" />}
         {/* Wie im Original: Datenschutzhinweise des Versicherers auf jeder Seite der Strecke (SDK, Paket 1 Punkt 11). */}
         {definition.versicherer.datenschutz && (
           <p className="pb-4 text-base leading-6 text-home-slate" data-datenschutz-versicherer="">

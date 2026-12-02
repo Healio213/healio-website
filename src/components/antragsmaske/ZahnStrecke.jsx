@@ -28,6 +28,7 @@ import {
 import Antragsmaske from './Antragsmaske';
 import { GeteilteSeite, NitaDunkel, VertrauenPunkte } from './rahmen';
 import { TERMIN_LINK, telefonLink } from './teile';
+import { HilfeZeile, useHilfe, useHilfeMelden } from './hilfe/HilfeKontext';
 
 // Zahn-Strecke /antrag/zahn mit Weiche (Paket C, 20.11.2026; Adresse seit
 // 12.11.2026): Einstieg, neutrale Vorfragen ohne Gesellschaftsnamen,
@@ -324,6 +325,13 @@ export default function ZahnStrecke({ definition }) {
     window.addEventListener('popstate', beiZurueck);
     return () => window.removeEventListener('popstate', beiZurueck);
   }, []);
+  // Hilfe im Antrag (02.12.2026, nur mit Schalter): vor der Maske meldet die Zahn-Strecke ihren Schritt, in der Maske die Maske.
+  const hilfe = useHilfe();
+  const vAktuell = useRef(v);
+  vAktuell.current = v;
+  useHilfeMelden(hilfe, {
+    schritt: phase === 'fragen' ? 'Vorfragen' : 'Weiche', eingetragen: () => Object.keys(vAktuell.current).length > 0, vorname: '', telefon: '',
+  }, phase !== 'maske');
 
   // ---- Maske ---------------------------------------------------------------------
   if (phase === 'maske') {
@@ -787,6 +795,7 @@ export default function ZahnStrecke({ definition }) {
     <GeteilteSeite rechts={rechts} data-zahn-vorab="" data-bildschirm={bildschirm}>
       <div className="flex min-w-0 flex-1 flex-col lg:pt-4">
         <div className="pb-6">{inhalt}</div>
+        {hilfe && phase === 'weiche' && ziel?.ziel === 'telefon' && <HilfeZeile art="ausweg" className="mb-6" />}
         {(zeigeZurueck || weiterKnopf) && (
           <div className="sticky bottom-0 z-30 -mx-4 mt-auto border-t border-home-midnight/10 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(7,17,31,0.25)] backdrop-blur sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mb-12 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-6 lg:shadow-none lg:backdrop-blur-none">
             <div className="flex items-center gap-3 lg:justify-between">

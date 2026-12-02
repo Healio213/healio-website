@@ -8,6 +8,9 @@ import { euro } from '@/lib/antragsmaske/regeln';
 import { FOKUS, cx, schuetze } from '@/components/antrag/ui';
 import { TERMIN_LINK, telefonLink } from './teile';
 import { produktAnzeige } from './anzeige';
+import {
+  HilfeKopfKnopf, HilfeProvider, NitaHell, hilfeImAntragAn, useHilfe,
+} from './hilfe/HilfeKontext';
 
 // Rahmen der Antragsmaske (12.11.2026): schlanker Kopf über die ganze Breite
 // mit Logo zurück zur Produktseite, „Sicher übertragen“ und dem Weg ans
@@ -41,14 +44,16 @@ function TelefonKopf({ sparte }) {
 // 17,6 px bei 1920, höchstens 18,5 px.
 const SCHRIFT_FLIESSEND = 'clamp(16px, calc(9px + 0.45vw), 18.5px)';
 
-export function MaskenRahmen({ sparte, children }) {
+// hilfe (02.12.2026): Hilfe im Antrag für diese Seite (nur mit Schalter, src/config/contactChannels.js).
+export function MaskenRahmen({ sparte, children, hilfe = false }) {
   useEffect(() => {
     const root = document.documentElement;
     const vorher = root.style.fontSize;
     root.style.fontSize = SCHRIFT_FLIESSEND;
     return () => { root.style.fontSize = vorher; };
   }, []);
-  return (
+  const mitHilfe = hilfe && Boolean(sparte) && hilfeImAntragAn();
+  const seite = (
     <div className="flex min-h-screen w-full flex-col bg-home-ice text-home-midnight">
       <header className="bg-home-midnight">
         <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
@@ -60,7 +65,7 @@ export function MaskenRahmen({ sparte, children }) {
               <Lock className="h-4 w-4 text-home-mint" aria-hidden="true" />
               Sicher übertragen
             </p>
-            <TelefonKopf sparte={sparte} />
+            {mitHilfe ? <HilfeKopfKnopf /> : <TelefonKopf sparte={sparte} />}
           </div>
         </div>
       </header>
@@ -75,6 +80,7 @@ export function MaskenRahmen({ sparte, children }) {
       </footer>
     </div>
   );
+  return mitHilfe ? <HilfeProvider sparte={sparte}>{seite}</HilfeProvider> : seite;
 }
 
 // Zweigeteilte Seite: links der Arbeitsbereich (hell), rechts ab 1024 px eine
@@ -124,7 +130,14 @@ export function VertrauenPunkte({ definition, className, ohneUnterlagen = false 
   );
 }
 
-export function NitaDunkel({ sparte }) {
+// Mit Hilfe im Antrag (Schalter) steht hier der helle Kasten, der das Hilfe-Fenster öffnet (ohneHilfe: Danke-Seite).
+export function NitaDunkel({ sparte, ohneHilfe = false }) {
+  const hilfe = useHilfe();
+  if (hilfe && !ohneHilfe) return <NitaHell />;
+  return <NitaDunkelAlt sparte={sparte} />;
+}
+
+function NitaDunkelAlt({ sparte }) {
   const telefon = antragTelefonAktiv(sparte);
   return (
     <section aria-label="Hilfe" className="flex items-center gap-4 rounded-[1.4rem] bg-white/[0.06] p-4 ring-1 ring-white/10">

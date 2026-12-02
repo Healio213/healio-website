@@ -14,6 +14,9 @@
 //   POST /__test/region-weg          Rechner der Bayerischen „nicht erreichbar“: PLZ ohne Stichprobe 503 (B3)
 //   POST /__test/zuruecksetzen
 //   GET  /__test/letzter             der zuletzt angenommene Datensatz
+//   POST /__test/absenden-fehler     das nächste Absenden scheitert mit 503 (Sendefehler der Maske, Hilfe im Antrag)
+//   POST /hilfe/rueckruf             Rückruf aus der Hilfe im Antrag (Vorschau, VITE_ANTRAG_HILFE_RUECKRUF_ATTRAPPE)
+//   GET  /__test/letzter-rueckruf    der zuletzt angenommene Rückruf (nur Feldnamen und Inhalt, nichts gespeichert)
 
 import fs from 'node:fs';
 import http from 'node:http';
@@ -268,6 +271,8 @@ function pruefeZahn(body, heute) {
   return { status: 201, beitrag: wert };
 }
 
+let absendenFehler = 0;
+let letzterRueckruf = null;
 const server = http.createServer((anfrage, antwort) => {
   const herkunft = anfrage.headers.origin;
   const pfad = new URL(anfrage.url, 'http://x').pathname;
@@ -281,7 +286,18 @@ const server = http.createServer((anfrage, antwort) => {
   if (pfad === '/__test/beitrag-aendern') { aufschlag = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
   if (pfad === '/__test/unterlagen-leer') { unterlagenLeer = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
   if (pfad === '/__test/region-weg') { regionWeg = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
-  if (pfad === '/__test/zuruecksetzen') { regionWeg = 0; unterlagenLeer = 0; aufschlag = 0; letzter = null; preisAnfragen = []; senden(antwort, 200, { ok: true }, herkunft); return; }
+  if (pfad === '/__test/absenden-fehler') { absendenFehler = 1; senden(antwort, 200, { ok: true }, herkunft); return; }
+  if (pfad === '/__test/letzter-rueckruf') { senden(antwort, 200, { ok: true, rueckruf: letzterRueckruf }, herkunft); return; }
+  if (pfad === '/hilfe/rueckruf' && anfrage.method === 'POST') {
+    let text = '';
+    anfrage.on('data', (stueck) => { text += stueck; });
+    anfrage.on('end', () => {
+      try { letzterRueckruf = JSON.parse(text); } catch { senden(antwort, 400, { ok: false }, herkunft); return; }
+      senden(antwort, 200, { ok: true }, herkunft);
+    });
+    return;
+  }
+  if (pfad === '/__test/zuruecksetzen') { absendenFehler = 0; letzterRueckruf = null; regionWeg = 0; unterlagenLeer = 0; aufschlag = 0; letzter = null; preisAnfragen = []; senden(antwort, 200, { ok: true }, herkunft); return; }
   // Unterlagen wie der Dienst (SCHNITTSTELLE.md 12.6): Liste und Datei. NUR TEST:
   // Platzhalter-PDFs mit dem Vermerk „Testdatei der Attrappe“, keine echten Unterlagen.
   if ((pfad === '/antrag/api/unterlagen' || pfad === '/antrag/api/unterlagen/datei') && anfrage.method === 'GET') {
@@ -411,6 +427,7 @@ const server = http.createServer((anfrage, antwort) => {
       }, herkunft);
       return;
     }
+    if (pfad === '/antrag/api/selbstantrag' && absendenFehler > 0) { absendenFehler -= 1; senden(antwort, 503, { ok: false, fehler: 'antrag_dienst_nicht_erreichbar' }, herkunft); return; }
     const ergebnis = pruefe(body);
     if (ergebnis.status !== 201) {
       senden(antwort, ergebnis.status, { ok: false, fehler: ergebnis.fehler, ...(ergebnis.felder ? { felder: ergebnis.felder } : {}), ...(ergebnis.beitrag ? { beitrag: ergebnis.beitrag } : {}) }, herkunft);

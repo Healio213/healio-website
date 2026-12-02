@@ -83,6 +83,49 @@ export const antragTelefonAktiv = (sparte) => HEALIO_ANTRAG_GESPRAECH_AKTIV && H
 // Irgendeine Sparte an (Maske oder Wahl): nur dann darf die Herkunft mit Zustimmung im Sitzungsspeicher liegen.
 export const HEALIO_ANTRAG_IRGENDEINE_SPARTE_AKTIV = ANTRAG_SPARTEN.some((sparte) => antragsmaskeAktiv(sparte) || antragswahlAktiv(sparte));
 
+// Hilfe im Antrag (02.12.2026, Franks Auftrag: „mehr supporten und mehr unseren Telefonagenten da bewerben“).
+// Baustein: src/components/antragsmaske/hilfe/. Alle Schalter Standard aus; mit allen Schaltern aus ist die Maske
+// genau wie vorher (scripts/check-antrag-hilfe.mjs).
+// ANTRAG_HILFE_FREIGABE: Hauptschalter. Hilfe-Knopf im Kopf statt „Beratung“, heller Nita-Kasten am Rechner,
+//   Hilfe-Fenster an Ort und Stelle (mit Termin im neuen Tab), Hilfe-Zeilen bei Fehlern, Zahlung, Auswegen und
+//   Sendefehler. Ohne Hauptschalter wirkt keiner der Unterschalter.
+// ANTRAG_HILFE_NITA_ANTRAG_FREIGABE[sparte]: im Hilfe-Fenster „Antrag mit Nita im Gespräch abschließen“
+//   (/antrag/aufnehmen im neuen Tab). Wirkt nur zusammen mit HEALIO_ANTRAG_GESPRAECH_AKTIV. Das Gespräch kann
+//   heute nur ambulant; Zahn und stationär erst einschalten, wenn Nita diese Anträge aufnehmen kann.
+// ANTRAG_HILFE_TEILE_FREIGABE: nitaFragen (Gespräch mit der allgemeinen Nita an Ort und Stelle, braucht
+//   HEALIO_VOICE_CONTACT_ENABLED), rueckruf (Vorname und Telefon im Fenster, an die Anfragen-Zentrale),
+//   einladung („Kommst du nicht weiter?“ einmal je Seitenaufruf), verlassen (Fenster „Dein Antrag ist noch nicht
+//   abgeschickt“ an Ausgängen der Seite, am Rechner einmal je Besuch auch beim Verlassen nach oben).
+// WhatsApp im Hilfe-Fenster nur mit HEALIO_WHATSAPP_HELP_ENABLED (oben).
+// Nur im Entwicklungsmodus (npm run dev) dürfen VITE_ANTRAG_HILFE ('1' an, '0' aus), VITE_ANTRAG_HILFE_TEILE ('1', '0'
+// oder eine Liste wie 'rueckruf,einladung') und VITE_ANTRAG_HILFE_NITA_ANTRAG ('1', '0' oder Sparten) die Werte für
+// die Vorschau überschreiben, im Build nie.
+const ANTRAG_HILFE_FREIGABE = false;
+const ANTRAG_HILFE_NITA_ANTRAG_FREIGABE = { ambulant: false, zahn: false, stationaer: false };
+export const ANTRAG_HILFE_TEILE = Object.freeze(['nitaFragen', 'rueckruf', 'einladung', 'verlassen']);
+const ANTRAG_HILFE_TEILE_FREIGABE = {
+  nitaFragen: false, rueckruf: false, einladung: false, verlassen: false,
+};
+const ANTRAG_HILFE_LOKAL = lokalerWert('VITE_ANTRAG_HILFE');
+const ANTRAG_HILFE_TEILE_LOKAL = lokalerWert('VITE_ANTRAG_HILFE_TEILE');
+export const HEALIO_ANTRAG_HILFE_AKTIV = ANTRAG_HILFE_LOKAL === '0' ? false : (ANTRAG_HILFE_LOKAL === '1' || ANTRAG_HILFE_FREIGABE);
+const HEALIO_ANTRAG_HILFE_TEILE = Object.freeze(Object.fromEntries(ANTRAG_HILFE_TEILE.map((teil) => {
+  const lokal = ANTRAG_HILFE_TEILE_LOKAL;
+  const liste = typeof lokal === 'string' ? lokal.split(',').map((eintrag) => eintrag.trim()).filter(Boolean) : [];
+  if (lokal === '1') return [teil, true];
+  if (lokal === '0') return [teil, false];
+  if (liste.length) return [teil, liste.includes(teil)];
+  return [teil, ANTRAG_HILFE_TEILE_FREIGABE[teil] === true];
+})));
+const HEALIO_ANTRAG_HILFE_NITA_ANTRAG_SPARTEN = schalterJeSparte(ANTRAG_HILFE_NITA_ANTRAG_FREIGABE, lokalerWert('VITE_ANTRAG_HILFE_NITA_ANTRAG'));
+export const antragHilfeAktiv = () => HEALIO_ANTRAG_HILFE_AKTIV;
+export const antragHilfeTeilAktiv = (teil) => {
+  if (!HEALIO_ANTRAG_HILFE_AKTIV || HEALIO_ANTRAG_HILFE_TEILE[teil] !== true) return false;
+  return teil === 'nitaFragen' ? HEALIO_VOICE_CONTACT_ENABLED : true;
+};
+export const antragHilfeNitaAntragAktiv = (sparte) => HEALIO_ANTRAG_HILFE_AKTIV && HEALIO_ANTRAG_GESPRAECH_AKTIV
+  && HEALIO_ANTRAG_HILFE_NITA_ANTRAG_SPARTEN[sparte] === true;
+
 // Zweites Zahn-Produkt UKV ZahnPRIVAT 75/90/100 in der eigenen Maske (/antrag/zahn-ukv, 12.11.2026), Standard aus.
 // Wirkt nur, wenn auch die Sparte zahn (ANTRAGSMASKE_FREIGABE.zahn) an ist.
 // 22.11.2026 an (Frank: „Nein, die Oberfläche bleibt nicht gesperrt. Du machst das.“). Die Direktanbindung klärt

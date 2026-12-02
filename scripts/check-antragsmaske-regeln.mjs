@@ -297,7 +297,9 @@ test('Texte: Wortlaut wie Prüfseite, keine Gedankenstriche, nie „ohne Gesundh
   assert.ok(pruefseite.includes(SCHWEIGEPFLICHT_KURZ), 'Kurzfassung Schweigepflicht wortgleich mit der Prüfseite');
   SCHWEIGEPFLICHT_WAHL.forEach((wahl) => assert.ok(pruefseite.includes(wahl.text), `Möglichkeit ${wahl.id} wortgleich`));
   const dateien = [
-    ...fs.readdirSync(path.join(ROOT, 'src/components/antragsmaske')).map((name) => `src/components/antragsmaske/${name}`),
+    // Mit Unterordnern (seit 02.12.2026 hilfe/): nur Dateien.
+    ...fs.readdirSync(path.join(ROOT, 'src/components/antragsmaske'), { recursive: true })
+      .filter((name) => /\.(jsx?|mjs)$/.test(name)).map((name) => `src/components/antragsmaske/${name}`),
     'src/pages/AntragsmaskePage.jsx', 'src/data/antrag/ambulant.js', 'src/data/antrag/zahn.js', 'src/data/antrag/stationaer.js', 'src/lib/antragsmaske/regeln.js',
   ];
   for (const datei of dateien) {
