@@ -63,7 +63,7 @@ function Schliessen({ onClick, label, className }) {
 // Kopf: Hilfe-Knopf. Nitas Foto nur, wenn ein Nita-Weg an ist und am Handy nicht schon Karte oder Leiste Nita zeigen.
 // Am Rechner entfällt er, solange der Kasten da ist.
 function Kopf({ hilfe }) {
-  const ohneFoto = hilfe.karteSichtbar || hilfe.zeileSichtbar || hilfe.einladung;
+  const ohneFoto = hilfe.karteSichtbar || hilfe.zeileSichtbar || hilfe.einladung || hilfe.lage === 'zahlung';
   return (
     <button
       type="button"

@@ -196,6 +196,12 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
   }, []);
 
+  // Der Hinweis „Die Hilfe lädt gerade nicht“ verschwindet nach zehn Sekunden von selbst (der nächste Klick versucht es neu).
+  useEffect(() => {
+    if (!ladeFehler) return undefined;
+    const uhr = window.setTimeout(() => setLadeFehler(false), 10_000);
+    return () => window.clearTimeout(uhr);
+  }, [ladeFehler]);
   // Nach dem Absenden: kein Fenster, keine Einladung.
   useEffect(() => { if (abgeschickt) { setFenster(null); setEinladung(false); } }, [abgeschickt]);
   // Schrittwechsel: Einladung weg und als gezeigt merken.
