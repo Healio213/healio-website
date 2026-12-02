@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
 import { build } from 'esbuild';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,9 +29,9 @@ const ergebnis = await build({
 });
 const m = await import(`data:text/javascript;base64,${Buffer.from(ergebnis.outputFiles[0].text).toString('base64')}`);
 
-test('F1 „Männlic h“: Geschlecht am Handy in zwei Spalten statt drei', () => {
+test('F1 Anrede ohne Umbruch im Wort: zwei Werte in zwei Spalten, drei Werte wie bisher in drei', () => {
   const text = fs.readFileSync(path.join(SRC, 'components/antragsmaske/SchrittDaten.jsx'), 'utf8');
-  assert.match(text, /grid grid-cols-1 gap-2 min-\[340px\]:grid-cols-2 min-\[340px\]:gap-1\.5 min-\[480px\]:grid-cols-3/);
+  assert.match(text, /anreden\.length === 2 \? 'grid grid-cols-1 gap-2 min-\[340px\]:grid-cols-2 min-\[340px\]:gap-1\.5' : 'grid grid-cols-1 gap-2 min-\[340px\]:grid-cols-3 min-\[340px\]:gap-1\.5'/);
 });
 
 test('F2 Meldung am Feld „Geschlecht“ sagt Geschlecht, sonst Anrede', () => {
@@ -52,23 +54,59 @@ test('F3 Mobilnummer mit Schrägstrich, Klammern oder (0) wird angenommen', () =
   };
   const feld = suche(m.DEFINITIONEN);
   assert.ok(feld?.muster, 'Feld Mobil mit Muster gefunden');
-  for (const [eingabe, erwartet] of [['0171/1234567', '0171 1234567'], ['(0171) 1234567', '0171 1234567'], ['+49 (0) 171 1234567', '+49 171 1234567'], ['0171.123.4567', '0171 123 4567'], ['0171 1234567', '0171 1234567']]) {
+  for (const [eingabe, erwartet] of [['0171/1234567', '0171 1234567'], ['(0171) 1234567', '0171 1234567'], ['+49 (0) 171 1234567', '+49 171 1234567'], ['0049(0)171 1234567', '0049 171 1234567'], ['(0)176 1234567', '0176 1234567'], ['0171.123.4567', '0171 123 4567'], ['0171 1234567', '0171 1234567']]) {
     const sauber = m.mobilnummerBereinigt(eingabe);
     assert.equal(sauber, erwartet, eingabe);
     assert.equal(m.feldFehler(feld, sauber), null, `${eingabe} wird angenommen`);
   }
-  assert.notEqual(m.feldFehler(feld, m.mobilnummerBereinigt('abc')), null, 'Buchstaben bleiben ein Fehler');
+  assert.equal(m.feldFehler(feld, m.mobilnummerBereinigt('abc')), 'Bitte gib deine Mobilnummer mit Vorwahl ein, zum Beispiel 0171 1234567.', 'Buchstaben: Meldung mit Beispiel');
+  assert.equal(m.feldFehler(feld, '0171'), 'Bitte gib deine Mobilnummer mit Vorwahl ein, zum Beispiel 0171 1234567.', 'zu kurz: Meldung mit Beispiel');
+  assert.equal(m.feldFehler(feld, ''), feld.fehlerLeer, 'leer: bisherige Meldung');
 });
 
-test('F4 „1990-05-15“ wird beim Tippen nicht zu „19.90.0515“', () => {
-  let wert = '';
-  for (const zeichen of '1990-05-15') wert = m.geburtsdatumTippen(wert + zeichen);
-  assert.equal(wert, '15.05.1990');
-  let normal = '';
-  for (const zeichen of '15051990') normal = m.geburtsdatumTippen(normal + zeichen);
-  assert.equal(normal, '15.05.1990', 'TTMMJJJJ wie bisher');
-  assert.equal(m.geburtsdatumTippen('1990-05-15'), '15.05.1990', 'eingefügt');
-  assert.equal(m.geburtsdatumTippen('15.05.1990'), '15.05.1990');
+// Bisherige Deutung (fe7a42c): die Funktion aus dem Ausgangsstand, per git show geholt (sonst die unveränderte von heute).
+async function alteFormatierung() {
+  try {
+    const text = execFileSync('git', ['show', 'fe7a42c:src/data/sdkAmbulantAntrag.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const datei = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'healio-datum-')), 'alt.mjs');
+    fs.writeFileSync(datei, text);
+    return (await import(datei)).formatiereGeburtsdatum;
+  } catch { return m.formatiereGeburtsdatum; }
+}
+const tippe = (fn, text) => { let wert = ''; for (const zeichen of text) wert = fn(wert + zeichen); return wert; };
+const loesche = (fn, wert) => { const stufen = []; let jetzt = wert; while (jetzt) { jetzt = fn(jetzt.slice(0, -1)); stufen.push(jetzt); if (stufen.length > 20) break; } return stufen; };
+
+test('F4 Datum: alles, was fe7a42c beim Tippen richtig deutete, bleibt gleich; JJJJ-MM-TT endet als TT.MM.JJJJ', async () => {
+  const alt = await alteFormatierung();
+  const gueltig = (text) => /^\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})$/.test(text);
+  const zwei = (zahl) => String(zahl).padStart(2, '0');
+  let verglichen = 0;
+  for (let jahr = 1925; jahr <= 2012; jahr += 1) {
+    for (const [tag, monat] of [[1, 1], [5, 3], [12, 5], [15, 5], [20, 1], [29, 2], [31, 12], [9, 11], [10, 10], [28, 6]]) {
+      const formen = [
+        `${zwei(tag)}.${zwei(monat)}.${jahr}`, `${zwei(tag)}-${zwei(monat)}-${jahr}`, `${zwei(tag)}/${zwei(monat)}/${jahr}`,
+        `${zwei(tag)}${zwei(monat)}${jahr}`, `${tag}.${monat}.${jahr}`, `${zwei(tag)}.${zwei(monat)}.${String(jahr).slice(2)}`,
+      ];
+      for (const form of formen) {
+        const vorher = tippe(alt, form);
+        if (!gueltig(vorher)) continue;
+        assert.equal(tippe(m.geburtsdatumTippen, form), vorher, `getippt ${form}`);
+        assert.equal(m.geburtsdatumTippen(form), alt(form), `eingefügt ${form}`);
+        verglichen += 1;
+      }
+    }
+  }
+  assert.ok(verglichen > 4000, `viele Daten verglichen (${verglichen})`);
+  for (const [eingabe, erwartet] of [['15-05-1990', '15.05.1990'], ['05-03-1985', '05.03.1985'], ['12.05-1990', '12.05.1990'], ['1990-05-15', '15.05.1990'], ['2001-05-15', '15.05.2001'], ['2012-12-31', '31.12.2012'], ['15051990', '15.05.1990']]) {
+    assert.equal(tippe(m.geburtsdatumTippen, eingabe), erwartet, `getippt ${eingabe}`);
+    assert.equal(m.geburtsdatumTippen(eingabe), erwartet, `eingefügt ${eingabe}`);
+  }
+  // Löschen Zeichen für Zeichen: wie bisher bis leer, ohne Hängenbleiben.
+  for (const wert of ['15.05.1990', '1990-05-']) {
+    const neu = loesche(m.geburtsdatumTippen, wert);
+    assert.equal(neu.at(-1), '', `${wert} lässt sich ganz löschen`);
+    if (wert === '15.05.1990') assert.deepEqual(neu, loesche(alt, wert), 'Löschen wie bisher');
+  }
 });
 
 test('F5 Zähler der Vorfragen springt nicht nach unten („Frage 3 von 6“, dann nicht „Frage 4 von 4“)', () => {

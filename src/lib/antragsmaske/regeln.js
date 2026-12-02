@@ -459,17 +459,25 @@ export function ibanHinweis(text) {
 }
 
 // Mobilnummer wie sie Menschen schreiben (0171/1234567, (0171) 1234567, +49 (0) 171 1234567) in die Form, die das
-// Original annimmt (nur Ziffern, +, - und Leerzeichen).
+// Original annimmt (nur Ziffern, +, - und Leerzeichen). „(0)“ fällt nur hinter +49 oder 0049 weg, sonst nur die Klammern:
+// „(0)176 1234567“ bleibt 0176 1234567.
 export function mobilnummerBereinigt(text) {
-  return String(text ?? '').replace(/\(\s*0\s*\)/g, ' ').replace(/[()/.]/g, ' ').replace(/\s+/g, ' ').trim();
+  return String(text ?? '')
+    .replace(/^(\s*(?:\+|00)49)\s*\(\s*0\s*\)/, '$1 ')
+    .replace(/[()]/g, '')
+    .replace(/[/.]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
+// Eingetragen, aber nicht gültig (leer bleibt bei der Meldung des Felds).
+export const MOBIL_FORMAT_FEHLER = 'Bitte gib deine Mobilnummer mit Vorwahl ein, zum Beispiel 0171 1234567.';
 
 // Prüfung eines Personenfelds nach seinem Typ (Felder siehe aufbau.js).
 export function feldFehler(feld, wert) {
   const text = String(wert ?? '').trim();
   if (!text) return feld.pflicht === false ? null : feld.fehlerLeer;
   // Muster des Originals (z. B. PLZ, Hausnummer, Mobilnummer der SDK-Strecke): Die Maske nimmt nichts an, was das Original ablehnt.
-  if (feld.muster && !new RegExp(feld.muster).test(text)) return feld.fehlerMuster || feld.fehlerLeer;
+  if (feld.muster && !new RegExp(feld.muster).test(text)) return feld.fehlerMuster || (feld.typ === 'mobil' ? MOBIL_FORMAT_FEHLER : feld.fehlerLeer);
   switch (feld.typ) {
     case 'name': return istNameText(text) ? null : 'Bitte nur Buchstaben, Leerzeichen, Punkt, Apostroph oder Bindestrich.';
     case 'strasse': return istStrasseText(text) ? null : feld.fehlerLeer;
@@ -477,7 +485,7 @@ export function feldFehler(feld, wert) {
     case 'hausnummer': return /^\d{1,4}\s?[a-zA-Z]?(?:\s?[-/]\s?\d{1,4}\s?[a-zA-Z]?)?$/.test(text) ? null : 'Bitte gib eine Hausnummer ein, zum Beispiel 12 oder 12a.';
     case 'plz': return istPlzText(text) ? null : 'Bitte gib eine fünfstellige PLZ ein.';
     case 'telefon': return istTelefonText(text) ? null : feld.fehlerLeer;
-    case 'mobil': return /^[0-9+\- ]+$/.test(text) && text.replace(/\D/g, '').length >= 6 && text.replace(/\D/g, '').length <= 16 ? null : feld.fehlerLeer;
+    case 'mobil': return /^[0-9+\- ]+$/.test(text) && text.replace(/\D/g, '').length >= 6 && text.replace(/\D/g, '').length <= 16 ? null : MOBIL_FORMAT_FEHLER;
     case 'text': return text.length <= (feld.maxLength || 120) ? null : 'Bitte kürzer fassen.';
     case 'email': return istEmailText(text) ? null : 'Bitte gib eine gültige E-Mail-Adresse ein.';
     case 'kasse': return KASSE_MUSTER.test(text) ? null : 'Bitte nur Buchstaben, Ziffern, Leerzeichen und . - & + ( ) verwenden.';

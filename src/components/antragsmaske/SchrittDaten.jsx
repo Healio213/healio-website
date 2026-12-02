@@ -128,7 +128,8 @@ export default function SchrittDaten({
         <TeilKopf vorTitel={definition.ablauf ? null : 'Teil 1 von 2'} titel="Zu dir" ueberschriftRef={ueberschriftRef} />
         {anreden.length > 0 && (
           <Gruppe legend={definition.person.anredeLegend || 'Anrede'} fehlerId="fehler-anrede" error={fehler.anrede}>
-            <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-2 min-[340px]:gap-1.5 min-[480px]:grid-cols-3">
+            {/* Spalten nach der Zahl der Werte (02.12.2026): zwei Werte (SDK, UKV) in zwei Spalten, sonst wie bisher drei. */}
+            <div className={anreden.length === 2 ? 'grid grid-cols-1 gap-2 min-[340px]:grid-cols-2 min-[340px]:gap-1.5' : 'grid grid-cols-1 gap-2 min-[340px]:grid-cols-3 min-[340px]:gap-1.5'}>
               {anreden.map((anrede, stelle) => (
                 <OptionCard
                   key={anrede.id}

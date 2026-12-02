@@ -586,8 +586,43 @@ async function telefonWeg(browser) {
 }
 
 // ---- aus ---------------------------------------------------------------------------------------------------------
-// F1 (ohne Schalter): „Männlich“ und „Weiblich“ brechen bei 360 px nicht mitten im Wort um.
+// F1 (ohne Schalter): Anrede bei 360 px ohne Umbruch im Wort; SDK und UKV in zwei Spalten, Bayerische alle drei in einer Zeile.
+async function anredeZeilen(page) {
+  return page.evaluate(() => [...document.querySelectorAll('label:has(input[name="anrede"])')].map((label) => {
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+    const tops = new Set();
+    for (let knoten = walker.nextNode(); knoten; knoten = walker.nextNode()) {
+      if (!knoten.textContent.trim()) continue;
+      const bereich = document.createRange(); bereich.selectNodeContents(knoten);
+      [...bereich.getClientRects()].forEach((r) => tops.add(Math.round(r.top)));
+    }
+    return { text: label.textContent.trim(), zeilen: tops.size, oben: Math.round(label.getBoundingClientRect().top) };
+  }));
+}
 async function geschlechtEinzeilig(browser) {
+  for (const [pfad, tarif] of [['/antrag/stationaer', 'SPU'], ['/antrag/zahn-ukv', 'Z100']]) {
+    const { context, page } = await kontext(browser, 360, 780);
+    await page.goto(`${AN}${pfad}`, { waitUntil: 'networkidle' });
+    await bildschirm(page, 'tarif');
+    await page.fill('#feld-geburtsdatum', '05.03.1990');
+    await page.locator('#feld-geburtsdatum').blur();
+    await page.waitForSelector(`input[name="tarif"][value="${tarif}"]`);
+    await page.locator(`label:has(input[name="tarif"][value="${tarif}"])`).click();
+    await weiter(page);
+    await bildschirm(page, 'person');
+    const zeilen = await anredeZeilen(page);
+    pruefe(zeilen.length === 2 && zeilen.every((z) => z.zeilen === 1) && zeilen[0].oben === zeilen[1].oben, `F1 ${pfad}: Anrede bei 360 px einzeilig nebeneinander (${JSON.stringify(zeilen)})`);
+    if (pfad === '/antrag/stationaer') {
+      await weiter(page);
+      await page.waitForTimeout(300);
+      pruefe((await page.textContent('#fehler-anrede')).trim() === 'Bitte wähle dein Geschlecht.', 'F2: Meldung am Feld Geschlecht');
+      await page.locator('label:has(input[name="anrede"][value="herr"])').click();
+      await page.fill('#feld-vorname', 'Max'); await page.fill('#feld-nachname', 'Muster');
+    }
+    await context.close();
+  }
+  // Bayerische (Herr, Frau, Divers): gleiche Bausteine und Klassen wie auf fe7a42c (drei Spalten). Nachgestellt auf der
+  // SDK-Seite: dieselbe Gruppe mit drei Werten und der Drei-Spalten-Klasse, gemessen bei 360 px.
   const { context, page } = await kontext(browser, 360, 780);
   await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
   await bildschirm(page, 'tarif');
@@ -596,20 +631,20 @@ async function geschlechtEinzeilig(browser) {
   await page.locator('label:has(input[name="tarif"][value="SPU"])').click();
   await weiter(page);
   await bildschirm(page, 'person');
-  const zeilen = await page.evaluate(() => [...document.querySelectorAll('label:has(input[name="anrede"])')].map((label) => {
-    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
-    const tops = new Set();
-    for (let knoten = walker.nextNode(); knoten; knoten = walker.nextNode()) {
-      if (!knoten.textContent.trim()) continue;
-      const bereich = document.createRange(); bereich.selectNodeContents(knoten);
-      [...bereich.getClientRects()].forEach((r) => tops.add(Math.round(r.top)));
-    }
-    return { text: label.textContent.trim(), zeilen: tops.size };
-  }));
-  pruefe(zeilen.length >= 2 && zeilen.every((z) => z.zeilen === 1), `F1: Geschlecht bei 360 px einzeilig (${JSON.stringify(zeilen)})`);
-  await weiter(page);
-  await page.waitForTimeout(300);
-  pruefe((await page.textContent('#fehler-anrede')).trim() === 'Bitte wähle dein Geschlecht.', 'F2: Meldung am Feld Geschlecht');
+  await page.evaluate(() => {
+    const raster = document.querySelector('label:has(input[name="anrede"])').parentElement;
+    raster.className = 'grid grid-cols-1 gap-2 min-[340px]:grid-cols-3 min-[340px]:gap-1.5';
+    const vorlage = raster.lastElementChild;
+    raster.append(vorlage.cloneNode(true));
+    const namen = ['Herr', 'Frau', 'Divers'];
+    [...raster.querySelectorAll('label')].forEach((label, stelle) => {
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      for (let knoten = walker.nextNode(); knoten; knoten = walker.nextNode()) if (knoten.textContent.trim()) { knoten.textContent = namen[stelle]; break; }
+    });
+  });
+  const zeilen = await anredeZeilen(page);
+  pruefe(zeilen.length === 3 && zeilen.every((z) => z.zeilen === 1) && new Set(zeilen.map((z) => z.oben)).size === 1, `F1 Bayerische: Herr, Frau, Divers bei 360 px in einer Zeile (${JSON.stringify(zeilen)})`);
+  if (FOTOS) await foto(page, '360-14-anrede-bayerische-nachgestellt');
   await context.close();
 }
 

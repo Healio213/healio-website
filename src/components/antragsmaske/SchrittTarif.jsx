@@ -36,7 +36,8 @@ export function fehlerTarif(definition, daten, {
   if (datumFehler) fehler.push({ key: 'geburtsdatum', text: datumFehler });
   else if (grenze) fehler.push({ key: 'geburtsdatum', text: grenze.text || 'Für dieses Alter nehmen wir den Antrag gemeinsam auf.' });
   if (brauchtPlz(definition) && !/^\d{5}$/.test(String(daten.plz || '').trim())) fehler.push({ key: 'plzTarif', text: 'Bitte gib deine fünfstellige PLZ ein.' });
-  // Bei einer Altersgrenze sind keine Stufen zu sehen: dann auch keine Meldung zur Stufe (02.12.2026).
+  // Bei einer Altersgrenze keine Meldung zur Stufe (02.12.2026): Die Stufenwahl bleibt sichtbar, „Weiter“ bleibt über die
+  // Meldung zum Geburtsdatum gesperrt.
   if (!definition.tarife.some((tarif) => tarif.id === daten.tarif)) { if (!grenze) fehler.push({ key: 'tarif', text: 'Bitte wähle eine Stufe.' }); }
   else if (!grenze && angeboten?.[daten.tarif] === false) fehler.push({ key: 'tarif', text: STUFE_NICHT_ANGEBOTEN });
   if (definition.zahlweiseImTarif && !definition.zahlung.zahlweisen.some((eintrag) => eintrag.id === daten.zahlweise)) fehler.push({ key: 'zahlweise', text: 'Bitte wähle, wie du zahlen möchtest.' });

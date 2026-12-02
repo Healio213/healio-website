@@ -571,14 +571,21 @@ function zifferTeile(ziffern, start = 0) {
   return teile;
 }
 
-// Beim Tippen (02.12.2026): Wer im Format JJJJ-MM-TT tippt, sieht nach vier Ziffern zunächst „19.90“. Kommt dann ein
-// Bindestrich, wird daraus wieder „1990-“ und bleibt so, bis das Datum vollständig ist („1990-05-15“ wird „15.05.1990“).
+// Beim Tippen (02.12.2026, dritte Fassung). Grundregel: Alles, was formatiereGeburtsdatum bisher richtig gedeutet hat,
+// bleibt genau so (TT.MM.JJJJ, TT-MM-JJJJ, TT/MM/JJJJ, TTMMJJJJ, T.M.JJJJ, TT.MM.JJ). Neu ist nur JJJJ-MM-TT:
+// Getippt zeigt die Maske nach „1990“ wie bisher „19.90“ und nach dem Monat „19.90.05“. Ein Trennzeichen nach dieser
+// dritten Zifferngruppe heißt: die ersten beiden Gruppen sind das Jahr (nur 1900 bis 2099 und Monat 01 bis 12). Dann
+// steht „1990-05-“ da, bis der Tag vollständig ist, und am Ende „15.05.1990“. Eingefügt geht es wie bisher in einem Schritt.
 export function geburtsdatumTippen(eingabe) {
   const roh = String(eingabe ?? '');
-  const zurueck = /^(\d{2})\.(\d{2})-(.*)$/.exec(roh);
-  const text = zurueck ? `${zurueck[1]}${zurueck[2]}-${zurueck[3]}` : roh;
-  if (/^\d{4}-\d{0,2}(-\d{0,2})?$/.test(text) && !/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
-  return formatiereGeburtsdatum(text);
+  const wechsel = /^(\d{2})\.(\d{2})\.(\d{2})[-./]$/.exec(roh);
+  if (wechsel) {
+    const jahr = Number(`${wechsel[1]}${wechsel[2]}`);
+    const monat = Number(wechsel[3]);
+    if (jahr >= 1900 && jahr <= 2099 && monat >= 1 && monat <= 12) return `${wechsel[1]}${wechsel[2]}-${wechsel[3]}-`;
+  }
+  if (/^\d{4}-\d{2}-\d{0,1}$/.test(roh)) return roh;
+  return formatiereGeburtsdatum(roh);
 }
 
 export function formatiereGeburtsdatum(eingabe) {
