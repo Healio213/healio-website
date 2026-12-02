@@ -13,6 +13,16 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import LEVELNINE from '../src/data/antrag/original/levelnine.js';
+
+// Jahr des gezeigten Beginns („Dein Schutz“). Testdaten mit Altersgrenzen rechnen davon aus, damit sie nicht mit dem
+// Kalender veralten (seit Dezember 2026 ist der nächstmögliche Beginn der 01.01.2027).
+async function gezeigtesBeginnJahr(page) {
+  const text = await page.evaluate(() => [...document.querySelectorAll('[data-dein-schutz] dt')].find((dt) => dt.textContent.trim() === 'Beginn')?.nextElementSibling?.textContent || '');
+  const jahr = Number(/\d{2}\.\d{2}\.(\d{4})/.exec(text)?.[1]);
+  if (!jahr) throw new Error('Beginn nicht gefunden');
+  return jahr;
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -674,7 +684,12 @@ async function stationaerDurchlauf(browser, breite, tarif) {
   await page.locator('#feld-geburtsdatum').blur();
   await page.locator(`label:has(input[name="tarif"][value="${tarif}"])`).click();
   await page.waitForFunction(() => /EUR/.test(document.querySelector('[data-stufe-beitrag="SP2"]')?.textContent || ''));
-  pruefe((await page.textContent('[data-stufe-beitrag="SP2"]')).includes('36,50 EUR') && (await page.textContent('[data-stufe-beitrag="SP1"]')).includes('55,77 EUR'), 'Klinik-Beiträge 36 Jahre wie im Original');
+  // Erwartete Beiträge aus der Originaltabelle für das Alter zum gezeigten Beginn (SDK: Beginnjahr minus Geburtsjahr).
+  // Bis November 2026 war das 36 (Beginn 2026), seit Dezember 37 (Beginn 01.01.2027).
+  const alter = await gezeigtesBeginnJahr(page) - 1990;
+  const euroText = (wert) => `${wert.toFixed(2).replace('.', ',')} EUR`;
+  const erwartet = Object.fromEntries(['SP2', 'SP1', 'SPU'].map((id) => [id, euroText(LEVELNINE.beitraege.sdkStationaer[String(alter)][`SDK${id}`])]));
+  pruefe((await page.textContent('[data-stufe-beitrag="SP2"]')).includes(erwartet.SP2) && (await page.textContent('[data-stufe-beitrag="SP1"]')).includes(erwartet.SP1), `Klinik-Beiträge ${alter} Jahre wie im Original (${erwartet.SP2}, ${erwartet.SP1})`);
   await foto(page, `${name}-01-tarif`);
   await weiter(page);
   await sdkVorFragen(page, tarif === 'SP2' ? name : null);
@@ -712,13 +727,13 @@ async function stationaerDurchlauf(browser, breite, tarif) {
     await bildschirm(page, 'beitrag');
     pruefe((await page.textContent('[data-hinweis-eingang]')).includes('Der Beitrag oben gilt, wenn sie ohne Änderung annimmt.'), 'Beitrag: Prüfung nach Eingang, kein Zuschlag (B9)');
   }
-  pruefe((await page.textContent('[data-beitrag-wert]')).includes(tarif === 'SP2' ? '36,50 EUR' : '7,92 EUR'), 'Beitrag ohne Zuschlag');
+  pruefe((await page.textContent('[data-beitrag-wert]')).includes(erwartet[tarif]), 'Beitrag ohne Zuschlag');
   await foto(page, `${name}-03-beitrag`);
   await weiter(page);
   await sdkNachBeitrag(page, tarif === 'SP2' ? name : null);
   await bildschirm(page, 'zusammenfassung');
   const zusammen = await page.textContent('[data-bildschirm="zusammenfassung"]');
-  pruefe((await page.textContent('[data-auftrag]')).includes(`Monatsbeitrag von ${tarif === 'SP2' ? '36,50' : '7,92'} EUR`), 'Auftragssatz stationär');
+  pruefe((await page.textContent('[data-auftrag]')).includes(`Monatsbeitrag von ${erwartet[tarif]}`), 'Auftragssatz stationär');
   if (tarif === 'SP2') {
     pruefe(zusammen.includes('Kontrolle Schilddrüse') && zusammen.includes('Von wann') && zusammen.includes('01.03.2025'), 'Folgeangaben nach Ja in der Zusammenfassung');
     await foto(page, `${name}-zusammenfassung`);
@@ -750,13 +765,15 @@ async function ukvDurchlauf(browser, breite = 390) {
   pruefe(page.url().includes('/antrag/zahn-ukv'), 'UKV-Einzelmaske erreichbar');
   // Paket C (C8, C11): Eintrittsalter 19 im Dezember: ZahnPRIVAT 75 (0,99 EUR) bietet das Original nicht an, 90er und 100er gehen zum
   // Telefon. Keine Stufenkarte, kein Preis bis 5 EUR, Hinweis zum gemeinsamen Antrag.
-  await page.fill('#feld-geburtsdatum', '31.12.2007');
+  const ukvBeginn = await gezeigtesBeginnJahr(page);
+  // Eintrittsalter 19 nach Kalenderjahr, heute schon volljährig (Stichtag „heute“): 1. Januar des passenden Jahres.
+  await page.fill('#feld-geburtsdatum', `01.01.${ukvBeginn - 19}`);
   await page.locator('#feld-geburtsdatum').blur();
   await page.waitForSelector('[data-altersgrenze]');
   pruefe((await page.textContent('[data-altersgrenze]')).includes('In deinem Alter nehmen wir den Antrag gemeinsam mit dir auf.'), 'UKV Eintrittsalter 19: gemeinsam aufnehmen');
   pruefe(await page.locator('[data-stufe]').count() === 0 && !/0,99/.test(await page.textContent('main')), 'UKV Eintrittsalter 19: keine Stufe, kein Preis 0,99 EUR');
   await foto(page, '390-ukv-00-alter-19');
-  await page.fill('#feld-geburtsdatum', '15.05.1950');
+  await page.fill('#feld-geburtsdatum', `15.05.${ukvBeginn - 76}`);
   await page.locator('#feld-geburtsdatum').blur();
   // Abschluss UKV: Eintrittsalter 76 seit der Messung online (Grenze 80 wie vor Paket C), drei Stufen ohne Altershinweis.
   await page.waitForFunction(() => document.querySelectorAll('[data-stufe]').length === 3);
