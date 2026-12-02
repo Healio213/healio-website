@@ -89,10 +89,12 @@ function Kasten({ hilfe }) {
         <Gesicht nita={Boolean(wege)} className="h-14 w-14" />
         <div className="min-w-0">
           <p className="font-display text-lg font-extrabold leading-snug" aria-live="polite">{titel}</p>
-          <p className="mt-0.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>
+          {/* Der Ladehinweis steht an der Stelle des Satzes (der Kasten wird nicht höher). */}
+          {hilfe.ladeFehler
+            ? <p role="status" className="mt-0.5 text-base font-semibold leading-6 text-home-midnight" data-hilfe-ladefehler="">{TEXTE.ladefehler}</p>
+            : <p className="mt-0.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>}
         </div>
       </div>
-      {hilfe.ladeFehler && <p role="status" className="mt-3 rounded-[1rem] bg-home-ice px-3 py-2 text-base leading-6 text-home-midnight" data-hilfe-ladefehler="">{TEXTE.ladefehler}</p>}
       <Hauptknopf weg={wege?.haupt} hilfe={hilfe} className="mt-3 w-full" data-nita-kasten-knopf="" />
       {wege && (
         <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5">

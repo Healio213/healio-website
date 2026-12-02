@@ -256,7 +256,6 @@ async function ambulantStart(browser, breite, hoehe) {
     pruefe(await page.evaluate(() => { const f = document.activeElement; const r = f.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return Boolean(o && (f.contains(o) || o.contains(f))); }), `${wo}: Feld mit Fokus nach dem zweiten Fehler nicht unter der Leiste`);
     const hoehe = await page.locator('[data-hilfe-leiste-knopf]').evaluate((el) => el.getBoundingClientRect().height);
     pruefe(hoehe >= 44, `${wo}: Tippfläche in der Leiste ab 44 px (${hoehe})`);
-    await page.evaluate(() => window.scrollTo(0, 0));
     await foto(page, `${breite}-01c-fehler-leiste-karte-offen`);
   }
   await tarifAmbulant(page);
