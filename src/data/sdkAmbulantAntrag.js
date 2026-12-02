@@ -571,20 +571,24 @@ function zifferTeile(ziffern, start = 0) {
   return teile;
 }
 
-// Beim Tippen (02.12.2026, dritte Fassung). Grundregel: Alles, was formatiereGeburtsdatum bisher richtig gedeutet hat,
-// bleibt genau so (TT.MM.JJJJ, TT-MM-JJJJ, TT/MM/JJJJ, TTMMJJJJ, T.M.JJJJ, TT.MM.JJ). Neu ist nur JJJJ-MM-TT:
-// Getippt zeigt die Maske nach „1990“ wie bisher „19.90“ und nach dem Monat „19.90.05“. Ein Trennzeichen nach dieser
-// dritten Zifferngruppe heißt: die ersten beiden Gruppen sind das Jahr (nur 1900 bis 2099 und Monat 01 bis 12). Dann
-// steht „1990-05-“ da, bis der Tag vollständig ist, und am Ende „15.05.1990“. Eingefügt geht es wie bisher in einem Schritt.
+// Beim Tippen (02.12.2026, vierte Runde). Grundregel: Alles, was formatiereGeburtsdatum bisher deutete, bleibt genau so.
+// Neu ist nur JJJJ-MM-TT: Getippt zeigt die Maske nach „1990“ wie bisher „19.90“ und nach dem Monat „19.90.05“. Kommt
+// dann ein Trennzeichen und können die ersten beiden Gruppen kein Tag mit Monat sein (erste 00 oder über 31, zweite 00
+// oder über 12), sind sie das Jahr: „1990-05-“, am Ende „15.05.1990“. Sonst (etwa „20.01.05.“) bleibt alles wie bisher;
+// getipptes JJJJ-MM-TT geht darum für 2001 bis 2012 nicht, eingefügt geht es für alle Jahre. Ein Rückschritt aus
+// „1990-05-“ lässt das Jahr stehen.
 export function geburtsdatumTippen(eingabe) {
   const roh = String(eingabe ?? '');
   const wechsel = /^(\d{2})\.(\d{2})\.(\d{2})[-./]$/.exec(roh);
   if (wechsel) {
+    const tag = Number(wechsel[1]);
+    const monatsTeil = Number(wechsel[2]);
     const jahr = Number(`${wechsel[1]}${wechsel[2]}`);
     const monat = Number(wechsel[3]);
-    if (jahr >= 1900 && jahr <= 2099 && monat >= 1 && monat <= 12) return `${wechsel[1]}${wechsel[2]}-${wechsel[3]}-`;
+    const keinTagMonat = tag === 0 || tag > 31 || monatsTeil === 0 || monatsTeil > 12;
+    if (keinTagMonat && jahr >= 1900 && jahr <= 2099 && monat >= 1 && monat <= 12) return `${wechsel[1]}${wechsel[2]}-${wechsel[3]}-`;
   }
-  if (/^\d{4}-\d{2}-\d{0,1}$/.test(roh)) return roh;
+  if (/^\d{4}-\d{0,2}(-\d{0,1})?$/.test(roh)) return roh;
   return formatiereGeburtsdatum(roh);
 }
 

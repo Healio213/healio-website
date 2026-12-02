@@ -16,7 +16,7 @@ import { hilfeBasis } from './hilfe-basis.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
 const ENTRY = `
-export { geburtsdatumTippen, formatiereGeburtsdatum } from '@/data/sdkAmbulantAntrag';
+export { geburtsdatumTippen, formatiereGeburtsdatum, geburtsdatumEingabeBereinigt } from '@/data/sdkAmbulantAntrag';
 export { feldFehler, mobilnummerBereinigt } from '@/lib/antragsmaske/regeln';
 export { stabilerFortschritt } from '@/data/antrag/zahnWeiche';
 export { fehlerPerson } from '@/components/antragsmaske/SchrittDaten';
@@ -65,48 +65,65 @@ test('F3 Mobilnummer mit Schrägstrich, Klammern oder (0) wird angenommen', () =
   assert.equal(m.feldFehler(feld, ''), feld.fehlerLeer, 'leer: bisherige Meldung');
 });
 
-// Bisherige Deutung: die Funktion aus dem Stand unter der Hilfe (hilfe-basis.mjs), per git show geholt.
-async function alteFormatierung() {
-  try {
-    const text = execFileSync('git', ['show', `${hilfeBasis()}:src/data/sdkAmbulantAntrag.js`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    const datei = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'healio-datum-')), 'alt.mjs');
-    fs.writeFileSync(datei, text);
-    return (await import(datei)).formatiereGeburtsdatum;
-  } catch { return m.formatiereGeburtsdatum; }
+// Bisherige Deutung: sdkAmbulantAntrag.js samt seiner Nachbardateien aus dem Stand unter der Hilfe (hilfe-basis.mjs),
+// per git show geholt und gebündelt. Scheitert etwas, bricht der Test laut ab (kein stiller Rückfall auf heute).
+async function alterStand() {
+  const basis = hilfeBasis();
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'healio-datum-'));
+  const text = (datei) => execFileSync('git', ['show', `${basis}:src/data/${datei}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const haupt = text('sdkAmbulantAntrag.js');
+  const nachbarn = [...haupt.matchAll(/from '\.\/([^']+)'/g)].map((treffer) => treffer[1]);
+  for (const datei of ['sdkAmbulantAntrag.js', ...nachbarn]) fs.writeFileSync(path.join(ordner, datei), text(datei));
+  const gebuendelt = await build({
+    stdin: { contents: "export { formatiereGeburtsdatum, geburtsdatumEingabeBereinigt } from './sdkAmbulantAntrag.js';", resolveDir: ordner, loader: 'js' },
+    bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent',
+  });
+  const modul = await import(`data:text/javascript;base64,${Buffer.from(gebuendelt.outputFiles[0].text).toString('base64')}`);
+  if (typeof modul.formatiereGeburtsdatum !== 'function' || typeof modul.geburtsdatumEingabeBereinigt !== 'function') throw new Error(`Alter Stand ${basis} ohne Datumsfunktionen`);
+  return { ...modul, basis };
 }
 const tippe = (fn, text) => { let wert = ''; for (const zeichen of text) wert = fn(wert + zeichen); return wert; };
 const loesche = (fn, wert) => { const stufen = []; let jetzt = wert; while (jetzt) { jetzt = fn(jetzt.slice(0, -1)); stufen.push(jetzt); if (stufen.length > 20) break; } return stufen; };
 
-test('F4 Datum: alles, was der Stand unter der Hilfe beim Tippen richtig deutete, bleibt gleich; JJJJ-MM-TT endet als TT.MM.JJJJ', async () => {
-  const alt = await alteFormatierung();
-  const gueltig = (text) => /^\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})$/.test(text);
+test('F4 Datum: alles, was der Stand unter der Hilfe richtig deutete, bleibt gleich (getippt, eingefügt, nach dem Verlassen); JJJJ-MM-TT endet als TT.MM.JJJJ', async () => {
+  const alt = await alterStand();
+  const heute = new Date(2026, 11, 2);
+  const gueltig = (text) => /^\d{2}\.\d{2}\.\d{4}$/.test(text);
   const zwei = (zahl) => String(zahl).padStart(2, '0');
   let verglichen = 0;
+  const abweichungen = [];
   for (let jahr = 1925; jahr <= 2012; jahr += 1) {
-    for (const [tag, monat] of [[1, 1], [5, 3], [12, 5], [15, 5], [20, 1], [29, 2], [31, 12], [9, 11], [10, 10], [28, 6]]) {
+    for (const [tag, monat] of [[1, 1], [5, 3], [12, 5], [15, 5], [19, 1], [20, 1], [29, 2], [31, 12], [9, 11], [10, 10], [28, 6]]) {
+      const jj = String(jahr).slice(2);
       const formen = [
         `${zwei(tag)}.${zwei(monat)}.${jahr}`, `${zwei(tag)}-${zwei(monat)}-${jahr}`, `${zwei(tag)}/${zwei(monat)}/${jahr}`,
-        `${zwei(tag)}${zwei(monat)}${jahr}`, `${tag}.${monat}.${jahr}`, `${zwei(tag)}.${zwei(monat)}.${String(jahr).slice(2)}`,
+        `${zwei(tag)}${zwei(monat)}${jahr}`, `${tag}.${monat}.${jahr}`, `${zwei(tag)}.${zwei(monat)}.${jj}`, `${tag}.${monat}.${jj}`,
+        `${zwei(tag)}.${zwei(monat)}.${jj}.`, `${zwei(tag)}-${zwei(monat)}-${jj}-`, `${zwei(tag)}/${zwei(monat)}/${jj}/`, `${zwei(tag)}. ${zwei(monat)}. ${jahr}`,
       ];
       for (const form of formen) {
-        const vorher = tippe(alt, form);
-        if (!gueltig(vorher)) continue;
-        assert.equal(tippe(m.geburtsdatumTippen, form), vorher, `getippt ${form}`);
-        assert.equal(m.geburtsdatumTippen(form), alt(form), `eingefügt ${form}`);
-        verglichen += 1;
+        for (const [art, altWert, neuWert] of [['getippt', tippe(alt.formatiereGeburtsdatum, form), tippe(m.geburtsdatumTippen, form)], ['eingefügt', alt.formatiereGeburtsdatum(form), m.geburtsdatumTippen(form)]]) {
+          const altBlur = alt.geburtsdatumEingabeBereinigt(altWert, heute);
+          if (!gueltig(altBlur)) continue;
+          const neuBlur = m.geburtsdatumEingabeBereinigt(neuWert, heute);
+          verglichen += 1;
+          if (altWert !== neuWert || altBlur !== neuBlur) abweichungen.push(`${art} ${form}: alt ${altWert} / ${altBlur}, neu ${neuWert} / ${neuBlur}`);
+        }
       }
     }
   }
-  assert.ok(verglichen > 4000, `viele Daten verglichen (${verglichen})`);
-  for (const [eingabe, erwartet] of [['15-05-1990', '15.05.1990'], ['05-03-1985', '05.03.1985'], ['12.05-1990', '12.05.1990'], ['1990-05-15', '15.05.1990'], ['2001-05-15', '15.05.2001'], ['2012-12-31', '31.12.2012'], ['15051990', '15.05.1990']]) {
+  assert.equal(abweichungen.length, 0, `${abweichungen.length} Abweichungen gegen ${alt.basis}, z. B. ${abweichungen.slice(0, 3).join(' | ')}`);
+  assert.ok(verglichen > 15000, `viele Daten verglichen (${verglichen})`);
+  for (const [eingabe, erwartet] of [['15-05-1990', '15.05.1990'], ['05-03-1985', '05.03.1985'], ['12.05-1990', '12.05.1990'], ['1990-05-15', '15.05.1990'], ['1985-12-31', '31.12.1985'], ['15051990', '15.05.1990']]) {
     assert.equal(tippe(m.geburtsdatumTippen, eingabe), erwartet, `getippt ${eingabe}`);
     assert.equal(m.geburtsdatumTippen(eingabe), erwartet, `eingefügt ${eingabe}`);
   }
-  // Löschen Zeichen für Zeichen: wie bisher bis leer, ohne Hängenbleiben.
+  for (const eingabe of ['2001-05-15', '2012-12-31', '1930-01-01']) assert.equal(m.geburtsdatumTippen(eingabe), `${eingabe.slice(8)}.${eingabe.slice(5, 7)}.${eingabe.slice(0, 4)}`, `eingefügt ${eingabe}`);
+  assert.equal(m.geburtsdatumEingabeBereinigt(tippe(m.geburtsdatumTippen, '20.01.05.'), heute), '20.01.2005', '„20.01.05.“ wie bisher');
+  assert.equal(m.geburtsdatumTippen('1990-05'), '1990-05', 'Rückschritt aus „1990-05-“ lässt das Jahr stehen');
   for (const wert of ['15.05.1990', '1990-05-']) {
     const neu = loesche(m.geburtsdatumTippen, wert);
     assert.equal(neu.at(-1), '', `${wert} lässt sich ganz löschen`);
-    if (wert === '15.05.1990') assert.deepEqual(neu, loesche(alt, wert), 'Löschen wie bisher');
+    if (wert === '15.05.1990') assert.deepEqual(neu, loesche(alt.formatiereGeburtsdatum, wert), 'Löschen wie bisher');
   }
 });
 
