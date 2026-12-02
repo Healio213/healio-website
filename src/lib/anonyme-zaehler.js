@@ -1,6 +1,6 @@
 /**
  * Anonymer Zähler ohne Cookies und Kennungen (Vorbild: „healio_klick“ auf
- * kassenboost.de). Er zählt nur vier Ereignisse und läuft auf allen Seiten,
+ * kassenboost.de). Er zählt nur wenige feste Ereignisse und läuft auf allen Seiten,
  * auch dort, wo Google Analytics und Meta wegen Art. 9 DSGVO schweigen:
  *
  *   leistungsweg_klick     Klick auf einen Link zu einer Leistungsseite
@@ -15,6 +15,13 @@
  *                          ziel = <sparte>-gezeigt, -allein oder -telefon;
  *                          seit 21.11.2026 auch Absenden der Maske:
  *                          von_pfad /antrag/<sparte>, ziel <sparte>-allein)
+ *   antrag_schritt         Schritt der Antragsmaske gezeigt (2.12.2026, ziel =
+ *                          <sparte>-s<nr>, je Schritt einmal pro Seitenaufruf)
+ *   antrag_fehler          Absenden der Maske gescheitert (ziel = <sparte>,
+ *                          ohne Fehlertext)
+ *   kurzcheck_begonnen     Erste Antwort im Kurzcheck (ziel = Variante)
+ *   formular_begonnen      Erste Eingabe in einem Anfrage-Formular (nur von_pfad)
+ *   termin_klick           Klick auf einen Termin-Link (nur von_pfad)
  *
  * Grundregeln, die dieses Modul technisch erzwingt:
  * - Kein Cookie, kein localStorage, kein sessionStorage, keine Nutzer- oder
@@ -39,9 +46,11 @@ import {
   istLeistungsseite,
   normalisiereZaehlerPfad,
 } from '../../shared/anonyme-zaehler.js';
+import { istEigenerBesuch } from './eigener-besuch.js';
 
 export {
   ANTRAGSWEG_ZIELE,
+  ANTRAG_SCHRITT_ZIELE,
   KURZCHECK_VARIANTEN,
   LEISTUNGSSEITEN,
   ZAEHLER_EREIGNISSE,
@@ -71,6 +80,8 @@ export const zaehle = (ereignis, angaben = {}) => {
   try {
     if (!isBrowser() || typeof window.fetch !== 'function') return false;
     if (window.navigator?.webdriver === true) return false;
+    // Eigene Besuche (?intern=1) zählen nie, auch nicht ohne Zustimmung (src/lib/eigener-besuch.js).
+    if (istEigenerBesuch()) return false;
     const eintrag = baueZaehlerNutzlast(ereignis, {
       vonPfad: angaben.vonPfad ?? window.location.pathname,
       ziel: angaben.ziel ?? null,
@@ -92,6 +103,49 @@ export const zaehle = (ereignis, angaben = {}) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(eintrag),
     }).catch(() => { /* Zählung ist optional. */ });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const einmalGezaehlt = new Set();
+
+/**
+ * Wie zaehle, aber je Schlüssel höchstens einmal pro Seitenaufruf (der Speicher
+ * lebt nur im Arbeitsspeicher der Seite, nie im Browser-Speicher).
+ */
+export const zaehleEinmal = (schluessel, ereignis, angaben = {}) => {
+  if (einmalGezaehlt.has(schluessel)) return false;
+  const gesendet = zaehle(ereignis, angaben);
+  if (gesendet) einmalGezaehlt.add(schluessel);
+  return gesendet;
+};
+
+// Termin-Links (Seite, englische Seite, Kurzadresse und der Google-Kalender selbst).
+const TERMIN_PFADE = new Set(['/terminvereinbarung', '/en/appointment', '/termin']);
+const istTerminLink = (anchor) => {
+  try {
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('#')) return false;
+    const url = new URL(href, window.location.href);
+    if (url.origin === window.location.origin) return TERMIN_PFADE.has(normalisiereZaehlerPfad(url.pathname));
+    return url.hostname === 'calendar.google.com' && url.pathname.startsWith('/calendar/appointments');
+  } catch {
+    return false;
+  }
+};
+
+// Eingabefelder, die als Beginn eines Anfrage-Formulars gelten: Textfelder in einem <form>,
+// ohne Lockfeld (Honigtopf), ohne Antragsmaske (zählt eigene Schritte) und ohne Suchfelder.
+const FORMULAR_FELDER = new Set(['text', 'email', 'tel', 'number', 'textarea']);
+const formularFeld = (ziel) => {
+  try {
+    if (!ziel || typeof ziel.closest !== 'function') return false;
+    const art = ziel.tagName === 'TEXTAREA' ? 'textarea' : (ziel.tagName === 'INPUT' ? (ziel.getAttribute('type') || 'text').toLowerCase() : '');
+    if (!FORMULAR_FELDER.has(art)) return false;
+    if (ziel.name === 'healio_website' || ziel.getAttribute('tabindex') === '-1') return false;
+    if (!ziel.closest('form') || ziel.closest('[data-antragsmaske], [role="search"], [data-zaehler-ignorieren]')) return false;
     return true;
   } catch {
     return false;
@@ -132,14 +186,25 @@ export const installiereLeistungswegZaehler = () => {
       const anchor = event.target?.closest?.('a[href]');
       if (!anchor) return;
       const vonPfad = window.location.pathname;
+      // Termin-Links zählen überall, auch in Kopf, Fußzeile und Antragsmaske (anders als Leistungswege).
+      if (istTerminLink(anchor)) zaehle('termin_klick', { vonPfad });
       const ziel = leistungszielAusLink(anchor, vonPfad);
       if (ziel) zaehle('leistungsweg_klick', { vonPfad, ziel });
     } catch { /* Zählung ist optional. */ }
   };
+  // Erste Eingabe in einem Anfrage-Formular: einmal pro Seitenaufruf, nur „Eingabe war“, nie der Inhalt.
+  const beiEingabe = (event) => {
+    try {
+      if (event.isTrusted === false || !formularFeld(event.target)) return;
+      zaehleEinmal('formular_begonnen', 'formular_begonnen', { vonPfad: window.location.pathname });
+    } catch { /* Zählung ist optional. */ }
+  };
   // Capture: läuft vor dem Seitenwechsel des Routers, ändert aber nichts.
+  document.addEventListener('input', beiEingabe, { capture: true, passive: true });
   document.addEventListener('click', beiKlick, { capture: true, passive: true });
   document.addEventListener('auxclick', beiKlick, { capture: true, passive: true });
   return () => {
+    document.removeEventListener('input', beiEingabe, { capture: true });
     document.removeEventListener('click', beiKlick, { capture: true });
     document.removeEventListener('auxclick', beiKlick, { capture: true });
     klickZaehlerAktiv = false;

@@ -1,3 +1,5 @@
+import { istEigenerBesuch } from './eigener-besuch.js';
+
 export const CONSENT_VERSION = 2;
 export const CONSENT_STORAGE_KEY = 'healio:consent:v2';
 export const CONSENT_CHANGE_EVENT = 'healio:consent-change';
@@ -93,8 +95,12 @@ export const getStoredConsentState = () => {
 
 export const getConsentState = () => getStoredConsentState() || getDefaultConsentState();
 
+// Eigene Besuche (?intern=1, src/lib/eigener-besuch.js): keine Zustimmung für Messung, auch wenn sie gegeben wurde.
+const MESS_ZWECKE = new Set(['analytics', 'marketing']);
+
 export const hasConsent = (purpose, state = getConsentState()) => (
-  PURPOSE_SET.has(purpose) && state?.decided === true && state.preferences?.[purpose] === true
+  !(MESS_ZWECKE.has(purpose) && istEigenerBesuch())
+  && PURPOSE_SET.has(purpose) && state?.decided === true && state.preferences?.[purpose] === true
 );
 
 const dispatchConsentChange = (state) => {

@@ -11,7 +11,7 @@ import {
 import { baueSelbstantrag, bildschirmFuerFeld, datumText } from '@/lib/antragsmaske/vertrag';
 import { holeVorbelegung } from '@/lib/antragsmaske/vorbelegung';
 import { sammleHerkunft } from '@/lib/antragsmaske/herkunft';
-import { zaehle } from '@/lib/anonyme-zaehler';
+import { zaehle, zaehleEinmal } from '@/lib/anonyme-zaehler';
 import {
   AntragFehler, berechneSelbstBeitrag, fehlerText, ladeSelbstUnterlagen, sendeSelbstantrag,
 } from '@/lib/antragApi';
@@ -423,6 +423,16 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   const schrittAnzahl = bildschirmeAnzeige.length ? bildschirmeAnzeige[bildschirmeAnzeige.length - 1].schritt : 1;
   const indexVon = (id) => bildschirme.findIndex((eintrag) => eintrag.id === id);
   const aktuell = bildschirme[Math.max(0, indexVon(pos.id))];
+  // Schritt gezeigt (02.12.2026): Nummer des Abschnitts der Schrittleiste, je Schritt einmal pro Seitenaufruf,
+  // nie Frage, Antwort oder Tarif. Die Prüfseite (Telefonantrag) zählt nicht.
+  const gezeigterSchritt = aktuell?.schritt || 1;
+  useEffect(() => {
+    if (pruefen) return;
+    const sparte = definition.sparte;
+    zaehleEinmal(`antrag_schritt|${sparte}|${gezeigterSchritt}`, 'antrag_schritt', {
+      vonPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || sparte}`, ziel: `${sparte}-s${gezeigterSchritt}`,
+    });
+  }, [gezeigterSchritt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function fehlerListe(id) {
     const eintrag = bildschirme.find((teil) => teil.id === id);
@@ -649,6 +659,8 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
       setDaten(startDaten(definition, {}));
     } catch (fehler) {
       const code = fehler instanceof AntragFehler ? fehler.code : 'unbekannt';
+      // Absenden gescheitert zählen (02.12.2026): nur Sparte, kein Fehlercode, kein Fehlertext. Nicht auf der Prüfseite.
+      if (!pruefen) zaehle('antrag_fehler', { vonPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || definition.sparte}`, ziel: definition.sparte });
       if (code === 'antrag_beitrag_geaendert') {
         const d = fehler.daten || {};
         const neu = [d.beitrag, d.beitrag?.beitrag, d.beitragNeu].find((wert) => Number.isFinite(wert));

@@ -73,6 +73,15 @@ export function buildSdkUrl({ tarifTypes, ref, stufe, tarif } = {}) {
   return `${SDK_BASE}?${params.toString()}`;
 }
 
+let sdkZaehlungUnterdrueckt = false;
+
+/** Führt aus, ohne dass trackSdkClick darin den eigenen Zähler sdk_klick schreibt (Meta, Ads, GA4 laufen weiter). */
+export function ohneSdkZaehlung(aktion) {
+  const vorher = sdkZaehlungUnterdrueckt;
+  sdkZaehlungUnterdrueckt = true;
+  try { return aktion?.(); } finally { sdkZaehlungUnterdrueckt = vorher; }
+}
+
 /**
  * Trackt den Klick auf "Tarif berechnen" in Google Analytics.
  *
@@ -81,8 +90,10 @@ export function buildSdkUrl({ tarifTypes, ref, stufe, tarif } = {}) {
  */
 export function trackSdkClick(page) {
   // Anonymer Zähler ohne Cookies: zählt auch ohne Einwilligung und auf
-  // gesperrten Seiten, übermittelt aber nur den Pfad der Seite.
-  zaehle('sdk_klick');
+  // gesperrten Seiten, übermittelt aber nur den Pfad der Seite. Nicht beim
+  // Klick in die eigene Maske (ohneSdkZaehlung): der zählt als antragsweg
+  // „<sparte>-allein“, sdk_klick bleibt für den fremden Rechner (02.12.2026).
+  if (!sdkZaehlungUnterdrueckt) zaehle('sdk_klick');
   // Meta: Start des Beitragsrechners, ohne jeden Eingabewert. Der Aufruf
   // filtert selbst auf /ambulant und /zahn.
   trackMetaRechnerStart();

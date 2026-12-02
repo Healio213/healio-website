@@ -3,11 +3,16 @@
  * anonyme-zaehler.js) und Funktion (api/zaehler.js). Dieselben Prüfungen
  * stehen als CHECK und RLS-Regel in docs/supabase/2026-11-02_anonyme_zaehler.sql,
  * erweitert um versicherer_klick in
- * docs/supabase/2026-11-10_anonyme_zaehler_versicherer_klick.sql.
+ * docs/supabase/2026-11-10_anonyme_zaehler_versicherer_klick.sql, antragsweg (2026-11-12) und die Schritt-
+ * Ereignisse in docs/supabase/2026-12-02_anonyme_zaehler_schritte.sql.
  * Wer hier etwas ändert, ändert die SQL-Dateien mit.
  */
 
-export const ZAEHLER_EREIGNISSE = Object.freeze(['leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg']);
+export const ZAEHLER_EREIGNISSE = Object.freeze([
+  'leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg',
+  // 02.12.2026 (docs/supabase/2026-12-02_anonyme_zaehler_schritte.sql): Schritte vor dem Absenden.
+  'antrag_schritt', 'antrag_fehler', 'kurzcheck_begonnen', 'formular_begonnen', 'termin_klick',
+]);
 const EREIGNIS_SET = new Set(ZAEHLER_EREIGNISSE);
 
 export const ZAEHLER_GERAETE = Object.freeze(['mobil', 'desktop']);
@@ -50,6 +55,15 @@ const VERSICHERER_SET = new Set(ZAEHLER_VERSICHERER);
 export const ANTRAGSWEG_ZIELE = Object.freeze(['ambulant', 'zahn', 'stationaer'].flatMap((sparte) => ['gezeigt', 'allein', 'telefon'].map((weg) => `${sparte}-${weg}`)));
 const ANTRAGSWEG_SET = new Set(ANTRAGSWEG_ZIELE);
 
+// Antragsmaske (02.12.2026): Sparte der Maske und Nummer des Abschnitts der Schrittleiste (1 bis 12), nie Frage,
+// Antwort, Tarif oder Person. antrag_schritt: ziel = <sparte>-s<nr>; antrag_fehler: ziel = <sparte>.
+export const ANTRAG_SPARTEN_ZAEHLER = Object.freeze(['ambulant', 'zahn', 'stationaer']);
+export const ANTRAG_SCHRITT_MAX = 12;
+export const ANTRAG_SCHRITT_ZIELE = Object.freeze(ANTRAG_SPARTEN_ZAEHLER.flatMap((sparte) => (
+  Array.from({ length: ANTRAG_SCHRITT_MAX }, (_, stelle) => `${sparte}-s${stelle + 1}`))));
+const ANTRAG_SCHRITT_SET = new Set(ANTRAG_SCHRITT_ZIELE);
+const ANTRAG_SPARTEN_SET = new Set(ANTRAG_SPARTEN_ZAEHLER);
+
 export const istLeistungsseite = (pfad) => LEISTUNGSSEITEN_SET.has(pfad);
 
 /** Pfad auf die erlaubte Form bringen oder null. Suchteil und Anker fallen weg. */
@@ -90,6 +104,19 @@ export const baueZaehlerEintrag = (ereignis, { vonPfad, ziel = null } = {}, gera
     if (!ANTRAGSWEG_SET.has(ziel)) return null;
     return { ereignis, von_pfad: von, ziel, geraet };
   }
+  if (ereignis === 'antrag_schritt') {
+    if (!ANTRAG_SCHRITT_SET.has(ziel)) return null;
+    return { ereignis, von_pfad: von, ziel, geraet };
+  }
+  if (ereignis === 'antrag_fehler') {
+    if (!ANTRAG_SPARTEN_SET.has(ziel)) return null;
+    return { ereignis, von_pfad: von, ziel, geraet };
+  }
+  if (ereignis === 'kurzcheck_begonnen') {
+    if (!KURZCHECK_VARIANTEN_SET.has(ziel)) return null;
+    return { ereignis, von_pfad: von, ziel, geraet };
+  }
+  // sdk_klick, formular_begonnen, termin_klick: nur die Seite, auf der es geschah.
   // sdk_klick: nur die Seite, auf der der Rechner geöffnet wurde.
   if (ziel !== null && ziel !== undefined) return null;
   return { ereignis, von_pfad: von, ziel: null, geraet };

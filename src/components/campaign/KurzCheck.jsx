@@ -8,7 +8,7 @@ import { buildKurzcheckRequest, readKurzcheckContact } from '@/lib/kurzcheck-req
 import WhatsAppHaekchen from '@/components/forms/WhatsAppHaekchen';
 import { hasConsent } from '@/lib/consent';
 import { whatsappOption } from '@/lib/whatsapp-nita';
-import { zaehle } from '@/lib/anonyme-zaehler';
+import { zaehle, zaehleEinmal } from '@/lib/anonyme-zaehler';
 import { isValidKurzcheckEmail, isValidKurzcheckPhone, normalizeKurzcheckPhone, PHONE_MIN_DIGITS } from '../../../shared/kurzcheck.js';
 
 const HEALIO_PHONE_DISPLAY = '040 89755705';
@@ -113,6 +113,8 @@ const KurzCheck = ({ config }) => {
   }, [stepIndex]);
 
   const choose = (stepId, value) => {
+    // Erste beantwortete Frage zählt als begonnen (einmal pro Seitenaufruf, ohne Antwort).
+    zaehleEinmal(`kurzcheck_begonnen|${config.key}`, 'kurzcheck_begonnen', { vonPfad: config.path, ziel: config.key });
     setAnswers((previous) => ({ ...previous, [stepId]: value }));
     clearTimeout(advanceTimer.current);
     // Kurz stehen lassen, damit man die Auswahl sieht, dann weiter.

@@ -7,6 +7,7 @@ import {
 } from '@/config/contactChannels';
 import { antragAusLink, eigeneMaskeFuer } from '@/data/antrag';
 import { zaehle } from '@/lib/anonyme-zaehler';
+import { ohneSdkZaehlung } from '@/lib/sdk-url';
 import { adresseMitHerkunft, sammleHerkunft } from '@/lib/antragsmaske/herkunft';
 import { merkeVorbelegung } from '@/lib/antragsmaske/vorbelegung';
 import { hasConsent } from '@/lib/consent';
@@ -49,7 +50,7 @@ function zurMaske({ link, eigene }, vorbelegung, { neuerTab = false, beimOeffnen
   const letzteSeite = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   const herkunft = sammleHerkunft({ sparte: link.sparte, weg: 'allein', letzteSeite });
   zaehle('antragsweg', { ziel: `${link.sparte}-allein` });
-  try { beimOeffnen?.(); } catch { /* Messung blockiert nie den Weg in den Antrag. */ }
+  try { ohneSdkZaehlung(beimOeffnen); } catch { /* Messung blockiert nie den Weg in den Antrag. */ }
   merkeVorbelegung({
     sparte: eigene.pfad, tarif: link.tarif, geburtsjahr: vorbelegung?.geburtsjahr ?? null, herkunft: hasConsent('analytics') ? herkunft : null,
   });

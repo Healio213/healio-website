@@ -51,7 +51,7 @@ check(baueZaehlerEintrag('sdk_klick', { vonPfad: '/ambulant', ziel: 'x' }) === n
 check(baueZaehlerEintrag('kurzcheck_abgeschickt', { vonPfad: '/check/naturheilkunde', ziel: 'naturheilkunde' })?.ziel === 'naturheilkunde', 'Kurzcheck mit Variante.');
 check(baueZaehlerEintrag('kurzcheck_abgeschickt', { vonPfad: '/check/naturheilkunde', ziel: 'tk' }) === null, 'Unbekannte Variante wird verworfen.');
 check(baueZaehlerEintrag('page_view', { vonPfad: '/' }) === null, 'Nur die vier festen Ereignisse.');
-check(JSON.stringify(regeln.ZAEHLER_EREIGNISSE) === JSON.stringify(['leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg']), 'Genau fünf Ereignisse.');
+check(JSON.stringify(regeln.ZAEHLER_EREIGNISSE) === JSON.stringify(['leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg', 'antrag_schritt', 'antrag_fehler', 'kurzcheck_begonnen', 'formular_begonnen', 'termin_klick']), 'Genau zehn Ereignisse.');
 check(JSON.stringify(baueZaehlerEintrag('antragsweg', { vonPfad: '/ambulant', ziel: 'ambulant-allein' }, 'mobil'))
   === JSON.stringify({ ereignis: 'antragsweg', von_pfad: '/ambulant', ziel: 'ambulant-allein', geraet: 'mobil' }), 'Antragsweg hat genau vier Felder.');
 check(regeln.ANTRAGSWEG_ZIELE.length === 9
@@ -70,6 +70,17 @@ check(baueZaehlerEintrag('versicherer_klick', { vonPfad: '/zahn', ziel: 'ergo' }
   && baueZaehlerEintrag('versicherer_klick', { vonPfad: '/zahn', ziel: { versicherer: 'ukv' } }) === null, 'Versicherer-Klick nur mit einem Namen aus der festen Liste, nichts anderes im Ziel.');
 check(pruefeZaehlerEintrag({ ereignis: 'versicherer_klick', von_pfad: '/zahn', ziel: 'ukv', antwort: 'ja', ergebnis: 'sofort' }, 'desktop')?.ziel === 'ukv'
   && !('antwort' in pruefeZaehlerEintrag({ ereignis: 'versicherer_klick', von_pfad: '/zahn', ziel: 'ukv', antwort: 'ja' })), 'Server übernimmt beim Versicherer-Klick keine Antworten oder Ergebnisse.');
+check(baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-s3' })?.ziel === 'ambulant-s3'
+  && baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-s13' }) === null
+  && baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-frage-1a' }) === null
+  && baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant' }) === null, 'Antrag-Schritt nur als <sparte>-s1 bis s12, nie Frage oder Antwort.');
+check(baueZaehlerEintrag('antrag_fehler', { vonPfad: '/antrag/zahn', ziel: 'zahn' })?.ziel === 'zahn'
+  && baueZaehlerEintrag('antrag_fehler', { vonPfad: '/antrag/zahn', ziel: 'antrag_beitrag_geaendert' }) === null, 'Antrag-Fehler nur mit Sparte, ohne Fehlercode oder Fehlertext.');
+check(baueZaehlerEintrag('kurzcheck_begonnen', { vonPfad: '/check/naturheilkunde', ziel: 'naturheilkunde' })?.ziel === 'naturheilkunde'
+  && baueZaehlerEintrag('kurzcheck_begonnen', { vonPfad: '/check/naturheilkunde', ziel: 'tk' }) === null
+  && baueZaehlerEintrag('formular_begonnen', { vonPfad: '/kontakt' })?.ziel === null
+  && baueZaehlerEintrag('formular_begonnen', { vonPfad: '/kontakt', ziel: 'name' }) === null
+  && baueZaehlerEintrag('termin_klick', { vonPfad: '/kontakt', ziel: 'x' }) === null, 'Kurzcheck begonnen mit Variante, Formular begonnen und Termin-Klick ohne Ziel.');
 check(baueZaehlerEintrag('sdk_klick', { vonPfad: '/ambulant' }, 'tablet') === null, 'Nur mobil oder desktop.');
 check(pruefeZaehlerEintrag({ ereignis: 'sdk_klick', von_pfad: '/Ambulant', ziel: null }, 'mobil') === null, 'Server formt nichts um: nur fertige Form wird angenommen.');
 check(JSON.stringify(pruefeZaehlerEintrag({ ereignis: 'sdk_klick', von_pfad: '/ambulant', ziel: null, geraet: 'desktop', email: 'a@b.de', ip: '1.2.3.4' }, 'mobil'))
@@ -90,7 +101,7 @@ const bundle = await build({
 });
 const modulUrl = `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`;
 
-const ladeModul = async ({ html = '<!doctype html><body></body>', url = 'https://healio.de/ratgeber/barmer-osteopathie', mobil = true, webdriver = false, fetchVerhalten = 'ok' } = {}) => {
+const ladeModul = async ({ html = '<!doctype html><body></body>', url = 'https://healio.de/ratgeber/barmer-osteopathie', mobil = true, webdriver = false, fetchVerhalten = 'ok', intern = false } = {}) => {
   const dom = new JSDOM(html, { url });
   // Links nicht wirklich öffnen; der Zähler hört vorher (capture) mit.
   dom.window.document.addEventListener('click', (event) => event.preventDefault());
@@ -105,9 +116,18 @@ const ladeModul = async ({ html = '<!doctype html><body></body>', url = 'https:/
     if (fetchVerhalten === 'wirft') throw new Error('kein Netz');
     return fetchVerhalten === 'ablehnen' ? Promise.reject(new Error('404')) : Promise.resolve({ ok: true, status: 204 });
   };
-  for (const name of ['localStorage', 'sessionStorage']) {
-    Object.defineProperty(window, name, { get: () => { verboten.push(name); return undefined; }, configurable: true });
-  }
+  Object.defineProperty(window, 'sessionStorage', { get: () => { verboten.push('sessionStorage'); return undefined; }, configurable: true });
+  // Einzige erlaubte Ausnahme: der Schalter für eigene Besuche (src/lib/eigener-besuch.js) darf seinen Merker LESEN.
+  // Schreiben oder ein anderer Schlüssel zählt als verboten; Besucher haben diesen Merker nie.
+  const eigenerMerker = intern ? '1' : null;
+  Object.defineProperty(window, 'localStorage', {
+    get: () => ({
+      getItem: (schluessel) => { if (schluessel !== 'healio:eigener-besuch') verboten.push(`localStorage lesen ${schluessel}`); return eigenerMerker; },
+      setItem: (schluessel) => { verboten.push(`localStorage schreiben ${schluessel}`); },
+      removeItem: (schluessel) => { verboten.push(`localStorage entfernen ${schluessel}`); },
+    }),
+    configurable: true,
+  });
   Object.defineProperty(window.document, 'cookie', { get: () => { verboten.push('cookie lesen'); return ''; }, set: () => { verboten.push('cookie setzen'); }, configurable: true });
   globalThis.window = window;
   globalThis.document = window.document;
@@ -130,6 +150,10 @@ const ladeModul = async ({ html = '<!doctype html><body></body>', url = 'https:/
     && JSON.stringify(JSON.parse(sends[2].init.body)) === JSON.stringify({ ereignis: 'versicherer_klick', von_pfad: '/ratgeber/barmer-osteopathie', ziel: 'ukv' }), 'Versicherer-Klick: drei Felder, Pfad aus der Adresszeile.');
   check(mod.zaehle('versicherer_klick', { ziel: 'ergo' }) === false && sends.length === 3, 'Unbekannter Versicherer wird nicht gesendet.');
   check(verboten.length === 0, `Kein Zugriff auf Cookies, Speicher oder Bildschirmbreite: ${verboten.join(', ')}`);
+}
+{
+  const { mod, sends } = await ladeModul({ intern: true });
+  check(mod.zaehle('sdk_klick') === false && sends.length === 0, 'Eigener Besuch (Merker gesetzt) zählt nie.');
 }
 {
   const { mod, sends } = await ladeModul({ webdriver: true });
@@ -274,27 +298,32 @@ check(!/supabase\/migrations/.test(path.relative(root, 'docs/supabase/2026-11-02
   );
 }
 {
-  // Erweiterung 10.11.2026: versicherer_klick. Nur CHECKs und Einfügeregel,
-  // keine neue Spalte, keine neuen Rechte.
-  // Seit 12.11.2026 schreibt 2026-11-12_anonyme_zaehler_antragsweg.sql die Listen vollständig neu (mit antragsweg).
-  const sqlV = read('docs/supabase/2026-11-12_anonyme_zaehler_antragsweg.sql');
-  const sqlVCode = sqlV.replace(/--.*$/gm, '');
+  // Erweiterung 02.12.2026: Schritt-Ereignisse. 2026-12-02_anonyme_zaehler_schritte.sql schreibt die Listen vollständig neu
+  // (alle bisherigen Ereignisse bleiben). Nur CHECKs und Einfügeregel, keine neue Spalte, keine neuen Rechte.
+  const sqlV = read('docs/supabase/2026-12-02_anonyme_zaehler_schritte.sql');
+  const sqlVCode = sqlV.replace(/--.*$/gm, '').replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')');
   const ereignisListe = `('${regeln.ZAEHLER_EREIGNISSE.join("', '")}')`;
   check(/NICHT AUSGEFÜHRT/.test(sqlV) && /^begin;/.test(sqlV) && /\ncommit;\n/.test(sqlV), 'Erweiterung liegt vorbereitet als eine Transaktion und ist nicht angewendet.');
   check(sqlVCode.includes(`check (ereignis in ${ereignisListe})`), 'Erweiterung: CHECK auf genau die Ereignisse aus shared/anonyme-zaehler.js.');
   check(sqlVCode.includes(`and ereignis in ${ereignisListe}`), 'Erweiterung: Einfügeregel für anon kennt genau dieselben Ereignisse.');
-  check(/for insert to anon\s+with check \(\s+tag = current_date/.test(sqlVCode) && /\(\(ereignis = 'sdk_klick'\) = \(ziel is null\)\)/.test(sqlVCode), 'Erweiterung: Policy behält heutiges Datum und Ziel-Regel.');
-  const zielListeV = (sqlVCode.match(/add constraint anonyme_zaehler_ziel_liste_check[\s\S]*?\n\s*\);\n/) || [''])[0];
+  check(/for insert to anon with check \(tag = current_date/.test(sqlVCode)
+    && sqlVCode.includes("check ((ereignis in ('sdk_klick', 'formular_begonnen', 'termin_klick')) = (ziel is null))")
+    && sqlVCode.includes("and ((ereignis in ('sdk_klick', 'formular_begonnen', 'termin_klick')) = (ziel is null))"), 'Erweiterung: Policy behält heutiges Datum, Ziel ist nur bei sdk_klick, formular_begonnen und termin_klick leer.');
+  const zielListeV = (sqlVCode.match(/add constraint anonyme_zaehler_ziel_liste_check.*?\); comment/) || [''])[0];
   check(
     regeln.LEISTUNGSSEITEN.every((seite) => zielListeV.includes(`'${seite}'`))
       && regeln.KURZCHECK_VARIANTEN.every((variante) => zielListeV.includes(`'${variante}'`))
       && zielListeV.includes(`(ereignis = 'versicherer_klick' and ziel in ('${regeln.ZAEHLER_VERSICHERER.join("', '")}'))`)
       && zielListeV.includes(`(ereignis = 'antragsweg' and ziel in ('${regeln.ANTRAGSWEG_ZIELE.join("', '")}'))`)
+      && zielListeV.includes(`(ereignis in ('kurzcheck_abgeschickt', 'kurzcheck_begonnen') and ziel in ('${regeln.KURZCHECK_VARIANTEN.join("', '")}'))`)
+      && zielListeV.includes(`(ereignis = 'antrag_fehler' and ziel in ('${regeln.ANTRAG_SPARTEN_ZAEHLER.join("', '")}'))`)
+      && zielListeV.includes("ziel ~ '^(ambulant|zahn|stationaer)-s([1-9]|1[0-2])$'")
+      && regeln.ANTRAG_SCHRITT_MAX === 12
       && (zielListeV.match(/'\/[a-z/-]+'/g) || []).length === regeln.LEISTUNGSSEITEN.length,
-    'Erweiterung: Ziele nur aus Leistungsseiten, Kurzcheck-Varianten, Versicherern und Antragswegen.',
+    'Erweiterung: Ziele nur aus Leistungsseiten, Kurzcheck-Varianten, Versicherern, Antragswegen, Schritten (1 bis 12) und Sparten.',
   );
   check(!/\b(grant|revoke|create\s+table|add\s+column|security\s+definer|create\s+(or\s+replace\s+)?(function|trigger|procedure))\b/i.test(sqlVCode), 'Erweiterung ändert keine Rechte, Spalten, Funktionen oder Trigger.');
-  check(!/\b(ip|ip_hash|user_agent|created_at|uhrzeit|timestamptz|uuid)\b/i.test(sqlVCode.replace(/comment on table[\s\S]*?';/g, '')), 'Erweiterung ohne IP, Uhrzeit oder Kennung.');
+  check(!/\b(ip|ip_hash|user_agent|created_at|uhrzeit|timestamptz|uuid)\b/i.test(sqlVCode.replace(/comment on table.*?';/g, '')), 'Erweiterung ohne IP, Uhrzeit oder Kennung.');
 }
 const shared = read('shared/anonyme-zaehler.js');
 check(/ZAEHLER_PFAD_MUSTER = \/\^\[a-z0-9\/-\]\{1,160\}\$\//.test(shared), 'Browser, Funktion und SQL nutzen dasselbe Pfadmuster.');
@@ -530,7 +559,7 @@ try {
     await page.waitForSelector('form [role="alert"]', { timeout: 15000 });
     await warte(500);
     check((await leadEvents(page)).length === 0, 'Gescheiterter Versand löst kein generate_lead aus.');
-    check(log.zaehler.length === 0, 'Gescheiterter Versand wird nicht gezählt.');
+    check(log.zaehler.every((z) => ['kurzcheck_begonnen', 'formular_begonnen'].includes(z.body.ereignis)) && log.zaehler.some((z) => z.body.ereignis === 'kurzcheck_begonnen'), 'Gescheiterter Versand wird nicht als abgeschickt gezählt (nur begonnen, seit 02.12.2026).');
     check(await page.evaluate(() => window.location.pathname) === '/check/naturheilkunde', 'Gescheiterter Versand bleibt auf dem Formular.');
     await page.close();
   }
@@ -557,7 +586,8 @@ try {
     check(log.ga.length === 0 && log.emailjs.length === 0, 'Schwangeren-Check: kein GA4, keine Mail über EmailJS.');
     check(!log.fremd.some((entry) => /facebook|google/.test(entry)), `Schwangeren-Check: nichts an Meta oder Google: ${log.fremd.join(', ')}`);
     check((await leadEvents(page)).length === 0, 'Schwangeren-Check: kein generate_lead.');
-    const kz = log.zaehler.map((z) => z.body);
+    const kz = log.zaehler.map((z) => z.body).filter((body) => body.ereignis === 'kurzcheck_abgeschickt');
+    check(log.zaehler.every((z) => ['kurzcheck_begonnen', 'formular_begonnen', 'kurzcheck_abgeschickt'].includes(z.body.ereignis)), 'Schwangeren-Check zählt nur begonnen, Formular begonnen und abgeschickt.');
     check(kz.length === 1 && kz[0].ziel === 'schwangerschaft' && kz[0].von_pfad === '/check/schwangerschaft', `Schwangeren-Check zählt anonym: ${JSON.stringify(kz)}`);
     await page.close();
   }
@@ -575,9 +605,12 @@ try {
     check(geklickt, 'Sichtbarer SDK-Knopf auf /ambulant gefunden.');
     await warte(600);
     const sdk = log.zaehler.filter((z) => z.body.ereignis === 'sdk_klick').map((z) => z.body);
-    check(sdk.length === 1 && JSON.stringify(sdk[0]) === JSON.stringify({ ereignis: 'sdk_klick', von_pfad: '/ambulant', ziel: null }), `SDK-Klick zählt anonym: ${JSON.stringify(sdk)}`);
     // Seit 21.11.2026 (Ambulant an, ohne Telefonweg) führt der Knopf direkt in Healios Antrag statt zum Rechner der SDK.
-    if (antragsmaskeAktiv('ambulant') && antragswahlAktiv('ambulant') && !antragTelefonAktiv('ambulant')) {
+    // Seit 02.12.2026 zählt dieser Klick nur als antragsweg, nicht zusätzlich als sdk_klick (Doppelzählung behoben).
+    const direktInMaske = antragsmaskeAktiv('ambulant') && antragswahlAktiv('ambulant') && !antragTelefonAktiv('ambulant');
+    if (direktInMaske) check(sdk.length === 0, `Klick in die eigene Maske zählt keinen sdk_klick: ${JSON.stringify(sdk)}`);
+    else check(sdk.length === 1 && JSON.stringify(sdk[0]) === JSON.stringify({ ereignis: 'sdk_klick', von_pfad: '/ambulant', ziel: null }), `SDK-Klick zählt anonym: ${JSON.stringify(sdk)}`);
+    if (direktInMaske) {
       const weg = log.zaehler.filter((z) => z.body.ereignis === 'antragsweg').map((z) => z.body);
       check(weg.length === 1 && weg[0].ziel === 'ambulant-allein' && weg[0].von_pfad === '/ambulant', `Klick in den Antrag zählt anonym: ${JSON.stringify(weg)}`);
       check(new URL(page.url()).pathname === '/antrag/ambulant', `Der Knopf führt direkt in den Antrag: ${page.url()}`);
