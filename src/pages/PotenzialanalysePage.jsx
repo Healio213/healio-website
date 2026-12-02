@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/components/ui/use-toast';
 import { AlertCircle, CheckCircle2, Clock3, Mail, Phone, Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
-import { supabase } from '@/lib/customSupabaseClient';
+import { HEALIO_PHONE_DISPLAY } from '@/config/contactChannels';
 import { emailjsService } from '@/services/emailjsService';
 import Header from '@/components/Header';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
@@ -116,59 +116,22 @@ const PotenzialanalysePage = () => {
     setSubmitStatus(t('potenzialanalyse.submittingStatus'));
 
     try {
-      const emailRequest = Promise.resolve().then(() => emailjsService.sendEmail({
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          message: `Mitarbeiteranzahl: ${formData.mitarbeiteranzahl}\nFokus bAV: ${formData.fokus_bav}\nFokus bKV: ${formData.fokus_bkv}`
-        }, 'Potenzialanalyse'));
+      await emailjsService.sendEmail({
+        from_name: formData.name,
+        from_email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        message: `Mitarbeiteranzahl: ${formData.mitarbeiteranzahl}\nFokus bAV: ${formData.fokus_bav}\nFokus bKV: ${formData.fokus_bkv}`
+      }, 'Potenzialanalyse');
 
-      const databaseRequest = Promise.resolve().then(async () => {
-        const { error: dbError } = await supabase.from('potenzialanalyse_anfragen').insert([
-          {
-            name: formData.name,
-            company: formData.company,
-            email: formData.email,
-            phone: formData.phone,
-            mitarbeiteranzahl: formData.mitarbeiteranzahl,
-            fokus_bav: formData.fokus_bav,
-            fokus_bkv: formData.fokus_bkv
-          }
-        ]);
-        if (dbError) throw dbError;
-      });
-
-      const [emailResult, databaseResult] = await Promise.allSettled([emailRequest, databaseRequest]);
-      const delivery = {
-        emailjs: emailResult.status,
-        supabase: databaseResult.status,
-      };
-      const successfulChannels = Object.values(delivery).filter((status) => status === 'fulfilled').length;
-
-      if (successfulChannels === 0) {
-        setSubmitError(t('potenzialanalyse.errorSendDesc'));
-        setSubmitStatus(t('potenzialanalyse.errorLiveStatus'));
-        toast({
-          variant: 'destructive',
-          title: t('potenzialanalyse.errorSend'),
-          description: t('potenzialanalyse.errorSendDesc'),
-        });
-        return;
-      }
-
-      const isPartialDelivery = successfulChannels === 1;
+      const delivery = { anfrage: 'fulfilled' };
       const createdAt = Date.now();
       setSubmissionComplete(true);
-      setSubmitStatus(isPartialDelivery
-        ? t('potenzialanalyse.partialSuccessDesc')
-        : t('potenzialanalyse.successDesc'));
+      setSubmitStatus(t('potenzialanalyse.successDesc'));
 
       toast({
         title: t('potenzialanalyse.success'),
-        description: isPartialDelivery
-          ? t('potenzialanalyse.partialSuccessDesc')
-          : t('potenzialanalyse.successDesc'),
+        description: t('potenzialanalyse.successDesc'),
         className: "bg-green-50 border-green-200 text-green-900",
       });
 
@@ -185,12 +148,12 @@ const PotenzialanalysePage = () => {
         // ehrliche Erfolgsmeldung deshalb auf dieser Seite sichtbar.
       }
     } catch {
-      setSubmitError(t('potenzialanalyse.errorSendDesc'));
+      setSubmitError(t('potenzialanalyse.errorSendDesc', { phone: HEALIO_PHONE_DISPLAY }));
       setSubmitStatus(t('potenzialanalyse.errorLiveStatus'));
       toast({
         variant: "destructive",
         title: t('potenzialanalyse.errorSend'),
-        description: t('potenzialanalyse.errorSendDesc'),
+        description: t('potenzialanalyse.errorSendDesc', { phone: HEALIO_PHONE_DISPLAY }),
       });
     } finally {
       submitLockRef.current = false;

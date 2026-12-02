@@ -40,9 +40,6 @@ const ConfirmationPage = () => {
   const canonicalUrl = lang === 'en' ? 'https://healio.de/en/confirmation' : 'https://healio.de/confirmation';
   const navigate = useNavigate();
   const [confirmationStatus] = React.useState(readConfirmationStatus);
-  const isPartialDelivery = confirmationStatus
-    ? Object.values(confirmationStatus.delivery).filter((status) => status === 'fulfilled').length === 1
-    : false;
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -121,11 +118,6 @@ const ConfirmationPage = () => {
           <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
             {t('confirmation.receivedText')}
           </p>
-          {isPartialDelivery && (
-            <p role="status" className="mx-auto mt-5 max-w-2xl rounded-xl bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-900">
-              {t('confirmation.partialDelivery')}
-            </p>
-          )}
         </motion.div>
 
         {/* SECTION 1.5 - CALENDLY EMBED */}
