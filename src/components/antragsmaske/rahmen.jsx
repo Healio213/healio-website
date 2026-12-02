@@ -352,7 +352,7 @@ export function HilfeKarte({ sparte }) {
   );
 }
 
-// Begrüßung oben im ersten Schritt. kurz (nur mit Hilfe, solange die Nita-Karte offen ist): am Handy nur die Überschrift.
+// Begrüßung oben im ersten Schritt. kurz (nur mit Hilfe, solange die Nita-Karte offen ist): am Handy ausgeblendet.
 export function Begruessung({ definition, kurz = false }) {
   const produkt = produktAnzeige(definition.sparte);
   const punkte = [
@@ -361,13 +361,11 @@ export function Begruessung({ definition, kurz = false }) {
     'Die Bestätigung bekommst du per E-Mail.',
   ];
   return (
-    <div className={cx('mb-6 flex gap-4 rounded-[1.4rem] bg-home-ice p-4 ring-1 ring-emerald-900/10 sm:mb-8 sm:p-5', kurz && 'max-lg:mb-4 max-lg:py-2.5')} data-begruessung="">
+    <div className={cx('mb-6 flex gap-4 rounded-[1.4rem] bg-home-ice p-4 ring-1 ring-emerald-900/10 sm:mb-8 sm:p-5', kurz && 'max-lg:hidden')} data-begruessung="">
       <FriendlyIcon kind={produkt.icon} size="md" tone="mint" className="hidden sm:inline-grid" />
       <div className="min-w-0">
-        {kurz
-          ? <p className="font-display text-xl font-extrabold leading-tight text-home-midnight max-lg:text-lg">{produkt.schutz}<span className="max-lg:hidden"> in wenigen Minuten</span></p>
-          : <p className="font-display text-xl font-extrabold leading-tight text-home-midnight">{produkt.schutz} in wenigen Minuten</p>}
-        <ul className={cx('mt-2 space-y-1', kurz && 'max-lg:hidden')}>
+        <p className="font-display text-xl font-extrabold leading-tight text-home-midnight">{produkt.schutz} in wenigen Minuten</p>
+        <ul className="mt-2 space-y-1">
           {punkte.map((punkt) => (
             <li key={punkt} className="flex gap-2 text-base leading-6 text-home-midnight">
               <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-700" strokeWidth={3} aria-hidden="true" />

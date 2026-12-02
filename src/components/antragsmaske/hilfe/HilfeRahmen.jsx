@@ -6,7 +6,11 @@ import {
 } from '@/config/contactChannels';
 import { zaehle } from '@/lib/anonyme-zaehler';
 import { HilfeGrenze, TEILE, nachladbar } from './kontext';
-import { HILFE_TERMIN_LINK, TEXTE, nitaAntragLink } from './texte';
+import { HILFE_ICON, HILFE_TERMIN_LINK, NITA_BILD, nitaAntragLink } from './texte';
+
+// Gemeinsame Bausteine stehen im Rahmen selbst (er ist geladen, bevor ein Fenster gebraucht wird). Fenster, Nita und
+// Teile holen sie nur hier, nie voneinander; so hängt kein nachgeladenes Teil an einem anderen.
+export { Blatt, NeuerTabZeichen } from './gemeinsam';
 
 // Hilfe im Antrag (02.12.2026, dritte Fassung): Zustand und Abläufe, nachgeladen neben der Maske (HilfeHuelle). Reicht
 // die Hilfe über setzeHilfe an die Hülle. Die Maske meldet Bildschirm, Lage (start, fehler, zahlung, ausweg), ob etwas
@@ -54,7 +58,11 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
   const [genutzt, setGenutzt] = useState(() => lies('genutzt'));
   const [kastenDa, setKastenDa] = useState(false);
   const [ladeFehler, setLadeFehler] = useState(false);
-  const [rueckruf, setRueckruf] = useState({ status: 'bereit', gesperrt: false });
+  const [versuch, setVersuch] = useState(0);
+  const [erster, setErster] = useState(false);
+  const [rueckruf, setRueckruf] = useState({
+    status: 'bereit', gesperrt: false, vorname: null, telefon: null,
+  });
   const meldung = useRef({
     schritt: '', eingetragen: () => false, vorname: '', telefon: '', zaehlPfad: '',
   });
@@ -74,7 +82,8 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
   }), [sparte]);
 
   // Einladung darf nur erscheinen, wenn sonst nichts zu Nita oder Hilfe sichtbar oder genutzt ist.
-  const karteSichtbar = lage === 'start' && !kartZu;
+  // Karte offen: erster Schritt und nicht weggeklickt, egal ob sie im Bild ist; bei Auswegen im ersten Schritt aus.
+  const karteSichtbar = erster && !kartZu && lage !== 'ausweg';
   const zeileSichtbar = lage === 'fehler' && !zeileZu;
   const einladungErlaubt = teile.einladung && !abgeschickt && !genutzt && !fenster && !nitaOffen && !karteSichtbar && !zeileSichtbar;
   zustand.current = {
@@ -104,7 +113,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
 
   const oeffne = useCallback((von = null) => {
     merkeAusloeser();
-    if (ladeFehler) { FENSTER.neu(); setLadeFehler(false); }
+    if (ladeFehler) { FENSTER.neu(); setLadeFehler(false); setVersuch((alt) => alt + 1); }
     nutze();
     setVerlassenZiel(null);
     setQuelle(typeof von === 'string' ? von : null);
@@ -115,7 +124,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
 
   const nitaFragen = useCallback(() => {
     merkeAusloeser();
-    if (ladeFehler) { NITA.neu(); setLadeFehler(false); }
+    if (ladeFehler) { NITA.neu(); setLadeFehler(false); setVersuch((alt) => alt + 1); }
     nutze();
     setFenster(null);
     zaehleKanal('nita');
@@ -130,16 +139,17 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
   const nitaZu = useCallback(() => { setNitaOffen(false); fokusZurueck(); }, [fokusZurueck]);
 
   // Rückruf: Stand und Sperre hier, nicht im Formular (Schließen und Öffnen hebt die Sperre nicht auf).
-  const sendeRueckruf = useCallback(async (senden) => {
+  // werte: Vorname und Telefon bleiben nach einem Fehler stehen, auch über Schließen und Öffnen.
+  const sendeRueckruf = useCallback(async (senden, werte = {}) => {
     if (rueckruf.status === 'sendet' || rueckruf.status === 'gesendet' || rueckruf.gesperrt) return;
-    setRueckruf({ status: 'sendet', gesperrt: false });
+    setRueckruf({ status: 'sendet', gesperrt: false, ...werte });
     try {
       await senden();
       zaehleKanal('rueckruf');
       nutze();
-      setRueckruf({ status: 'gesendet', gesperrt: false });
+      setRueckruf({ status: 'gesendet', gesperrt: false, ...werte });
     } catch (grund) {
-      setRueckruf({ status: grund?.zeit ? 'zeit' : 'fehler', gesperrt: true });
+      setRueckruf({ status: grund?.zeit ? 'zeit' : 'fehler', gesperrt: true, ...werte });
       window.setTimeout(() => setRueckruf((alt) => ({ ...alt, gesperrt: false })), SPERRE_MS);
     }
   }, [rueckruf, zaehleKanal, nutze]);
@@ -150,6 +160,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     setBildschirm(info.bildschirm ?? info.schritt ?? null);
     setHatEingaben(Boolean(meldung.current.eingetragen?.()));
     setAbgeschickt(Boolean(info.abgeschickt));
+    setErster(Boolean(info.erster));
   }, []);
 
   const api = useMemo(() => ({
@@ -191,6 +202,8 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
   // Teile sofort, Fenster und Nita im ersten ruhigen Moment vorladen, damit ein Klick normalerweise kein Netz braucht.
   useEffect(() => {
     TEILE.hole().catch(() => {});
+    // Nitas Foto und das 3D-Icon gleich mitladen (für Fenster ohne Netz).
+    [NITA_BILD, HILFE_ICON].forEach((quelle) => { const bild = new Image(); bild.src = quelle; });
     const vorladen = () => { FENSTER.hole().catch(() => {}); NITA.hole().catch(() => {}); };
     const id = window.requestIdleCallback ? window.requestIdleCallback(vorladen, { timeout: 4000 }) : window.setTimeout(vorladen, 1500);
     return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
@@ -203,9 +216,13 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     return () => window.clearTimeout(uhr);
   }, [ladeFehler]);
   // Nach dem Absenden: kein Fenster, keine Einladung.
-  useEffect(() => { if (abgeschickt) { setFenster(null); setEinladung(false); } }, [abgeschickt]);
-  // Schrittwechsel: Einladung weg und als gezeigt merken.
-  useEffect(() => { if (zustand.current.einladungSichtbar) beendeEinladung(); }, [bildschirm]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Ein offenes Hilfe- oder Nita-Fenster schließt mit dem Erfolg; das Aushängen von Nita beendet eine Verbindung.
+  useEffect(() => { if (abgeschickt) { setFenster(null); setEinladung(false); setNitaOffen(false); setNitaAnfrage(0); } }, [abgeschickt]);
+  // Schrittwechsel (auch jede Vorfrage bei Zahn): Einladung weg und als gezeigt merken, Fehlerzähler neu.
+  useEffect(() => {
+    fehlerZahl.current = {};
+    if (zustand.current.einladungSichtbar) beendeEinladung();
+  }, [bildschirm]); // eslint-disable-line react-hooks/exhaustive-deps
   zustand.current.einladungSichtbar = einladung;
   // Eine gezeigte Fehler-Zeile zählt wie eine gezeigte Einladung (danach keine Einladung mehr in der Sitzung).
   useEffect(() => { if (zeileSichtbar) beendeEinladung(); }, [zeileSichtbar, beendeEinladung]);
@@ -220,9 +237,12 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
     const starte = () => {
       window.clearTimeout(uhr);
       if (document.hidden || einladungGezeigt.current) return;
-      uhr = window.setTimeout(() => { if (zustand.current.einladungErlaubt && !document.hidden) setEinladung(true); }, RUHE_MS);
+      uhr = window.setTimeout(() => {
+        // Eine Uhr, die vor dem Zeigen oder Wegklicken gestellt wurde, darf die Einladung nicht noch einmal bringen.
+        if (zustand.current.einladungErlaubt && !document.hidden && !einladungGezeigt.current && !lies('einladung')) setEinladung(true);
+      }, RUHE_MS);
     };
-    const ereignisse = ['pointerdown', 'scroll', 'touchstart', 'visibilitychange'];
+    const ereignisse = ['pointerdown', 'scroll', 'touchstart', 'keydown', 'input', 'visibilitychange'];
     ereignisse.forEach((name) => (name === 'visibilitychange' ? document : window).addEventListener(name, starte, { passive: true, capture: true }));
     starte();
     return () => { window.clearTimeout(uhr); ereignisse.forEach((name) => (name === 'visibilitychange' ? document : window).removeEventListener(name, starte, { capture: true })); };
@@ -312,12 +332,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
   return (
     <>
       <style>{KOPF_STIL}</style>
-      {ladeFehler && (
-        <p role="status" className="fixed inset-x-4 top-[4.5rem] z-50 mx-auto max-w-md rounded-[1.2rem] bg-white px-4 py-3 text-base leading-6 text-home-midnight shadow-[0_18px_48px_-12px_rgba(7,17,31,0.35)] ring-1 ring-home-midnight/10 lg:left-auto lg:right-8" data-hilfe-ladefehler="">
-          {TEXTE.ladefehler}
-        </p>
-      )}
-      <HilfeGrenze key={`f-${ladeFehler}`} teil={FENSTER} onFehler={() => { FENSTER.verlassen = null; ladeFehlerMelden(); }}>
+      <HilfeGrenze key={`f-${versuch}`} teil={FENSTER} onFehler={() => { FENSTER.verlassen = null; ladeFehlerMelden(); }}>
         <Suspense fallback={null}>
           {fenster === 'hilfe' && <Fenster hilfe={api} onClose={schliesse} />}
           {fenster === 'verlassen' && (
@@ -331,7 +346,7 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
           )}
         </Suspense>
       </HilfeGrenze>
-      <HilfeGrenze key={`n-${ladeFehler}`} teil={NITA} onFehler={ladeFehlerMelden}>
+      <HilfeGrenze key={`n-${versuch}`} teil={NITA} onFehler={ladeFehlerMelden}>
         <Suspense fallback={null}>
           {nitaAnfrage > 0 && <Nita anfrage={nitaAnfrage} onSchliessen={nitaZu} />}
         </Suspense>

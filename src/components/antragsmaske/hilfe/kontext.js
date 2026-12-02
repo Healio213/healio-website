@@ -20,7 +20,10 @@ export function useHilfeMelden(hilfe, info, aktiv = true) {
 // nächste Versuch (nächster Klick) wieder von vorn; React.lazy merkt sich Fehler, darum ein neues lazy je Versuch.
 const nochmal = (fehler) => {
   const url = /(https?:\/\/[^\s'"]+)/.exec(String(fehler?.message || ''))?.[1];
-  if (!url) throw fehler;
+  // Nur Dateien der eigenen Seite neu holen.
+  let eigen = false;
+  try { eigen = Boolean(url) && new URL(url).origin === window.location.origin; } catch { eigen = false; }
+  if (!eigen) throw fehler;
   return import(/* @vite-ignore */ `${url}${url.includes('?') ? '&' : '?'}neu=${Date.now()}`);
 };
 export function nachladbar(laden) {

@@ -79,6 +79,7 @@
     "test:antrag-hilfe": "node --test scripts/check-antrag-hilfe.mjs",
     "test:antrag-hilfe-rendered": "node scripts/check-antrag-hilfe-rendered.mjs",
     "test:antrag-hilfe-vergleich": "node scripts/check-antrag-hilfe-vergleich.mjs",
+    "test:antrag-hilfe-bau": "node scripts/check-antrag-hilfe-bau.mjs",
     "vorschau:antrag-hilfe": "node scripts/vorschau-antrag-hilfe.mjs",
     "test:kernfeld-einstiege": "node scripts/check-kernfeld-einstiege.mjs",
     "test:baby-geplant-rechner": "node --test scripts/check-baby-geplant-rechner.mjs",

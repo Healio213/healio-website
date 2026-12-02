@@ -3,7 +3,7 @@ import { Mic } from 'lucide-react';
 import { HEALIO_ANTRAG_HILFE_VORSCHAU } from '@/config/contactChannels';
 import { NitaConsentWidget, requestNitaConsent } from '@/components/NitaConsentWidget';
 import { FOKUS, buttonClass, cx } from '@/components/antrag/ui';
-import { Blatt } from './HilfeFenster';
+import { Blatt } from './HilfeRahmen';
 import { NITA_BILD, TEXTE } from './texte';
 
 // „Nita fragen“ (02.12.2026, dritte Fassung): Ablauf und Einwilligung des vorhandenen Sprachfensters

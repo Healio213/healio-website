@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { FOKUS, buttonClass, cx } from '@/components/antrag/ui';
 import { useHilfe } from './kontext';
+import { NeuerTabZeichen } from './HilfeRahmen';
 import { HILFE_ICON, NITA_BILD, TEXTE } from './texte';
 
 // Sichtbare Teile der Hilfe im Antrag (02.12.2026, dritte Fassung), nachgeladen. Ein Gesicht: Wo es zu Nita geht,
@@ -23,22 +24,13 @@ export function nitaWege(hilfe) {
   }
   return { haupt: fragen, zweit: null, text: TEXTE.start.nitaFragen };
 }
-// „Lieber reden statt tippen?“ nur, wo das Antragsgespräch angeboten wird.
-export const startTitel = (hilfe) => (hilfe.teile.nitaAntrag ? TEXTE.start.titel : TEXTE.start.titelFragen);
+// „Lieber reden statt tippen?“ nur, solange der Hauptknopf das Antragsgespräch ist; sonst „Fragen zum Antrag?“.
+export const startTitel = (hilfe) => (nitaWege(hilfe)?.haupt?.neuerTab ? TEXTE.start.titel : TEXTE.start.titelFragen);
 
 function Gesicht({ nita, className }) {
   return nita
     ? <img src={NITA_BILD} alt="" width="48" height="48" decoding="async" className={cx('shrink-0 rounded-full object-cover ring-2 ring-home-mint/60', className)} />
     : <img src={HILFE_ICON} alt="" width="96" height="96" decoding="async" className={cx('shrink-0 object-contain', className)} />;
-}
-
-export function NeuerTabZeichen() {
-  return (
-    <>
-      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" data-neuer-tab-zeichen="" />
-      <span className="sr-only"> (öffnet in neuem Tab)</span>
-    </>
-  );
 }
 
 function Hauptknopf({ weg, hilfe, className, ...props }) {
@@ -100,6 +92,7 @@ function Kasten({ hilfe }) {
           <p className="mt-0.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>
         </div>
       </div>
+      {hilfe.ladeFehler && <p role="status" className="mt-3 rounded-[1rem] bg-home-ice px-3 py-2 text-base leading-6 text-home-midnight" data-hilfe-ladefehler="">{TEXTE.ladefehler}</p>}
       <Hauptknopf weg={wege?.haupt} hilfe={hilfe} className="mt-3 w-full" data-nita-kasten-knopf="" />
       {wege && (
         <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5">
@@ -115,7 +108,7 @@ function Kasten({ hilfe }) {
 // Erster Schritt, nur unter 1024 px (am Rechner übernimmt der Kasten mit derselben Überschrift). Gestrafft: Foto 40 px,
 // Titel, ein Satz, Knopf, leiser Verweis. Weggeklickt bleibt weg.
 function Karte({ hilfe, className }) {
-  if (hilfe.kartZu) return null;
+  if (!hilfe.karteSichtbar) return null;
   const wege = nitaWege(hilfe);
   return (
     <section aria-label={startTitel(hilfe)} className={cx('relative rounded-[1.2rem] bg-white px-3.5 pb-2 pt-3 shadow-[0_1px_2px_rgba(7,17,31,0.06),0_16px_32px_-24px_rgba(7,17,31,0.3)] ring-1 ring-home-mint/60 lg:hidden', !wege?.zweit && 'pb-3.5', className)} data-nita-karte="">
@@ -141,7 +134,7 @@ function Zeile({ hilfe, art, className }) {
     <div className={cx('flex flex-wrap items-center gap-x-3 rounded-[1.2rem] bg-white px-3 py-2 ring-1 ring-home-midnight/10 lg:hidden', className)} data-hilfe-zeile={art}>
       <Gesicht nita={Boolean(wege)} className="h-10 w-10" />
       <p className="min-w-0 flex-1 text-base leading-6 text-home-midnight">{TEXTE.zeile[art]}</p>
-      <button type="button" onClick={wege && fragen ? hilfe.nitaFragen : () => hilfe.oeffne()} className={cx(LEISE, 'shrink-0 max-[399px]:basis-full max-[399px]:pl-[3.25rem]')} data-hilfe-zeile-knopf="">{label}</button>
+      <button type="button" onClick={wege && fragen ? hilfe.nitaFragen : () => hilfe.oeffne()} className={wege && fragen ? cx(LEISE, 'shrink-0 max-[399px]:basis-full max-[399px]:pl-[3.25rem]') : buttonClass('secondary', 'shrink-0 !min-h-11 !py-2 max-[399px]:ml-[3.25rem]')} data-hilfe-zeile-knopf="">{label}</button>
     </div>
   );
 }
@@ -149,6 +142,10 @@ function Zeile({ hilfe, art, className }) {
 // Leiste über der festen Leiste unten (Handy): Fehler-Zeile ab dem zweiten Fehlversuch, sonst die Einladung nach Ruhe.
 // Höchstens eine zugleich, beide wegklickbar. Sie sitzt in der festen Leiste, darum hält die Maske Felder über ihr.
 function Leiste({ hilfe }) {
+  // Vorrang: Ladehinweis, dann Fehler-Zeile, dann Einladung. Höchstens eines zugleich.
+  if (hilfe.ladeFehler) {
+    return <p role="status" className="-mx-1 mb-2.5 rounded-[1.1rem] bg-home-ice px-3 py-2 text-base leading-6 text-home-midnight ring-1 ring-home-midnight/10 lg:hidden" data-hilfe-ladefehler="">{TEXTE.ladefehler}</p>;
+  }
   const fehler = hilfe.zeileSichtbar;
   if (!fehler && !hilfe.einladung) return null;
   const wege = nitaWege(hilfe);
@@ -157,12 +154,14 @@ function Leiste({ hilfe }) {
   if (fehler && wege && fragen) knopf = { label: hilfe.sparte === 'ambulant' ? TEXTE.knopf.nitaFragen : TEXTE.knopf.mitNita, onClick: hilfe.nitaFragen };
   if (!fehler && wege) knopf = wege.haupt;
   const text = fehler ? TEXTE.zeile.fehler : (wege ? TEXTE.einladung.titelNita : TEXTE.einladung.titelTeam);
+  // Bei offener Karte im ersten Schritt kein zweites Gesicht.
+  const mitGesicht = !hilfe.karteSichtbar;
   return (
-    <div className="-mx-1 mb-2.5 flex items-center gap-2.5 rounded-[1.1rem] bg-home-ice py-1.5 pl-2 pr-0.5 ring-1 ring-home-mint/50 lg:hidden" data-hilfe-leiste={fehler ? 'fehler' : 'einladung'} role="region" aria-label={text}>
-      <Gesicht nita={Boolean(wege)} className="h-9 w-9" />
+    <div className="-mx-1 mb-2.5 flex items-center gap-2.5 rounded-[1.1rem] bg-home-ice py-1 pl-2 pr-0.5 ring-1 ring-home-mint/50 lg:hidden" data-hilfe-leiste={fehler ? 'fehler' : 'einladung'} data-hilfe-leiste-gesicht={mitGesicht ? '' : undefined} role="region" aria-label={text}>
+      {mitGesicht && <Gesicht nita={Boolean(wege)} className="h-9 w-9" />}
       <div className="min-w-0 flex-1" aria-live="polite">
-        <p className="text-base font-semibold leading-5 text-home-midnight">{text}</p>
-        <button type="button" onClick={knopf.onClick} className={cx(LEISE, '!min-h-9')} data-hilfe-leiste-knopf="">
+        <p className="pt-1 text-base font-semibold leading-5 text-home-midnight">{text}</p>
+        <button type="button" onClick={knopf.onClick} className={LEISE} data-hilfe-leiste-knopf="">
           {knopf.label}{knopf.neuerTab && <NeuerTabZeichen />}
         </button>
       </div>

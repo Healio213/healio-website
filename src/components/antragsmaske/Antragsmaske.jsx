@@ -768,7 +768,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
     hilfeLage = (ausweg && 'ausweg') || (fehlerDa && 'fehler') || (pos.id === 'zahlung' && 'zahlung') || (ersterSchritt && 'start') || null;
   }
   useHilfeMelden(hilfe, {
-    schritt: aktuell?.titel || '', bildschirm: pos.id, lage: hilfeLage, abgeschickt: Boolean(ergebnis), eingetragen: () => geaendert.current,
+    schritt: aktuell?.titel || '', bildschirm: pos.id, erster: ersterSchritt, lage: hilfeLage, abgeschickt: Boolean(ergebnis), eingetragen: () => geaendert.current,
     vorname: daten.formular.vorname, telefon: daten.formular.telefon, zaehlPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || definition.sparte}`,
   });
 

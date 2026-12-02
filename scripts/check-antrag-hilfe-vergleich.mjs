@@ -5,7 +5,9 @@
 // BEKANNT (Abschnitt F, eigener Commit). Dazu die Größe des Bausteins der Maske (AntragsmaskePage, gzip): höchstens
 // 2 Prozent mehr.
 //
-// Aufruf: node scripts/check-antrag-hilfe-vergleich.mjs [--basis fe7a42c]
+// Aufruf: node scripts/check-antrag-hilfe-vergleich.mjs [--basis <commit>]
+// Wichtig: Die Basis ist der Stand unter dem ersten Hilfe-Commit (hilfe-basis.mjs). Nach dem Ausrollen der Hilfe muss
+// sie neu gesetzt (HILFE_BASIS) oder dieser Test entfernt werden, sonst vergleicht er mit einem überholten Stand.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -39,6 +41,14 @@ export const BEKANNT = [
 const prozesse = [];
 const stoppe = () => prozesse.splice(0).forEach((kind) => { try { kind.kill('SIGTERM'); } catch { /* weg */ } });
 const pause = (ms) => new Promise((fertig) => { setTimeout(fertig, ms); });
+// Laut abbrechen, wenn ein fremder Prozess den Port schon belegt.
+async function mussFrei(urls) {
+  for (const url of urls) {
+    let belegt = false;
+    try { await fetch(url); belegt = true; } catch { /* frei */ }
+    if (belegt) throw new Error(`Port schon belegt, Test bricht ab (fremder Prozess?): ${url}`);
+  }
+}
 async function warteAuf(url, ms = 60000) {
   const ende = Date.now() + ms;
   while (Date.now() < ende) {
@@ -211,10 +221,20 @@ try {
   const zuwachs = groesse.neu - groesse.basis;
   console.log(`Fest geladen, AntragsmaskePage + Antragsmaske (gzip): ${BASIS} ${groesse.basis} Bytes, jetzt ${groesse.neu} Bytes (+${zuwachs} Bytes, ${((zuwachs / groesse.basis) * 100).toFixed(2)} %)`);
   pruefe(zuwachs <= 2048, `fest geladen höchstens 2 kB gzip mehr (+${zuwachs} Bytes)`);
+  // Hauptbaustein (index): von der Hilfe darf dort nichts Nennenswertes landen.
+  const index = (dist) => {
+    const datei = fs.readdirSync(path.join(dist, 'assets')).find((name) => /^index-[0-9a-f]{8}\.js$/.test(name));
+    return zlib.gzipSync(fs.readFileSync(path.join(dist, 'assets', datei))).length;
+  };
+  const indexAlt = index(path.join(TMP, 'dist-basis'));
+  const indexNeu = index(path.join(TMP, 'dist-neu'));
+  console.log(`Hauptbaustein index (gzip): ${BASIS} ${indexAlt} Bytes, jetzt ${indexNeu} Bytes (${indexNeu - indexAlt >= 0 ? '+' : ''}${indexNeu - indexAlt} Bytes)`);
+  pruefe(indexNeu - indexAlt <= 512, `Hauptbaustein höchstens 0,5 kB gzip mehr (${indexNeu - indexAlt} Bytes)`);
   // Der Vorschau-Weg des Sprachfensters steht in keiner gebauten Datei.
   const gebaut = fs.readdirSync(path.join(TMP, 'dist-neu', 'assets')).filter((datei) => datei.endsWith('.js')).map((datei) => fs.readFileSync(path.join(TMP, 'dist-neu', 'assets', datei), 'utf8')).join('\n');
   pruefe(!gebaut.includes('Live startet hier das Gespräch'), 'Vorschau-Satz des Sprachfensters steht in keiner gebauten Datei');
 
+  await mussFrei([API, AN]);
   prozesse.push(spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
     cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8842', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
   }));

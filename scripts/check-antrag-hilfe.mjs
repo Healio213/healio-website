@@ -144,7 +144,11 @@ test('Aufbau: fest geladen nur die Hülle; Rahmen, Teile, Fenster, Rückruf und 
   }
   const fenster = fs.readFileSync(path.join(HILFE, 'HilfeFenster.jsx'), 'utf8');
   const teileText = fs.readFileSync(path.join(HILFE, 'HilfeTeile.jsx'), 'utf8');
-  assert.match(fenster, /data-hilfe-fenster=\{kennung\}\s+data-zaehler-ignorieren=""/, 'Fenster zählt nie als Formular');
+  assert.match(fs.readFileSync(path.join(HILFE, 'gemeinsam.jsx'), 'utf8'), /data-hilfe-fenster=\{kennung\}\s+data-zaehler-ignorieren=""/, 'Fenster zählt nie als Formular');
+  // Keine festen Querverweise zwischen nachgeladenen Teilen (nur über den Rahmen).
+  for (const [datei, verboten] of [['HilfeFenster.jsx', /from '\.\/(HilfeTeile|NitaFragen)'/], ['NitaFragen.jsx', /from '\.\/(HilfeTeile|HilfeFenster)'/], ['HilfeTeile.jsx', /from '\.\/(HilfeFenster|NitaFragen)'/]]) {
+    assert.doesNotMatch(fs.readFileSync(path.join(HILFE, datei), 'utf8'), verboten, `${datei}: kein Querverweis auf andere nachgeladene Teile`);
+  }
   const kanaele = [...`${rahmen}\n${fenster}\n${teileText}`.matchAll(/zaehleKanal\('([a-z]+)'\)/g)].map((treffer) => treffer[1]);
   assert.ok(kanaele.includes('gespraech') && kanaele.includes('nita') && kanaele.every((kanal) => ['oeffnen', 'nita', 'gespraech', 'whatsapp', 'rueckruf', 'termin'].includes(kanal)), `Kanäle: ${kanaele}`);
   // Der Vorschau-Weg des Sprachfensters steht nur im Entwicklungszweig (im Bau entfernt, siehe Vergleichstest).

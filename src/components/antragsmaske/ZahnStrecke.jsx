@@ -336,7 +336,8 @@ export default function ZahnStrecke({ definition }) {
   const vAktuell = useRef(v);
   vAktuell.current = v;
   useHilfeMelden(hilfe, {
-    schritt: phase === 'fragen' ? 'Vorfragen' : 'Weiche', lage: phase === 'fragen' && schritt === 'V1' ? 'start' : null, abgeschickt: false,
+    schritt: phase === 'fragen' ? 'Vorfragen' : 'Weiche', bildschirm: `${phase}:${schritt || ''}:${rwSchritt || ''}`, erster: phase === 'fragen' && schritt === 'V1',
+    lage: phase === 'fragen' && schritt === 'V1' ? 'start' : null, abgeschickt: false,
     eingetragen: () => Object.keys(vAktuell.current).length > 0 || Boolean(geburtText), vorname: '', telefon: '', zaehlPfad: '/antrag/zahn',
   }, phase !== 'maske');
 
@@ -561,7 +562,7 @@ export default function ZahnStrecke({ definition }) {
         </div>
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
           <a href={EINWILLIGUNG.datenschutz.href} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={LINK}>{EINWILLIGUNG.datenschutz.label}<NeuerTab /></a>
-          <HilfeTeil teil="statt" label={EINWILLIGUNG.telefon} variante="link"><a href={telefonZiel().href} {...terminTab(telefonZiel().href)} data-zaehler-ignorieren="" className={LINK} data-weiche-telefon="">{EINWILLIGUNG.telefon}{telefonZiel().href === TERMIN_LINK && <NeuerTab />}</a></HilfeTeil>
+          <HilfeTeil teil="statt"><a href={telefonZiel().href} {...terminTab(telefonZiel().href)} data-zaehler-ignorieren="" className={LINK} data-weiche-telefon="">{EINWILLIGUNG.telefon}{telefonZiel().href === TERMIN_LINK && <NeuerTab />}</a></HilfeTeil>
         </p>
       </div>
     );
