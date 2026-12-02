@@ -1711,6 +1711,33 @@ for (const [label, source] of [['Übersicht', overview], ['Artikelseite', articl
 expect(!/registry\.loaders/.test(overview), 'Die Übersicht lädt keine Artikel-Chunks.');
 expect(fs.existsSync(RATGEBER_DIR) && !fs.existsSync(path.join(RATGEBER_DIR, 'index.js')), 'src/content/ratgeber/index.js gibt es nicht mehr; Einstieg ist gliederung.js.');
 
+// Kurzcheck-Einstieg (02.12.2026): genau ein Block in fünf Ratgebern, nie im
+// ersten Abschnitt, nie direkt neben einem anderen Klickbaustein, nur der
+// bekannte Check. Vorauswahl und Herkunft laufen über den Router-State.
+const KURZCHECK_SLUGS = ['barmer-bonusprogramm-2026', 'ikk-classic-bonusprogramm-2026', 'aok-bonusprogramm-2026', 'mkk-bonusprogramm-2026', 'osteopathie-krankenkasse'];
+for (const article of ratgeberArticles) {
+  const fundstellen = [];
+  article.sections.forEach((section, sectionIndex) => (section.blocks || []).forEach((block, blockIndex) => {
+    if (block.type === 'kurzcheck') fundstellen.push({ block, sectionIndex, blockIndex, section });
+  }));
+  for (const block of article.internalCta?.blocks || []) expect(block.type !== 'kurzcheck', `${article.slug}: Kurzcheck-Einstieg nicht im Schlussblock.`);
+  const soll = KURZCHECK_SLUGS.includes(article.slug) ? 1 : 0;
+  expect(fundstellen.length === soll, `${article.slug}: ${fundstellen.length} Kurzcheck-Einstiege statt ${soll}.`);
+  for (const { block, sectionIndex, blockIndex, section } of fundstellen) {
+    expect(block.check === 'naturheilkunde', `${article.slug}: unbekannter Kurzcheck ${block.check}.`);
+    expect(Boolean(block.title) && Boolean(block.text), `${article.slug}: Kurzcheck-Einstieg ohne Frage oder Satz.`);
+    expect(sectionIndex > 0, `${article.slug}: Kurzcheck-Einstieg steht ganz oben.`);
+    const nachbarn = [section.blocks[blockIndex - 1], section.blocks[blockIndex + 1]];
+    for (const nachbar of nachbarn) {
+      const klick = nachbar && (['path', 'calculator', 'tarifvergleich', 'kurzcheck'].includes(nachbar.type) || (nachbar.type === 'cards' && (nachbar.items || []).some((card) => card.to)));
+      expect(!klick, `${article.slug}: Kurzcheck-Einstieg direkt neben ${nachbar?.type}.`);
+    }
+  }
+}
+const kurzcheckEinstieg = fs.readFileSync(path.join(root, 'src/components/ratgeber/RatgeberKurzcheckEinstieg.jsx'), 'utf8');
+expect(/to=\{check\.to\}/.test(kurzcheckEinstieg) && /state=\{\{ kurzcheckStart: \{ thema: option\.value, von \} \}\}/.test(kurzcheckEinstieg), 'Kurzcheck-Einstieg: Ziel fest, Vorauswahl nur über den Router-State.');
+expect(!/[?&](utm_|thema=|von=)|useLocation|campaign\/KurzCheck|emailjs|anonyme-zaehler|analytics|meta-pixel/.test(kurzcheckEinstieg), 'Kurzcheck-Einstieg: keine Parameter in der Adresse, kein Check, kein Versand, keine Messung.');
+
 if (failures.length > 0) {
   console.error(`Ratgeber-Vertrag verletzt (${failures.length}):`);
   failures.forEach((failure) => console.error(`- ${failure}`));

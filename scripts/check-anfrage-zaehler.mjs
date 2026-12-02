@@ -335,7 +335,8 @@ check(/trackMetaLead\(\{ content_name: config\.metaContentName \}\)/.test(danke)
 const kurzcheck = quellen['src/components/campaign/KurzCheck.jsx'];
 const erfolg = kurzcheck.indexOf("zaehle('kurzcheck_abgeschickt'");
 check(erfolg > kurzcheck.indexOf('await sendToEuRoute();') && erfolg > kurzcheck.indexOf("setStatus('error');") && erfolg < kurzcheck.indexOf('navigate(`${config.thankYouPath}'), 'Kurzcheck zählt anonym erst nach bestätigtem Eingang.');
-check(/zaehle\('kurzcheck_abgeschickt', \{ vonPfad: config\.path, ziel: config\.key \}\)/.test(kurzcheck), 'Kurzcheck-Zähler nur mit Pfad und Variante.');
+check(/zaehle\('kurzcheck_abgeschickt', \{ vonPfad: ratgeberStart\.von \|\| config\.path, ziel: config\.key \}\)/.test(kurzcheck), 'Kurzcheck-Zähler nur mit Pfad (Check oder geprüfter Ratgeber) und Variante.');
+check(/const RATGEBER_HERKUNFT = \/\^\\\/ratgeber\\\/\[a-z0-9-\]\{1,120\}\$\/;/.test(kurzcheck) && /RATGEBER_HERKUNFT\.test\(start\.von\)/.test(kurzcheck), 'Ratgeber-Herkunft im Zähler nur nach Musterprüfung.');
 check(/\}, config\.pageSource, \{ track: false, campaign: false(?:, whatsapp: whatsappOption\([^)]*\}\))? \}\);/.test(kurzcheck), 'Kurzcheck per Mail zählt nicht doppelt (track: false).');
 check(!/trackEvent|trackMeta|trackGoogleAds/.test(kurzcheck), 'Kurzcheck selbst sendet nichts an GA4, Meta oder Google Ads.');
 

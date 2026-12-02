@@ -35,6 +35,18 @@ const SUBMIT_ERRORS = {
   too_many_requests: `Gerade kommen sehr viele Anfragen an. Bitte versuch es in ein paar Minuten noch einmal oder ruf uns an: ${HEALIO_PHONE_DISPLAY}.`,
 };
 
+// Einstieg aus einem Ratgeber (RatgeberKurzcheckEinstieg): erste Antwort und
+// Herkunft kommen nur über den Router-State, nie über die Adresse. Nur gültige
+// Werte zählen, sonst startet der Check wie gewohnt bei Frage 1.
+const RATGEBER_HERKUNFT = /^\/ratgeber\/[a-z0-9-]{1,120}$/;
+const leseRatgeberStart = (config, state) => {
+  const start = config.key === 'naturheilkunde' ? state?.kurzcheckStart : null;
+  const erste = config.steps[0];
+  const thema = erste.options.some((option) => option.value === start?.thema) ? start.thema : null;
+  const von = typeof start?.von === 'string' && RATGEBER_HERKUNFT.test(start.von) ? start.von : null;
+  return { schritt: thema ? 1 : 0, antworten: thema ? { [erste.id]: thema } : {}, von };
+};
+
 const inputClass = 'mt-2 block min-h-14 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-home-midnight placeholder:text-slate-400 focus:border-home-mint focus:outline-none focus:ring-2 focus:ring-home-mint/30';
 
 const ChoiceStep = ({ step, value, onChoose }) => (
@@ -76,8 +88,9 @@ const KurzCheck = ({ config }) => {
   const cardRef = useRef(null);
   const headingRef = useRef(null);
   const advanceTimer = useRef(null);
-  const [stepIndex, setStepIndex] = useState(0);
-  const [answers, setAnswers] = useState({});
+  const [ratgeberStart] = useState(() => leseRatgeberStart(config, location.state));
+  const [stepIndex, setStepIndex] = useState(ratgeberStart.schritt);
+  const [answers, setAnswers] = useState(ratgeberStart.antworten);
   const [contact, setContact] = useState(EMPTY_CONTACT);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
@@ -155,7 +168,7 @@ const KurzCheck = ({ config }) => {
       from_email: email,
       phone: telefon,
       message: [
-        `Anfrage über healio.de${config.path} (Meta-Zielseite)`,
+        `Anfrage über healio.de${config.path} (Meta-Zielseite)${ratgeberStart.von ? `, Einstieg aus Ratgeber ${ratgeberStart.von}` : ''}`,
         ...config.steps.map((stepConfig) => `${stepConfig.question} ${labelFor(stepConfig, answers[stepConfig.id])}`),
         `Erreichbar über: ${[telefon && 'Telefon', email && 'E-Mail'].filter(Boolean).join(' und ')}`,
         `Einwilligung Rückruf: ja (${config.consent.version})`,
@@ -207,7 +220,7 @@ const KurzCheck = ({ config }) => {
 
     // Anonymer Zähler ohne Cookies, erst nach bestätigtem Eingang: nur Pfad und
     // Variante des Checks, keine Antworten und keine Kontaktdaten.
-    zaehle('kurzcheck_abgeschickt', { vonPfad: config.path, ziel: config.key });
+    zaehle('kurzcheck_abgeschickt', { vonPfad: ratgeberStart.von || config.path, ziel: config.key });
 
     // Der Merker im Browser dient nur der Zählung auf der Dankeseite. Er wird
     // deshalb nur gesetzt, wenn die Strecke misst und eine Einwilligung für

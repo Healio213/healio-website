@@ -458,7 +458,11 @@ const woerter = (parts) => parts
   .split(/\s+/)
   .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 
-const abschnittWoerter = (section) => woerter(collectBlockText(section.blocks, [section.heading]));
+// Der Kurzcheck-Einstieg (Blocktyp kurzcheck) ist eine Frage an den Leser,
+// kein Fließtext: Er verschiebt weder Drittel noch Abstände der Hinweise.
+const fliesstextBloecke = (blocks) => (blocks || []).filter((block) => block?.type !== 'kurzcheck');
+
+const abschnittWoerter = (section) => woerter(collectBlockText(fliesstextBloecke(section.blocks), [section.heading]));
 
 // Zeigt ein Block schon klickbar auf dieselbe Leistungsseite?
 const zeigtAufZiel = (block, zielPfad) => {
@@ -478,7 +482,7 @@ export const gleichwertigePositionen = (sections, zielPfad) => {
   for (const section of sections) {
     lauf += woerter([section.heading]);
     for (const block of section.blocks || []) {
-      lauf += woerter(collectBlockText([block], []));
+      lauf += woerter(collectBlockText(fliesstextBloecke([block]), []));
       if (zeigtAufZiel(block, zielPfad)) positionen.push(lauf);
     }
   }
@@ -490,6 +494,7 @@ const istKlickblock = (block) => Boolean(block) && (
   block.type === 'path'
   || block.type === 'calculator'
   || block.type === 'tarifvergleich'
+  || block.type === 'kurzcheck'
   || (block.type === 'cards' && (block.items || []).some((card) => card.to))
 );
 

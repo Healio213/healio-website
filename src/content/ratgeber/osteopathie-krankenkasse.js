@@ -560,6 +560,12 @@ export const article = {
             ]
           ],
           "note": "Quellen: jeweils genannte Originalsatzung in der Quellenliste, Abruf 07.10.2026. Erstattungsgrenzen beschreiben Kassenleistungen und keine Praxispreise. TUI: 180 EUR Kostenbasis mal 75 Prozent ergibt 135 EUR Erstattung, eigene Rechnung anhand der Satzungswerte. Maßgeblich bleiben die vollständige Regel und die tatsächlichen Kosten."
+        },
+        {
+          "type": "kurzcheck",
+          "check": "naturheilkunde",
+          "title": "Zahlst du bei der Osteopathie noch drauf?",
+          "text": "Auch mit Zuschuss der Kasse bleibt oft ein Eigenanteil. Tipp an, was dir wichtig ist, und wir rechnen aus, was eine ambulante Zusatzversicherung erstattet und wie dein Kassenbonus den Beitrag mitzahlen kann."
         }
       ]
     },

@@ -284,6 +284,13 @@ export const article = {
           ],
         },
         {
+          // Kurzcheck-Einstieg (02.12.2026): Leser antwortet hier, weiter auf /check/naturheilkunde.
+          type: 'kurzcheck',
+          check: 'naturheilkunde',
+          title: 'Zahlst du Osteopathie oder Heilpraktiker bisher selbst?',
+          text: 'Tipp an, was dir wichtig ist. Wir rechnen aus, was eine ambulante Zusatzversicherung davon erstattet und wie dein BARMER-Bonus den Beitrag mitzahlen kann.',
+        },
+        {
           type: 'paragraph',
           text: 'Für die Zusatzversicherung heißt das: Du wählst im Antrag den Zuschuss und reichst als Nachweis den Versicherungsvertrag oder die bezahlte Beitragsrechnung ein. Einen bestimmten Versicherer schreibt die Satzung nicht vor. Ob die BARMER deinen Tarif anerkennt, entscheidet sie bei der Erstattung. Laut § 37 Abs. 4 darfst du Geld und Zuschuss im selben Jahr auch kombinieren, jeder Punkt wird dabei nur einmal eingelöst. Ein Beispiel: Mit 800 Punkten wären rechnerisch 160 EUR Zuschuss drin. Kostet dein Tarif 120 EUR im Jahr, bekommst du dafür 120 EUR, dafür reichen 600 Punkte. Die übrigen 200 Punkte bringen dir als Zuschuss zu weiteren Kosten aus dem Katalog bis zu 40 EUR oder als Geld 20 EUR.',
         },

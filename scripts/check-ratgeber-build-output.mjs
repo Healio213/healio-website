@@ -105,6 +105,16 @@ for (const article of ratgeberArticles) {
   expect(Boolean(last) && text.includes(last), `${label}: Text aus dem letzten Abschnitt fehlt im vorgerenderten Inhalt ("${last}").`);
   const lastFaq = article.faqs?.at(-1)?.question;
   if (lastFaq) expect(text.includes(normalize(lastFaq)), `${label}: Letzte FAQ-Frage fehlt im vorgerenderten Inhalt.`);
+
+  // Kurzcheck-Einstieg (02.12.2026): vier normale Links auf den Check, ohne
+  // Parameter in der Adresse; Vorauswahl gibt es nur nach dem Laden.
+  const kurzcheckBloecke = article.sections.flatMap((section) => section.blocks || []).filter((block) => block.type === 'kurzcheck');
+  const karten = body.match(/<aside[^>]*data-ratgeber-kurzcheck="[^"]*"[\s\S]*?<\/aside>/g) || [];
+  expect(karten.length === kurzcheckBloecke.length, `${label}: ${karten.length} Kurzcheck-Karten im HTML statt ${kurzcheckBloecke.length}.`);
+  for (const karte of karten) {
+    const links = [...karte.matchAll(/<a\b[^>]*href="([^"]*)"/g)].map((match) => match[1]);
+    expect(links.length === 4 && links.every((href) => href === '/check/naturheilkunde'), `${label}: Kurzcheck-Knöpfe zeigen nicht nur auf /check/naturheilkunde ohne Parameter (${links.join(', ')}).`);
+  }
 }
 
 if (failures.length > 0) {

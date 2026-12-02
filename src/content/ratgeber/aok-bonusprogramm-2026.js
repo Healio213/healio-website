@@ -340,6 +340,13 @@ export const article = {
             { text: '. Ob deine AOK einen bestimmten Tarif anerkennt, entscheidet sie selbst. Der ambulante Tarif selbst bietet ein Gesundheitsbudget von bis zu 3.000 EUR in zwei Jahren, der Zuschuss hilft beim Beitrag. Wie viel dein Bonus beiträgt, hängt von deiner AOK, deinen Maßnahmen und deinen eigenen Kosten ab; das rechnest du auf der jeweiligen Seite individuell durch.' },
           ],
         },
+        {
+          // Kurzcheck-Einstieg (02.12.2026): Leser antwortet hier, weiter auf /check/naturheilkunde.
+          type: 'kurzcheck',
+          check: 'naturheilkunde',
+          title: 'Zahlst du Osteopathie oder Heilpraktiker bisher selbst?',
+          text: 'Tipp an, was dir wichtig ist. Wir rechnen aus, was eine ambulante Zusatzversicherung davon erstattet und wie viel dein AOK-Bonus zum Beitrag beisteuern kann.',
+        },
       ],
     },
     {

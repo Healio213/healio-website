@@ -9,6 +9,8 @@
  * calculator, sources, author).
  */
 
+import { KURZCHECK_EINSTIEGE, KURZCHECK_EINSTIEG_DACHZEILE, KURZCHECK_EINSTIEG_KLEINZEILE } from '../kurzcheck-themen.js';
+
 const pushListItems = (items, parts) => {
   for (const item of items || []) {
     if (typeof item === 'string') parts.push(item);
@@ -55,6 +57,13 @@ export const collectBlockText = (blocks, parts) => {
         break;
       case 'path':
         parts.push(block.text, block.label);
+        break;
+      case 'kurzcheck':
+        // Kurzcheck-Einstieg (02.12.2026): Frage, Satz, feste Zeilen und die
+        // Knöpfe stehen sichtbar im HTML.
+        parts.push(KURZCHECK_EINSTIEG_DACHZEILE, block.title, block.text);
+        for (const option of KURZCHECK_EINSTIEGE[block.check]?.optionen || []) parts.push(option.label);
+        parts.push(KURZCHECK_EINSTIEG_KLEINZEILE);
         break;
       case 'calculator':
         // Der Rechner bringt seinen Text aus src/lib/zahnkostenRechner.js mit;

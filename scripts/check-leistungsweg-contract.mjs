@@ -213,7 +213,7 @@ for (const article of ratgeberArticles) {
     const davor = article.sections[index]?.blocks?.at(-1);
     const danach = article.sections[index + 1]?.blocks?.[0];
     for (const block of [davor, danach]) {
-      expect(!['path', 'calculator', 'tarifvergleich'].includes(block?.type), `${label}: Hinweis nach Abschnitt ${index} steht direkt neben einem ${block?.type}-Baustein.`);
+      expect(!['path', 'calculator', 'tarifvergleich', 'kurzcheck'].includes(block?.type), `${label}: Hinweis nach Abschnitt ${index} steht direkt neben einem ${block?.type}-Baustein.`);
     }
     if (article.kind === 'advertorial') expect(article.sections[index].id !== article.ctaAfterSectionId, `${label}: Hinweis an der Stelle des KassenBoost-Knopfs.`);
   }

@@ -231,6 +231,13 @@ export const article = {
           type: 'paragraph',
           text: 'Nr. 63 ist der Hebel, um den es hier geht. Du kreuzt auf dem Antrag "Zuschuss" an, trägst Nummer und Gesamtkosten in das Zuschussfeld ein, nicht in die Stempelfelder, und legst die Rechnungsnachweise bei. Der Zuschuss kann nie höher sein als deine eigenen Ausgaben: Erreichst du rechnerisch 405 EUR, zahlst aber nur 240 EUR Jahresbeitrag, bekommst du 240 EUR.',
         },
+        {
+          // Kurzcheck-Einstieg (02.12.2026): Leser antwortet hier, weiter auf /check/naturheilkunde.
+          type: 'kurzcheck',
+          check: 'naturheilkunde',
+          title: 'Zahlst du Osteopathie oder Heilpraktiker bisher selbst?',
+          text: 'Den Zuschuss der IKK classic kannst du für den Beitrag einer ambulanten Zusatzversicherung einsetzen. Tipp an, was dir wichtig ist, und wir rechnen beides für dich aus.',
+        },
       ],
     },
     {

@@ -27,6 +27,7 @@ import {
 import { getRatgeberPath } from '@/content/ratgeber/paths';
 import { getAltersvorsorgeRelatedTitle } from '@/content/ratgeber/altersvorsorge/related';
 import LazyZahnkostenRechner from '@/components/ratgeber/LazyZahnkostenRechner';
+import RatgeberKurzcheckEinstieg from '@/components/ratgeber/RatgeberKurzcheckEinstieg';
 import { planRatgeberLeistungsweg } from '@/content/leistungsweg';
 import { AlleBausteineLink, LeistungsHinweisEnde, LeistungsHinweisMitte } from '@/components/leistungsweg/LeistungsHinweis';
 import { getRatgeberEinstiege } from '@/content/altersvorsorgeZielgruppen/ratgeberZuordnung';
@@ -234,7 +235,7 @@ const RatgeberTable = ({ block }) => {
   );
 };
 
-const RatgeberBlock = ({ block }) => {
+const RatgeberBlock = ({ block, slug }) => {
   if (block.type === 'list') {
     const ListTag = block.ordered ? 'ol' : 'ul';
     const markerClass = block.ordered ? 'list-decimal' : 'list-disc';
@@ -260,6 +261,8 @@ const RatgeberBlock = ({ block }) => {
   if (block.type === 'cards') return <SwipeCards block={block} />;
   if (block.type === 'path') return <PathLink block={block} />;
   if (block.type === 'calculator') return <LazyZahnkostenRechner block={block} />;
+  // Kurzcheck-Einstieg (02.12.2026): Frage mit den Antworten des Kurzchecks.
+  if (block.type === 'kurzcheck') return <RatgeberKurzcheckEinstieg block={block} slug={slug} />;
   if (block.type === 'tarifvergleich') {
     return (
       <Suspense fallback={<TarifvergleichPlatzhalter />}>
@@ -465,7 +468,7 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
               </h2>
 
               {section.blocks.map((block, index) => (
-                <RatgeberBlock key={`${section.id}-${index}`} block={block} />
+                <RatgeberBlock key={`${section.id}-${index}`} block={block} slug={article.slug} />
               ))}
 
               {article.topic === 'altersvorsorge' && sectionIndex === 1 && <React.Suspense fallback={null}><AltersvorsorgeArtikelCheck article={article} search={search} /></React.Suspense>}
@@ -537,7 +540,7 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
                 {article.internalCta.heading}
               </h2>
               {article.internalCta.blocks.map((block, index) => (
-                <RatgeberBlock key={`internal-cta-${index}`} block={block} />
+                <RatgeberBlock key={`internal-cta-${index}`} block={block} slug={article.slug} />
               ))}
               <div className="mt-6 sm:mt-8">
                 <RatgeberInternalCtaButton to={internalCtaUrl} label={article.internalCta.label} />

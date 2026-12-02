@@ -10,6 +10,8 @@
  *   Befunde oder Termine. Gefragt werden nur Interesse und Krankenkasse.
  */
 
+import { NATURHEILKUNDE_THEMEN } from './kurzcheck-themen.js';
+
 export const KRANKENKASSEN = [
   { value: 'tk', label: 'TK' },
   { value: 'barmer', label: 'Barmer' },
@@ -80,12 +82,8 @@ export const META_CHECKS = {
         id: 'thema',
         question: 'Was ist dir wichtig?',
         hint: 'Tipp einfach an, was am besten passt.',
-        options: [
-          { value: 'osteopathie', label: 'Osteopathie' },
-          { value: 'heilpraktiker', label: 'Heilpraktiker' },
-          { value: 'akupunktur-tcm', label: 'Akupunktur und TCM' },
-          { value: 'alles', label: 'Alles zusammen' },
-        ],
+        // Gemeinsame Quelle mit dem Kurzcheck-Einstieg in den Ratgebern.
+        options: NATURHEILKUNDE_THEMEN,
       },
       KASSE_STEP,
     ],
