@@ -7,7 +7,7 @@ import {
 } from '@/components/antrag/ui';
 import Antwortenliste from './Antwortenliste';
 import { Haken, TERMIN_LINK, TeilKopf } from './teile';
-import { HilfeTeil, useHilfe } from './hilfe/kontext';
+import { HilfeTeil, hilfeSatz, useHilfe } from './hilfe/kontext';
 
 // Schritt 7: alles auf einen Blick, „ändern“ an jeder Angabe, dann Absenden.
 
@@ -114,7 +114,7 @@ export default function SchrittZusammenfassung({
         </Callout>
       )}
       {sendeFehler && (
-        <Callout tone="hinweis" title={hilfe ? String(sendeFehler.titel || '').replace(/\s*Ruf uns[^.]*\./, '') : sendeFehler.titel} data-sendefehler="" role="alert">
+        <Callout tone="hinweis" title={hilfe ? hilfeSatz(String(sendeFehler.titel || '').replace(/\s*Ruf uns[^.]*\./, '')) : sendeFehler.titel} data-sendefehler="" role="alert">
           {/* Hilfe im Antrag (02.12.2026, nur mit Schalter): klarer Text und Hilfe statt „ruf uns kurz an“ und Termin. */}
           {hilfe && !sendeFehler.felder?.length && <HilfeTeil teil="sendefehler" />}
           {!hilfe && sendeFehler.text && <p>{sendeFehler.text}</p>}

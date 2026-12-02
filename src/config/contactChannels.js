@@ -106,8 +106,12 @@ export const ANTRAG_HILFE_TEILE = Object.freeze(['nitaFragen', 'rueckruf', 'einl
 const ANTRAG_HILFE_TEILE_FREIGABE = {
   nitaFragen: false, rueckruf: false, einladung: false, verlassen: false,
 };
-const ANTRAG_HILFE_LOKAL = lokalerWert('VITE_ANTRAG_HILFE');
-const ANTRAG_HILFE_TEILE_LOKAL = lokalerWert('VITE_ANTRAG_HILFE_TEILE');
+// Vorschau-Werte der Hilfe nur im Entwicklungsbetrieb UND auf 127.0.0.1 oder localhost (nie in einem Bau).
+const HILFE_VORSCHAU_ERLAUBT = ANTRAG_ENTWICKLUNG && !import.meta.env?.PROD && typeof window !== 'undefined'
+  && ['127.0.0.1', 'localhost'].includes(window.location?.hostname);
+const hilfeWert = (name) => (HILFE_VORSCHAU_ERLAUBT ? import.meta.env?.[name] : undefined);
+const ANTRAG_HILFE_LOKAL = hilfeWert('VITE_ANTRAG_HILFE');
+const ANTRAG_HILFE_TEILE_LOKAL = hilfeWert('VITE_ANTRAG_HILFE_TEILE');
 export const HEALIO_ANTRAG_HILFE_AKTIV = ANTRAG_HILFE_LOKAL === '0' ? false : (ANTRAG_HILFE_LOKAL === '1' || ANTRAG_HILFE_FREIGABE);
 const HEALIO_ANTRAG_HILFE_TEILE = Object.freeze(Object.fromEntries(ANTRAG_HILFE_TEILE.map((teil) => {
   const lokal = ANTRAG_HILFE_TEILE_LOKAL;
@@ -117,7 +121,9 @@ const HEALIO_ANTRAG_HILFE_TEILE = Object.freeze(Object.fromEntries(ANTRAG_HILFE_
   if (liste.length) return [teil, liste.includes(teil)];
   return [teil, ANTRAG_HILFE_TEILE_FREIGABE[teil] === true];
 })));
-const HEALIO_ANTRAG_HILFE_NITA_ANTRAG_SPARTEN = schalterJeSparte(ANTRAG_HILFE_NITA_ANTRAG_FREIGABE, lokalerWert('VITE_ANTRAG_HILFE_NITA_ANTRAG'));
+const HEALIO_ANTRAG_HILFE_NITA_ANTRAG_SPARTEN = schalterJeSparte(ANTRAG_HILFE_NITA_ANTRAG_FREIGABE, hilfeWert('VITE_ANTRAG_HILFE_NITA_ANTRAG'));
+// Vorschau läuft (für die Vorschau des Sprachfensters ohne Verbindung nach außen).
+export const HEALIO_ANTRAG_HILFE_VORSCHAU = HILFE_VORSCHAU_ERLAUBT && ANTRAG_HILFE_LOKAL === '1';
 export const antragHilfeAktiv = () => HEALIO_ANTRAG_HILFE_AKTIV;
 export const antragHilfeTeilAktiv = (teil) => {
   if (!HEALIO_ANTRAG_HILFE_AKTIV || HEALIO_ANTRAG_HILFE_TEILE[teil] !== true) return false;

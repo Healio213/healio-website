@@ -7,7 +7,7 @@ import {
 import SEOHead from '@/components/SEOHead';
 import CampaignShell from '@/components/campaign/CampaignShell';
 import {
-  HEALIO_ANTRAG_GESPRAECH_AKTIV, HEALIO_ANTRAG_GESPRAECH_API, antragTelefonAktiv, antragsmaskeAktiv, antragswahlAktiv,
+  HEALIO_ANTRAG_GESPRAECH_AKTIV, HEALIO_ANTRAG_GESPRAECH_API, antragHilfeNitaAntragAktiv, antragTelefonAktiv, antragsmaskeAktiv, antragswahlAktiv,
 } from '@/config/contactChannels';
 import { sammleHerkunft } from '@/lib/antragsmaske/herkunft';
 import { holeVorbelegung } from '@/lib/antragsmaske/vorbelegung';
@@ -39,7 +39,18 @@ const TERMIN_LINK = '/terminvereinbarung';
 // Textlink im Fließtext: inline statt inline-flex (LINK), damit Zeilen nicht auseinanderfallen; Tippfläche über Polster.
 const LINK_IM_TEXT = 'rounded py-2.5 font-semibold text-emerald-800 underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-home-midnight [@media(hover:hover)]:hover:text-home-midnight';
 
-function Kopf({ icon: Icon, ton = 'mint', titel, titelRef }) {
+function Kopf({
+  icon: Icon, ton = 'mint', titel, titelRef, nita = false,
+}) {
+  // Hilfe im Antrag (02.12.2026): Ist der Weg „Antrag mit Nita aufnehmen“ eingeschaltet, steht Nitas Foto neben der Überschrift.
+  if (nita) {
+    return (
+      <div className="flex items-center gap-3" data-nita-foto="">
+        <img src="/nita-avatar.jpg" alt="" width="56" height="56" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-home-mint/60" />
+        <h1 ref={titelRef} tabIndex={-1} className="min-w-0 font-display text-2xl font-extrabold leading-tight tracking-[-0.02em] text-home-midnight outline-none sm:text-4xl">{schuetze(titel)}</h1>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col items-start gap-3">
       {Icon && (
@@ -104,7 +115,7 @@ function Einstieg({ zustimmung, setZustimmung, starten, titelRef }) {
   const [sparte] = useState(sparteAusAdresse);
   return (
     <div className="space-y-6" data-zustand="einstieg">
-      <Kopf titel="Deinen Antrag gemeinsam mit Nita aufnehmen" titelRef={titelRef} />
+      <Kopf titel="Deinen Antrag gemeinsam mit Nita aufnehmen" titelRef={titelRef} nita={antragHilfeNitaAntragAktiv('ambulant')} />
       {SPARTE_HINWEIS[sparte] && antragTelefonAktiv(sparte) && <Callout tone="info" data-sparte-hinweis={sparte}><p>{SPARTE_HINWEIS[sparte]}</p></Callout>}
       <div className="space-y-3">
         <p className={bodyText}>

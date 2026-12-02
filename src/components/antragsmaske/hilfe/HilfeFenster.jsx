@@ -6,9 +6,8 @@ import {
   FOKUS, FehlerText, NeuerTab, buttonClass, cx, eingabeKlasse,
 } from '@/components/antrag/ui';
 import { RUECKRUF_FIRST_NAME_MAX, RUECKRUF_PHONE_INPUT_MAX } from '@/lib/rueckruf';
-import {
-  RUECKRUF_SPERRE_MS, baueHilfeRueckruf, pruefeHilfeRueckruf, sendeHilfeRueckruf,
-} from './rueckruf';
+import { baueHilfeRueckruf, pruefeHilfeRueckruf, sendeHilfeRueckruf } from './rueckruf';
+import { NeuerTabZeichen } from './HilfeTeile';
 import {
   HILFE_DATENSCHUTZ_LINK, HILFE_ICON, HILFE_TERMIN_LINK, NITA_BILD, TEXTE, nitaAntragLink,
 } from './texte';
@@ -36,8 +35,9 @@ const BLATT_STIL = `
 @media (prefers-reduced-motion: reduce) { .healio-hilfe-blatt[open] { animation: none; } }
 `;
 
+// daneben: Ein Tipp neben das Blatt schließt (nicht bei laufendem Gespräch mit Nita).
 export function Blatt({
-  titel, schliessenLabel, onClose, children, kennung, bild = null,
+  titel, schliessenLabel, onClose, children, kennung, bild = null, daneben = true,
 }) {
   const dialogRef = useRef(null);
   const titelRef = useRef(null);
@@ -59,7 +59,7 @@ export function Blatt({
       aria-labelledby={titelId}
       className="healio-hilfe-blatt"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
-      onClick={(event) => { if (event.target === dialogRef.current) onClose(); }}
+      onClick={(event) => { if (daneben && event.target === dialogRef.current) onClose(); }}
       data-hilfe-fenster={kennung}
       data-zaehler-ignorieren=""
     >
@@ -82,39 +82,26 @@ function RueckrufFormular({ hilfe }) {
   const [telefon, setTelefon] = useState(String(start.telefon || '').slice(0, RUECKRUF_PHONE_INPUT_MAX));
   const [einwilligung, setEinwilligung] = useState(false);
   const [fehler, setFehler] = useState({});
-  const [status, setStatus] = useState('bereit');
-  const [gesperrt, setGesperrt] = useState(false);
+  // Stand und Sperre liegen im Rahmen der Hilfe (Schließen und Öffnen hebt die Sperre nicht auf, kein zweites Absenden nach Erfolg).
+  const { status, gesperrt } = hilfe.rueckruf;
   const nameRef = useRef(null);
   const telRef = useRef(null);
   const hakenRef = useRef(null);
   const dankeRef = useRef(null);
   const kennung = useId();
-  useEffect(() => { (vorname ? telefon ? hakenRef : telRef : nameRef).current?.focus(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (status !== 'gesendet') (vorname ? telefon ? hakenRef : telRef : nameRef).current?.focus(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (status === 'gesendet') dankeRef.current?.focus(); }, [status]);
-  useEffect(() => {
-    if (!gesperrt) return undefined;
-    const uhr = window.setTimeout(() => setGesperrt(false), RUECKRUF_SPERRE_MS);
-    return () => window.clearTimeout(uhr);
-  }, [gesperrt]);
 
-  const senden = async (event) => {
+  const senden = (event) => {
     event.preventDefault();
     if (isHoneypotFilled(event.currentTarget) || status === 'sendet' || gesperrt) return;
     const neu = pruefeHilfeRueckruf({ vorname, telefon, einwilligung });
     setFehler(neu);
     const erster = (neu.vorname && nameRef) || (neu.telefon && telRef) || (neu.einwilligung && hakenRef);
     if (erster) { erster.current?.focus(); return; }
-    setStatus('sendet');
-    try {
-      await sendeHilfeRueckruf(baueHilfeRueckruf({
-        sparte: hilfe.sparte, schritt: hilfe.meldung().schritt, vorname, telefon,
-      }));
-      hilfe.zaehleKanal('rueckruf');
-      setStatus('gesendet');
-    } catch (grund) {
-      setStatus(grund?.zeit ? 'zeit' : 'fehler');
-      setGesperrt(true);
-    }
+    hilfe.sendeRueckruf(() => sendeHilfeRueckruf(baueHilfeRueckruf({
+      sparte: hilfe.sparte, schritt: hilfe.meldung().schritt, vorname, telefon,
+    })));
   };
 
   if (status === 'gesendet') {
@@ -154,7 +141,7 @@ function RueckrufFormular({ hilfe }) {
         </a>
       </div>
       {(status === 'fehler' || status === 'zeit') && <p role="alert" className="text-base font-semibold leading-6 text-rose-700" data-hilfe-rueckruf-fehler={status}>{status === 'zeit' ? TEXTE.rueckruf.fehlerZeit : TEXTE.rueckruf.fehlerSenden}</p>}
-      <button type="submit" disabled={status === 'sendet' || gesperrt} aria-busy={status === 'sendet' || undefined} className={buttonClass('primary', 'w-full')} data-hilfe-rueckruf-senden="">
+      <button type="submit" disabled={status === 'sendet' || gesperrt} aria-busy={status === 'sendet' || undefined} className={buttonClass('secondary', 'w-full disabled:!opacity-100 disabled:bg-slate-100 disabled:text-home-slate')} data-hilfe-rueckruf-senden="">
         {status === 'sendet' ? TEXTE.rueckruf.sendet : TEXTE.rueckruf.senden}
       </button>
     </form>
@@ -172,16 +159,46 @@ export default function HilfeFenster({ hilfe, onClose }) {
   const antrag = teile.nitaAntrag && (
     <div key="antrag" data-hilfe-nita-antrag-weg="">
       <p className="mt-3 text-base leading-6 text-home-midnight">{TEXTE.nita.antragText}</p>
-      <a href={nitaAntragLink(sparte)} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" onClick={() => hilfe.zaehleKanal('nita')} className={buttonClass(antragVorn ? 'primary' : 'secondary', 'mt-3 w-full')} data-hilfe-nita-antrag="">
-        {TEXTE.knopf.nitaAntrag}<NeuerTab />
+      <a href={nitaAntragLink(sparte)} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" onClick={() => { hilfe.nutze(); hilfe.zaehleKanal('gespraech'); }} className={buttonClass(antragVorn ? 'primary' : 'secondary', 'mt-3 w-full')} data-hilfe-nita-antrag="">
+        {TEXTE.knopf.nitaAntrag}<NeuerTabZeichen />
       </a>
     </div>
   );
   const fragen = teile.nitaFragen && (
     <div key="fragen">
-      <p className="mt-3 text-base leading-6 text-home-midnight">{TEXTE.nita.fragenText}</p>
+      {/* Stehen beide Nita-Wege da und dieser an zweiter Stelle, beginnt er ohne zweite Vorstellung. */}
+      <p className="mt-3 text-base leading-6 text-home-midnight">{antragVorn ? TEXTE.nita.fragenTextZweit : TEXTE.nita.fragenText}</p>
       <button type="button" onClick={hilfe.nitaFragen} className={buttonClass(antragVorn ? 'secondary' : 'primary', 'mt-3 w-full')} data-hilfe-nita-fragen="">{fragenLabel}</button>
     </div>
+  );
+  const nitaKarte = mitNita && (
+          <li className="rounded-[1.2rem] bg-home-ice p-4 ring-2 ring-home-mint" data-hilfe-weg="nita">
+            <div className="flex items-center gap-3">
+              <img src={NITA_BILD} alt="" width="48" height="48" decoding="async" className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-home-mint/60" />
+              <p className="font-display text-lg font-extrabold leading-snug text-home-midnight">{TEXTE.nita.titel}</p>
+            </div>
+            {antragVorn ? [antrag, fragen] : [fragen, antrag]}
+            {teile.whatsapp && (
+              <a href={HEALIO_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" onClick={() => { hilfe.nutze(); hilfe.zaehleKanal('whatsapp'); }} className={buttonClass('secondary', 'mt-3 w-full')} data-hilfe-whatsapp="">
+                {TEXTE.whatsapp.titel}<NeuerTab />
+              </a>
+            )}
+          </li>
+  );
+  const teamKarte = (
+        <li className="rounded-[1.2rem] p-4 ring-1 ring-home-midnight/15" data-hilfe-weg="team">
+          <p className="font-display text-lg font-extrabold leading-snug text-home-midnight">{TEXTE.team.titel}</p>
+          <p className="mt-0.5 text-base leading-6 text-home-slate">{TEXTE.team.text}</p>
+          <div className={cx('mt-3 grid gap-2', teile.rueckruf && !rueckrufOffen && 'sm:grid-cols-2')}>
+            {teile.rueckruf && !rueckrufOffen && (
+              <button type="button" onClick={() => setRueckrufOffen(true)} aria-expanded={false} className={buttonClass('secondary', 'w-full')} data-hilfe-rueckruf-oeffnen="">{TEXTE.rueckruf.oeffnen}</button>
+            )}
+            <a href={HILFE_TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" onClick={() => { hilfe.nutze(); hilfe.zaehleKanal('termin'); }} className={buttonClass('secondary', 'w-full')} data-hilfe-termin="">
+              {TEXTE.team.termin}<NeuerTab />
+            </a>
+          </div>
+          {teile.rueckruf && rueckrufOffen && <RueckrufFormular hilfe={hilfe} />}
+        </li>
   );
   return (
     <Blatt titel={TEXTE.fenster.titel} schliessenLabel={TEXTE.fenster.schliessen} onClose={onClose} kennung="hilfe">
@@ -192,33 +209,8 @@ export default function HilfeFenster({ hilfe, onClose }) {
         </p>
       )}
       <ul className="mt-3 space-y-3" data-hilfe-wege="">
-        {mitNita && (
-          <li className="rounded-[1.2rem] bg-home-ice p-4 ring-2 ring-home-mint" data-hilfe-weg="nita">
-            <div className="flex items-center gap-3">
-              <img src={NITA_BILD} alt="" width="48" height="48" decoding="async" className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-home-mint/60" />
-              <p className="font-display text-lg font-extrabold leading-snug text-home-midnight">{TEXTE.nita.titel}</p>
-            </div>
-            {antragVorn ? [antrag, fragen] : [fragen, antrag]}
-            {teile.whatsapp && (
-              <a href={HEALIO_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" onClick={() => hilfe.zaehleKanal('whatsapp')} className={buttonClass('secondary', 'mt-3 w-full')} data-hilfe-whatsapp="">
-                {TEXTE.whatsapp.titel}<NeuerTab />
-              </a>
-            )}
-          </li>
-        )}
-        <li className="rounded-[1.2rem] p-4 ring-1 ring-home-midnight/15" data-hilfe-weg="team">
-          <p className="font-display text-lg font-extrabold leading-snug text-home-midnight">{TEXTE.team.titel}</p>
-          <p className="mt-0.5 text-base leading-6 text-home-slate">{TEXTE.team.text}</p>
-          <div className={cx('mt-3 grid gap-2', teile.rueckruf && !rueckrufOffen && 'sm:grid-cols-2')}>
-            {teile.rueckruf && !rueckrufOffen && (
-              <button type="button" onClick={() => setRueckrufOffen(true)} aria-expanded={false} className={buttonClass('secondary', 'w-full')} data-hilfe-rueckruf-oeffnen="">{TEXTE.rueckruf.oeffnen}</button>
-            )}
-            <a href={HILFE_TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" onClick={() => hilfe.zaehleKanal('termin')} className={buttonClass('secondary', 'w-full')} data-hilfe-termin="">
-              {TEXTE.team.termin}<NeuerTab />
-            </a>
-          </div>
-          {teile.rueckruf && rueckrufOffen && <RueckrufFormular hilfe={hilfe} />}
-        </li>
+{/* Aus Sackgasse, Ausweg, Altersgrenze oder Sendefehler geöffnet: das Team zuerst. */}
+        {hilfe.quelle === 'ausweg' ? <>{teamKarte}{nitaKarte}</> : <>{nitaKarte}{teamKarte}</>}
       </ul>
       <button type="button" onClick={onClose} className={cx(FOKUS, 'mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full font-display text-base font-extrabold text-emerald-800 underline underline-offset-4')} data-hilfe-zurueck="">
         {TEXTE.fenster.zurueck}
@@ -229,9 +221,12 @@ export default function HilfeFenster({ hilfe, onClose }) {
 
 // „Dein Antrag ist noch nicht abgeschickt“: an Ausgängen der Seite (mitGehen) oder beim Verlassen nach oben (ohne Gehen).
 export function VerlassenFenster({
-  mitGehen, onWeiter, onHilfe, onGehen,
+  hilfe, mitGehen, onWeiter, onHilfe, onGehen,
 }) {
-  const bild = <img src={HILFE_ICON} alt="" width="96" height="96" className="h-12 w-12 shrink-0 object-contain" />;
+  // Ein Gesicht: mit Nita-Weg Nitas Foto, sonst das 3D-Icon.
+  const bild = hilfe?.nitaAn
+    ? <img src={NITA_BILD} alt="" width="48" height="48" className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-home-mint/60" />
+    : <img src={HILFE_ICON} alt="" width="96" height="96" className="h-12 w-12 shrink-0 object-contain" />;
   return (
     <Blatt titel={TEXTE.verlassen.titel} schliessenLabel={TEXTE.verlassen.schliessen} onClose={onWeiter} kennung="verlassen" bild={bild}>
       <p className="text-base leading-6 text-home-midnight">{TEXTE.verlassen.text}</p>

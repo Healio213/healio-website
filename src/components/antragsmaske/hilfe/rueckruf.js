@@ -15,7 +15,10 @@ export const RUECKRUF_SPERRE_MS = 20_000;
 // Nur im Entwicklungsmodus (Vorschau): Rückruf an eine Attrappe statt an EmailJS und Zentrale. Im Build nie.
 const ATTRAPPE = (() => {
   // Ohne ?. ersetzt Vite beide Werte fest; im Build bleibt nur der leere Zweig übrig.
-  try { return import.meta.env.DEV ? import.meta.env.VITE_ANTRAG_HILFE_RUECKRUF_ATTRAPPE || '' : ''; } catch { return ''; }
+  try {
+    if (!import.meta.env.DEV || import.meta.env.PROD || typeof window === 'undefined' || !['127.0.0.1', 'localhost'].includes(window.location?.hostname)) return '';
+    return import.meta.env.VITE_ANTRAG_HILFE_RUECKRUF_ATTRAPPE || '';
+  } catch { return ''; }
 })();
 export const HILFE_RUECKRUF_ATTRAPPE = ATTRAPPE;
 

@@ -21,7 +21,9 @@ export { TEXTE } from '@/components/antragsmaske/hilfe/texte';
 `;
 
 let lauf = 0;
-async function lade(env = {}) {
+// host: Adresse der Seite (die Vorschau-Werte wirken nur auf 127.0.0.1 oder localhost).
+async function lade(env = {}, host = '127.0.0.1') {
+  globalThis.window = { location: { hostname: host } };
   const ergebnis = await build({
     stdin: { contents: ENTRY, resolveDir: SRC, loader: 'js' },
     bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent',
@@ -29,7 +31,9 @@ async function lade(env = {}) {
     define: { 'import.meta.env': JSON.stringify(env) },
   });
   lauf += 1;
-  return import(`data:text/javascript;base64,${Buffer.from(ergebnis.outputFiles[0].text).toString('base64')}#lauf-${lauf}`);
+  const modul = await import(`data:text/javascript;base64,${Buffer.from(ergebnis.outputFiles[0].text).toString('base64')}#lauf-${lauf}`);
+  delete globalThis.window;
+  return modul;
 }
 const SPARTEN = ['ambulant', 'zahn', 'stationaer'];
 const TEILE = ['nitaFragen', 'rueckruf', 'einladung', 'verlassen'];
@@ -51,9 +55,12 @@ test('Zweig: alle Schalter der Hilfe stehen auf aus, WhatsApp-Hilfe bleibt aus',
   assert.deepEqual([...m.ANTRAG_HILFE_TEILE], TEILE);
 });
 
-test('Produktionsbau: die Vorschau-Einstellung wirkt nicht (DEV false mit allen VITE-Werten)', async () => {
+test('Produktionsbau und fremde Adresse: die Vorschau-Einstellung wirkt nicht', async () => {
   allesAus(await lade({ DEV: false, ...VORSCHAU }), 'Build mit Vorschau-Werten');
   allesAus(await lade({ PROD: true, ...VORSCHAU }), 'Build ohne DEV');
+  allesAus(await lade({ DEV: true, PROD: true, ...VORSCHAU }), 'Bau mit DEV und PROD');
+  allesAus(await lade({ DEV: true, ...VORSCHAU }, 'healio.de'), 'Entwicklungsbetrieb auf fremder Adresse');
+  assert.equal((await lade({ DEV: true, ...VORSCHAU }, 'healio.de')).HEALIO_ANTRAG_HILFE_VORSCHAU, false);
 });
 
 test('Entwicklungsbetrieb: Vorschau schaltet ein, Unterschalter nur mit Hauptschalter, Nita-Antrag je Sparte', async () => {
@@ -61,6 +68,7 @@ test('Entwicklungsbetrieb: Vorschau schaltet ein, Unterschalter nur mit Hauptsch
   assert.equal(an.antragHilfeAktiv(), true);
   TEILE.forEach((teil) => assert.equal(an.antragHilfeTeilAktiv(teil), true, teil));
   assert.equal(an.HILFE_RUECKRUF_ATTRAPPE, VORSCHAU.VITE_ANTRAG_HILFE_RUECKRUF_ATTRAPPE);
+  assert.equal(an.HEALIO_ANTRAG_HILFE_VORSCHAU, true);
   const liste = await lade({
     DEV: true, VITE_ANTRAG_HILFE: '1', VITE_ANTRAG_HILFE_TEILE: 'rueckruf,verlassen', VITE_ANTRAG_HILFE_NITA_ANTRAG: 'ambulant',
   });
@@ -113,14 +121,18 @@ test('Texte: Du-Form, echte Umlaute, keine Gedankenstriche, keine Rufnummer, nie
   assert.doesNotMatch(alle, /angenommen|Annahme|garantiert|sofort|innerhalb von|Vergütung|Provision|Courtage/i, 'keine Zusagen, kein Vergütungshinweis');
 });
 
-test('Aufbau: nur Kontext fest geladen, Rahmen, Teile, Fenster, Rückruf und Nita nachgeladen; Zählung nur erlaubte Kanäle', () => {
+test('Aufbau: fest geladen nur die Hülle; Rahmen, Teile, Fenster, Rückruf und Nita nachgeladen mit Fehlergrenzen; Zählung nur erlaubte Kanäle', () => {
   const kontext = fs.readFileSync(path.join(HILFE, 'kontext.js'), 'utf8');
-  assert.match(kontext, /lazy\(\(\) => import\('\.\/HilfeTeile'\)\)/);
-  assert.match(kontext, /lazy\(\(\) => import\('\.\/HilfeRahmen'\)\)/);
-  assert.doesNotMatch(kontext, /from '\.\/(texte|HilfeTeile|HilfeRahmen|HilfeFenster|rueckruf)'/, 'kontext.js lädt nichts Schweres fest');
+  assert.match(kontext, /nachladbar\(\(\) => import\('\.\/HilfeTeile'\)\)/);
+  assert.match(kontext, /nachladbar\(\(\) => import\('\.\/HilfeRahmen'\)\)/);
+  assert.match(kontext, /class HilfeGrenze extends Component/);
+  assert.doesNotMatch(kontext, /from '\.\/(texte|HilfeTeile|HilfeRahmen|HilfeFenster|rueckruf|NitaFragen)'/, 'kontext.js lädt nichts Schweres fest');
+  assert.match(kontext, /HilfeKontext\.Provider, \{ value: hilfe \}, children,/, 'die Maske hängt fest in der Hülle, der Rahmen daneben');
   const rahmen = fs.readFileSync(path.join(HILFE, 'HilfeRahmen.jsx'), 'utf8');
-  assert.match(rahmen, /lazy\(\(\) => import\('\.\/HilfeFenster'\)\)/);
-  assert.match(rahmen, /lazy\(\(\) => import\('\.\/NitaFragen'\)\)/);
+  assert.match(rahmen, /nachladbar\(\(\) => import\('\.\/HilfeFenster'\)\)/);
+  assert.match(rahmen, /nachladbar\(\(\) => import\('\.\/NitaFragen'\)\)/);
+  assert.match(rahmen, /requestIdleCallback/, 'Fenster im ersten ruhigen Moment vorladen');
+  assert.equal((rahmen.match(/<HilfeGrenze /g) || []).length, 2, 'Fehlergrenzen um Fenster und Nita');
   assert.doesNotMatch(rahmen, /from '@\/services\/emailjsService'|from '@\/components\/NitaConsentWidget'/, 'kein fester Import von EmailJS oder Nita');
   const rueckruf = fs.readFileSync(path.join(HILFE, 'rueckruf.js'), 'utf8');
   assert.match(rueckruf, /await import\('@\/services\/emailjsService'\)/);
@@ -131,9 +143,25 @@ test('Aufbau: nur Kontext fest geladen, Rahmen, Teile, Fenster, Rückruf und Nit
     assert.ok(importe.every((ziel) => ziel === './hilfe/kontext'), `${datei}: nur ./hilfe/kontext (${importe})`);
   }
   const fenster = fs.readFileSync(path.join(HILFE, 'HilfeFenster.jsx'), 'utf8');
+  const teileText = fs.readFileSync(path.join(HILFE, 'HilfeTeile.jsx'), 'utf8');
   assert.match(fenster, /data-hilfe-fenster=\{kennung\}\s+data-zaehler-ignorieren=""/, 'Fenster zählt nie als Formular');
-  const kanaele = [...`${rahmen}\n${fenster}`.matchAll(/zaehleKanal\('([a-z]+)'\)/g)].map((treffer) => treffer[1]);
-  assert.ok(kanaele.length >= 4 && kanaele.every((kanal) => ['oeffnen', 'nita', 'whatsapp', 'rueckruf', 'termin'].includes(kanal)), `Kanäle: ${kanaele}`);
+  const kanaele = [...`${rahmen}\n${fenster}\n${teileText}`.matchAll(/zaehleKanal\('([a-z]+)'\)/g)].map((treffer) => treffer[1]);
+  assert.ok(kanaele.includes('gespraech') && kanaele.includes('nita') && kanaele.every((kanal) => ['oeffnen', 'nita', 'gespraech', 'whatsapp', 'rueckruf', 'termin'].includes(kanal)), `Kanäle: ${kanaele}`);
+  // Der Vorschau-Weg des Sprachfensters steht nur im Entwicklungszweig (im Bau entfernt, siehe Vergleichstest).
+  assert.match(fs.readFileSync(path.join(HILFE, 'NitaFragen.jsx'), 'utf8'), /import\.meta\.env\.DEV && vorschau && \(/);
+});
+
+test('Sätze mit Termin oder Telefon enden mit Hilfe auf „Wir klären das gern mit dir zusammen.“', async () => {
+  const ergebnis = await build({
+    stdin: { contents: "export { hilfeSatz } from '@/components/antragsmaske/hilfe/kontext';", resolveDir: SRC, loader: 'js' },
+    bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent', alias: { '@': SRC }, define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
+  });
+  lauf += 1;
+  const { hilfeSatz } = await import(`data:text/javascript;base64,${Buffer.from(ergebnis.outputFiles[0].text).toString('base64')}#lauf-${lauf}`);
+  assert.equal(hilfeSatz('Gehört das Konto jemand anderem, muss diese Person das Lastschriftmandat selbst erteilen. Vereinbare einfach einen Termin, dann machen wir den Rest gemeinsam.'), 'Gehört das Konto jemand anderem, muss diese Person das Lastschriftmandat selbst erteilen. Wir klären das gern mit dir zusammen.');
+  assert.equal(hilfeSatz('Die Unterlagen lassen sich gerade nicht laden. Versuch es gleich noch einmal oder vereinbare einen Termin mit uns.'), 'Die Unterlagen lassen sich gerade nicht laden. Versuch es gleich noch einmal. Wir klären das gern mit dir zusammen.');
+  assert.equal(hilfeSatz('Versuch es gleich noch einmal oder mach den Antrag zusammen mit uns am Telefon.'), 'Versuch es gleich noch einmal. Wir klären das gern mit dir zusammen.');
+  assert.equal(hilfeSatz('Für Kinder und Jugendliche nehmen wir den Antrag gemeinsam auf. Vereinbare dafür bitte einen Termin.'), 'Für Kinder und Jugendliche nehmen wir den Antrag gemeinsam auf. Wir klären das gern mit dir zusammen.');
 });
 
 test('Nita-Wege: erster Schritt Antragsgespräch vorn, danach Nita fragen; stationär und Zahn „Mit Nita sprechen“; ohne Nita die Team-Fassung', async () => {

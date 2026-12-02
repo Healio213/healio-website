@@ -103,6 +103,8 @@ const ActiveNitaConsentWidget = ({
   const [dockOpen, setDockOpen] = useState(false);
   const [teaserVisible, setTeaserVisible] = useState(false);
   useEffect(() => {
+    // Helle Fassung auf den Antragsseiten (renderPanel): keine Leiste, kein Hinweis, keine Uhr, kein Merker.
+    if (renderPanel) return undefined;
     const read = (key) => { try { return window.sessionStorage.getItem(key); } catch { return null; } };
     const isMobile = window.matchMedia?.(NITA_MOBILE_QUERY).matches ?? false;
     if (!isMobile) {
@@ -118,7 +120,7 @@ const ActiveNitaConsentWidget = ({
       hideTimer = window.setTimeout(() => setTeaserVisible(false), NITA_TEASER_HIDE_MS);
     }, NITA_TEASER_DELAY_MS);
     return () => { window.clearTimeout(showTimer); window.clearTimeout(hideTimer); };
-  }, [mobileHidden]);
+  }, [mobileHidden, renderPanel]);
   const openFromTeaser = () => { setTeaserVisible(false); setPanelOpen(true); };
   const collapseDock = () => {
     setDockOpen(false);

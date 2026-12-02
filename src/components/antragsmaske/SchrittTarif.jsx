@@ -9,7 +9,7 @@ import {
 } from '@/components/antrag/ui';
 import { antragTelefonAktiv } from '@/config/contactChannels';
 import { TERMIN_LINK, telefonLink } from './teile';
-import { HilfeTeil } from './hilfe/kontext';
+import { HilfeTeil, HilfeText } from './hilfe/kontext';
 import {
   ALLE_STUFEN_HINWEIS, NICHT, anzeigeZeilen, feldHinweis, feldLabel,
 } from './anzeige';
@@ -89,7 +89,7 @@ function DienstBeitrag({
   if (dienst.fehler === 'antrag_preis_nicht_bestaetigt') {
     return (
       <Callout tone="hinweis" title={PREIS_NICHT_BESTAETIGT.titel} data-beitrag-nicht-bestaetigt="">
-        <p>{PREIS_NICHT_BESTAETIGT.text}</p>
+        <p><HilfeText>{PREIS_NICHT_BESTAETIGT.text}</HilfeText></p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={dienst.nochmal} className={buttonClass('secondary')}>Später noch einmal versuchen</button>
           <HilfeTeil teil="statt" variante="secondary">
@@ -105,7 +105,7 @@ function DienstBeitrag({
     return (
       <Callout tone="hinweis" title="Dein Beitrag lädt gerade nicht." data-beitrag-fehler="">
         {/* Telefonweg nur, wenn er für die Sparte an ist (Nachbesserung 20.11.2026), sonst der Termin. */}
-        <p>{antragTelefonAktiv(sparte) ? 'Versuch es gleich noch einmal oder mach den Antrag zusammen mit uns am Telefon.' : 'Versuch es gleich noch einmal oder vereinbare einen Termin mit uns.'}</p>
+        <p><HilfeText>{antragTelefonAktiv(sparte) ? 'Versuch es gleich noch einmal oder mach den Antrag zusammen mit uns am Telefon.' : 'Versuch es gleich noch einmal oder vereinbare einen Termin mit uns.'}</HilfeText></p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={dienst.nochmal} className={buttonClass('secondary')}>Noch einmal versuchen</button>
           <HilfeTeil teil="statt" variante="secondary">

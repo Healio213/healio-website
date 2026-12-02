@@ -1,10 +1,11 @@
 import {
-  Suspense, createContext, createElement, lazy, useContext, useEffect,
+  Component, Suspense, createContext, createElement, lazy, useContext, useEffect, useState,
 } from 'react';
 
-// Einziger fest geladener Teil der Hilfe im Antrag (02.12.2026): Kontext und zwei kleine Platzhalter. Alles andere
-// (Rahmen mit Zustand, Knöpfe, Kasten, Fenster, Rückruf, Nita) wird nur nachgeladen, wenn der Schalter an ist.
-// Ohne Schalter gibt es keinen Kontext: useHilfe() liefert null, HilfeTeil zeigt seine Kinder unverändert.
+// Fest geladener, dünner Teil der Hilfe im Antrag (02.12.2026, dritte Fassung). Die Maske wartet nie auf die Hilfe und
+// wird beim Nachladen nicht neu aufgebaut: Die Hülle ist fest geladen und bleibt immer dieselbe; Zustand und Abläufe
+// (HilfeRahmen) kommen nachgeladen daneben und reichen ihr die Hilfe herauf. Bis dahin, und wenn das Nachladen
+// scheitert, ist die Maske genau wie ohne Hilfe. Um jedes nachgeladene Teil liegt eine eigene Fehlergrenze.
 
 export const HilfeKontext = createContext(null);
 export const useHilfe = () => useContext(HilfeKontext);
@@ -14,11 +15,60 @@ export function useHilfeMelden(hilfe, info, aktiv = true) {
   useEffect(() => { if (hilfe && aktiv) hilfe.melde(info); });
 }
 
-const Teile = lazy(() => import('./HilfeTeile'));
-export const HilfeRahmen = lazy(() => import('./HilfeRahmen'));
+// Nachladen mit einer Wiederholung; nach einem Fehler beginnt der nächste Versuch neu (React.lazy merkt sich Fehler,
+// darum ein neues lazy je Versuch).
+export function nachladbar(laden) {
+  let zusage = null;
+  const teil = {
+    hole: () => {
+      if (!zusage) zusage = laden().catch(() => laden()).catch((fehler) => { zusage = null; throw fehler; });
+      return zusage;
+    },
+    neu: () => { teil.Komp = lazy(teil.hole); },
+  };
+  teil.neu();
+  return teil;
+}
 
-// teil: kopf, kasten, karte, zeile, statt, sendefehler. Ohne Hilfe: die Kinder (bisheriger Inhalt) oder nichts.
+// Fehlergrenze: zeigt bei einem Fehler den Ersatz (Standard: nichts) und meldet ihn; die Maske bleibt stehen.
+export class HilfeGrenze extends Component {
+  constructor(props) { super(props); this.state = { fehler: false }; }
+
+  static getDerivedStateFromError() { return { fehler: true }; }
+
+  componentDidCatch() { this.props.teil?.neu(); this.props.onFehler?.(); }
+
+  render() { return this.state.fehler ? (this.props.ersatz ?? null) : this.props.children; }
+}
+
+export const TEILE = nachladbar(() => import('./HilfeTeile'));
+const RAHMEN = nachladbar(() => import('./HilfeRahmen'));
+
+// Hülle um die Seite (nur mit Schalter). Der Rahmen hängt daneben, nie um die Maske.
+export function HilfeHuelle({ sparte, children }) {
+  const [hilfe, setzeHilfe] = useState(null);
+  return createElement(HilfeKontext.Provider, { value: hilfe }, children,
+    createElement(HilfeGrenze, { teil: RAHMEN, onFehler: () => setzeHilfe(null) },
+      createElement(Suspense, { fallback: null }, createElement(RAHMEN.Komp, { sparte, setzeHilfe }))));
+}
+
+// teil: kopf, kasten, karte, zeile, leiste, statt, sendefehler. Ohne Hilfe, nach dem Absenden oder wenn das Nachladen
+// scheitert: die Kinder (bisheriger Inhalt) oder nichts.
 export function HilfeTeil({ teil, children = null, ...props }) {
-  if (!useHilfe()) return children;
-  return createElement(Suspense, { fallback: null }, createElement(Teile, { teil, ...props }, children));
+  const hilfe = useHilfe();
+  if (!hilfe || hilfe.abgeschickt) return children;
+  return createElement(HilfeGrenze, { teil: TEILE, ersatz: children },
+    createElement(Suspense, { fallback: teil === 'statt' || teil === 'kopf' ? children : null }, createElement(TEILE.Komp, { teil, ...props }, children)));
+}
+
+// Sätze, die auf Termin oder Telefon verweisen, enden mit Hilfe auf „Wir klären das gern mit dir zusammen.“ (Knopf: Hilfe holen).
+const SCHLUSS = 'Wir klären das gern mit dir zusammen.';
+export function hilfeSatz(text) {
+  return String(text)
+    .replace(/Vereinbare (?:einfach einen Termin, dann machen wir den Rest gemeinsam|dafür bitte einen Termin)\./, SCHLUSS)
+    .replace(/ oder (?:vereinbare einen Termin mit uns|mach den Antrag zusammen mit uns am Telefon)\./, `. ${SCHLUSS}`);
+}
+export function HilfeText({ children }) {
+  const hilfe = useHilfe();
+  return hilfe && !hilfe.abgeschickt && typeof children === 'string' ? hilfeSatz(children) : children;
 }

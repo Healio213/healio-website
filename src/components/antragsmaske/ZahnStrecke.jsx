@@ -496,11 +496,12 @@ export default function ZahnStrecke({ definition }) {
     const zaehler = zeigeFortschritt(fortschritt(v, { heute }));
     inhalt = (
       <div data-vorab-frage="V1">
-        <div className="mb-7 flex gap-4 rounded-[1.4rem] bg-home-ice p-4 ring-1 ring-emerald-900/10 sm:p-5" data-begruessung="">
+        <div className={cx('mb-7 flex gap-4 rounded-[1.4rem] bg-home-ice p-4 ring-1 ring-emerald-900/10 sm:p-5', hilfe?.karteSichtbar && 'max-lg:mb-4 max-lg:py-2.5')} data-begruessung="">
           <FriendlyIcon kind="dental" size="md" tone="mint" className="hidden sm:inline-grid" />
           <div className="min-w-0">
-            <p className="font-display text-xl font-extrabold leading-tight text-home-midnight">{EINSTIEG.titel}</p>
-            <ul className="mt-2 space-y-1">
+            <p className={cx('font-display text-xl font-extrabold leading-tight text-home-midnight', hilfe?.karteSichtbar && 'max-lg:text-lg')}>{EINSTIEG.titel}</p>
+            {/* Mit Hilfe: solange die Nita-Karte offen ist, am Handy nur Überschrift und Erstinformation. */}
+            <ul className={cx('mt-2 space-y-1', hilfe?.karteSichtbar && 'max-lg:hidden')}>
               {einstiegPunkte({ ukvBeiHealio: !ukvAus }).map((punkt) => (
                 <li key={punkt} className="flex gap-2 text-base leading-6 text-home-midnight">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-700" strokeWidth={3} aria-hidden="true" />
@@ -516,7 +517,7 @@ export default function ZahnStrecke({ definition }) {
           </div>
         </div>
         <Fortschritt {...zaehler} />
-        {hilfe && <HilfeTeil teil="karte" className="mt-5" />}
+        {hilfe && <HilfeTeil teil="karte" className="mt-3" />}
         <div className="mt-5"><Ueberschrift titelRef={titelRef} klein><span id="vorab-V1-text">{VORFRAGEN.V1.text}</span></Ueberschrift></div>
         <p className={cx('mt-2 text-base leading-7 text-home-slate', TRENNUNG)}>{VORFRAGEN.V1.hilfe}</p>
         {/* Bewusst kein Formular-Element: hier wird nichts abgeschickt (check-form-hardening). */}
@@ -805,6 +806,7 @@ export default function ZahnStrecke({ definition }) {
         <div className="pb-6">{inhalt}</div>
         {(zeigeZurueck || weiterKnopf) && (
           <div className="sticky bottom-0 z-30 -mx-4 mt-auto border-t border-home-midnight/10 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(7,17,31,0.25)] backdrop-blur sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mb-12 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-6 lg:shadow-none lg:backdrop-blur-none">
+            {hilfe && <HilfeTeil teil="leiste" />}
             <div className="flex items-center gap-3 lg:justify-between">
               {zeigeZurueck && (
                 <Button variant="secondary" onClick={zurueckKnopf} aria-label="Zurück" className="w-12 shrink-0 !px-0 lg:w-auto lg:!px-6" data-weiche-zurueck="">

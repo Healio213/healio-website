@@ -1,32 +1,32 @@
 import React, {
-  Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState,
+  Suspense, useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
 import {
   HEALIO_WHATSAPP_HELP_ENABLED, antragHilfeNitaAntragAktiv, antragHilfeTeilAktiv,
 } from '@/config/contactChannels';
 import { zaehle } from '@/lib/anonyme-zaehler';
-import { HilfeKontext } from './kontext';
-import { Einladung } from './HilfeTeile';
-import { HILFE_TERMIN_LINK, nitaAntragLink } from './texte';
+import { HilfeGrenze, TEILE, nachladbar } from './kontext';
+import { HILFE_TERMIN_LINK, TEXTE, nitaAntragLink } from './texte';
 
-// Hilfe im Antrag (02.12.2026, zweite Fassung): Zustand und Abläufe, nachgeladen nur mit Schalter (MaskenRahmen).
-// Die Maske meldet Schritt, Lage (start, fehler, zahlung, ausweg), ob etwas eingetragen ist, Vorname und Telefon
-// für den Rückruf und den Pfad für die Zählung. Nichts davon wird gespeichert oder gezählt.
-// Im sessionStorage stehen nur zwei Merker ohne Personenbezug: Nita-Karte weggeklickt, Maus nach oben schon gezeigt.
+// Hilfe im Antrag (02.12.2026, dritte Fassung): Zustand und Abläufe, nachgeladen neben der Maske (HilfeHuelle). Reicht
+// die Hilfe über setzeHilfe an die Hülle. Die Maske meldet Bildschirm, Lage (start, fehler, zahlung, ausweg), ob etwas
+// eingetragen ist, Vorname und Telefon für den Rückruf, den Pfad für die Zählung und ob abgeschickt ist.
+// sessionStorage nur für Merker ohne Personenbezug: Karte, Fehler-Zeile und Einladung weggeklickt oder gezeigt, ein
+// Hilfe-Weg genutzt, Maus nach oben gezeigt.
 
-const HilfeFenster = lazy(() => import('./HilfeFenster'));
-const VerlassenFenster = lazy(() => import('./HilfeFenster').then((modul) => ({ default: modul.VerlassenFenster })));
-const NitaFragen = lazy(() => import('./NitaFragen'));
+export const FENSTER = nachladbar(() => import('./HilfeFenster'));
+export const NITA = nachladbar(() => import('./NitaFragen'));
 
-const EINLADUNG_RUHE_MS = 75_000;
-const FEHLER_FUER_HILFE = 2;
-const KARTE_SCHLUESSEL = 'healio.antrag-hilfe.karte';
-const EINLADUNG_SCHLUESSEL = 'healio.antrag-hilfe.einladung';
-const OBEN_SCHLUESSEL = 'healio.antrag-hilfe.oben';
+const RUHE_MS = 75_000;
+const ZWEITER_FEHLER = 2;
+const SPERRE_MS = 20_000;
+const MERKER = {
+  karte: 'healio.antrag-hilfe.karte', zeile: 'healio.antrag-hilfe.zeile', einladung: 'healio.antrag-hilfe.einladung', genutzt: 'healio.antrag-hilfe.genutzt', oben: 'healio.antrag-hilfe.oben',
+};
 const RECHNER = '(min-width: 1024px) and (pointer: fine)';
 
-function liesSitzung(schluessel) { try { return window.sessionStorage.getItem(schluessel) === '1'; } catch { return false; } }
-function schreibSitzung(schluessel) { try { window.sessionStorage.setItem(schluessel, '1'); } catch { /* dann eben nur bis zum Neuladen */ } }
+const lies = (name) => { try { return window.sessionStorage.getItem(MERKER[name]) === '1'; } catch { return false; } };
+const merke = (name) => { try { window.sessionStorage.setItem(MERKER[name], '1'); } catch { /* dann nur bis zum Neuladen */ } };
 const sichtbar = (el) => Boolean(el && el.isConnected && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
 
 // Kopf am Handy: verschwindet beim Herunterwischen, kommt beim Hochwischen wieder (sticky, die Seite springt nicht).
@@ -38,25 +38,31 @@ const KOPF_STIL = `
 @media (prefers-reduced-motion: reduce) { .healio-hilfe-kopf { transition: none; } }
 `;
 
-export default function HilfeRahmen({ sparte, children }) {
+export default function HilfeRahmen({ sparte, setzeHilfe }) {
   const [fenster, setFenster] = useState(null);
+  const [quelle, setQuelle] = useState(null);
   const [verlassenZiel, setVerlassenZiel] = useState(null);
   const [einladung, setEinladung] = useState(false);
   const [nitaAnfrage, setNitaAnfrage] = useState(0);
+  const [nitaOffen, setNitaOffen] = useState(false);
   const [lage, setLage] = useState(null);
+  const [bildschirm, setBildschirm] = useState(null);
   const [hatEingaben, setHatEingaben] = useState(false);
   const [abgeschickt, setAbgeschickt] = useState(false);
-  const [kartZu, setKartZu] = useState(() => liesSitzung(KARTE_SCHLUESSEL));
+  const [kartZu, setKartZu] = useState(() => lies('karte'));
+  const [zeileZu, setZeileZu] = useState(() => lies('zeile'));
+  const [genutzt, setGenutzt] = useState(() => lies('genutzt'));
   const [kastenDa, setKastenDa] = useState(false);
+  const [ladeFehler, setLadeFehler] = useState(false);
+  const [rueckruf, setRueckruf] = useState({ status: 'bereit', gesperrt: false });
   const meldung = useRef({
     schritt: '', eingetragen: () => false, vorname: '', telefon: '', zaehlPfad: '',
   });
   const fehlerZahl = useRef({});
-  const einladungGezeigt = useRef(liesSitzung(EINLADUNG_SCHLUESSEL));
+  const einladungGezeigt = useRef(lies('einladung'));
   const verlassenFrei = useRef(false);
   const ausloeser = useRef(null);
   const zustand = useRef({});
-  zustand.current = { fenster, abgeschickt };
 
   const teile = useMemo(() => ({
     nitaAntrag: antragHilfeNitaAntragAktiv(sparte),
@@ -67,49 +73,84 @@ export default function HilfeRahmen({ sparte, children }) {
     whatsapp: HEALIO_WHATSAPP_HELP_ENABLED,
   }), [sparte]);
 
+  // Einladung darf nur erscheinen, wenn sonst nichts zu Nita oder Hilfe sichtbar oder genutzt ist.
+  const karteSichtbar = lage === 'start' && !kartZu;
+  const zeileSichtbar = lage === 'fehler' && !zeileZu;
+  const einladungErlaubt = teile.einladung && !abgeschickt && !genutzt && !fenster && !nitaOffen && !karteSichtbar && !zeileSichtbar;
+  zustand.current = {
+    fenster, abgeschickt, einladungErlaubt,
+  };
+
   const zaehleKanal = useCallback((kanal) => {
     try {
       zaehle('antrag_hilfe_klick', { vonPfad: meldung.current.zaehlPfad || `/antrag/${sparte}`, ziel: `${sparte}-${kanal}` });
     } catch { /* Zählen darf nie stören */ }
   }, [sparte]);
+  const nutze = useCallback(() => { merke('genutzt'); setGenutzt(true); setEinladung(false); }, []);
 
-  const zeigeEinladung = useCallback(() => {
-    if (!teile.einladung || einladungGezeigt.current || zustand.current.fenster || zustand.current.abgeschickt) return;
+  const beendeEinladung = useCallback(() => {
     einladungGezeigt.current = true;
-    schreibSitzung(EINLADUNG_SCHLUESSEL);
-    setEinladung(true);
-  }, [teile.einladung]);
+    merke('einladung');
+    setEinladung(false);
+  }, []);
 
   const merkeAusloeser = () => { ausloeser.current = document.activeElement; };
-  const oeffne = useCallback(() => {
-    merkeAusloeser();
-    setEinladung(false);
-    setVerlassenZiel(null);
-    setFenster('hilfe');
-    zaehleKanal('oeffnen');
-  }, [zaehleKanal]);
-
-  // Fokus zurück an den Auslöser, sonst an den Hilfe-Knopf im Kopf oder den Kasten.
   const fokusZurueck = useCallback(() => {
     const ziel = ausloeser.current;
     window.requestAnimationFrame(() => {
-      const kandidaten = [ziel, document.querySelector('[data-hilfe-kopf]'), document.querySelector('[data-nita-kasten] button')];
-      kandidaten.find(sichtbar)?.focus?.({ preventScroll: true });
+      [ziel, document.querySelector('[data-hilfe-kopf]'), document.querySelector('[data-nita-kasten] button')].find(sichtbar)?.focus?.({ preventScroll: true });
     });
   }, []);
+
+  const oeffne = useCallback((von = null) => {
+    merkeAusloeser();
+    if (ladeFehler) { FENSTER.neu(); setLadeFehler(false); }
+    nutze();
+    setVerlassenZiel(null);
+    setQuelle(typeof von === 'string' ? von : null);
+    setFenster('hilfe');
+    zaehleKanal('oeffnen');
+  }, [ladeFehler, nutze, zaehleKanal]);
   const schliesse = useCallback(() => { setFenster(null); setVerlassenZiel(null); fokusZurueck(); }, [fokusZurueck]);
 
   const nitaFragen = useCallback(() => {
     merkeAusloeser();
+    if (ladeFehler) { NITA.neu(); setLadeFehler(false); }
+    nutze();
     setFenster(null);
-    setEinladung(false);
     zaehleKanal('nita');
+    setNitaOffen(true);
     setNitaAnfrage((alt) => alt + 1);
-  }, [zaehleKanal]);
+  }, [ladeFehler, nutze, zaehleKanal]);
   const nitaAntrag = useCallback(() => {
-    zaehleKanal('nita');
+    nutze();
+    zaehleKanal('gespraech');
     window.open(nitaAntragLink(sparte), '_blank', 'noopener');
-  }, [sparte, zaehleKanal]);
+  }, [sparte, nutze, zaehleKanal]);
+  const nitaZu = useCallback(() => { setNitaOffen(false); fokusZurueck(); }, [fokusZurueck]);
+
+  // Rückruf: Stand und Sperre hier, nicht im Formular (Schließen und Öffnen hebt die Sperre nicht auf).
+  const sendeRueckruf = useCallback(async (senden) => {
+    if (rueckruf.status === 'sendet' || rueckruf.status === 'gesendet' || rueckruf.gesperrt) return;
+    setRueckruf({ status: 'sendet', gesperrt: false });
+    try {
+      await senden();
+      zaehleKanal('rueckruf');
+      nutze();
+      setRueckruf({ status: 'gesendet', gesperrt: false });
+    } catch (grund) {
+      setRueckruf({ status: grund?.zeit ? 'zeit' : 'fehler', gesperrt: true });
+      window.setTimeout(() => setRueckruf((alt) => ({ ...alt, gesperrt: false })), SPERRE_MS);
+    }
+  }, [rueckruf, zaehleKanal, nutze]);
+
+  const melde = useCallback((info) => {
+    meldung.current = { ...meldung.current, ...info };
+    setLage(info.lage ?? null);
+    setBildschirm(info.bildschirm ?? info.schritt ?? null);
+    setHatEingaben(Boolean(meldung.current.eingetragen?.()));
+    setAbgeschickt(Boolean(info.abgeschickt));
+  }, []);
 
   const api = useMemo(() => ({
     sparte,
@@ -118,54 +159,78 @@ export default function HilfeRahmen({ sparte, children }) {
     lage,
     hatEingaben,
     abgeschickt,
-    einladung,
+    einladung: einladung && einladungErlaubt,
     kartZu,
+    karteSichtbar,
+    zeileSichtbar,
     kastenDa,
+    quelle,
+    rueckruf,
+    ladeFehler,
     oeffne,
     nitaFragen,
     nitaAntrag,
     zaehleKanal,
-    schliesseEinladung: () => setEinladung(false),
-    schliesseKarte: () => { schreibSitzung(KARTE_SCHLUESSEL); setKartZu(true); fokusZurueck(); },
+    nutze,
+    sendeRueckruf,
+    schliesseEinladung: beendeEinladung,
+    schliesseKarte: () => { merke('karte'); setKartZu(true); fokusZurueck(); },
+    schliesseZeile: () => { merke('zeile'); setZeileZu(true); fokusZurueck(); },
     meldeKasten: setKastenDa,
-    melde: (info) => {
-      meldung.current = { ...meldung.current, ...info };
-      setLage(info.lage ?? null);
-      setHatEingaben(Boolean(meldung.current.eingetragen?.()));
-      setAbgeschickt(Boolean(info.abgeschickt));
-    },
+    melde,
     meldung: () => meldung.current,
-    // Ab dem zweiten Fehlversuch am selben Schritt: Hilfe-Zeile und (wenn sonst nichts steht) Einladung.
-    fehlerVersuch: (schritt) => {
-      const zahl = (fehlerZahl.current[schritt] || 0) + 1;
-      fehlerZahl.current[schritt] = zahl;
-      if (zahl >= FEHLER_FUER_HILFE) zeigeEinladung();
-    },
-    zweiterFehler: (schritt) => (fehlerZahl.current[schritt] || 0) >= FEHLER_FUER_HILFE,
+    fehlerVersuch: (schritt) => { fehlerZahl.current[schritt] = (fehlerZahl.current[schritt] || 0) + 1; },
+    zweiterFehler: (schritt) => (fehlerZahl.current[schritt] || 0) >= ZWEITER_FEHLER,
     verlassenFrei: () => verlassenFrei.current,
-  }), [sparte, teile, lage, hatEingaben, abgeschickt, einladung, kartZu, kastenDa, oeffne, nitaFragen, nitaAntrag, zaehleKanal, zeigeEinladung, fokusZurueck]);
+  }), [sparte, teile, lage, hatEingaben, abgeschickt, einladung, einladungErlaubt, kartZu, karteSichtbar, zeileSichtbar, kastenDa, quelle, rueckruf, ladeFehler,
+    oeffne, nitaFragen, nitaAntrag, zaehleKanal, nutze, sendeRueckruf, beendeEinladung, fokusZurueck, melde]);
 
-  // Nach dem Absenden: keine Einladung mehr.
-  useEffect(() => { if (abgeschickt) setEinladung(false); }, [abgeschickt]);
+  useEffect(() => { setzeHilfe(api); }, [api, setzeHilfe]);
+  useEffect(() => () => setzeHilfe(null), [setzeHilfe]);
 
-  // Einladung nach längerer Ruhe: jede Eingabe, jeder Tipp und jedes Scrollen setzt die Uhr zurück.
+  // Teile sofort, Fenster und Nita im ersten ruhigen Moment vorladen, damit ein Klick normalerweise kein Netz braucht.
   useEffect(() => {
-    if (!teile.einladung || abgeschickt) return undefined;
+    TEILE.hole().catch(() => {});
+    const vorladen = () => { FENSTER.hole().catch(() => {}); NITA.hole().catch(() => {}); };
+    const id = window.requestIdleCallback ? window.requestIdleCallback(vorladen, { timeout: 4000 }) : window.setTimeout(vorladen, 1500);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
+  }, []);
+
+  // Nach dem Absenden: kein Fenster, keine Einladung.
+  useEffect(() => { if (abgeschickt) { setFenster(null); setEinladung(false); } }, [abgeschickt]);
+  // Schrittwechsel: Einladung weg und als gezeigt merken.
+  useEffect(() => { if (zustand.current.einladungSichtbar) beendeEinladung(); }, [bildschirm]); // eslint-disable-line react-hooks/exhaustive-deps
+  zustand.current.einladungSichtbar = einladung;
+  // Was die Einladung verbietet, beendet sie auch.
+  useEffect(() => { if (einladung && !einladungErlaubt) beendeEinladung(); }, [einladung, einladungErlaubt, beendeEinladung]);
+
+  // Einladung nach Ruhe: jede Eingabe, jeder Tipp und jedes Scrollen setzt die Uhr zurück; im Hintergrund hält sie an.
+  // Eine Eingabe oder Taste nimmt eine gezeigte Einladung zurück.
+  useEffect(() => {
+    if (!einladungErlaubt || einladungGezeigt.current) return undefined;
     let uhr = null;
-    const neu = () => {
+    const starte = () => {
       window.clearTimeout(uhr);
-      if (!einladungGezeigt.current) uhr = window.setTimeout(zeigeEinladung, EINLADUNG_RUHE_MS);
+      if (document.hidden || einladungGezeigt.current) return;
+      uhr = window.setTimeout(() => { if (zustand.current.einladungErlaubt && !document.hidden) setEinladung(true); }, RUHE_MS);
     };
-    const ereignisse = ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart'];
-    ereignisse.forEach((name) => window.addEventListener(name, neu, { passive: true, capture: true }));
-    neu();
-    return () => { window.clearTimeout(uhr); ereignisse.forEach((name) => window.removeEventListener(name, neu, { capture: true })); };
-  }, [teile.einladung, abgeschickt, zeigeEinladung]);
+    const ereignisse = ['pointerdown', 'scroll', 'touchstart', 'visibilitychange'];
+    ereignisse.forEach((name) => (name === 'visibilitychange' ? document : window).addEventListener(name, starte, { passive: true, capture: true }));
+    starte();
+    return () => { window.clearTimeout(uhr); ereignisse.forEach((name) => (name === 'visibilitychange' ? document : window).removeEventListener(name, starte, { capture: true })); };
+  }, [einladungErlaubt]);
+  useEffect(() => {
+    const neu = () => { if (zustand.current.einladungSichtbar) beendeEinladung(); };
+    window.addEventListener('input', neu, true);
+    window.addEventListener('keydown', neu, true);
+    return () => { window.removeEventListener('input', neu, true); window.removeEventListener('keydown', neu, true); };
+  }, [beendeEinladung]);
 
   // Verweise, die die Seite im selben Tab verlassen würden. Antragsgespräch und Termin sind gewollte Wege: immer im
   // neuen Tab, ohne Rückfrage. Alles andere mit Eingaben über das Fenster „noch nicht abgeschickt“.
   useEffect(() => {
     const beiKlick = (event) => {
+      if (zustand.current.abgeschickt) return;
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target?.closest?.('a[href]');
       if (!link || link.closest('[data-hilfe-frei]') || link.hasAttribute('download')) return;
@@ -177,12 +242,12 @@ export default function HilfeRahmen({ sparte, children }) {
       if (eigen && url.pathname === window.location.pathname) return;
       if (eigen && (url.pathname === HILFE_TERMIN_LINK || url.pathname === '/antrag/aufnehmen')) {
         event.preventDefault();
+        nutze();
         window.open(url.href, '_blank', 'noopener');
         return;
       }
-      // Wechsel innerhalb der Strecke (etwa zur UKV) gehört zum Ablauf.
       if (eigen && url.pathname.startsWith('/antrag/')) return;
-      if (teile.verlassen && !zustand.current.abgeschickt && meldung.current.eingetragen?.()) {
+      if (teile.verlassen && meldung.current.eingetragen?.()) {
         event.preventDefault();
         ausloeser.current = link;
         setEinladung(false);
@@ -192,16 +257,15 @@ export default function HilfeRahmen({ sparte, children }) {
     };
     document.addEventListener('click', beiKlick, true);
     return () => document.removeEventListener('click', beiKlick, true);
-  }, [teile.verlassen]);
+  }, [teile.verlassen, nutze]);
 
   // Am Rechner: Maus verlässt das Fenster nach oben, höchstens einmal je Besuch und nur mit Eingaben.
   useEffect(() => {
     if (!teile.verlassen) return undefined;
     const beiAustritt = (event) => {
       if (event.relatedTarget || event.clientY > 0 || zustand.current.fenster || zustand.current.abgeschickt) return;
-      if (!window.matchMedia?.(RECHNER).matches || liesSitzung(OBEN_SCHLUESSEL)) return;
-      if (!meldung.current.eingetragen?.()) return;
-      schreibSitzung(OBEN_SCHLUESSEL);
+      if (!window.matchMedia?.(RECHNER).matches || lies('oben') || !meldung.current.eingetragen?.()) return;
+      merke('oben');
       merkeAusloeser();
       setEinladung(false);
       setVerlassenZiel(null);
@@ -232,27 +296,38 @@ export default function HilfeRahmen({ sparte, children }) {
     verlassenFrei.current = true;
     window.location.assign(verlassenZiel);
   };
-  // Am Handy keine Einladung neben einer Hilfe-Zeile oder nach weggeklickter Nita-Karte.
-  const zeileDa = lage === 'zahlung' || lage === 'fehler';
-  const einladungZeigen = einladung && !fenster && !abgeschickt && !kartZu && !zeileDa;
+  const ladeFehlerMelden = () => { setFenster(null); setNitaOffen(false); setNitaAnfrage(0); setLadeFehler(true); };
+  const { Komp: Fenster } = FENSTER;
+  const Verlassen = FENSTER.verlassen || (FENSTER.verlassen = React.lazy(() => FENSTER.hole().then((modul) => ({ default: modul.VerlassenFenster }))));
+  const Nita = NITA.Komp;
 
   return (
-    <HilfeKontext.Provider value={api}>
+    <>
       <style>{KOPF_STIL}</style>
-      {children}
-      {einladungZeigen && <Einladung hilfe={api} />}
-      <Suspense fallback={null}>
-        {fenster === 'hilfe' && <HilfeFenster hilfe={api} onClose={schliesse} />}
-        {fenster === 'verlassen' && (
-          <VerlassenFenster
-            mitGehen={Boolean(verlassenZiel)}
-            onWeiter={schliesse}
-            onHilfe={() => { setVerlassenZiel(null); setFenster('hilfe'); zaehleKanal('oeffnen'); }}
-            onGehen={gehen}
-          />
-        )}
-        {nitaAnfrage > 0 && <NitaFragen anfrage={nitaAnfrage} onSchliessen={fokusZurueck} />}
-      </Suspense>
-    </HilfeKontext.Provider>
+      {ladeFehler && (
+        <p role="status" className="fixed inset-x-4 top-[4.5rem] z-50 mx-auto max-w-md rounded-[1.2rem] bg-white px-4 py-3 text-base leading-6 text-home-midnight shadow-[0_18px_48px_-12px_rgba(7,17,31,0.35)] ring-1 ring-home-midnight/10 lg:left-auto lg:right-8" data-hilfe-ladefehler="">
+          {TEXTE.ladefehler}
+        </p>
+      )}
+      <HilfeGrenze key={`f-${ladeFehler}`} teil={FENSTER} onFehler={() => { FENSTER.verlassen = null; ladeFehlerMelden(); }}>
+        <Suspense fallback={null}>
+          {fenster === 'hilfe' && <Fenster hilfe={api} onClose={schliesse} />}
+          {fenster === 'verlassen' && (
+            <Verlassen
+              hilfe={api}
+              mitGehen={Boolean(verlassenZiel)}
+              onWeiter={schliesse}
+              onHilfe={() => { setVerlassenZiel(null); nutze(); setFenster('hilfe'); zaehleKanal('oeffnen'); }}
+              onGehen={gehen}
+            />
+          )}
+        </Suspense>
+      </HilfeGrenze>
+      <HilfeGrenze key={`n-${ladeFehler}`} teil={NITA} onFehler={ladeFehlerMelden}>
+        <Suspense fallback={null}>
+          {nitaAnfrage > 0 && <Nita anfrage={nitaAnfrage} onSchliessen={nitaZu} />}
+        </Suspense>
+      </HilfeGrenze>
+    </>
   );
 }

@@ -768,7 +768,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
     hilfeLage = (ausweg && 'ausweg') || (fehlerDa && 'fehler') || (pos.id === 'zahlung' && 'zahlung') || (ersterSchritt && 'start') || null;
   }
   useHilfeMelden(hilfe, {
-    schritt: aktuell?.titel || '', lage: hilfeLage, abgeschickt: Boolean(ergebnis), eingetragen: () => geaendert.current,
+    schritt: aktuell?.titel || '', bildschirm: pos.id, lage: hilfeLage, abgeschickt: Boolean(ergebnis), eingetragen: () => geaendert.current,
     vorname: daten.formular.vorname, telefon: daten.formular.telefon, zaehlPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || definition.sparte}`,
   });
 
@@ -941,8 +941,8 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
   }
   const gewaehlteBausteine = (definition.bausteine || []).filter((baustein) => daten.bausteine?.includes(baustein.id));
   const leisteSichtbar = zeigeZurueck || weiterText;
-  // Hilfe-Zeile am Handy oben am Schritt (dort springt der Fokus hin): Fehler ab dem zweiten Versuch und Zahlung.
-  const hilfeZeile = !ersterSchritt && (hilfeLage === 'fehler' || hilfeLage === 'zahlung') ? hilfeLage : null;
+  // Hilfe-Zeile am Handy oben im Schritt „Zahlung“ (Fehler und Einladung stehen in der Leiste unten).
+  const hilfeZeile = hilfeLage === 'zahlung' ? hilfeLage : null;
 
   const rechts = (
     <>
@@ -959,7 +959,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
       {hilfe && ersterSchritt && <HilfeTeil teil="karte" className="mt-5" />}
 
       <div className="mt-6 flex min-w-0 flex-1 flex-col lg:mt-10">
-        {pos.id === 'tarif' && !pruefen && !vorab?.daten && !pos.aendern && <Begruessung definition={definition} />}
+        {pos.id === 'tarif' && !pruefen && !vorab?.daten && !pos.aendern && <Begruessung definition={definition} kurz={Boolean(hilfe?.karteSichtbar)} />}
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <h1 ref={h1Ref} tabIndex={-1} className={cx('min-w-0 break-words font-display text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-home-midnight outline-none sm:text-4xl lg:text-[2.6rem]', TRENNUNG)}>
             <span className="sr-only">Schritt {schritt} von {schrittAnzahl}: </span>
@@ -988,6 +988,7 @@ export default function Antragsmaske({ definition, pruefen = null, vorab = null 
             data-leiste=""
             className="sticky bottom-0 z-30 -mx-4 mt-auto border-t border-home-midnight/10 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(7,17,31,0.25)] backdrop-blur sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mb-12 lg:border-home-midnight/10 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-6 lg:shadow-none lg:backdrop-blur-none [@media(max-height:480px)]:static"
           >
+            {hilfe && <HilfeTeil teil="leiste" />}
             <div className="flex items-center gap-3 lg:justify-between">
               {zeigeZurueck && (
                 <Button variant="secondary" onClick={zurueck} aria-label="Zurück" className="w-12 shrink-0 !px-0 lg:w-auto lg:!px-6">

@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { ExternalLink, X } from 'lucide-react';
 import { FOKUS, buttonClass, cx } from '@/components/antrag/ui';
 import { useHilfe } from './kontext';
 import { HILFE_ICON, NITA_BILD, TEXTE } from './texte';
 
-// Sichtbare Teile der Hilfe im Antrag (02.12.2026, zweite Fassung), nachgeladen. Ein Gesicht: Wo es zu Nita geht,
-// steht nur Nitas Foto; das 3D-Icon nur in der Team-Fassung (kein Nita-Weg eingeschaltet).
+// Sichtbare Teile der Hilfe im Antrag (02.12.2026, dritte Fassung), nachgeladen. Ein Gesicht: Wo es zu Nita geht,
+// steht nur Nitas Foto; das 3D-Icon nur ohne Nita-Weg. Mint bleibt „Weiter“ und Nita vorbehalten, „Hilfe holen“ ist
+// überall umrandet.
 
-// Welche Nita-Wege gelten. Solange noch nichts eingetragen ist, ist bei ambulant das Antragsgespräch der Hauptweg
-// (es geht nichts verloren). Danach überall „Nita fragen“ auf der Seite; das Antragsgespräch bleibt im Fenster.
+// Welche Nita-Wege gelten. Solange nichts eingetragen ist, ist bei ambulant das Antragsgespräch der Hauptweg (es geht
+// nichts verloren). Danach überall „Nita fragen“ auf der Seite; das Antragsgespräch bleibt im Fenster.
 export function nitaWege(hilfe) {
   const { teile, sparte, hatEingaben } = hilfe;
   if (!teile.nitaAntrag && !teile.nitaFragen) return null;
@@ -22,8 +23,8 @@ export function nitaWege(hilfe) {
   }
   return { haupt: fragen, zweit: null, text: TEXTE.start.nitaFragen };
 }
-
-const NeuerTabHinweis = () => <span className="sr-only"> (öffnet in neuem Tab)</span>;
+// „Lieber reden statt tippen?“ nur, wo das Antragsgespräch angeboten wird.
+export const startTitel = (hilfe) => (hilfe.teile.nitaAntrag ? TEXTE.start.titel : TEXTE.start.titelFragen);
 
 function Gesicht({ nita, className }) {
   return nita
@@ -31,59 +32,71 @@ function Gesicht({ nita, className }) {
     : <img src={HILFE_ICON} alt="" width="96" height="96" decoding="async" className={cx('shrink-0 object-contain', className)} />;
 }
 
+export function NeuerTabZeichen() {
+  return (
+    <>
+      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" data-neuer-tab-zeichen="" />
+      <span className="sr-only"> (öffnet in neuem Tab)</span>
+    </>
+  );
+}
+
 function Hauptknopf({ weg, hilfe, className, ...props }) {
-  if (!weg) {
-    return <button type="button" onClick={hilfe.oeffne} aria-haspopup="dialog" className={buttonClass('primary', className)} {...props}>{TEXTE.knopf.hilfe}</button>;
-  }
+  if (!weg) return <button type="button" onClick={() => hilfe.oeffne()} aria-haspopup="dialog" className={buttonClass('secondary', className)} {...props}>{TEXTE.knopf.hilfe}</button>;
   return (
     <button type="button" onClick={weg.onClick} className={buttonClass('primary', className)} {...props}>
-      {weg.label}{weg.neuerTab && <NeuerTabHinweis />}
+      {weg.label}{weg.neuerTab && <NeuerTabZeichen />}
     </button>
   );
 }
 
 const LEISE = cx(FOKUS, 'inline-flex min-h-11 items-center rounded font-semibold text-emerald-800 underline underline-offset-4 [@media(hover:hover)]:hover:text-home-midnight');
 
-function Schliessen({ onClick, label }) {
+function Schliessen({ onClick, label, className }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className={cx(FOKUS, 'absolute right-1.5 top-1.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-home-slate [@media(hover:hover)]:hover:bg-home-ice')}>
+    <button type="button" onClick={onClick} aria-label={label} title={label} className={cx(FOKUS, 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-home-slate [@media(hover:hover)]:hover:bg-home-ice', className)}>
       <X className="h-5 w-5" aria-hidden="true" />
     </button>
   );
 }
 
-// Kopf: Hilfe-Knopf (Nitas Foto, wenn ein Nita-Weg an ist). Am Rechner entfällt er, solange der Kasten da ist.
+// Kopf: Hilfe-Knopf. Nitas Foto nur, wenn ein Nita-Weg an ist und am Handy nicht schon Karte oder Leiste Nita zeigen.
+// Am Rechner entfällt er, solange der Kasten da ist.
 function Kopf({ hilfe }) {
+  const ohneFoto = hilfe.karteSichtbar || hilfe.zeileSichtbar || hilfe.einladung;
   return (
     <button
       type="button"
-      onClick={hilfe.oeffne}
+      onClick={() => hilfe.oeffne()}
       aria-haspopup="dialog"
       aria-label={TEXTE.kopf.aria}
       data-hilfe-kopf=""
-      className={cx('inline-flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pl-1 pr-4 font-display text-base font-extrabold text-home-midnight shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)] outline-none transition focus-visible:ring-[3px] focus-visible:ring-home-mint focus-visible:ring-offset-2 focus-visible:ring-offset-home-midnight [@media(hover:hover)]:hover:bg-home-ice', hilfe.kastenDa && 'lg:hidden')}
+      data-hilfe-kopf-foto={hilfe.nitaAn && !ohneFoto ? '' : undefined}
+      className={cx('inline-flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pl-1 pr-4 font-display text-base font-extrabold text-home-midnight shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)] outline-none transition focus-visible:ring-[3px] focus-visible:ring-home-mint focus-visible:ring-offset-2 focus-visible:ring-offset-home-midnight [@media(hover:hover)]:hover:bg-home-ice', ohneFoto && 'max-lg:pl-4', hilfe.kastenDa && 'lg:hidden')}
     >
-      <Gesicht nita={hilfe.nitaAn} className="h-9 w-9" />
+      <Gesicht nita={hilfe.nitaAn} className={cx('h-9 w-9', ohneFoto && 'max-lg:hidden')} />
       <span className="sm:hidden">{TEXTE.kopf.kurz}</span>
       <span className="hidden sm:inline">{TEXTE.kopf.lang}</span>
     </button>
   );
 }
 
-// Rechte Fläche am Rechner: der eine Einstieg. Überschrift und Rahmen wechseln mit der Lage, die Einladung steht hier.
+// Rechte Fläche am Rechner: der eine Einstieg. Überschrift wechselt mit der Lage, bei Ruhe steht hier die Einladung,
+// nach der nächsten Eingabe wieder die normale Überschrift. Rahmen innen (der Bereich schneidet sonst ab), bei Auswegen keiner.
 function Kasten({ hilfe }) {
   const { meldeKasten } = hilfe;
   useEffect(() => { meldeKasten(true); return () => meldeKasten(false); }, [meldeKasten]);
   const wege = nitaWege(hilfe);
-  const einladung = hilfe.einladung && !hilfe.abgeschickt;
-  let titel = TEXTE.kasten.titel[hilfe.lage] || TEXTE.kasten.titel.sonst;
+  const einladung = hilfe.einladung;
+  let titel = hilfe.lage === 'start' ? startTitel(hilfe) : (TEXTE.kasten.titel[hilfe.lage] || TEXTE.kasten.titel.sonst);
   if (einladung) titel = wege ? TEXTE.einladung.titelNita : TEXTE.einladung.titelTeam;
+  const ring = einladung || hilfe.lage === 'fehler';
   return (
-    <section aria-label={TEXTE.kasten.aria} className={cx('relative rounded-[1.4rem] bg-white p-4 text-home-midnight shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]', (einladung || hilfe.lage === 'fehler' || hilfe.lage === 'ausweg') && 'ring-4 ring-home-mint')} data-nita-kasten="" data-nita-kasten-lage={hilfe.lage || 'sonst'} data-nita-kasten-einladung={einladung ? '' : undefined}>
+    <section aria-label={TEXTE.kasten.aria} className={cx('relative rounded-[1.4rem] bg-white p-4 text-home-midnight shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]', ring && 'ring-4 ring-inset ring-home-mint')} data-nita-kasten="" data-nita-kasten-lage={hilfe.lage || 'sonst'} data-nita-kasten-einladung={einladung ? '' : undefined}>
       <div className={cx('flex items-start gap-3.5', einladung && 'pr-9')}>
         <Gesicht nita={Boolean(wege)} className="h-14 w-14" />
-        <div className="min-w-0" aria-live="polite">
-          <p className="font-display text-lg font-extrabold leading-snug">{titel}</p>
+        <div className="min-w-0">
+          <p className="font-display text-lg font-extrabold leading-snug" aria-live="polite">{titel}</p>
           <p className="mt-0.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>
         </div>
       </div>
@@ -91,54 +104,78 @@ function Kasten({ hilfe }) {
       {wege && (
         <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5">
           {wege.zweit && <button type="button" onClick={wege.zweit.onClick} className={LEISE}>{wege.zweit.label}</button>}
-          <button type="button" onClick={hilfe.oeffne} aria-haspopup="dialog" className={LEISE} data-nita-kasten-andere="">{TEXTE.kasten.andereWege}</button>
+          <button type="button" onClick={() => hilfe.oeffne()} aria-haspopup="dialog" className={LEISE} data-nita-kasten-andere="">{TEXTE.kasten.andereWege}</button>
         </div>
       )}
-      {einladung && <Schliessen onClick={hilfe.schliesseEinladung} label={TEXTE.einladung.schliessen} />}
+      {einladung && <Schliessen onClick={hilfe.schliesseEinladung} label={TEXTE.einladung.schliessen} className="absolute right-1.5 top-1.5" />}
     </section>
   );
 }
 
-// Erster Schritt, nur unter 1024 px (am Rechner übernimmt der Kasten mit derselben Überschrift). Weggeklickt bleibt weg.
+// Erster Schritt, nur unter 1024 px (am Rechner übernimmt der Kasten mit derselben Überschrift). Gestrafft: Foto 40 px,
+// Titel, ein Satz, Knopf, leiser Verweis. Weggeklickt bleibt weg.
 function Karte({ hilfe, className }) {
   if (hilfe.kartZu) return null;
   const wege = nitaWege(hilfe);
   return (
-    <section aria-label={TEXTE.start.titel} className={cx('relative rounded-[1.4rem] bg-white p-4 shadow-[0_1px_2px_rgba(7,17,31,0.06),0_16px_32px_-24px_rgba(7,17,31,0.3)] ring-1 ring-home-mint/60 lg:hidden', className)} data-nita-karte="">
-      <div className="flex items-start gap-3 pr-9">
-        <Gesicht nita={Boolean(wege)} className="h-12 w-12" />
-        <div className="min-w-0">
-          <p className="font-display text-lg font-extrabold leading-snug text-home-midnight">{TEXTE.start.titel}</p>
-          <p className="mt-0.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>
-        </div>
+    <section aria-label={startTitel(hilfe)} className={cx('relative rounded-[1.2rem] bg-white px-3.5 pb-2 pt-3 shadow-[0_1px_2px_rgba(7,17,31,0.06),0_16px_32px_-24px_rgba(7,17,31,0.3)] ring-1 ring-home-mint/60 lg:hidden', !wege?.zweit && 'pb-3.5', className)} data-nita-karte="">
+      <div className="flex items-center gap-3 pr-9">
+        <Gesicht nita={Boolean(wege)} className="h-10 w-10" />
+        <p className="min-w-0 font-display text-base font-extrabold leading-snug text-home-midnight">{startTitel(hilfe)}</p>
       </div>
-      <Hauptknopf weg={wege?.haupt} hilfe={hilfe} className="mt-3 w-full" data-nita-karte-knopf="" />
-      {wege?.zweit && <div className="mt-1 text-center"><button type="button" onClick={wege.zweit.onClick} className={LEISE}>{wege.zweit.label}</button></div>}
-      <Schliessen onClick={hilfe.schliesseKarte} label={TEXTE.start.schliessen} />
+      <p className="mt-1.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>
+      <Hauptknopf weg={wege?.haupt} hilfe={hilfe} className="mt-2.5 w-full !min-h-11 !py-2" data-nita-karte-knopf="" />
+      {wege?.zweit && <div className="text-center"><button type="button" onClick={wege.zweit.onClick} className={LEISE}>{wege.zweit.label}</button></div>}
+      <Schliessen onClick={hilfe.schliesseKarte} label={TEXTE.start.schliessen} className="absolute right-0.5 top-0.5" />
     </section>
   );
 }
 
-// Ruhige Zeile am Handy (fehler ab dem zweiten Versuch, zahlung). Am Rechner spricht der Kasten.
+// Zeile oben im Schritt „Zahlung“ (Handy). Unter 400 px steht der Knopf unter dem Satz.
 function Zeile({ hilfe, art, className }) {
   if (!TEXTE.zeile[art]) return null;
   const wege = nitaWege(hilfe);
   const fragen = hilfe.teile.nitaFragen;
-  const label = wege ? (fragen ? (hilfe.sparte === 'ambulant' ? TEXTE.knopf.nitaFragen : TEXTE.knopf.mitNita) : TEXTE.knopf.mitNita) : TEXTE.knopf.hilfe;
-  const aktion = wege && fragen ? hilfe.nitaFragen : hilfe.oeffne;
+  const label = wege && fragen ? (hilfe.sparte === 'ambulant' ? TEXTE.knopf.nitaFragen : TEXTE.knopf.mitNita) : TEXTE.knopf.hilfe;
   return (
-    <div className={cx('flex items-center gap-3 rounded-[1.2rem] bg-white px-3 py-2 ring-1 ring-home-midnight/10 lg:hidden', className)} data-hilfe-zeile={art}>
+    <div className={cx('flex flex-wrap items-center gap-x-3 rounded-[1.2rem] bg-white px-3 py-2 ring-1 ring-home-midnight/10 lg:hidden', className)} data-hilfe-zeile={art}>
       <Gesicht nita={Boolean(wege)} className="h-10 w-10" />
       <p className="min-w-0 flex-1 text-base leading-6 text-home-midnight">{TEXTE.zeile[art]}</p>
-      <button type="button" onClick={aktion} className={cx(LEISE, 'shrink-0')} data-hilfe-zeile-knopf="">{label}</button>
+      <button type="button" onClick={wege && fragen ? hilfe.nitaFragen : () => hilfe.oeffne()} className={cx(LEISE, 'shrink-0 max-[399px]:basis-full max-[399px]:pl-[3.25rem]')} data-hilfe-zeile-knopf="">{label}</button>
     </div>
   );
 }
 
-// Statt Termin- oder Telefonknopf in Sackgassen und Auswegen: genau ein Knopf, der das Hilfe-Fenster öffnet.
-function Statt({ hilfe, label, variante = 'primary', className }) {
+// Leiste über der festen Leiste unten (Handy): Fehler-Zeile ab dem zweiten Fehlversuch, sonst die Einladung nach Ruhe.
+// Höchstens eine zugleich, beide wegklickbar. Sie sitzt in der festen Leiste, darum hält die Maske Felder über ihr.
+function Leiste({ hilfe }) {
+  const fehler = hilfe.zeileSichtbar;
+  if (!fehler && !hilfe.einladung) return null;
+  const wege = nitaWege(hilfe);
+  const fragen = hilfe.teile.nitaFragen;
+  let knopf = { label: TEXTE.knopf.hilfe, onClick: () => hilfe.oeffne() };
+  if (fehler && wege && fragen) knopf = { label: hilfe.sparte === 'ambulant' ? TEXTE.knopf.nitaFragen : TEXTE.knopf.mitNita, onClick: hilfe.nitaFragen };
+  if (!fehler && wege) knopf = wege.haupt;
+  const text = fehler ? TEXTE.zeile.fehler : (wege ? TEXTE.einladung.titelNita : TEXTE.einladung.titelTeam);
   return (
-    <button type="button" onClick={hilfe.oeffne} aria-haspopup="dialog" className={variante === 'link' ? cx(LEISE, className) : buttonClass(variante, className)} data-hilfe-statt="">
+    <div className="-mx-1 mb-2.5 flex items-center gap-2.5 rounded-[1.1rem] bg-home-ice py-1.5 pl-2 pr-0.5 ring-1 ring-home-mint/50 lg:hidden" data-hilfe-leiste={fehler ? 'fehler' : 'einladung'} role="region" aria-label={text}>
+      <Gesicht nita={Boolean(wege)} className="h-9 w-9" />
+      <div className="min-w-0 flex-1" aria-live="polite">
+        <p className="text-base font-semibold leading-5 text-home-midnight">{text}</p>
+        <button type="button" onClick={knopf.onClick} className={cx(LEISE, '!min-h-9')} data-hilfe-leiste-knopf="">
+          {knopf.label}{knopf.neuerTab && <NeuerTabZeichen />}
+        </button>
+      </div>
+      <Schliessen onClick={fehler ? hilfe.schliesseZeile : hilfe.schliesseEinladung} label={fehler ? TEXTE.einladung.zeileSchliessen : TEXTE.einladung.schliessen} />
+    </div>
+  );
+}
+
+// Statt Termin- oder Telefonknopf in Sackgassen und Auswegen: genau ein Knopf, der das Hilfe-Fenster öffnet (Team zuerst).
+function Statt({ hilfe, label, variante, className }) {
+  const alsLink = label && variante === 'link';
+  return (
+    <button type="button" onClick={() => hilfe.oeffne('ausweg')} aria-haspopup="dialog" className={alsLink ? cx(LEISE, className) : buttonClass('secondary', className)} data-hilfe-statt="">
       {label || TEXTE.knopf.hilfe}
     </button>
   );
@@ -148,46 +185,13 @@ function Sendefehler({ hilfe }) {
   return (
     <>
       <p data-sendefehler-hilfe="">{TEXTE.sendefehler.text}</p>
-      <div className="mt-3"><Statt hilfe={hilfe} variante="secondary" /></div>
+      <div className="mt-3"><Statt hilfe={hilfe} /></div>
     </>
   );
 }
 
-// Einladung am Handy: Karte direkt über der Leiste unten (verdeckt „Weiter“ nie), wegklickbar.
-export function Einladung({ hilfe }) {
-  const [abstand, setAbstand] = useState(16);
-  useEffect(() => {
-    const messen = () => {
-      const leiste = Array.from(document.querySelectorAll('main .sticky.bottom-0')).find((el) => window.getComputedStyle(el).position === 'sticky');
-      setAbstand((leiste ? Math.max(0, window.innerHeight - leiste.getBoundingClientRect().top) : 0) + 12);
-    };
-    messen();
-    window.addEventListener('resize', messen);
-    window.addEventListener('scroll', messen, { passive: true });
-    const taste = (event) => { if (event.key === 'Escape') hilfe.schliesseEinladung(); };
-    document.addEventListener('keydown', taste);
-    return () => { window.removeEventListener('resize', messen); window.removeEventListener('scroll', messen); document.removeEventListener('keydown', taste); };
-  }, [hilfe]);
-  const wege = nitaWege(hilfe);
-  const titel = wege ? TEXTE.einladung.titelNita : TEXTE.einladung.titelTeam;
-  return (
-    <section role="region" aria-label={titel} style={{ bottom: `${abstand}px` }} className="fixed inset-x-4 z-50 mx-auto max-w-md rounded-[1.4rem] bg-white p-4 shadow-[0_18px_48px_-12px_rgba(7,17,31,0.35)] ring-1 ring-home-midnight/10 motion-safe:animate-[healio-hilfe-rein_220ms_ease-out] lg:hidden" data-hilfe-einladung="">
-      <style>{'@keyframes healio-hilfe-rein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }'}</style>
-      <div className="flex items-start gap-3 pr-9" aria-live="polite">
-        <Gesicht nita={Boolean(wege)} className="h-12 w-12" />
-        <div className="min-w-0">
-          <p className="font-display text-lg font-extrabold leading-snug text-home-midnight">{titel}</p>
-          <p className="mt-0.5 text-base leading-6 text-home-slate">{wege ? wege.text : TEXTE.kasten.team}</p>
-        </div>
-      </div>
-      <Hauptknopf weg={wege?.haupt} hilfe={hilfe} className="mt-3 w-full" data-hilfe-einladung-knopf="" />
-      <Schliessen onClick={hilfe.schliesseEinladung} label={TEXTE.einladung.schliessen} />
-    </section>
-  );
-}
-
 const TEILE = {
-  kopf: Kopf, kasten: Kasten, karte: Karte, zeile: Zeile, statt: Statt, sendefehler: Sendefehler,
+  kopf: Kopf, kasten: Kasten, karte: Karte, zeile: Zeile, leiste: Leiste, statt: Statt, sendefehler: Sendefehler,
 };
 
 export default function HilfeTeile({ teil, ...props }) {

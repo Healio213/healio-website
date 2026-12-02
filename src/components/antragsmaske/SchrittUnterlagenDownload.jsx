@@ -9,7 +9,7 @@ import {
 } from '@/components/antrag/ui';
 import { antragTelefonAktiv } from '@/config/contactChannels';
 import { TERMIN_LINK, TeilKopf, telefonLink } from './teile';
-import { HilfeTeil } from './hilfe/kontext';
+import { HilfeTeil, HilfeText } from './hilfe/kontext';
 import { UNTERLAGEN_HINWEIS, UNTERLAGEN_HINWEIS_TERMIN, unterlagenUnvollstaendig } from './unterlagenPflicht';
 
 // „Ihre Vertragsunterlagen“ wie in der SDK-Strecke: Jedes Dokument muss
@@ -69,7 +69,7 @@ export default function SchrittUnterlagenDownload({
       </p>
       {(unterlagen.fehler || (unterlagen.liste && unterlagenUnvollstaendig(unterlagen.erwartet, unterlagen.liste))) && (
         <Callout tone="hinweis" data-unterlagen-hinweis="">
-          <p>{antragTelefonAktiv(definition.sparte) ? UNTERLAGEN_HINWEIS : UNTERLAGEN_HINWEIS_TERMIN}</p>
+          <p><HilfeText>{antragTelefonAktiv(definition.sparte) ? UNTERLAGEN_HINWEIS : UNTERLAGEN_HINWEIS_TERMIN}</HilfeText></p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button variant="secondary" onClick={unterlagen.nochmal}>Noch einmal versuchen</Button>
             <HilfeTeil teil="statt" variante="secondary">
