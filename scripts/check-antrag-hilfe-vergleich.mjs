@@ -15,11 +15,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { hilfeBasis } from './hilfe-basis.mjs';
 import { VORSCHAU_ENV } from './vorschau-antrag-hilfe-env.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const BASIS = args.includes('--basis') ? args[args.indexOf('--basis') + 1] : 'fe7a42c';
+const BASIS = args.includes('--basis') ? args[args.indexOf('--basis') + 1] : hilfeBasis();
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'healio-hilfe-vergleich-'));
 const API = 'http://127.0.0.1:8842';
 const AN = 'http://127.0.0.1:3078';
@@ -123,10 +124,78 @@ async function sammle(browser, breite) {
   return { erg, roh };
 }
 
+// Fest geladen: die Bausteine AntragsmaskePage und Antragsmaske (gzip), beide zusammen.
 function bausteinGroesse(dist) {
-  const dateien = fs.readdirSync(path.join(dist, 'assets')).filter((name) => /^AntragsmaskePage-[0-9a-f]{8}\.js$/.test(name));
-  assert.equal(dateien.length, 1, `genau ein Baustein AntragsmaskePage in ${dist}`);
-  return zlib.gzipSync(fs.readFileSync(path.join(dist, 'assets', dateien[0]))).length;
+  return ['AntragsmaskePage', 'Antragsmaske'].reduce((summe, name) => {
+    const dateien = fs.readdirSync(path.join(dist, 'assets')).filter((datei) => new RegExp(`^${name}-[0-9a-f]{8}\\.js$`).test(datei));
+    assert.equal(dateien.length, 1, `genau ein Baustein ${name} in ${dist}`);
+    return summe + zlib.gzipSync(fs.readFileSync(path.join(dist, 'assets', dateien[0]))).length;
+  }, 0);
+}
+
+// Voller Durchlauf bis zum Absenden (390 px) und der an die Attrappe gesendete Körper, ohne Zeitangaben.
+const ZEIT = /^\d{4}-\d{2}-\d{2}T/;
+const koerper = (wert) => JSON.stringify(wert, (schluessel, inhalt) => (schluessel === 'dauerSekunden' ? undefined : (typeof inhalt === 'string' && ZEIT.test(inhalt) ? 'ZEIT' : inhalt)));
+async function weiter(page) { await page.waitForTimeout(500); await page.locator('[data-weiter]').click(); }
+async function bild(page, id) { await page.waitForSelector(`[data-bildschirm="${id}"]`, { timeout: 15000 }); }
+async function durchlauf(browser, art) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await context.route((url) => !['127.0.0.1', 'localhost'].includes(url.hostname), (route) => route.abort());
+  const page = await context.newPage();
+  await fetch(`${API}/__test/zuruecksetzen`, { method: 'POST' });
+  await page.goto(`${AN}/antrag/${art}`, { waitUntil: 'networkidle' });
+  await bild(page, 'tarif');
+  await page.fill('#feld-geburtsdatum', '15.05.1990');
+  await page.locator('#feld-geburtsdatum').blur();
+  await page.locator(`label:has(input[name="tarif"][value="${art === 'ambulant' ? 'AP1' : 'SPU'}"])`).click();
+  await weiter(page);
+  await bild(page, 'person');
+  await page.locator('label:has(input[name="anrede"][value="herr"])').click();
+  await page.fill('#feld-vorname', 'Max'); await page.fill('#feld-nachname', 'Muster');
+  if (await page.locator('#feld-acknowledge').count()) await page.locator('label:has(#feld-acknowledge)').click();
+  await weiter(page);
+  await bild(page, 'unterlagenDownload');
+  await page.waitForSelector('[data-alle-downloads]'); await page.click('[data-alle-downloads]');
+  await weiter(page);
+  await bild(page, 'erkl:erklaerungen');
+  for (const key of ['saveConfirmationtext', 'declarationOfConsentTermsOfContract', 'declarationOfConsentAndReleaseFromConfidentiality']) await page.locator(`label:has(#feld-${key})`).click();
+  await page.locator('label:has(input[name="declarationOfConsentAdvertising"][value="nein"])').click();
+  await weiter(page);
+  if (art === 'ambulant') {
+    const punkte = ['aids-hepatitis', 'als', 'weichteilrheuma', 'chorea', 'niere', 'colitis', 'diabetes', 'gliedmassen', 'fertilitaet', 'hoerschaedigung', 'krebs', 'lunge', 'lymphoedem', 'ms', 'osteoporose'].map((id) => `1a-${id}`);
+    for (const id of [...punkte, '1b', '1c', '1d', '1e', '1f', '1g', '1h', '1i', '1j', '1k']) {
+      await bild(page, `frage:${id}`); await page.waitForTimeout(650);
+      await page.click(`[data-bildschirm="frage:${id}"] [data-antwort="${id === '1c' ? 'ja' : 'nein'}"]`);
+      if (id === '1c') { await page.waitForTimeout(700); if (await page.locator('[data-weiter]').count()) await weiter(page); }
+    }
+    await bild(page, 'frage:2');
+    await page.fill('#feld-frage-2-groesse', '178'); await page.fill('#feld-frage-2-gewicht', '75');
+    await weiter(page);
+  }
+  await bild(page, 'beitrag'); await weiter(page);
+  await bild(page, 'erkl:beratung');
+  for (const key of ['avoidAdvice', 'verzicht', 'vollmacht', 'gesundheitsdaten']) await page.locator(`label:has(#feld-${key})`).click();
+  await weiter(page);
+  await bild(page, 'anschrift');
+  await page.fill('#feld-strasse', 'Musterweg');
+  if (await page.locator('#feld-hausnummer').count()) await page.fill('#feld-hausnummer', '12');
+  await page.fill('#feld-plz', '20095'); await page.fill('#feld-ort', 'Hamburg');
+  await page.fill('#feld-email', 'max@beispiel.de'); await page.fill('#feld-telefon', '0151 1234567');
+  await weiter(page);
+  await bild(page, 'zahlung');
+  await page.locator('label:has(input[name="kontoinhaber"][value="selbst"])').click();
+  await page.fill('#feld-iban', 'DE89 3704 0044 0532 0130 00'); await page.locator('#feld-iban').blur();
+  if (await page.locator('#feld-bankname').count()) await page.fill('#feld-bankname', 'Testbank');
+  await page.locator('label:has(#feld-sepaMandatConfirmation)').click();
+  await weiter(page);
+  await bild(page, 'zusammenfassung');
+  await page.locator('label:has(#feld-angabenBestaetigt)').click();
+  await page.click('#knopf-absenden');
+  await page.waitForSelector('[data-danke]', { timeout: 15000 });
+  const danke = norm(await page.evaluate(() => document.body.innerHTML)).replace(/HS-\d+-T\d+/g, 'KENNUNG');
+  const { letzter } = await fetch(`${API}/__test/letzter`).then((antwort) => antwort.json());
+  await context.close();
+  return { koerper: koerper(letzter), danke };
 }
 
 const basisOrdner = path.join(TMP, `basis-${BASIS}`);
@@ -139,9 +208,12 @@ try {
   baue(basisOrdner, path.join(TMP, 'dist-basis'), {});
   baue(ROOT, path.join(TMP, 'dist-neu'), Object.fromEntries(Object.entries(VORSCHAU_ENV).filter(([name]) => name.startsWith('VITE_ANTRAG_HILFE'))));
   const groesse = { basis: bausteinGroesse(path.join(TMP, 'dist-basis')), neu: bausteinGroesse(path.join(TMP, 'dist-neu')) };
-  const zuwachs = (groesse.neu - groesse.basis) / groesse.basis;
-  console.log(`Baustein AntragsmaskePage (gzip): ${BASIS} ${groesse.basis} Bytes, jetzt ${groesse.neu} Bytes (${(zuwachs * 100).toFixed(2)} %)`);
-  pruefe(zuwachs <= 0.02, `Baustein der Maske wächst höchstens 2 % (${(zuwachs * 100).toFixed(2)} %)`);
+  const zuwachs = groesse.neu - groesse.basis;
+  console.log(`Fest geladen, AntragsmaskePage + Antragsmaske (gzip): ${BASIS} ${groesse.basis} Bytes, jetzt ${groesse.neu} Bytes (+${zuwachs} Bytes, ${((zuwachs / groesse.basis) * 100).toFixed(2)} %)`);
+  pruefe(zuwachs <= 2048, `fest geladen höchstens 2 kB gzip mehr (+${zuwachs} Bytes)`);
+  // Der Vorschau-Weg des Sprachfensters steht in keiner gebauten Datei.
+  const gebaut = fs.readdirSync(path.join(TMP, 'dist-neu', 'assets')).filter((datei) => datei.endsWith('.js')).map((datei) => fs.readFileSync(path.join(TMP, 'dist-neu', 'assets', datei), 'utf8')).join('\n');
+  pruefe(!gebaut.includes('Live startet hier das Gespräch'), 'Vorschau-Satz des Sprachfensters steht in keiner gebauten Datei');
 
   prozesse.push(spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
     cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8842', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
@@ -158,6 +230,7 @@ try {
     const server = await liefere(path.join(TMP, `dist-${stand}`));
     ergebnisse[stand] = {};
     for (const breite of [390, 1280]) ergebnisse[stand][breite] = await sammle(browser, breite);
+    ergebnisse[stand].durchlauf = { ambulant: await durchlauf(browser, 'ambulant'), stationaer: await durchlauf(browser, 'stationaer') };
     await new Promise((fertig) => { server.close(fertig); });
   }
   for (const breite of [390, 1280]) {
@@ -170,6 +243,11 @@ try {
     }
     pruefe(!b.fehler, `${breite}: keine Fehler in der Seite`);
     pruefe(!/voice-pilot|emailjs|anfragen\.healio/.test(b.fremd), `${breite}: nichts an voice-pilot, EmailJS oder Zentrale (${b.fremd})`);
+  }
+  for (const art of ['ambulant', 'stationaer']) {
+    const a = ergebnisse.basis.durchlauf[art]; const b = ergebnisse.neu.durchlauf[art];
+    pruefe(a.koerper.length > 500 && a.koerper === b.koerper, `${art}: gesendeter Körper bis zum Absenden gleich wie ${BASIS}${a.koerper === b.koerper ? '' : `\n  alt: ${a.koerper.slice(0, 400)}\n  neu: ${b.koerper.slice(0, 400)}`}`);
+    pruefe(a.danke === b.danke, `${art}: Danke-Seite gleich wie ${BASIS}`);
   }
   BEKANNT.forEach(([beschreibung, , neu]) => {
     const da = [390, 1280].some((breite) => Object.values(ergebnisse.neu[breite].roh).some((html) => html.includes(neu)));

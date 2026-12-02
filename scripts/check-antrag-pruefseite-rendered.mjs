@@ -43,6 +43,14 @@ const pruefe = (bedingung, text) => {
 
 // ---- Server -------------------------------------------------------------------
 const prozesse = [];
+// Laut abbrechen, wenn ein fremder Prozess den Port schon belegt (sonst liefe der Test still gegen ihn, 02.12.2026).
+async function mussFrei(urls) {
+  for (const url of urls) {
+    let belegt = false;
+    try { await fetch(url); belegt = true; } catch { /* frei */ }
+    if (belegt) throw new Error(`Port schon belegt, Test bricht ab (fremder Prozess?): ${url}`);
+  }
+}
 async function warteAuf(url, ms = 60000) {
   const ende = Date.now() + ms;
   while (Date.now() < ende) {
@@ -53,6 +61,7 @@ async function warteAuf(url, ms = 60000) {
 }
 async function starteServer() {
   if (EXTERN) return;
+  await mussFrei([API, WEB]);
   prozesse.push(spawn(process.execPath, ['scripts/antrag-mock-server.mjs'], {
     cwd: ROOT, env: { ...process.env, ANTRAG_MOCK_PORT: String(API_PORT), ANTRAG_ERLAUBTE_HERKUNFT: `http://localhost:${WEB_PORT},http://127.0.0.1:${WEB_PORT}` }, stdio: 'ignore',
   }));

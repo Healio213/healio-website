@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import { build } from 'esbuild';
+import { hilfeBasis } from './hilfe-basis.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -64,10 +65,10 @@ test('F3 Mobilnummer mit Schrägstrich, Klammern oder (0) wird angenommen', () =
   assert.equal(m.feldFehler(feld, ''), feld.fehlerLeer, 'leer: bisherige Meldung');
 });
 
-// Bisherige Deutung (fe7a42c): die Funktion aus dem Ausgangsstand, per git show geholt (sonst die unveränderte von heute).
+// Bisherige Deutung: die Funktion aus dem Stand unter der Hilfe (hilfe-basis.mjs), per git show geholt.
 async function alteFormatierung() {
   try {
-    const text = execFileSync('git', ['show', 'fe7a42c:src/data/sdkAmbulantAntrag.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const text = execFileSync('git', ['show', `${hilfeBasis()}:src/data/sdkAmbulantAntrag.js`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     const datei = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'healio-datum-')), 'alt.mjs');
     fs.writeFileSync(datei, text);
     return (await import(datei)).formatiereGeburtsdatum;
@@ -76,7 +77,7 @@ async function alteFormatierung() {
 const tippe = (fn, text) => { let wert = ''; for (const zeichen of text) wert = fn(wert + zeichen); return wert; };
 const loesche = (fn, wert) => { const stufen = []; let jetzt = wert; while (jetzt) { jetzt = fn(jetzt.slice(0, -1)); stufen.push(jetzt); if (stufen.length > 20) break; } return stufen; };
 
-test('F4 Datum: alles, was fe7a42c beim Tippen richtig deutete, bleibt gleich; JJJJ-MM-TT endet als TT.MM.JJJJ', async () => {
+test('F4 Datum: alles, was der Stand unter der Hilfe beim Tippen richtig deutete, bleibt gleich; JJJJ-MM-TT endet als TT.MM.JJJJ', async () => {
   const alt = await alteFormatierung();
   const gueltig = (text) => /^\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})$/.test(text);
   const zwei = (zahl) => String(zahl).padStart(2, '0');

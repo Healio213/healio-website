@@ -15,13 +15,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import LEVELNINE from '../src/data/antrag/original/levelnine.js';
 
-// Jahr des gezeigten Beginns („Dein Schutz“). Testdaten mit Altersgrenzen rechnen davon aus, damit sie nicht mit dem
-// Kalender veralten (seit Dezember 2026 ist der nächstmögliche Beginn der 01.01.2027).
+// Erwarteter nächstmöglicher Beginn, im Test selbst gerechnet (Erster des nächsten Monats), und mit dem gezeigten
+// verglichen. Testdaten mit Altersgrenzen rechnen davon aus, damit sie nicht mit dem Kalender veralten.
 async function gezeigtesBeginnJahr(page) {
-  const text = await page.evaluate(() => [...document.querySelectorAll('[data-dein-schutz] dt')].find((dt) => dt.textContent.trim() === 'Beginn')?.nextElementSibling?.textContent || '');
-  const jahr = Number(/\d{2}\.\d{2}\.(\d{4})/.exec(text)?.[1]);
-  if (!jahr) throw new Error('Beginn nicht gefunden');
-  return jahr;
+  const heute = new Date();
+  const erwartet = new Date(heute.getFullYear(), heute.getMonth() + 1, 1);
+  const text = `${String(erwartet.getDate()).padStart(2, '0')}.${String(erwartet.getMonth() + 1).padStart(2, '0')}.${erwartet.getFullYear()}`;
+  const gezeigt = await page.evaluate(() => [...document.querySelectorAll('[data-dein-schutz] dt')].find((dt) => dt.textContent.trim() === 'Beginn')?.nextElementSibling?.textContent?.trim() || '');
+  if (gezeigt !== text) throw new Error(`Beginn: gezeigt „${gezeigt}“, erwartet „${text}“`);
+  return erwartet.getFullYear();
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -53,6 +55,14 @@ const gleich = (a, b) => {
 const pruefe = (bedingung, text) => { assert.ok(bedingung, text); punkte += 1; };
 
 const prozesse = [];
+// Laut abbrechen, wenn ein fremder Prozess den Port schon belegt (sonst liefe der Test still gegen ihn, 02.12.2026).
+async function mussFrei(urls) {
+  for (const url of urls) {
+    let belegt = false;
+    try { await fetch(url); belegt = true; } catch { /* frei */ }
+    if (belegt) throw new Error(`Port schon belegt, Test bricht ab (fremder Prozess?): ${url}`);
+  }
+}
 async function warteAuf(url, ms = 90000) {
   const ende = Date.now() + ms;
   while (Date.now() < ende) {
@@ -62,6 +72,7 @@ async function warteAuf(url, ms = 90000) {
   throw new Error(`Server antwortet nicht: ${url}`);
 }
 async function starteServer() {
+  await mussFrei([API, AN, AUS]);
   prozesse.push(spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
     cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: String(API_PORT), ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
   }));

@@ -201,6 +201,8 @@ export default function HilfeRahmen({ sparte, setzeHilfe }) {
   // Schrittwechsel: Einladung weg und als gezeigt merken.
   useEffect(() => { if (zustand.current.einladungSichtbar) beendeEinladung(); }, [bildschirm]); // eslint-disable-line react-hooks/exhaustive-deps
   zustand.current.einladungSichtbar = einladung;
+  // Eine gezeigte Fehler-Zeile zählt wie eine gezeigte Einladung (danach keine Einladung mehr in der Sitzung).
+  useEffect(() => { if (zeileSichtbar) beendeEinladung(); }, [zeileSichtbar, beendeEinladung]);
   // Was die Einladung verbietet, beendet sie auch.
   useEffect(() => { if (einladung && !einladungErlaubt) beendeEinladung(); }, [einladung, einladungErlaubt, beendeEinladung]);
 

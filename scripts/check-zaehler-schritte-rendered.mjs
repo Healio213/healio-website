@@ -23,6 +23,14 @@ const { chromium } = ladePlaywright();
 let punkte = 0;
 const pruefe = (bedingung, text) => { assert.ok(bedingung, text); punkte += 1; };
 const prozesse = [];
+// Laut abbrechen, wenn ein fremder Prozess den Port schon belegt (sonst liefe der Test still gegen ihn, 02.12.2026).
+async function mussFrei(urls) {
+  for (const url of urls) {
+    let belegt = false;
+    try { await fetch(url); belegt = true; } catch { /* frei */ }
+    if (belegt) throw new Error(`Port schon belegt, Test bricht ab (fremder Prozess?): ${url}`);
+  }
+}
 async function warteAuf(url, ms = 90000) {
   const ende = Date.now() + ms;
   while (Date.now() < ende) {
@@ -305,6 +313,7 @@ async function internSchalter(browser) {
 }
 
 async function main() {
+  await mussFrei([API, AN, 'http://127.0.0.1:3039']);
   prozesse.push(spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
     cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8812', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
   }));

@@ -43,16 +43,24 @@ async function warteAuf(url, ms = 90000) {
 const stoppe = () => prozesse.splice(0).forEach((kind) => { try { kind.kill('SIGTERM'); } catch { /* weg */ } });
 const mock = (pfad, methode = 'GET') => fetch(`${API}${pfad}`, { method: methode }).then((antwort) => antwort.json());
 async function starte(env) {
+  // Eigene Prozesse beenden und auf freie Ports warten; ist danach noch etwas da, gehört es nicht zu uns: laut abbrechen.
   stoppe();
-  while (await laeuft(`${AN}/`) || await laeuft(`${API}/antrag/gesund`)) await pause(300);
-  prozesse.push(spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
-    cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8842', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
-  }));
-  prozesse.push(spawn(path.join(ROOT, 'node_modules/.bin/vite'), ['--host', '127.0.0.1', '--port', '3078', '--strictPort'], {
-    cwd: ROOT, env: { ...process.env, ...env }, stdio: 'ignore',
-  }));
+  const ende = Date.now() + 10000;
+  while (Date.now() < ende && (await laeuft(`${AN}/`) || await laeuft(`${API}/antrag/gesund`))) await pause(300);
+  if (await laeuft(`${AN}/`) || await laeuft(`${API}/antrag/gesund`)) throw new Error('Port 3078 oder 8842 ist von einem fremden Prozess belegt, Test bricht ab.');
+  const kinder = [
+    spawn(process.execPath, ['scripts/antrag-selbst-mock.mjs'], {
+      cwd: ROOT, env: { ...process.env, ANTRAG_SELBST_MOCK_PORT: '8842', ANTRAG_ERLAUBTE_HERKUNFT: AN }, stdio: 'ignore',
+    }),
+    spawn(path.join(ROOT, 'node_modules/.bin/vite'), ['--host', '127.0.0.1', '--port', '3078', '--strictPort'], {
+      cwd: ROOT, env: { ...process.env, ...env }, stdio: 'ignore',
+    }),
+  ];
+  let abgestuerzt = null;
+  kinder.forEach((kind) => { prozesse.push(kind); kind.on('exit', (code) => { if (code) abgestuerzt = code; }); });
   await warteAuf(`${API}/antrag/gesund`);
   await warteAuf(`${AN}/antrag/ambulant`);
+  if (abgestuerzt) throw new Error(`Eigener Server ist nicht gestartet (Ende ${abgestuerzt}), Test bricht ab.`);
 }
 
 async function foto(page, name) {
@@ -174,80 +182,110 @@ async function tarifAmbulant(page) {
 }
 
 // ---- an ------------------------------------------------------------------------------------------------------------
+// Feld und Knopf der Karte im ersten Schritt ohne Scrollen ganz über der Leiste unten (Handy).
+async function ersterSchrittPasst(page, feld, wo) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  const m = await page.evaluate((selektor) => {
+    const leiste = [...document.querySelectorAll('main .sticky.bottom-0')].find((el) => getComputedStyle(el).position === 'sticky');
+    return { leiste: leiste.getBoundingClientRect().top, feld: document.querySelector(selektor).getBoundingClientRect().bottom, knopf: document.querySelector('[data-nita-karte-knopf]')?.getBoundingClientRect().bottom ?? 0 };
+  }, feld);
+  pruefe(m.feld <= m.leiste && m.knopf <= m.leiste, `${wo}: Knopf der Karte und erstes Feld ohne Scrollen über der Leiste (${JSON.stringify(m)})`);
+}
+// Ein Element über der Leiste antippbar (nach dem Hineinscrollen trifft elementFromPoint das Element selbst).
+async function antippbar(page, selektor, wo) {
+  const el = page.locator(selektor).first();
+  await el.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  const ok = await el.evaluate((knoten) => {
+    const r = knoten.getBoundingClientRect();
+    const oben = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return Boolean(oben && (knoten.contains(oben) || oben.contains(knoten) || oben.closest('label')?.contains(knoten)));
+  });
+  pruefe(ok, `${wo}: ${selektor} antippbar, nicht unter der Leiste`);
+}
+
 async function ambulantStart(browser, breite, hoehe) {
   const { context, mit, page } = await kontext(browser, breite, hoehe);
   const wo = `ambulant ${breite}`;
   await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
   await bildschirm(page, 'tarif');
+  await page.waitForSelector(handy(breite) ? '[data-nita-karte]' : '[data-nita-kasten]');
   await einstiegDa(page, breite, `${wo} Tarif`);
-  // Nita vor dem ersten Klick: Karte (Handy) bzw. Kasten (Rechner) mit gleicher Überschrift, ein Gesicht.
   const start = handy(breite) ? '[data-nita-karte]' : '[data-nita-kasten]';
   pruefe(await page.locator(start).isVisible(), `${wo}: Nita vor dem ersten Klick zu sehen`);
-  pruefe((await page.textContent(start)).includes('Lieber reden statt tippen?') && (await page.textContent(start)).includes('Antrag mit Nita aufnehmen'), `${wo}: „Lieber reden statt tippen?“ mit Antragsgespräch als Hauptweg`);
-  pruefe(!(await page.locator('[data-nita-karte]').isVisible()) || handy(breite), `${wo}: Karte nur unter 1024 px`);
+  const text = await page.textContent(start);
+  pruefe(text.includes('Lieber reden statt tippen?') && text.includes('Antrag mit Nita aufnehmen') && await page.locator(`${start} [data-neuer-tab-zeichen]`).count() === 1, `${wo}: „Lieber reden statt tippen?“, Antragsgespräch als Hauptweg mit sichtbarem Zeichen für neuen Tab`);
+  if (handy(breite)) {
+    pruefe(!(await page.locator('[data-hilfe-kopf-foto]').count()), `${wo}: Kopf ohne Foto, solange die Karte Nita zeigt`);
+    pruefe(!(await page.locator('[data-begruessung] ul').isVisible()), `${wo}: Begrüßung nur mit Überschrift, solange die Karte offen ist`);
+    await ersterSchrittPasst(page, '#feld-geburtsdatum', wo);
+  }
   pruefe(await page.evaluate(() => ![...document.querySelectorAll('img')].some((img) => img.src.includes('trust-broker-headset') && img.getClientRects().length)), `${wo}: ein Gesicht (keine Comic-Figur neben Nita)`);
   await foto(page, `${breite}-01-erster-schritt-ambulant`);
-  // Ein Klick bis Nita: Antragsgespräch im neuen Tab, Maske bleibt.
   const [tab] = await Promise.all([context.waitForEvent('page'), page.click(handy(breite) ? '[data-nita-karte-knopf]' : '[data-nita-kasten-knopf]')]);
   await tab.waitForLoadState('domcontentloaded');
   pruefe(new URL(tab.url()).pathname === '/antrag/aufnehmen' && new URL(tab.url()).searchParams.get('sparte') === 'ambulant', `${wo}: ein Klick öffnet das Antragsgespräch im neuen Tab`);
-  await tab.waitForTimeout(600);
+  await tab.waitForSelector('[data-nita-foto]');
+  pruefe((await tab.textContent('body')).includes('Nita ist eine KI.'), `${wo}: /antrag/aufnehmen mit Nitas Foto, KI-Hinweis wörtlich`);
+  await tab.waitForTimeout(400);
   if (FOTOS) { fs.mkdirSync(FOTOS, { recursive: true }); await tab.screenshot({ path: path.join(FOTOS, `${breite}-13-nach-klick-antragsgespraech.png`) }); }
   await tab.close();
   pruefe(page.url().endsWith('/antrag/ambulant'), `${wo}: Maske bleibt offen`);
-  // Fenster
   await oeffneHilfe(page, breite);
   await fensterPruefen(page, `${wo} Fenster`, { nitaAntrag: true });
+  pruefe((await page.textContent('dialog[data-hilfe-fenster="hilfe"]')).includes('Oder stell ihr einfach deine Fragen.'), `${wo}: zweiter Nita-Absatz ohne zweite Vorstellung`);
   await foto(page, `${breite}-02-hilfe-ambulant`);
-  // Klick daneben schließt (am Rechner neben dem Fenster, am Handy über dem Blatt).
-  await page.mouse.click(8, 8);
-  await page.waitForSelector('dialog[data-hilfe-fenster]', { state: 'detached' });
-  pruefe(true, `${wo}: Klick daneben schließt`);
+  await page.mouse.click(4, 8);
+  await page.waitForTimeout(400);
+  pruefe(!(await page.locator('dialog[data-hilfe-fenster]').count()), `${wo}: Klick daneben schließt`);
   await oeffneHilfe(page, breite);
   await schliesseMitEscape(page, wo);
-  // Erster Fehler: keine Zeile, keine Einladung; zweiter Fehler: Kasten bzw. (ab Schritt 2) Zeile.
-  await weiter(page);
-  await page.waitForTimeout(300);
-  pruefe(!(await page.locator('[data-hilfe-zeile]').count()), `${wo}: nach dem ersten Fehler noch keine Hilfe-Zeile`);
   await tarifAmbulant(page);
-  // Mit Eingaben: Hauptweg wird „Nita fragen“, das Antragsgespräch steht mit ehrlichem Satz im Fenster.
   await page.waitForTimeout(300);
   if (!handy(breite)) pruefe((await page.textContent('[data-nita-kasten-knopf]')).includes('Nita fragen'), `${wo}: nach Eingaben Hauptweg „Nita fragen“`);
-  // Logo mit Eingaben: Verlassen-Fenster, Kreuz richtig beschriftet.
+  // Logo mit Eingaben: Verlassen-Fenster mit Nitas Foto, Kreuz richtig beschriftet.
   await page.click('header a[href="/ambulant"]');
   await page.waitForSelector('dialog[data-hilfe-fenster="verlassen"][open]');
   pruefe(await page.locator('dialog[data-hilfe-fenster="verlassen"] [aria-label="Fenster schließen und weiter ausfüllen"]').count() === 1, `${wo}: Kreuz im Verlassen-Fenster richtig beschriftet`);
+  pruefe(await page.locator('dialog[data-hilfe-fenster="verlassen"] img[src="/nita-avatar.jpg"]').count() === 1 && !(await page.locator('dialog[data-hilfe-fenster="verlassen"] img[src*="trust-broker"]').count()), `${wo}: Verlassen-Fenster mit Nitas Foto`);
   await foto(page, `${breite}-10-verlassen-fenster`);
   await page.click('[data-verlassen-weiter]');
   pruefe(await page.inputValue('#feld-geburtsdatum') === '15.05.1990', `${wo}: „Weiter ausfüllen“ behält die Eingaben`);
   await weiter(page);
   await bildschirm(page, 'person');
   await einstiegDa(page, breite, `${wo} Daten`);
-  if (handy(breite)) pruefe(!(await page.locator('[data-nita-karte]').count()), `${wo}: keine zweite Karte in Folgeschritten`);
-  else {
+  if (handy(breite)) {
+    pruefe(!(await page.locator('[data-nita-karte]').count()) && await page.locator('[data-hilfe-kopf-foto]').count() === 1, `${wo}: Folgeschritt ohne Karte, Kopf mit Foto`);
+  } else {
     pruefe((await page.textContent('[data-nita-kasten]')).includes('Fragen zum Antrag?'), `${wo}: Kasten in Folgeschritten`);
     await foto(page, `${breite}-12-kasten-spaeterer-schritt`);
   }
-  // Zweiter Fehler am selben Schritt: Zeile (Handy) bzw. Kasten „Fragen zu einer Angabe?“ (Rechner).
   await weiter(page);
   await page.waitForTimeout(300);
-  pruefe(!(await page.locator('[data-hilfe-zeile]').count()), `${wo}: Daten, erster Fehler ohne Zeile`);
+  pruefe(!(await page.locator('[data-hilfe-leiste]').filter({ visible: true }).count()), `${wo}: Daten, erster Fehler ohne Leiste`);
   await weiter(page);
   await page.waitForTimeout(400);
   if (handy(breite)) {
-    pruefe(await page.locator('[data-hilfe-zeile="fehler"]').isVisible(), `${wo}: ab dem zweiten Fehler die Hilfe-Zeile`);
-    pruefe((await page.textContent('[data-hilfe-zeile="fehler"]')).includes('Fragen zu einer Angabe? Wir helfen dir gern.') && (await page.textContent('[data-hilfe-zeile="fehler"]')).includes('Nita fragen'), `${wo}: Zeile nennt Nita`);
-    pruefe(!(await page.locator('[data-hilfe-einladung]').count()), `${wo}: keine Einladung neben der Zeile`);
-    await page.locator('[data-hilfe-zeile="fehler"]').scrollIntoViewIfNeeded();
+    const leiste = page.locator('[data-hilfe-leiste="fehler"]');
+    pruefe(await leiste.isVisible() && (await leiste.textContent()).includes('Fragen zu einer Angabe? Wir helfen dir gern.') && (await leiste.textContent()).includes('Nita fragen'), `${wo}: ab dem zweiten Fehler die Leiste mit Nita`);
+    pruefe(!(await page.locator('[data-hilfe-kopf-foto]').count()), `${wo}: Kopf ohne Foto, solange die Leiste Nita zeigt`);
+    await foto(page, `${breite}-05-fehler-mit-hilfe`);
+    await antippbar(page, '#feld-nachname', wo);
+    await antippbar(page, 'label:has(#feld-acknowledge)', wo);
   } else {
-    pruefe((await page.textContent('[data-nita-kasten]')).includes('Fragen zu einer Angabe?') || (await page.textContent('[data-nita-kasten]')).includes('Soll Nita dir kurz helfen?'), `${wo}: Kasten wechselt bei Fehlern`);
-    pruefe(!(await page.locator('[data-hilfe-zeile]').filter({ visible: true }).count()), `${wo}: am Rechner keine Zeile links`);
+    pruefe((await page.textContent('[data-nita-kasten]')).includes('Fragen zu einer Angabe?'), `${wo}: Kasten „Fragen zu einer Angabe?“`);
+    pruefe(await page.locator('[data-nita-kasten].ring-inset').count() === 1, `${wo}: Rahmen des Kastens innen (nicht abgeschnitten)`);
+    await foto(page, `${breite}-05-fehler-mit-hilfe`);
   }
-  await foto(page, `${breite}-05-fehler-mit-hilfe`);
-  // Rückruf: vorbelegt, Fehler, dann erfolgreich; nur Vorname, Telefon, Sparte, Schritt.
+  // Fehler behoben: Leiste weg.
   await page.locator('label:has(input[name="anrede"][value="frau"])').click();
   await page.fill('#feld-vorname', 'Lena');
   await page.fill('#feld-nachname', 'Muster');
+  await page.locator('label:has(#feld-acknowledge)').click();
+  await page.waitForTimeout(300);
+  pruefe(!(await page.locator('[data-hilfe-leiste]').filter({ visible: true }).count()), `${wo}: Leiste weg, sobald der Schritt fehlerfrei ist`);
+  // Rückruf: vorbelegt, Fehler mit Sperre (bleibt nach Schließen und Öffnen), dann erfolgreich, danach kein zweites Absenden.
   await mock('/__test/zuruecksetzen', 'POST');
   await oeffneHilfe(page, breite);
   await page.click('[data-hilfe-rueckruf-oeffnen]');
@@ -259,13 +297,14 @@ async function ambulantStart(browser, breite, hoehe) {
   await mock('/__test/rueckruf-fehler', 'POST');
   await page.click('[data-hilfe-rueckruf-senden]');
   await page.waitForSelector('[data-hilfe-rueckruf-fehler="fehler"]');
-  pruefe(await page.locator('[data-hilfe-rueckruf-senden]').isDisabled(), `${wo}: nach einem Fehler zweiter Versand kurz gesperrt`);
-  pruefe(await page.inputValue('dialog input[name="telefon"]') === '0151 1234567', `${wo}: Eingaben im Rückruf bleiben nach Fehler`);
+  pruefe((await page.textContent('[data-hilfe-rueckruf-fehler]')).includes('In ein paar Sekunden kannst du es noch einmal versuchen.') && await page.locator('[data-hilfe-rueckruf-senden]').isDisabled(), `${wo}: Fehlertext passt zur Sperre`);
   await page.locator('[data-hilfe-rueckruf-fehler]').scrollIntoViewIfNeeded();
   await foto(page, `${breite}-04c-rueckruf-fehler`);
   await page.click('[data-hilfe-schliessen]');
   await oeffneHilfe(page, breite);
   await page.click('[data-hilfe-rueckruf-oeffnen]');
+  pruefe(await page.locator('[data-hilfe-rueckruf-senden]').isDisabled(), `${wo}: Sperre bleibt nach Schließen und Öffnen`);
+  await page.waitForFunction(() => !document.querySelector('[data-hilfe-rueckruf-senden]')?.disabled, null, { timeout: 25000 });
   await page.fill('dialog input[name="telefon"]', '0151 1234567');
   await page.locator('dialog label:has(input[type="checkbox"])').click();
   await page.click('[data-hilfe-rueckruf-senden]');
@@ -276,29 +315,34 @@ async function ambulantStart(browser, breite, hoehe) {
   pruefe(/Sparte: Ambulant/.test(rueckruf.message) && /Schritt: Deine Daten/.test(rueckruf.message), `${wo}: Rückruf mit Sparte und Schritt`);
   pruefe(!/1990|Muster|DE89|IBAN|Gesundheit|AP1|frau/i.test(JSON.stringify(rueckruf)), `${wo}: Rückruf ohne Geburtsdatum, Nachname, Tarif, Gesundheits- und Bankdaten`);
   await page.click('[data-hilfe-schliessen]');
-  // Termin im Fenster: neuer Tab.
   await oeffneHilfe(page, breite);
+  await page.click('[data-hilfe-rueckruf-oeffnen]');
+  pruefe(await page.locator('[data-hilfe-rueckruf-danke]').count() === 1 && !(await page.locator('[data-hilfe-rueckruf-senden]').count()), `${wo}: nach Erfolg kein zweites Absenden`);
   const [termin] = await Promise.all([context.waitForEvent('page'), page.click('[data-hilfe-termin]')]);
   await termin.close();
   pruefe(page.url().endsWith('/antrag/ambulant') && await page.inputValue('#feld-vorname') === 'Lena', `${wo}: Termin im neuen Tab, Eingaben bleiben`);
-  // Nita fragen: helles Sprachfenster mit unverändertem Datenschutzwortlaut, nach der Einwilligung „wird vorbereitet“.
+  // Nita fragen: helles Sprachfenster, Wortlaut unverändert; in der Vorschau nach der Freigabe „Gespräch starten“.
   await page.click('[data-hilfe-nita-fragen]');
   await page.waitForSelector('dialog[data-hilfe-fenster="nita"][open]');
   const sprache = await page.textContent('dialog[data-hilfe-fenster="nita"]');
-  pruefe(sprache.includes('Nita, unsere digitale Assistentin') && sprache.includes('Bitte teile keine sensiblen Gesundheitsdaten mit.') && sprache.includes('Für die Sprachverbindung werden Audiodaten an OpenAI übertragen.'), `${wo}: Sprachfenster hell, Datenschutzwortlaut unverändert`);
+  pruefe(sprache.includes('Nita, unsere digitale Assistentin') && sprache.includes('Bitte teile keine sensiblen Gesundheitsdaten mit.') && sprache.includes('Für die Sprachverbindung werden Audiodaten an OpenAI übertragen.') && await page.locator('[aria-label="Fenster mit Nita schließen"]').count() === 1, `${wo}: Sprachfenster hell, Datenschutzwortlaut unverändert`);
   pruefe(!(await page.locator('[data-healio-nita="dock"]').count()), `${wo}: keine Kontaktleiste am Rand`);
   await foto(page, `${breite}-11-nita-fragen`);
   await page.click('[data-nita-erlauben]');
-  await page.waitForSelector('[data-nita-status="vorbereitet"]');
-  pruefe(true, `${wo}: nach der Einwilligung „wird gerade vorbereitet“ (außerhalb von healio.de startet nie eine Verbindung)`);
-  await foto(page, `${breite}-11b-nita-nach-einwilligung`);
+  await page.waitForSelector('[data-nita-starten]');
+  await page.waitForTimeout(200);
+  pruefe(await page.evaluate(() => document.activeElement?.hasAttribute('data-nita-starten')), `${wo}: nach der Freigabe Fokus auf „Gespräch starten“`);
+  await foto(page, `${breite}-11b-nita-gespraech-starten`);
+  await page.click('[data-nita-starten]');
+  await page.waitForSelector('[data-nita-vorschau]');
+  pruefe((await page.textContent('[data-nita-vorschau]')).includes('Vorschau: Live startet hier das Gespräch mit Nita.'), `${wo}: Vorschau klar gekennzeichnet, nichts nach außen`);
+  await foto(page, `${breite}-11c-nita-vorschau`);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   pruefe(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-hilfe-kopf], [data-nita-kasten]'))), `${wo}: nach Nita fragen Fokus zurück am Einstieg`);
-  // Zählung
   await pause(300);
   const klicks = hilfeKlicks(mit);
-  pruefe(['ambulant-oeffnen', 'ambulant-rueckruf', 'ambulant-termin', 'ambulant-nita'].every((ziel) => klicks.some((k) => k.ziel === ziel)), `${wo}: Zählung oeffnen, rueckruf, termin, nita (${klicks.map((k) => k.ziel)})`);
+  pruefe(['ambulant-oeffnen', 'ambulant-rueckruf', 'ambulant-termin', 'ambulant-nita', 'ambulant-gespraech'].every((ziel) => klicks.some((k) => k.ziel === ziel)), `${wo}: Zählung oeffnen, rueckruf, termin, nita, gespraech (${klicks.map((k) => k.ziel)})`);
   pruefe(klicks.every((k) => k.von_pfad === '/antrag/ambulant'), `${wo}: Zählung mit Pfad /antrag/ambulant`);
   const vorher = mit.zaehler.length;
   const ergebnis = await page.evaluate(async () => {
@@ -312,17 +356,19 @@ async function ambulantStart(browser, breite, hoehe) {
   await context.close();
 }
 
-// Karte im ersten Schritt für stationär und Zahn (Handy), Kasten am Rechner; Nita fragen direkt; weggeklickt bleibt weg.
+// Karte im ersten Schritt für stationär und Zahn (Handy), Kasten am Rechner; „Fragen zum Antrag?“, Nita fragen direkt.
 async function ersteSchritte(browser, breite, hoehe) {
-  for (const [pfad, sparte, warte] of [['/antrag/stationaer', 'stationaer', '[data-bildschirm="tarif"]'], ['/antrag/zahn', 'zahn', '[data-vorab-frage="V1"]']]) {
+  for (const [pfad, sparte, warte, feld] of [['/antrag/stationaer', 'stationaer', '[data-bildschirm="tarif"]', '#feld-geburtsdatum'], ['/antrag/zahn', 'zahn', '[data-vorab-frage="V1"]', '#vorab-geburtsdatum']]) {
     const { context, mit, page } = await kontext(browser, breite, hoehe);
     const wo = `${sparte} ${breite}`;
     await page.goto(`${AN}${pfad}`, { waitUntil: 'networkidle' });
     await page.waitForSelector(warte);
-    await einstiegDa(page, breite, `${wo} erster Schritt`);
     const start = handy(breite) ? '[data-nita-karte]' : '[data-nita-kasten]';
+    await page.waitForSelector(start);
+    await einstiegDa(page, breite, `${wo} erster Schritt`);
     const text = await page.textContent(start);
-    pruefe(text.includes('Lieber reden statt tippen?') && text.includes('beantwortet deine Fragen zum Antrag') && text.includes('Mit Nita sprechen'), `${wo}: Karte bzw. Kasten mit „Mit Nita sprechen“`);
+    pruefe(text.includes('Fragen zum Antrag?') && !text.includes('Lieber reden') && text.includes('beantwortet deine Fragen zum Antrag') && text.includes('Mit Nita sprechen'), `${wo}: „Fragen zum Antrag?“ mit „Mit Nita sprechen“`);
+    if (handy(breite)) await ersterSchrittPasst(page, feld, wo);
     await foto(page, `${breite}-01-erster-schritt-${sparte}`);
     await oeffneHilfe(page, breite);
     await fensterPruefen(page, `${wo} Fenster`, { nitaAntrag: false });
@@ -330,13 +376,13 @@ async function ersteSchritte(browser, breite, hoehe) {
     await page.keyboard.press('Escape');
     await page.click(handy(breite) ? '[data-nita-karte-knopf]' : '[data-nita-kasten-knopf]');
     await page.waitForSelector('dialog[data-hilfe-fenster="nita"][open]');
-    pruefe(true, `${wo}: ein Klick bis Nita (Sprachfenster auf der Seite)`);
+    pruefe(await page.locator('dialog[data-hilfe-fenster="nita"]').isVisible(), `${wo}: ein Klick bis Nita (Sprachfenster auf der Seite)`);
     await page.keyboard.press('Escape');
     if (handy(breite)) {
-      await page.click('[aria-label="Hinweis zu Nita schließen"]');
+      await page.click('[aria-label="Hinweis schließen"]');
       await page.reload({ waitUntil: 'networkidle' });
       await page.waitForSelector(warte);
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(800);
       pruefe(!(await page.locator('[data-nita-karte]').count()), `${wo}: weggeklickte Karte bleibt im Besuch weg`);
     }
     const klicks = hilfeKlicks(mit);
@@ -346,20 +392,24 @@ async function ersteSchritte(browser, breite, hoehe) {
   }
 }
 
-// Stationär SPU komplett: Einstieg auf jedem Bildschirm, Zahlung mit Zeile, Sendefehler mit Hilfe, Danke ohne Einladung.
+// Stationär SPU komplett: Einstieg auf jedem Bildschirm, Altersgrenze, Zahlung, fremdes Konto, Sendefehler, Danke wie ohne Hilfe.
 async function stationaer(browser, breite, hoehe) {
   const { context, mit, page } = await kontext(browser, breite, hoehe, { uhr: true });
   const wo = `stationär ${breite}`;
   await mock('/__test/zuruecksetzen', 'POST');
   await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
   await bildschirm(page, 'tarif');
-  // Altersgrenze: genau ein Knopf „Hilfe holen“, kein Termin daneben, keine Zeile.
   await page.fill('#feld-geburtsdatum', '15.05.1920');
   await page.locator('#feld-geburtsdatum').blur();
-  await page.waitForSelector('[data-altersgrenze]');
+  await page.waitForSelector('[data-altersgrenze] [data-hilfe-statt]');
   pruefe(await page.locator('[data-altersgrenze] [data-hilfe-statt]').count() === 1 && !(await page.locator('[data-altersgrenze] a[href="/terminvereinbarung"]').count()) && !(await page.locator('[data-hilfe-zeile]').count()), `${wo}: Altersgrenze mit genau einem „Hilfe holen“`);
+  pruefe(!(await page.locator('[data-altersgrenze] [data-hilfe-statt]').evaluate((el) => el.className.includes('bg-home-mint'))), `${wo}: „Hilfe holen“ umrandet, nicht Mint`);
   await page.locator('[data-altersgrenze]').scrollIntoViewIfNeeded();
   await foto(page, `${breite}-07b-altersgrenze`);
+  await page.click('[data-altersgrenze] [data-hilfe-statt]');
+  await page.waitForSelector('dialog[data-hilfe-fenster="hilfe"][open]');
+  pruefe(JSON.stringify(await page.locator('[data-hilfe-weg]').evaluateAll((l) => l.map((e) => e.dataset.hilfeWeg))) === '["team","nita"]', `${wo}: aus der Altersgrenze das Team zuerst`);
+  await page.keyboard.press('Escape');
   await page.fill('#feld-geburtsdatum', '05.03.1990');
   await page.locator('#feld-geburtsdatum').blur();
   await page.locator('label:has(input[name="tarif"][value="SPU"])').click();
@@ -373,7 +423,6 @@ async function stationaer(browser, breite, hoehe) {
     ['unterlagenDownload', async () => { await page.waitForSelector('[data-alle-downloads]'); await page.click('[data-alle-downloads]'); }],
     ['erkl:erklaerungen', async () => {
       if (handy(breite)) {
-        // Mitten in einem langen Schritt: Kopf weg beim Herunterwischen, wieder da beim Hochwischen.
         await page.mouse.wheel(0, 900); await page.waitForTimeout(400);
         pruefe(await page.evaluate(() => document.querySelector('header').hasAttribute('data-weg') && document.querySelector('header').getBoundingClientRect().bottom <= 1), `${wo}: Kopf beim Herunterwischen weg`);
         const vorher = await page.evaluate(() => window.scrollY);
@@ -393,12 +442,12 @@ async function stationaer(browser, breite, hoehe) {
       await page.fill('#feld-email', 'max@beispiel.de'); await page.fill('#feld-telefon', '0151 1234567');
     }],
     ['zahlung', async () => {
-      if (handy(breite)) pruefe(await page.locator('[data-hilfe-zeile="zahlung"]').isVisible(), `${wo}: Zahlung mit kurzer Hilfe-Zeile`);
+      if (handy(breite)) pruefe((await page.textContent('[data-hilfe-zeile="zahlung"]')).includes('Fragen zur Zahlung? Wir helfen dir gern.'), `${wo}: Zahlung mit kurzer Hilfe-Zeile`);
       else pruefe((await page.textContent('[data-nita-kasten]')).includes('Fragen zur Zahlung?'), `${wo}: Kasten „Fragen zur Zahlung?“`);
       await foto(page, `${breite}-06-zahlung`);
-      // Fremdes Konto: genau ein Knopf „Hilfe holen“.
       await page.locator('label:has(input[name="kontoinhaber"][value="andere"])').click();
-      pruefe(await page.locator('[data-terminweg] [data-hilfe-statt]').count() === 1 && !(await page.locator('[data-terminweg] a[href="/terminvereinbarung"]').count()), `${wo}: fremdes Konto mit genau einem „Hilfe holen“`);
+      const konto = await page.textContent('[data-terminweg]');
+      pruefe(await page.locator('[data-terminweg] [data-hilfe-statt]').count() === 1 && !(await page.locator('[data-terminweg] a[href="/terminvereinbarung"]').count()) && konto.includes('Wir klären das gern mit dir zusammen.') && !konto.includes('Vereinbare'), `${wo}: fremdes Konto mit „Hilfe holen“ und passendem Satz`);
       await page.locator('label:has(input[name="kontoinhaber"][value="selbst"])').click();
       await page.fill('#feld-iban', 'DE89 3704 0044 0532 0130 00');
       await page.locator('#feld-iban').blur();
@@ -417,52 +466,164 @@ async function stationaer(browser, breite, hoehe) {
   await page.locator('label:has(#feld-angabenBestaetigt)').click();
   await mock('/__test/absenden-fehler', 'POST');
   await page.click('#knopf-absenden');
-  await page.waitForSelector('[data-sendefehler]');
+  await page.waitForSelector('[data-sendefehler] [data-hilfe-statt]');
   const text = await page.textContent('[data-sendefehler]');
-  pruefe(text.includes('Deine Angaben bleiben hier stehen. Wir helfen dir gern weiter.') && !/ruf uns|wieder/i.test(text) && await page.locator('[data-sendefehler] [data-hilfe-statt]').isVisible(), `${wo}: Sendefehler mit klarem Text und „Hilfe holen“`);
+  pruefe(text.includes('Deine Angaben bleiben hier stehen. Wir helfen dir gern weiter.') && !/ruf uns|wieder/i.test(text), `${wo}: Sendefehler mit klarem Text und „Hilfe holen“`);
   await page.locator('[data-sendefehler]').scrollIntoViewIfNeeded();
   await foto(page, `${breite}-08-sendefehler`);
-  // Absenden klappt: Danke-Seite ohne Einladung (auch nach 80 s), ohne Kasten, ohne Zeile, ohne Rufnummer.
   await page.click('#knopf-absenden');
   await page.waitForSelector('[data-danke]');
   await page.clock.fastForward(80_000);
-  await page.waitForTimeout(400);
-  pruefe(!(await page.locator('[data-hilfe-einladung], [data-nita-kasten], [data-hilfe-zeile]').count()), `${wo}: Danke-Seite ohne Einladung, Kasten und Zeile (auch nach 80 s)`);
-  pruefe(!/tel:|040\s?8975|0176/.test(await page.content()), `${wo}: Danke-Seite ohne Rufnummer`);
+  await page.waitForTimeout(500);
+  pruefe(!(await page.locator('[data-hilfe-kopf], [data-hilfe-leiste], [data-nita-kasten], [data-hilfe-zeile], dialog[open]').count()) && await page.locator('header a[data-telefon-ausweg][href="/terminvereinbarung"]').count() === 1, `${wo}: Danke-Seite wie ohne Hilfe (Kopf „Beratung“, kein Einstieg in die Hilfe, auch nach 80 s)`);
+  if (!handy(breite)) pruefe((await page.textContent('aside')).includes('Lieber gemeinsam?'), `${wo}: Danke-Seite rechts wie ohne Hilfe`);
+  pruefe(!/tel:|040\s?8975|0176/.test(await page.locator('main').innerHTML()), `${wo}: Danke-Seite ohne Rufnummer`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await foto(page, `${breite}-15-danke`);
   await sauber(mit, wo);
   await context.close();
 }
 
-// Einladung nach 75 s Ruhe (Handy: Karte über der Leiste; Rechner: im Kasten), verdeckt „Weiter“ nicht.
-async function einladung(browser, breite, hoehe) {
-  const { context, mit, page } = await kontext(browser, breite, hoehe, { uhr: true });
-  const wo = `Einladung ${breite}`;
+// Einladung nach Ruhe: Leiste (Handy) bzw. Kasten (Rechner); Ja und Nein bleiben antippbar; Fälle ohne Einladung.
+async function bisFrage1a(page) {
   await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
   await bildschirm(page, 'tarif');
   await tarifAmbulant(page);
   await weiter(page);
   await bildschirm(page, 'person');
-  const sel = handy(breite) ? '[data-hilfe-einladung]' : '[data-nita-kasten-einladung]';
-  // Unter Last kommt die Uhr der Seite manchmal erst nach dem Vorspulen in Gang: höchstens dreimal vorspulen.
-  for (let versuch = 0; versuch < 3 && !(await page.locator(sel).filter({ visible: true }).count()); versuch += 1) {
-    await page.clock.fastForward(80_000);
-    await page.waitForTimeout(600);
+  await page.locator('label:has(input[name="anrede"][value="herr"])').click();
+  await page.fill('#feld-vorname', 'Max'); await page.fill('#feld-nachname', 'Muster');
+  await page.locator('label:has(#feld-acknowledge)').click();
+  await weiter(page);
+  await bildschirm(page, 'unterlagenDownload');
+  await page.waitForSelector('[data-alle-downloads]'); await page.click('[data-alle-downloads]');
+  await weiter(page);
+  await bildschirm(page, 'erkl:erklaerungen');
+  await sdkErklaerungen(page);
+  await weiter(page);
+  await bildschirm(page, 'frage:1a-aids-hepatitis');
+}
+async function vorspulen(page) { await page.clock.fastForward(80_000); await page.waitForTimeout(500); }
+async function einladung(browser, breite, hoehe) {
+  const wo = `Einladung ${breite}`;
+  const sel = handy(breite) ? '[data-hilfe-leiste="einladung"]' : '[data-nita-kasten-einladung]';
+  {
+    const { context, mit, page } = await kontext(browser, breite, hoehe, { uhr: true });
+    await bisFrage1a(page);
+    // Unter Last kommt die Uhr der Seite manchmal erst nach dem Vorspulen in Gang: höchstens dreimal vorspulen.
+    for (let versuch = 0; versuch < 3 && !(await page.locator(sel).filter({ visible: true }).count()); versuch += 1) await vorspulen(page);
+    await page.waitForSelector(sel, { state: 'visible' });
+    const text = await page.textContent(sel);
+    pruefe(text.includes('Soll Nita dir kurz helfen?'), `${wo}: „Soll Nita dir kurz helfen?“`);
+    if (handy(breite)) {
+      await antippbar(page, '[data-bildschirm="frage:1a-aids-hepatitis"] [data-antwort="ja"]', wo);
+      await antippbar(page, '[data-bildschirm="frage:1a-aids-hepatitis"] [data-antwort="nein"]', wo);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await foto(page, `${breite}-09-einladung-gesundheitsfrage`);
+      await page.locator('[aria-label="Einladung schließen"]').filter({ visible: true }).click();
+      await page.waitForTimeout(400);
+      pruefe(!(await page.locator(sel).count()), `${wo}: wegklickbar`);
+    } else {
+      await foto(page, `${breite}-09-einladung`);
+      await page.keyboard.type('x');
+      await page.waitForTimeout(300);
+      pruefe(!(await page.locator(sel).count()) && (await page.textContent('[data-nita-kasten]')).includes('Fragen zum Antrag?'), `${wo}: nach der nächsten Eingabe wieder die normale Überschrift`);
+    }
+    await vorspulen(page);
+    pruefe(!(await page.locator('[data-hilfe-leiste="einladung"], [data-nita-kasten-einladung]').count()), `${wo}: nur einmal je Sitzung`);
+    await sauber(mit, wo);
+    await context.close();
   }
-  await page.waitForSelector(sel, { state: 'visible' });
-  const text = await page.textContent(sel);
-  pruefe(text.includes('Soll Nita dir kurz helfen?') && text.includes('Nita fragen'), `${wo}: „Soll Nita dir kurz helfen?“ mit Nita-Knopf`);
-  const ueber = await page.evaluate((s) => {
-    const e = document.querySelector(s).getBoundingClientRect();
-    const w = document.querySelector('[data-weiter]').getBoundingClientRect();
-    return e.bottom > w.top && e.top < w.bottom && e.right > w.left && e.left < w.right;
-  }, sel);
-  pruefe(!ueber, `${wo}: verdeckt „Weiter“ nicht`);
-  await foto(page, `${breite}-09-einladung`);
-  await page.locator('[aria-label="Einladung schließen"]').filter({ visible: true }).click();
-  pruefe(!(await page.locator(sel).count()), `${wo}: wegklickbar`);
-  await page.clock.fastForward(80_000);
-  await page.waitForTimeout(300);
-  pruefe(!(await page.locator('[data-hilfe-einladung], [data-nita-kasten-einladung]').count()), `${wo}: nur einmal`);
+  if (breite !== 390) return;
+  // Fälle ohne Einladung (390 px): offene Karte, Hintergrund-Tab, nach Rückruf, nach Antragsgespräch, nach behobenem Fehler.
+  const faelle = {
+    'mit offener Karte': async (page) => { await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' }); await bildschirm(page, 'tarif'); },
+    'im Hintergrund-Tab': async (page) => {
+      await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' }); await bildschirm(page, 'tarif'); await tarifAmbulant(page); await weiter(page); await bildschirm(page, 'person');
+      await page.evaluate(() => { Object.defineProperty(document, 'hidden', { get: () => true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+    },
+    'nach Rückruf': async (page) => {
+      await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' }); await bildschirm(page, 'tarif'); await tarifAmbulant(page); await weiter(page); await bildschirm(page, 'person');
+      await page.click('[data-hilfe-kopf]'); await page.click('[data-hilfe-rueckruf-oeffnen]');
+      await page.fill('dialog input[name="vorname"]', 'Lena'); await page.fill('dialog input[name="telefon"]', '0151 1234567');
+      await page.locator('dialog label:has(input[type="checkbox"])').click(); await page.click('[data-hilfe-rueckruf-senden]');
+      await page.waitForSelector('[data-hilfe-rueckruf-danke]'); await page.keyboard.press('Escape');
+    },
+    'nach Antragsgespräch': async (page, context) => {
+      await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' }); await bildschirm(page, 'tarif');
+      const [tab] = await Promise.all([context.waitForEvent('page'), page.click('[data-nita-karte-knopf]')]); await tab.close();
+      await tarifAmbulant(page); await weiter(page); await bildschirm(page, 'person');
+    },
+    'nach behobenem Fehler': async (page) => {
+      await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' }); await bildschirm(page, 'tarif'); await tarifAmbulant(page); await weiter(page); await bildschirm(page, 'person');
+      await weiter(page); await weiter(page); await page.waitForSelector('[data-hilfe-leiste="fehler"]');
+      await page.locator('label:has(input[name="anrede"][value="herr"])').click(); await page.fill('#feld-vorname', 'Max'); await page.fill('#feld-nachname', 'Muster');
+      await page.locator('label:has(#feld-acknowledge)').click();
+    },
+  };
+  for (const [name, vorbereiten] of Object.entries(faelle)) {
+    const { context, mit, page } = await kontext(browser, breite, hoehe, { uhr: true });
+    await mock('/__test/zuruecksetzen', 'POST');
+    await vorbereiten(page, context);
+    await vorspulen(page); await vorspulen(page);
+    pruefe(!(await page.locator('[data-hilfe-leiste="einladung"]').count()), `Einladung: keine ${name}`);
+    await sauber(mit, `Einladung ${name}`);
+    await context.close();
+  }
+}
+
+// Ohne Netz: Rahmen oder Fenster laden nicht. Maske bleibt mit Eingaben, ruhiger Hinweis, zweiter Klick mit Netz öffnet die Hilfe.
+async function ohneNetz(browser, breite, hoehe) {
+  const wo = `ohne Netz ${breite}`;
+  {
+    const { context, page } = await kontext(browser, breite, hoehe);
+    await context.route('**/hilfe/HilfeRahmen.jsx*', (route) => route.abort());
+    await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
+    await bildschirm(page, 'tarif');
+    await page.fill('#feld-geburtsdatum', '15.05.1990');
+    await page.waitForTimeout(800);
+    pruefe(await page.inputValue('#feld-geburtsdatum') === '15.05.1990' && await page.locator('header a[data-telefon-ausweg]').count() === 1 && !(await page.locator('[data-hilfe-kopf]').count()), `${wo}: Rahmen lädt nicht, Maske steht wie ohne Hilfe`);
+    await context.close();
+  }
+  const { context, mit, page } = await kontext(browser, breite, hoehe);
+  await context.route('**/hilfe/HilfeFenster.jsx*', (route) => route.abort());
+  await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
+  await bildschirm(page, 'tarif');
+  await tarifAmbulant(page);
+  await page.waitForTimeout(1500);
+  if (handy(breite)) await page.click('[data-hilfe-kopf]'); else await page.click('[data-nita-kasten-andere]');
+  await page.waitForSelector('[data-hilfe-ladefehler]');
+  pruefe((await page.textContent('[data-hilfe-ladefehler]')).includes('Die Hilfe lädt gerade nicht. Deine Eingaben bleiben stehen. Bitte versuche es gleich noch einmal.') && await page.inputValue('#feld-geburtsdatum') === '15.05.1990' && await page.locator('[data-bildschirm="tarif"]').isVisible(), `${wo}: Fenster lädt nicht, Hinweis, Maske und Eingaben bleiben`);
+  await foto(page, `${breite}-17-hilfe-ohne-netz`);
+  await context.unroute('**/hilfe/HilfeFenster.jsx*');
+  if (handy(breite)) await page.click('[data-hilfe-kopf]'); else await page.click('[data-nita-kasten-andere]');
+  await page.waitForSelector('dialog[data-hilfe-fenster="hilfe"][open]', { timeout: 10000 });
+  pruefe(await page.inputValue('#feld-geburtsdatum') === '15.05.1990', `${wo}: zweiter Klick mit Netz öffnet die Hilfe, Eingaben da`);
+  // Die abgebrochenen Abrufe selbst melden sich als Fehler des Browsers; andere Fehler darf es nicht geben.
+  const andere = mit.fehler.filter((text) => !text.includes('Failed to fetch dynamically imported module'));
+  pruefe(andere.length === 0, `${wo}: keine anderen Fehler in der Seite (${andere})`);
+  await context.close();
+}
+
+// Bayerische: Beitrag lässt sich nicht bestätigen (Region der Attrappe weg), genau ein „Hilfe holen“ mit passendem Satz.
+async function beitragLaedtNicht(browser, breite, hoehe) {
+  const { context, mit, page } = await kontext(browser, breite, hoehe);
+  const wo = `Beitrag lädt nicht ${breite}`;
+  await context.addInitScript(() => { try { sessionStorage.setItem('healio.antragsmaske.vorbelegung', JSON.stringify({ sparte: 'zahn', tarif: 'KOMFORT', zeit: Date.now() })); } catch { /* egal */ } });
+  await mock('/__test/zuruecksetzen', 'POST');
+  await mock('/__test/region-weg', 'POST');
+  await page.goto(`${AN}/antrag/zahn`, { waitUntil: 'networkidle' });
+  await bildschirm(page, 'tarif');
+  await page.fill('#feld-geburtsdatum', '05.03.1990');
+  await page.locator('#feld-geburtsdatum').blur();
+  await page.fill('#feld-plzTarif', '99998');
+  await page.locator('#feld-plzTarif').blur();
+  await page.waitForSelector('[data-beitrag-nicht-bestaetigt]', { timeout: 15000 });
+  const text = await page.textContent('[data-beitrag-nicht-bestaetigt]');
+  pruefe(await page.locator('[data-beitrag-nicht-bestaetigt] [data-hilfe-statt]').count() === 1 && text.includes('Wir klären das gern mit dir zusammen.') && !text.includes('vereinbare'), `${wo}: ein „Hilfe holen“ mit passendem Satz`);
+  await page.locator('[data-beitrag-nicht-bestaetigt]').scrollIntoViewIfNeeded();
+  await foto(page, `${breite}-18-beitrag-laedt-nicht`);
+  await mock('/__test/zuruecksetzen', 'POST');
   await sauber(mit, wo);
   await context.close();
 }
@@ -532,6 +693,12 @@ async function ambulantGanz(browser) {
     await page.click(`[data-bildschirm="frage:${id}"] [data-antwort="nein"]`);
   }
   await bildschirm(page, 'frage:2');
+  // Leiste mit Fehler in einer Gesundheitsfrage: Felder bleiben antippbar.
+  await weiter(page); await weiter(page);
+  await page.waitForSelector('[data-hilfe-leiste="fehler"]');
+  await antippbar(page, '#feld-frage-2-gewicht', wo);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await foto(page, '390-16-leiste-fehler-gesundheitsfrage');
   await page.fill('#feld-frage-2-groesse', '178'); await page.fill('#feld-frage-2-gewicht', '75');
   await weiter(page);
   for (const id of ['beitrag', 'erkl:beratung', 'anschrift', 'zahlung']) {
@@ -658,7 +825,7 @@ async function allesAus(browser) {
     pruefe(!(await page.locator('[data-hilfe-kopf], [data-nita-karte], [data-nita-kasten]').count()) && await page.locator('header a[data-telefon-ausweg][href="/terminvereinbarung"]').count() === 1, `${wo}: Kopf wie vorher, keine Karte, kein Kasten`);
     if (breite >= 1024) pruefe((await page.textContent('aside')).includes('Lieber gemeinsam?'), `${wo}: dunkler Nita-Kasten wie vorher`);
     await weiter(page); await page.waitForTimeout(300); await weiter(page); await page.waitForTimeout(400);
-    pruefe(!(await page.locator('[data-hilfe-zeile], [data-hilfe-einladung], [data-hilfe-statt]').count()), `${wo}: keine Hilfe-Zeile, keine Einladung`);
+    pruefe(!(await page.locator('[data-hilfe-zeile], [data-hilfe-leiste], [data-hilfe-statt]').count()), `${wo}: keine Hilfe-Zeile, keine Leiste`);
     await page.fill('#feld-geburtsdatum', '15.05.1990');
     await page.locator('#feld-geburtsdatum').blur();
     page.once('dialog', (dialog) => dialog.accept());
@@ -688,6 +855,8 @@ try {
     if (teil('stationaer')) await stationaer(browser, breite, hoehe);
     if (teil('einladung')) await einladung(browser, breite, hoehe);
     if (teil('ukv')) await ukvAblehnung(browser, breite, hoehe);
+    if (teil('netz')) await ohneNetz(browser, breite, hoehe);
+    if (teil('beitrag')) await beitragLaedtNicht(browser, breite, hoehe);
   }
   if (teil('ganz')) await ambulantGanz(browser);
   if (!NUR_AN) {
