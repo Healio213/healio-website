@@ -50,6 +50,7 @@ import { istEigenerBesuch } from './eigener-besuch.js';
 
 export {
   ANTRAGSWEG_ZIELE,
+  ANTRAG_HILFE_ZIELE,
   ANTRAG_SCHRITT_ZIELE,
   KURZCHECK_VARIANTEN,
   LEISTUNGSSEITEN,

@@ -12,6 +12,8 @@ export const ZAEHLER_EREIGNISSE = Object.freeze([
   'leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg',
   // 02.12.2026 (docs/supabase/2026-12-02_anonyme_zaehler_schritte.sql): Schritte vor dem Absenden.
   'antrag_schritt', 'antrag_fehler', 'kurzcheck_begonnen', 'formular_begonnen', 'termin_klick',
+  // Hilfe-Knöpfe der Antragsmaske: ziel = <sparte>-<kanal>.
+  'antrag_hilfe_klick',
 ]);
 const EREIGNIS_SET = new Set(ZAEHLER_EREIGNISSE);
 
@@ -61,6 +63,10 @@ export const ANTRAG_SPARTEN_ZAEHLER = Object.freeze(['ambulant', 'zahn', 'statio
 export const ANTRAG_SCHRITT_MAX = 12;
 export const ANTRAG_SCHRITT_ZIELE = Object.freeze(ANTRAG_SPARTEN_ZAEHLER.flatMap((sparte) => (
   Array.from({ length: ANTRAG_SCHRITT_MAX }, (_, stelle) => `${sparte}-s${stelle + 1}`))));
+// antrag_hilfe_klick: ziel = <sparte>-<kanal>, nur diese Kanäle, nie Frage, Antwort oder Person.
+export const ANTRAG_HILFE_KANAELE = Object.freeze(['oeffnen', 'nita', 'whatsapp', 'rueckruf', 'termin']);
+export const ANTRAG_HILFE_ZIELE = Object.freeze(ANTRAG_SPARTEN_ZAEHLER.flatMap((sparte) => ANTRAG_HILFE_KANAELE.map((kanal) => `${sparte}-${kanal}`)));
+const ANTRAG_HILFE_SET = new Set(ANTRAG_HILFE_ZIELE);
 const ANTRAG_SCHRITT_SET = new Set(ANTRAG_SCHRITT_ZIELE);
 const ANTRAG_SPARTEN_SET = new Set(ANTRAG_SPARTEN_ZAEHLER);
 
@@ -106,6 +112,10 @@ export const baueZaehlerEintrag = (ereignis, { vonPfad, ziel = null } = {}, gera
   }
   if (ereignis === 'antrag_schritt') {
     if (!ANTRAG_SCHRITT_SET.has(ziel)) return null;
+    return { ereignis, von_pfad: von, ziel, geraet };
+  }
+  if (ereignis === 'antrag_hilfe_klick') {
+    if (!ANTRAG_HILFE_SET.has(ziel)) return null;
     return { ereignis, von_pfad: von, ziel, geraet };
   }
   if (ereignis === 'antrag_fehler') {
