@@ -24,8 +24,9 @@ begin;
 --   kurzcheck_begonnen  von_pfad = Pfad des Checks, ziel = naturheilkunde | schwangerschaft
 --   formular_begonnen   von_pfad = Seite, ziel leer (erste Eingabe in einem Anfrage-Formular)
 --   termin_klick        von_pfad = Seite, ziel leer (Klick auf einen Termin-Link)
---   antrag_hilfe_klick  von_pfad = /antrag/<sparte>, ziel = <sparte>-<kanal> (kanal: oeffnen, nita, whatsapp,
---                       rueckruf, termin; Hilfe-Knöpfe der Antragsmaske)
+--   antrag_hilfe_klick  von_pfad = /antrag/<sparte>, ziel = <sparte>-<kanal> (kanal: oeffnen, nita, gespraech,
+--                       whatsapp, rueckruf, termin; Hilfe-Knöpfe der Antragsmaske. nita = „Nita fragen“,
+--                       gespraech = „Antrag mit Nita aufnehmen“, das Antragsgespräch)
 --
 -- Was bewusst fehlt: Tarif, Geburtsjahr, Fragen, Antworten, Gesundheitsangaben,
 -- Eingaben, Person, IP, Uhrzeit, Kennung.
@@ -56,7 +57,7 @@ alter table public.anonyme_zaehler
       or (ereignis = 'versicherer_klick' and ziel in ('bayerische', 'ukv'))
       or (ereignis = 'antragsweg' and ziel in ('ambulant-gezeigt', 'ambulant-allein', 'ambulant-telefon', 'zahn-gezeigt', 'zahn-allein', 'zahn-telefon', 'stationaer-gezeigt', 'stationaer-allein', 'stationaer-telefon'))
       or (ereignis = 'antrag_schritt' and ziel ~ '^(ambulant|zahn|stationaer)-s([1-9]|1[0-2])$')
-      or (ereignis = 'antrag_hilfe_klick' and ziel ~ '^(ambulant|zahn|stationaer)-(oeffnen|nita|whatsapp|rueckruf|termin)$')
+      or (ereignis = 'antrag_hilfe_klick' and ziel ~ '^(ambulant|zahn|stationaer)-(oeffnen|nita|gespraech|whatsapp|rueckruf|termin)$')
       or (ereignis = 'antrag_fehler' and ziel in ('ambulant', 'zahn', 'stationaer'))
       or (ereignis = 'leistungsweg_klick' and ziel in (
         '/ambulant', '/ambulant/osteopathie', '/zahn', '/zahn/behandlung-steht-an', '/stationaer', '/schwangerschaft', '/schwangerschaft/baby-geplant', '/leistungen',

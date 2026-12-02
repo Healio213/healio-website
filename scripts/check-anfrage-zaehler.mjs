@@ -74,8 +74,9 @@ check(baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant', ziel: 
   && baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-s13' }) === null
   && baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-frage-1a' }) === null
   && baueZaehlerEintrag('antrag_schritt', { vonPfad: '/antrag/ambulant' }) === null, 'Antrag-Schritt nur als <sparte>-s1 bis s12, nie Frage oder Antwort.');
-check(regeln.ANTRAG_HILFE_ZIELE.length === 15
+check(regeln.ANTRAG_HILFE_ZIELE.length === 18
   && baueZaehlerEintrag('antrag_hilfe_klick', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-nita' })?.ziel === 'ambulant-nita'
+  && baueZaehlerEintrag('antrag_hilfe_klick', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-gespraech' })?.ziel === 'ambulant-gespraech'
   && baueZaehlerEintrag('antrag_hilfe_klick', { vonPfad: '/antrag/zahn', ziel: 'zahn-oeffnen' })?.ziel === 'zahn-oeffnen'
   && baueZaehlerEintrag('antrag_hilfe_klick', { vonPfad: '/antrag/ambulant', ziel: 'ambulant-telefon' }) === null
   && baueZaehlerEintrag('antrag_hilfe_klick', { vonPfad: '/antrag/ambulant', ziel: 'privat-nita' }) === null
@@ -322,7 +323,7 @@ check(!/supabase\/migrations/.test(path.relative(root, 'docs/supabase/2026-11-02
       && zielListeV.includes(`(ereignis = 'versicherer_klick' and ziel in ('${regeln.ZAEHLER_VERSICHERER.join("', '")}'))`)
       && zielListeV.includes(`(ereignis = 'antragsweg' and ziel in ('${regeln.ANTRAGSWEG_ZIELE.join("', '")}'))`)
       && zielListeV.includes(`(ereignis in ('kurzcheck_abgeschickt', 'kurzcheck_begonnen') and ziel in ('${regeln.KURZCHECK_VARIANTEN.join("', '")}'))`)
-      && zielListeV.includes("(ereignis = 'antrag_hilfe_klick' and ziel ~ '^(ambulant|zahn|stationaer)-(oeffnen|nita|whatsapp|rueckruf|termin)$')")
+      && zielListeV.includes("(ereignis = 'antrag_hilfe_klick' and ziel ~ '^(ambulant|zahn|stationaer)-(oeffnen|nita|gespraech|whatsapp|rueckruf|termin)$')")
       && zielListeV.includes(`(ereignis = 'antrag_fehler' and ziel in ('${regeln.ANTRAG_SPARTEN_ZAEHLER.join("', '")}'))`)
       && zielListeV.includes("ziel ~ '^(ambulant|zahn|stationaer)-s([1-9]|1[0-2])$'")
       && regeln.ANTRAG_SCHRITT_MAX === 12

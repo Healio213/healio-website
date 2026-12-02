@@ -64,7 +64,7 @@ export const ANTRAG_SCHRITT_MAX = 12;
 export const ANTRAG_SCHRITT_ZIELE = Object.freeze(ANTRAG_SPARTEN_ZAEHLER.flatMap((sparte) => (
   Array.from({ length: ANTRAG_SCHRITT_MAX }, (_, stelle) => `${sparte}-s${stelle + 1}`))));
 // antrag_hilfe_klick: ziel = <sparte>-<kanal>, nur diese Kanäle, nie Frage, Antwort oder Person.
-export const ANTRAG_HILFE_KANAELE = Object.freeze(['oeffnen', 'nita', 'whatsapp', 'rueckruf', 'termin']);
+export const ANTRAG_HILFE_KANAELE = Object.freeze(['oeffnen', 'nita', 'gespraech', 'whatsapp', 'rueckruf', 'termin']);
 export const ANTRAG_HILFE_ZIELE = Object.freeze(ANTRAG_SPARTEN_ZAEHLER.flatMap((sparte) => ANTRAG_HILFE_KANAELE.map((kanal) => `${sparte}-${kanal}`)));
 const ANTRAG_HILFE_SET = new Set(ANTRAG_HILFE_ZIELE);
 const ANTRAG_SCHRITT_SET = new Set(ANTRAG_SCHRITT_ZIELE);
