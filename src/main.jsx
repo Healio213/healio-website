@@ -6,10 +6,12 @@ import '@/i18n/i18n';
 import '@/index.css';
 import { capturePrerenderedBlogContent } from '@/lib/prerenderedBlogContent';
 
-import { merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
+import { lauscheZwischenspeicher, merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
 
-// Der Antrag merkt sich Eingaben (nur mit Schalter): außerhalb von /antrag/ ganz früh jeden gemerkten Stand löschen.
+// Der Antrag merkt sich Eingaben (nur mit Schalter): außerhalb der Maskenpfade ganz früh jeden gemerkten Stand löschen,
+// auch wenn der Browser die Seite später aus seinem Zwischenspeicher zurückholt.
 merkenAusserhalbLoeschen(window.location.pathname);
+lauscheZwischenspeicher(window);
 
 const rootElement = document.getElementById('root');
 capturePrerenderedBlogContent(rootElement);

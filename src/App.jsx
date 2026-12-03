@@ -173,7 +173,7 @@ function App() {
     document.documentElement.lang = location.pathname.startsWith('/en') ? 'en' : 'de';
   }, [location.pathname]);
 
-  // Der Antrag merkt sich Eingaben (nur mit Schalter): Seitenwechsel aus /antrag/ hinaus löscht den gemerkten Stand.
+  // Der Antrag merkt sich Eingaben (nur mit Schalter): Seitenwechsel aus den Maskenpfaden hinaus löscht den gemerkten Stand.
   useEffect(() => { merkenAusserhalbLoeschen(location.pathname); }, [location.pathname]);
 
   useEffect(() => {

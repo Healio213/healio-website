@@ -34,7 +34,7 @@ export function pruefeHilfeRueckruf({ vorname, telefon, einwilligung }) {
 
 // Ergebnis: die Felder für emailjsService.sendEmail. Wirft bei ungültigen Angaben.
 export function baueHilfeRueckruf({
-  sparte, schritt, vorname, telefon,
+  sparte, schritt, vorname, telefon, unterbrochen = false,
 }) {
   const nummer = normalizeRueckrufPhone(telefon);
   if (!isValidRueckrufFirstName(vorname) || !nummer) throw new Error('Rückruf: Angaben ungültig');
@@ -50,7 +50,8 @@ export function baueHilfeRueckruf({
       `Schritt: ${sauber(schritt, SCHRITT_MAX) || 'unbekannt'}`,
       `Seite: healio.de${pfad}`,
       `Einwilligung zum Anruf: ja, Fassung ${RUECKRUF_CONSENT_VERSION}`,
-      'Der Antrag ist noch nicht abgeschickt. Die Eingaben liegen nur im Browser des Kunden, wir sehen sie nicht.',
+      // Vom Bildschirm „Ist dein Antrag schon angekommen?“ (Merken, dritte Runde Nr. 7) ist der Eingang offen.
+      `${unterbrochen ? 'Das Absenden wurde unterbrochen. Bitte prüfen, ob der Antrag angekommen ist.' : 'Der Antrag ist noch nicht abgeschickt.'} Die Eingaben liegen nur im Browser des Kunden, wir sehen sie nicht.`,
     ].join('\n'),
     pageSource: `Hilfe im Antrag ${pfad}`,
   };

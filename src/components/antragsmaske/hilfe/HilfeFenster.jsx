@@ -41,7 +41,7 @@ function RueckrufFormular({ hilfe }) {
     const erster = (neu.vorname && nameRef) || (neu.telefon && telRef) || (neu.einwilligung && hakenRef);
     if (erster) { erster.current?.focus(); return; }
     hilfe.sendeRueckruf(() => sendeHilfeRueckruf(baueHilfeRueckruf({
-      sparte: hilfe.sparte, schritt: hilfe.meldung().schritt, vorname, telefon,
+      sparte: hilfe.sparte, schritt: hilfe.meldung().schritt, vorname, telefon, unterbrochen: Boolean(hilfe.meldung().unterbrochen),
     })), { vorname, telefon });
   };
 
@@ -170,7 +170,7 @@ export function VerlassenFenster({
     : <img src={HILFE_ICON} alt="" width="96" height="96" className="h-12 w-12 shrink-0 object-contain" />;
   return (
     <Blatt titel={TEXTE.verlassen.titel} schliessenLabel={TEXTE.verlassen.schliessen} onClose={onWeiter} kennung="verlassen" bild={bild}>
-      <p className="text-base leading-6 text-home-midnight">{TEXTE.verlassen.text}</p>
+      <p className="text-base leading-6 text-home-midnight">{antragMerkenAktiv() ? TEXTE.verlassen.textMerken : TEXTE.verlassen.text}</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <button type="button" onClick={onWeiter} className={buttonClass('primary', 'w-full')} data-verlassen-weiter="">{TEXTE.verlassen.weiter}</button>
         <button type="button" onClick={onHilfe} className={buttonClass('secondary', 'w-full')} data-verlassen-hilfe="">{TEXTE.verlassen.hilfe}</button>

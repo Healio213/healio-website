@@ -86,7 +86,14 @@ export function abdruck(definition) {
   const fragen = [...frageKennungen(definition)].sort().join(',');
   const erklaerungen = (definition.erklaerungen || []).map((teil, stelle) => teil.id ?? stelle).join(',');
   const wortlaute = pruefwert(wortlautText({
-    e: definition.erklaerungen, p: definition.person, z: definition.zahlung, a: definition.absenden, g: definition.gesundheit, u: definition.unterlagenDownload,
+    e: definition.erklaerungen,
+    p: definition.person,
+    z: definition.zahlung,
+    a: definition.absenden,
+    g: definition.gesundheit,
+    u: definition.unterlagenDownload,
+    // Dritte Runde Nr. 6: die Unterlagenliste ist eine Funktion je Tarif; ihr Ergebnis gehört in den Abdruck.
+    ul: typeof definition.unterlagenDownload?.liste === 'function' ? (definition.tarife || []).map((tarif) => definition.unterlagenDownload.liste(tarif.id)) : null,
   }));
   const wert = pruefwert([definition.produkt || definition.sparte, definition.pfad, definition.versicherer?.id, definition.stand, tarife, bausteine, fragen, erklaerungen, wortlaute].join('|'));
   abdruckSpeicher.set(definition, wert);

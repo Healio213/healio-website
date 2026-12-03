@@ -6,7 +6,7 @@ import { TERMIN_LINK } from './teile';
 
 // Der Antrag merkt sich Eingaben, zweite Runde (M1): ruhiger Bildschirm statt des Antrags, wenn beim Absenden neu geladen
 // wurde. Fest geladen (soll auch bei schlechtem Netz sofort stehen).
-const TEXTE = Object.freeze({
+export const TEXTE = Object.freeze({
   titel: 'Ist dein Antrag schon angekommen?',
   text: 'Beim Absenden wurde die Seite neu geladen. Schau bitte kurz in dein E-Mail-Postfach. Ist unsere Bestätigung da, ist alles erledigt. Wenn nicht, melde dich bei uns, bevor du den Antrag noch einmal abschickst.',
   hilfe: 'Hilfe holen',
@@ -17,19 +17,21 @@ const TEXTE = Object.freeze({
   abbrechen: 'Abbrechen',
 });
 
-// „Neu beginnen“ mit einmaliger Nachfrage an derselben Stelle (für den Bildschirm nach einem unterbrochenen Absenden).
-function NeuMitNachfrage({ onNeu }) {
-  const [frage, setFrage] = useState(false);
-  if (!frage) {
-    return <button type="button" onClick={() => setFrage(true)} className={buttonClass('secondary')} data-merken-neu="">{TEXTE.neu}</button>;
-  }
+// Nachfrage zu „Neu beginnen“, ein Baustein für den Hinweis (WiederDa) und diesen Bildschirm (dritte Runde Nr. 9).
+export function NeuNachfrage({ onNeu, onAbbrechen, className }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4" role="group" aria-label={TEXTE.frage}>
+    <div className={cx('flex flex-wrap items-center gap-x-4', className)} role="group" aria-label={TEXTE.frage}>
       <p className="py-2 text-base font-semibold leading-6 text-home-midnight">{TEXTE.frage}</p>
       <button type="button" onClick={onNeu} className={LINK} data-merken-neu-ja="">{TEXTE.ja}</button>
-      <button type="button" onClick={() => setFrage(false)} className={cx(LINK, 'text-home-slate')} data-merken-neu-abbrechen="">{TEXTE.abbrechen}</button>
+      <button type="button" onClick={onAbbrechen} className={cx(LINK, 'text-home-slate')} data-merken-neu-abbrechen="">{TEXTE.abbrechen}</button>
     </div>
   );
+}
+
+function NeuMitNachfrage({ onNeu }) {
+  const [frage, setFrage] = useState(false);
+  if (!frage) return <button type="button" onClick={() => setFrage(true)} className={buttonClass('secondary')} data-merken-neu="">{TEXTE.neu}</button>;
+  return <NeuNachfrage onNeu={onNeu} onAbbrechen={() => setFrage(false)} />;
 }
 
 // Ruhiger Bildschirm statt des Antrags, wenn beim Absenden neu geladen wurde (kein zweiter Antrag ohne Rückfrage).

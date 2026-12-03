@@ -60,7 +60,8 @@ const istObj = (wert) => Boolean(wert) && typeof wert === 'object' && !Array.isA
 let zahnAbdruckWert = null;
 const zahnAbdruck = () => {
   if (!zahnAbdruckWert) {
-    zahnAbdruckWert = `w2.${abdruck(definitionFuerWeiche(DEFINITIONEN.zahn))}.${abdruck(definitionFuerWeiche(DEFINITIONEN['zahn-ukv']))}.${pruefwert(wortlautText(EINWILLIGUNG))}`;
+    // Dritte Runde Nr. 6: auch die Wortlaute der Vorfragen.
+    zahnAbdruckWert = `w3.${abdruck(definitionFuerWeiche(DEFINITIONEN.zahn))}.${abdruck(definitionFuerWeiche(DEFINITIONEN['zahn-ukv']))}.${pruefwert(wortlautText({ e: EINWILLIGUNG, v: VORFRAGEN }))}`;
   }
   return zahnAbdruckWert;
 };
@@ -88,7 +89,7 @@ function maskenDatenOk(alle) {
 }
 function pruefeStrecke(inhalt) {
   if (!istObj(inhalt)) return null;
-  const erlaubt = ['v', 'phase', 'geburtText', 'plz', 'haken', 'produkt', 'maskenDaten', 'maskenRunde', 'wechsel', 'wechselPlz', 'herkunft', 'zaehlHoechster'];
+  const erlaubt = ['v', 'phase', 'geburtText', 'plz', 'haken', 'produkt', 'maskenDaten', 'maskenRunde', 'wechsel', 'wechselPlz', 'herkunft', 'zaehlHoechster', 'gesendet'];
   if (!Object.keys(inhalt).every((key) => erlaubt.includes(key))) return null;
   const {
     v, phase, geburtText, plz, haken, produkt, maskenRunde, wechsel, wechselPlz,
@@ -97,6 +98,7 @@ function pruefeStrecke(inhalt) {
   if (!(produkt === null || PRODUKTE_ZAHN.includes(produkt)) || (phase === 'maske' && !produkt)) return null;
   if (!Number.isInteger(maskenRunde) || maskenRunde < 0 || typeof wechselPlz !== 'string') return null;
   if (inhalt.herkunft !== undefined && !herkunftOkZahn(inhalt.herkunft)) return null;
+  if (inhalt.gesendet !== undefined && inhalt.gesendet !== null && !(Number.isFinite(inhalt.gesendet) && phase === 'maske')) return null;
   if (inhalt.zaehlHoechster !== undefined && (!Number.isInteger(inhalt.zaehlHoechster) || inhalt.zaehlHoechster < 0 || inhalt.zaehlHoechster > 50)) return null;
   const maskenDaten = maskenDatenOk(inhalt.maskenDaten);
   if (!maskenDaten) return null;
@@ -334,6 +336,9 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
   // Masken über alle Runden (Obergrenze fürs Vormerken der Zählung, zweite Runde Nr. 9 und 11).
   const [herkunft] = useState(() => vorbelegung.herkunft || gemerkt?.herkunft || null);
   const [zaehlHoechster, setZaehlHoechster] = useState(() => gemerkt?.zaehlHoechster || 0);
+  // Vermerk „Absenden gestartet“ auch in der Strecke (dritte Runde M1): solange er gilt, bleibt die Strecke in der Maske,
+  // und die Maske zeigt „Ist dein Antrag schon angekommen?“, auch wenn ihr eigener Stand fehlt.
+  const [gesendet, setGesendet] = useState(() => gemerkt?.gesendet || null);
   const vorbelegungMaske = herkunft && !vorbelegung.herkunft ? { ...vorbelegung, herkunft } : vorbelegung;
   const wiederRunde = useRef(gemerkt ? gemerkt.maskenRunde : null);
   const titelRef = useRef(null);
@@ -440,10 +445,11 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
       wechselPlz,
       herkunft,
       zaehlHoechster,
+      ...(gesendet ? { gesendet } : {}),
     }, { abdruck: zahnAbdruck() });
     if (phase === 'maske' && produkt) loescheAndereUnter(MERKEN_ZAHN, `${MERKEN_ZAHN}:${produkt}:${maskenRunde}`);
     else loescheAndereUnter(MERKEN_ZAHN, '');
-  }, [v, phase, geburtText, plz, haken, produkt, maskenDaten, maskenRunde, wechsel, wechselPlz, zaehlHoechster]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [v, phase, geburtText, plz, haken, produkt, maskenDaten, maskenRunde, wechsel, wechselPlz, zaehlHoechster, gesendet]); // eslint-disable-line react-hooks/exhaustive-deps
   // Der Hinweis nach dem Wiederherstellen geht mit dem nächsten Schritt weg.
   const wiederBildschirm = useRef(`${phase}:${schritt || ''}:${rwSchritt || ''}`);
   useEffect(() => {
@@ -486,6 +492,8 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
           merkenSchluessel: `${MERKEN_ZAHN}:${produkt}:${maskenRunde}`,
           merkenLoeschen,
           zaehlHoechster: merkenAn ? zaehlHoechster : undefined,
+          gesendet: merkenAn && Boolean(gesendet),
+          meldeGesendet: merkenAn ? setGesendet : undefined,
           meldeHoechster: merkenAn ? (n) => setZaehlHoechster((alt) => (n > alt ? n : alt)) : undefined,
           // Wiederhergestellte Strecke in der Maske: Hinweis auch dann, wenn die Maske selbst noch nichts gemerkt hatte.
           wiederDa: wiederDa && wiederRunde.current === maskenRunde,

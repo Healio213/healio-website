@@ -319,6 +319,14 @@ export function pruefeMaskenStand(definition, inhalt) {
   };
 }
 
+// Erkennbare Ablehnung beim Absenden (dritte Runde M2): Der Dienst hat mit lesbarem Inhalt geantwortet und den Antrag
+// nicht angenommen (400 oder 422 Angaben, 409 Beitrag geändert, 429 Grenze, 503 Antrag aus). Alles andere (keine
+// Antwort, Zeitüberschreitung, 502, 504, andere 5xx, 2xx mit unlesbarem Inhalt) lässt offen, ob er ankam.
+export const ABLEHNUNG_STATUS = Object.freeze([400, 409, 422, 429, 503]);
+export function abgelehnt(fehler) {
+  return fehler instanceof AntragFehler && ABLEHNUNG_STATUS.includes(fehler.status) && Boolean(fehler.daten) && typeof fehler.daten === 'object';
+}
+
 export default function Antragsmaske({
   definition, pruefen = null, vorab = null, neuBeginnen = null,
 }) {
@@ -390,7 +398,11 @@ export default function Antragsmaske({
   const [bankHinweis, setBankHinweis] = useState(() => Boolean(gemerkt?.zahlungGesehen));
   const wiederPruefen = useRef(Boolean(gemerkt));
   // Absenden gestartet und kein Ergebnis bekannt (Neuladen oder Abbruch beim Senden): kein zweiter Antrag ohne Rückfrage.
-  const [schonGesendet] = useState(() => Boolean(gemerkt?.gesendet));
+  // Bei Zahn führt die Strecke den Vermerk mit (vorab.gesendet), damit kein Weg über Vorfragen oder Weiche ihn verliert.
+  const [schonGesendet] = useState(() => Boolean(gemerkt?.gesendet || (merkenSchluessel && vorab?.gesendet)));
+  const schonGesendetRef = useRef(schonGesendet);
+  // Unbekannter gemerkter Schritt: bis zur Prüfung nichts zeigen statt kurz den Tarifschritt (dritte Runde Nr. 8).
+  const [wartePruefung, setWartePruefung] = useState(() => Boolean(gemerkt && !gemerkt.pos && !neueStufe));
   const gesendetRef = useRef(null);
   const hoechsterRef = useRef(gemerkt?.hoechster || 1);
   const zahlungGesehenRef = useRef(Boolean(gemerkt?.zahlungGesehen));
@@ -670,6 +682,8 @@ export default function Antragsmaske({
       ...window.history.state, maskePos: { id: start.id, aendern: null, uebersicht: false }, maskeTiefe: tiefe, ...(vorab?.zurueck ? { maskeWeiche: true } : {}),
     }, '');
     const beiZurueck = (event) => {
+      // „Ist dein Antrag schon angekommen?“: Zurück und Vor tun nichts, bis „Neu beginnen“ gewählt ist (dritte Runde M1).
+      if (schonGesendetRef.current) return;
       if (vorabRef.current?.zurueck && !event.state?.maskeWeiche) { vorabRef.current.zurueck(datenRef.current); return; }
       const ziel = event.state?.maskePos;
       tiefeRef.current = event.state?.maskeTiefe || 0;
@@ -776,7 +790,7 @@ export default function Antragsmaske({
     setSendeFehler(null);
     // Absenden gestartet: im gemerkten Stand vermerken (zweite Runde, M1). Lädt der Kunde während des Sendens neu, zeigt
     // die Maske danach „Ist dein Antrag schon angekommen?“ statt des Antrags.
-    if (merkenSchluessel) { gesendetRef.current = Date.now(); merkeJetzt(); }
+    if (merkenSchluessel) { gesendetRef.current = Date.now(); merkeJetzt(); vorab?.meldeGesendet?.(gesendetRef.current); }
     try {
       const antwort = pruefen ? await pruefen.absenden(body) : await sendeSelbstantrag(body);
       geaendert.current = false;
@@ -802,10 +816,10 @@ export default function Antragsmaske({
       setDaten(startDaten(definition, {}));
       if (merkenSchluessel) (vorab?.merkenLoeschen || (() => loescheStand(merkenSchluessel)))();
     } catch (fehler) {
-      // Fehlerantwort des Dienstes: sicher nichts angekommen, der Vermerk geht wieder weg und der Kunde kann normal noch
+      // Erkennbare Ablehnung des Dienstes (dritte Runde M2): sicher nichts angekommen, der Vermerk geht wieder weg und der Kunde kann normal noch
       // einmal senden. Ohne Antwort (Netz weg, Abbruch, Neuladen mitten im Senden) bleibt er: ob der Antrag ankam, ist
       // offen, nach einem Neuladen zeigt die Maske dann „Ist dein Antrag schon angekommen?“.
-      if (merkenSchluessel && fehler instanceof AntragFehler && fehler.status > 0) { gesendetRef.current = null; merkeJetzt(); }
+      if (merkenSchluessel && abgelehnt(fehler)) { gesendetRef.current = null; merkeJetzt(); vorab?.meldeGesendet?.(null); }
       const code = fehler instanceof AntragFehler ? fehler.code : 'unbekannt';
       // Absenden gescheitert zählen (02.12.2026): nur Sparte, kein Fehlercode, kein Fehlertext. Nicht auf der Prüfseite.
       if (!pruefen) zaehle('antrag_fehler', { vonPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || definition.sparte}`, ziel: definition.sparte });
@@ -928,6 +942,7 @@ export default function Antragsmaske({
   useEffect(() => {
     if (!wiederPruefen.current || !wiederBereit) return;
     wiederPruefen.current = false;
+    if (wartePruefung) setWartePruefung(false);
     const stelle = indexVon(pos.id);
     const grenzeIndex = maxIndex();
     // Gemerkter Bildschirm unbekannt (pos null im Stand): in den ersten ungültigen Schritt.
@@ -957,6 +972,7 @@ export default function Antragsmaske({
     hilfeLage = (ausweg && 'ausweg') || (fehlerDa && 'fehler') || (pos.id === 'zahlung' && 'zahlung') || (ersterSchritt && 'start') || null;
   }
   useHilfeMelden(hilfe, {
+    unterbrochen: schonGesendet,
     schritt: aktuell?.titel || '', bildschirm: pos.id, erster: ersterSchritt, lage: hilfeLage, abgeschickt: Boolean(ergebnis), eingetragen: () => geaendert.current,
     vorname: daten.formular.vorname, telefon: daten.formular.telefon, zaehlPfad: vorab?.weiche ? '/antrag/zahn' : `/antrag/${definition.pfad || definition.sparte}`,
   });
@@ -1155,7 +1171,7 @@ export default function Antragsmaske({
   const rechtsFuss = hilfe ? null : <NitaDunkel sparte={definition.sparte} />;
 
   return (
-    <GeteilteSeite rechts={rechts} rechtsFuss={rechtsFuss} className="break-words" data-antragsmaske={definition.sparte} data-bildschirm={pos.id}>
+    <GeteilteSeite rechts={rechts} rechtsFuss={rechtsFuss} className="break-words" data-antragsmaske={definition.sparte} data-bildschirm={wartePruefung ? 'wiederherstellen' : pos.id}>
       <Schrittleiste abschnitte={abschnitte} aktuell={schritt} />
       {hilfe && ersterSchritt && <HilfeTeil teil="karte" className="mt-5" />}
 
@@ -1175,7 +1191,7 @@ export default function Antragsmaske({
         )}
         {weicheHinweis && <Callout tone="hinweis" className="mt-5" data-beitrag-geaendert="">{weicheHinweis}</Callout>}
         {hilfeZeile && <HilfeTeil teil="zeile" art={hilfeZeile} className="mt-5" />}
-        <div className="mt-5 pb-6 sm:mt-8">{inhalt}</div>
+        <div className="mt-5 pb-6 sm:mt-8">{wartePruefung ? null : inhalt}</div>
         {/* Wie im Original: Datenschutzhinweise des Versicherers auf jeder Seite der Strecke (SDK, Paket 1 Punkt 11). */}
         {definition.versicherer.datenschutz && (
           <p className="pb-4 text-base leading-6 text-home-slate" data-datenschutz-versicherer="">

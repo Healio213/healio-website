@@ -20,8 +20,10 @@ export { startDaten } from '@/components/antragsmaske/Antragsmaske';
 export { definitionFuerWeiche } from '@/data/antrag/zahnWeiche';
 export { merkeAlsGezaehlt, zaehleEinmal } from '@/lib/anonyme-zaehler';
 export { HEALIO_ANTRAG_MERKEN_AKTIV } from '@/config/contactChannels';
-export { merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
-export { pruefeMaskenStand } from '@/components/antragsmaske/Antragsmaske';
+export { lauscheZwischenspeicher, merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
+export { abgelehnt, pruefeMaskenStand } from '@/components/antragsmaske/Antragsmaske';
+export { AntragFehler } from '@/lib/antragApi';
+export { baueHilfeRueckruf } from '@/components/antragsmaske/hilfe/rueckruf';
 `;
 
 let lauf = 0;
@@ -310,7 +312,12 @@ test('Zweite Runde M2: außerhalb von /antrag/ wird jeder gemerkte Stand gelösc
     speicher.setItem('fremd', '1');
     return speicher;
   };
-  for (const [modul, pfad, erwartet] of [[an, '/antrag/ambulant', 5], [an, '/antrag/zahn-ukv', 5], [an, '/ambulant', 2], [an, '/', 2], [an, '/antragx', 2], [aus, '/ambulant', 5]]) {
+  // Dritte Runde M4: innerhalb nur die vier Maskenpfade (Groß- und Kleinschreibung, Schrägstrich am Ende egal).
+  for (const [modul, pfad, erwartet] of [
+    [an, '/antrag/ambulant', 5], [an, '/antrag/zahn-ukv', 5], [an, '/antrag/stationaer/', 5], [an, '/Antrag/Zahn', 5],
+    [an, '/antrag/pruefen', 2], [an, '/antrag/aufnehmen', 2], [an, '/antrag/irgendwas', 2], [an, '/antrag/', 2],
+    [an, '/ambulant', 2], [an, '/', 2], [an, '/antragx', 2], [aus, '/ambulant', 5],
+  ]) {
     const speicher = fuelle();
     globalThis.window = { sessionStorage: speicher };
     try { modul.merkenAusserhalbLoeschen(pfad); } finally { delete globalThis.window; }
@@ -319,4 +326,56 @@ test('Zweite Runde M2: außerhalb von /antrag/ wird jeder gemerkte Stand gelösc
   // Gesperrter Speicher: still.
   globalThis.window = { get sessionStorage() { throw new Error('SecurityError'); } };
   try { assert.doesNotThrow(() => an.merkenAusserhalbLoeschen('/')); } finally { delete globalThis.window; }
+});
+
+test('Dritte Runde M3: Seite aus dem Zwischenspeicher des Browsers (pageshow mit persisted) löscht außerhalb der Maske', async () => {
+  const an = await lade({ DEV: true, VITE_ANTRAG_MERKEN: '1' });
+  const aus = await lade({ PROD: true, DEV: false });
+  const fenster = (pfad) => {
+    const lauscher = [];
+    const speicher = speicherAttrappe();
+    speicher.setItem(`${m.MERKEN_PRAEFIX}ambulant`, '{}');
+    return {
+      lauscher, speicher, location: { pathname: pfad }, sessionStorage: speicher, addEventListener: (name, f) => lauscher.push([name, f]),
+    };
+  };
+  const probe = (modul, pfad, persisted) => {
+    const f = fenster(pfad);
+    globalThis.window = f;
+    try {
+      modul.lauscheZwischenspeicher(f);
+      f.lauscher.filter(([name]) => name === 'pageshow').forEach(([, lauscher]) => lauscher({ persisted }));
+    } finally { delete globalThis.window; }
+    return { anzahl: f.lauscher.length, rest: f.speicher.length };
+  };
+  assert.deepEqual(probe(an, '/ambulant', true), { anzahl: 1, rest: 0 }, 'Produktseite aus dem Zwischenspeicher: gelöscht');
+  assert.deepEqual(probe(an, '/ambulant', false), { anzahl: 1, rest: 1 }, 'normales pageshow: nichts (das erledigt der Start)');
+  assert.deepEqual(probe(an, '/antrag/ambulant', true), { anzahl: 1, rest: 1 }, 'Maske aus dem Zwischenspeicher: bleibt');
+  assert.deepEqual(probe(aus, '/ambulant', true), { anzahl: 0, rest: 1 }, 'ohne Schalter kein Lauscher');
+});
+
+test('Dritte Runde M2: Vermerk nur bei erkennbaren Ablehnungen entfernen', () => {
+  const F = m.AntragFehler;
+  const daten = { ok: false, fehler: 'x' };
+  for (const status of [400, 409, 422, 429, 503]) assert.equal(m.abgelehnt(new F('x', status, daten)), true, `${status} mit Inhalt`);
+  for (const [fehler, text] of [
+    [new F('netz', 0), 'keine Antwort'], [new F('status_502', 502, null), '502'], [new F('status_504', 504, null), '504'],
+    [new F('x', 500, daten), '500'], [new F('x', 502, daten), '502 mit Inhalt'], [new F('antwort_ungueltig', 201, null), '2xx unlesbar'],
+    [new F('status_503', 503, null), '503 ohne lesbaren Inhalt'], [new Error('x'), 'kein AntragFehler'],
+  ]) assert.equal(m.abgelehnt(fehler), false, text);
+});
+
+test('Dritte Runde Nr. 6 und 7: Unterlagenliste im Abdruck, Rückruf nach unterbrochenem Absenden', () => {
+  const definition = m.DEFINITIONEN.ambulant;
+  assert.equal(typeof definition.unterlagenDownload?.liste, 'function');
+  const anders = { ...definition, unterlagenDownload: { ...definition.unterlagenDownload, liste: (tarif) => [...definition.unterlagenDownload.liste(tarif), 'Neue Unterlage'] } };
+  assert.notEqual(m.abdruck(anders), m.abdruck(definition));
+  globalThis.window = { location: { hostname: 'x' } };
+  try {
+    const normal = m.baueHilfeRueckruf({ sparte: 'ambulant', schritt: 'Zahlung', vorname: 'Test', telefon: '0151 1234567' });
+    const unterbrochen = m.baueHilfeRueckruf({ sparte: 'ambulant', schritt: 'Zusammenfassung', vorname: 'Test', telefon: '0151 1234567', unterbrochen: true });
+    assert.match(normal.message, /Der Antrag ist noch nicht abgeschickt\./);
+    assert.match(unterbrochen.message, /Das Absenden wurde unterbrochen\. Bitte prüfen, ob der Antrag angekommen ist\./);
+    assert.ok(!unterbrochen.message.includes('noch nicht abgeschickt') && unterbrochen.message.includes('Sparte: ') && unterbrochen.message.includes('Schritt: Zusammenfassung'));
+  } finally { delete globalThis.window; }
 });
