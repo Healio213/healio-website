@@ -55,7 +55,7 @@ function RueckrufFormular({ hilfe }) {
   }
   const id = (name) => `${kennung}-${name}`;
   return (
-    <form noValidate onSubmit={senden} className="mt-3 space-y-3" data-hilfe-rueckruf-formular="" data-zaehler-ignorieren="">
+    <form method="post" action="/kontakt" noValidate onSubmit={senden} className="mt-3 space-y-3" data-hilfe-rueckruf-formular="" data-zaehler-ignorieren="">
       <FormHoneypot id={id('website')} />
       <div>
         <p className="font-display text-base font-extrabold text-home-midnight">{TEXTE.rueckruf.titel}</p>

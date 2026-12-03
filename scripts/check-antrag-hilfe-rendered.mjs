@@ -89,7 +89,22 @@ async function sauber(mit, wo) {
   pruefe(!mit.zaehler.some((eintrag) => eintrag.ereignis === 'formular_begonnen'), `${wo}: kein formular_begonnen aus der Hilfe`);
 }
 
-async function bildschirm(page, id) { await page.waitForSelector(`[data-bildschirm="${id}"]`, { timeout: 10000 }); }
+async function bildschirm(page, id) {
+  try {
+    await page.waitForSelector(`[data-bildschirm="${id}"]`, { timeout: 10000 });
+  } catch (fehler) {
+    // Bei einer Zeitüberschreitung sagen, wo die Seite steht und was sie meldet (statt nur „Timeout“).
+    const lage = await page.evaluate(() => ({
+      bildschirm: document.querySelector('[data-bildschirm]')?.getAttribute('data-bildschirm'),
+      fehler: [...document.querySelectorAll('[id^="fehler-"], [role="alert"]')].map((el) => el.textContent.trim()).filter(Boolean),
+      dialog: [...document.querySelectorAll('dialog[open]')].map((el) => el.getAttribute('data-hilfe-fenster')),
+      zeit: new Date().toString(),
+    })).catch(() => null);
+    if (FOTOS || process.env.HILFE_DIAGNOSE) await page.screenshot({ path: path.join(FOTOS || process.env.HILFE_DIAGNOSE, `zeitueberschreitung-${id.replace(/[^a-z0-9]/gi, '_')}.png`) }).catch(() => {});
+    fehler.message += `\n  Seite steht auf: ${JSON.stringify(lage)}`;
+    throw fehler;
+  }
+}
 async function weiter(page) { await page.waitForTimeout(500); await page.locator('[data-weiter]').click(); }
 
 // Einstieg: am Handy der Hilfe-Knopf im Kopf (oben, frei, 44 px), am Rechner der Kasten rechts (Kopf-Knopf weg).
@@ -461,6 +476,8 @@ async function stationaer(browser, breite, hoehe) {
   await page.fill('#feld-geburtsdatum', '05.03.1990');
   await page.locator('#feld-geburtsdatum').blur();
   await page.locator('label:has(input[name="tarif"][value="SPU"])').click();
+  // Gewählt ist wirklich SPU (sonst folgen Gesundheitsfragen statt „Deine Daten“; klare Meldung statt Zeitüberschreitung).
+  pruefe(await page.locator('input[name="tarif"][value="SPU"]').isChecked(), `${wo}: Stufe SPU gewählt (${await page.evaluate(() => document.querySelector('input[name="tarif"]:checked')?.value || 'keine')})`);
   await weiter(page);
   const ablauf = [
     ['person', async () => {
