@@ -27,6 +27,10 @@ import { VORSCHAU_ENV } from './vorschau-antrag-hilfe-env.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const BASIS = args.includes('--basis') ? args[args.indexOf('--basis') + 1] : hilfeBasis();
+// Grenze für den fest geladenen Baustein (gzip): Hilfe 2 kB (abgenommen in der vierten Runde, gemessen +1.896 Bytes),
+// dazu seit 03.12.2026 „Antrag merkt sich Eingaben“ höchstens 4 kB (merken.js, Hinweis, Wiederherstellen in Maske und
+// Zahn-Strecke, gemessen rund +3,9 kB). Gegen b48740e gilt nur der Anteil des Merkens (--grenze 4096).
+const GRENZE = args.includes('--grenze') ? Number(args[args.indexOf('--grenze') + 1]) : 6144;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'healio-hilfe-vergleich-'));
 const API = 'http://127.0.0.1:8842';
 const AN = 'http://127.0.0.1:3078';
@@ -229,7 +233,7 @@ try {
   const groesse = { basis: bausteinGroesse(path.join(TMP, 'dist-basis')), neu: bausteinGroesse(path.join(TMP, 'dist-groesse')) };
   const zuwachs = groesse.neu - groesse.basis;
   console.log(`Fest geladen, AntragsmaskePage + Antragsmaske (gzip): ${BASIS} ${groesse.basis} Bytes, jetzt ${groesse.neu} Bytes (+${zuwachs} Bytes, ${((zuwachs / groesse.basis) * 100).toFixed(2)} %)`);
-  pruefe(zuwachs <= 2048, `fest geladen höchstens 2 kB gzip mehr (+${zuwachs} Bytes)`);
+  pruefe(zuwachs <= GRENZE, `fest geladen höchstens ${GRENZE} Bytes gzip mehr (+${zuwachs} Bytes)`);
   // Hauptbaustein (index): von der Hilfe darf dort nichts Nennenswertes landen.
   const index = (dist) => {
     const datei = fs.readdirSync(path.join(dist, 'assets')).find((name) => /^index-[0-9a-f]{8}\.js$/.test(name));
