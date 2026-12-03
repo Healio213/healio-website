@@ -37,7 +37,8 @@ import {
 } from './rahmen';
 import { kurzName } from './anzeige';
 import { HilfeTeil, useHilfe, useHilfeMelden } from './hilfe/kontext';
-import WiederDa, { SchonGesendet } from './WiederDa';
+import SchonGesendet from './SchonGesendet';
+import { WiederDaNachgeladen, ladeWiederDa } from './wiederDaLaden';
 
 /**
  * Eigene Antragsmaske /antrag/<sparte> (12.11.2026), gesteuert von der
@@ -332,6 +333,7 @@ export default function Antragsmaske({
     if (!merkenSchluessel) return null;
     const stand = liesStand(merkenSchluessel, { abdruck: abdruck(definition), pruefe: (inhalt) => pruefeMaskenStand(definition, inhalt) });
     if (!stand) return null;
+    ladeWiederDa();
     // Obergrenze: höchster erreichter Schritt aus dem gemerkten Stand; bei Zahn der höchste über alle Runden der Strecke.
     const obergrenze = Math.max(stand.inhalt.hoechster, Number.isInteger(vorab?.zaehlHoechster) ? vorab.zaehlHoechster : 0);
     for (let k = 1; k <= obergrenze; k += 1) merkeAlsGezaehlt(`antrag_schritt|${definition.sparte}|${k}`);
@@ -1170,7 +1172,7 @@ export default function Antragsmaske({
         {(pruefen?.kennzeile || !pruefen) && <p className={cx('mt-1 text-base text-home-slate', TRENNUNG)}>{pruefen?.kennzeile || definition.kennzeile}</p>}
 
         {(wiederDa || (bankHinweis && pos.id === 'zahlung')) && merkenSchluessel && (
-          <WiederDa className="mt-5" mitBank={bankHinweis && pos.id === 'zahlung'} onZu={() => { setWiederDa(false); setBankHinweis(false); }} onNeu={neuStarten} />
+          <WiederDaNachgeladen className="mt-5" mitBank={bankHinweis && pos.id === 'zahlung'} onZu={() => { setWiederDa(false); setBankHinweis(false); }} onNeu={neuStarten} />
         )}
         {weicheHinweis && <Callout tone="hinweis" className="mt-5" data-beitrag-geaendert="">{weicheHinweis}</Callout>}
         {hilfeZeile && <HilfeTeil teil="zeile" art={hilfeZeile} className="mt-5" />}

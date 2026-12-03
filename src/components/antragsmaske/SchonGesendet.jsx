@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import {
+  LINK, NeuerTab, buttonClass, cx,
+} from '@/components/antrag/ui';
+import { TERMIN_LINK } from './teile';
+
+// Der Antrag merkt sich Eingaben, zweite Runde (M1): ruhiger Bildschirm statt des Antrags, wenn beim Absenden neu geladen
+// wurde. Fest geladen (soll auch bei schlechtem Netz sofort stehen).
+const TEXTE = Object.freeze({
+  titel: 'Ist dein Antrag schon angekommen?',
+  text: 'Beim Absenden wurde die Seite neu geladen. Schau bitte kurz in dein E-Mail-Postfach. Ist unsere Bestätigung da, ist alles erledigt. Wenn nicht, melde dich bei uns, bevor du den Antrag noch einmal abschickst.',
+  hilfe: 'Hilfe holen',
+  termin: 'Termin vereinbaren',
+  neu: 'Neu beginnen',
+  frage: 'Alle Eingaben löschen?',
+  ja: 'Ja, neu beginnen',
+  abbrechen: 'Abbrechen',
+});
+
+// „Neu beginnen“ mit einmaliger Nachfrage an derselben Stelle (für den Bildschirm nach einem unterbrochenen Absenden).
+function NeuMitNachfrage({ onNeu }) {
+  const [frage, setFrage] = useState(false);
+  if (!frage) {
+    return <button type="button" onClick={() => setFrage(true)} className={buttonClass('secondary')} data-merken-neu="">{TEXTE.neu}</button>;
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-x-4" role="group" aria-label={TEXTE.frage}>
+      <p className="py-2 text-base font-semibold leading-6 text-home-midnight">{TEXTE.frage}</p>
+      <button type="button" onClick={onNeu} className={LINK} data-merken-neu-ja="">{TEXTE.ja}</button>
+      <button type="button" onClick={() => setFrage(false)} className={cx(LINK, 'text-home-slate')} data-merken-neu-abbrechen="">{TEXTE.abbrechen}</button>
+    </div>
+  );
+}
+
+// Ruhiger Bildschirm statt des Antrags, wenn beim Absenden neu geladen wurde (kein zweiter Antrag ohne Rückfrage).
+export default function SchonGesendet({ hilfe, titelRef, onNeu }) {
+  return (
+    <div className="space-y-5 pt-6 lg:pt-10" data-schon-gesendet="">
+      <h1 ref={titelRef} tabIndex={-1} className="font-display text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-home-midnight outline-none sm:text-4xl">{TEXTE.titel}</h1>
+      <p className="max-w-xl text-base leading-7 text-home-slate">{TEXTE.text}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        {hilfe ? (
+          <button type="button" onClick={() => hilfe.oeffne('ausweg')} aria-haspopup="dialog" className={buttonClass('secondary')} data-hilfe-statt="">{TEXTE.hilfe}</button>
+        ) : (
+          <a href={TERMIN_LINK} target="_blank" rel="noopener noreferrer" data-zaehler-ignorieren="" className={buttonClass('secondary')} data-schon-gesendet-termin="">
+            {TEXTE.termin}<NeuerTab />
+          </a>
+        )}
+        <NeuMitNachfrage onNeu={onNeu} />
+      </div>
+    </div>
+  );
+}
