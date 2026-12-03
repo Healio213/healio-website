@@ -294,4 +294,6 @@ try {
   if (browser) await browser.close();
   stoppe();
   try { execFileSync('git', ['worktree', 'remove', '--force', basisOrdner], { cwd: ROOT, stdio: 'ignore' }); } catch { /* schon weg */ }
+  // Temp-Ordner mit den drei Bauten wegräumen (03.12.2026).
+  fs.rmSync(TMP, { recursive: true, force: true });
 }
