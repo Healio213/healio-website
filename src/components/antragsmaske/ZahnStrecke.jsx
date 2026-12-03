@@ -29,7 +29,7 @@ import {
   Button, Callout, FOKUS, FehlerText, Field, LINK, NeuerTab, OptionCard, TRENNUNG, buttonClass, cx, eingabeKlasse, fieldAria, schuetze, sofortScrollen,
 } from '@/components/antrag/ui';
 import Antragsmaske, { pruefeMaskenStand, startDaten } from './Antragsmaske';
-import { WiederDaNachgeladen, ladeWiederDa } from './wiederDaLaden';
+import WiederDa from './WiederDa';
 import { GeteilteSeite, NitaDunkel, VertrauenPunkte } from './rahmen';
 import { TERMIN_LINK, telefonLink } from './teile';
 import { HilfeTeil, useHilfe, useHilfeMelden } from './hilfe/kontext';
@@ -329,7 +329,7 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
   const [maskenRunde, setMaskenRunde] = useState(() => gemerkt?.maskenRunde || 0);
   const [wechsel, setWechsel] = useState(() => gemerkt?.wechsel || null);
   const [wechselPlz, setWechselPlz] = useState(() => gemerkt?.wechselPlz || '');
-  const [wiederDa, setWiederDa] = useState(() => { if (gemerkt) ladeWiederDa(); return Boolean(gemerkt); });
+  const [wiederDa, setWiederDa] = useState(Boolean(gemerkt));
   // Herkunft über ein Neuladen (die Vorbelegung ist beim ersten Laden verbraucht) und der höchste gezeigte Schritt der
   // Masken über alle Runden (Obergrenze fürs Vormerken der Zählung, zweite Runde Nr. 9 und 11).
   const [herkunft] = useState(() => vorbelegung.herkunft || gemerkt?.herkunft || null);
@@ -921,7 +921,7 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
   return (
     <GeteilteSeite rechts={rechts} data-zahn-vorab="" data-bildschirm={bildschirm}>
       <div className="flex min-w-0 flex-1 flex-col lg:pt-4">
-        {wiederDa && merkenAn && <WiederDaNachgeladen className="mb-5 mt-5 lg:mt-0" onZu={() => setWiederDa(false)} onNeu={() => neuBeginnen?.()} />}
+        {wiederDa && merkenAn && <WiederDa className="mb-5 mt-5 lg:mt-0" onZu={() => setWiederDa(false)} onNeu={() => neuBeginnen?.()} />}
         <div className="pb-6">{inhalt}</div>
         {(zeigeZurueck || weiterKnopf) && (
           <div className="sticky bottom-0 z-30 -mx-4 mt-auto border-t border-home-midnight/10 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(7,17,31,0.25)] backdrop-blur sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mb-12 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-6 lg:shadow-none lg:backdrop-blur-none">

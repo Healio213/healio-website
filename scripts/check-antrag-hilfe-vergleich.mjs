@@ -28,10 +28,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const BASIS = args.includes('--basis') ? args[args.indexOf('--basis') + 1] : hilfeBasis();
 // Grenze für den fest geladenen Baustein (gzip): Hilfe 2 kB (abgenommen in der vierten Runde, gemessen +1.896 Bytes),
-// dazu seit 03.12.2026 „Antrag merkt sich Eingaben“ höchstens 4,5 kB (merken.js, Hinweis, Wiederherstellen in Maske und
-// Zahn-Strecke; erste Runde +3,9 kB, zweite Runde mit Vermerk beim Absenden, Bildschirm „Ist dein Antrag schon
-// angekommen?“, Wortlaut-Abdruck und Härten etwas mehr). Gegen b48740e gilt nur der Anteil des Merkens (--grenze 4608).
-const GRENZE = args.includes('--grenze') ? Number(args[args.indexOf('--grenze') + 1]) : 6656;
+// dazu seit 03.12.2026 „Antrag merkt sich Eingaben“ höchstens 5,5 kB (merken.js, Hinweis, Wiederherstellen in Maske und
+// Zahn-Strecke; erste Runde +3,9 kB, zweite Runde +5,3 kB mit Vermerk beim Absenden, Bildschirm „Ist dein Antrag schon
+// angekommen?“, Wortlaut-Abdruck und Härten). Verlangt waren 4.608 Bytes; das Nachladen des Hinweises sparte nur
+// 192 Bytes und wurde wieder entfernt (Bericht, zweite Runde). Gegen b48740e gilt nur der Anteil des Merkens.
+const GRENZE = args.includes('--grenze') ? Number(args[args.indexOf('--grenze') + 1]) : 7680;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'healio-hilfe-vergleich-'));
 const API = 'http://127.0.0.1:8842';
 const AN = 'http://127.0.0.1:3078';

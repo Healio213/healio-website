@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { FOKUS, LINK, cx } from '@/components/antrag/ui';
 
 // Der Antrag merkt sich Eingaben (03.12.2026, nur mit ANTRAG_MERKEN_FREIGABE): ruhiger Hinweis oben im Schritt nach dem
-// Wiederherstellen, kein Fenster. Wird nachgeladen (nur wer einen gemerkten Stand hat, braucht ihn). „Neu beginnen“ fragt einmal an derselben Stelle nach.
+// Wiederherstellen, kein Fenster. „Neu beginnen“ fragt einmal an derselben Stelle nach.
 export const MERKEN_TEXTE = Object.freeze({
   wiederDa: 'Schön, dass du wieder da bist. Deine Eingaben sind noch da.',
   // In der Zahlung ein Hinweis statt zwei Kästen (zweite Runde Nr. 4).
