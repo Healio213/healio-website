@@ -21,7 +21,7 @@ export { definitionFuerWeiche } from '@/data/antrag/zahnWeiche';
 export { merkeAlsGezaehlt, zaehleEinmal } from '@/lib/anonyme-zaehler';
 export { HEALIO_ANTRAG_MERKEN_AKTIV } from '@/config/contactChannels';
 export { lauscheZwischenspeicher, merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
-export { abgelehnt, pruefeMaskenStand } from '@/components/antragsmaske/Antragsmaske';
+export { abgelehnt, pruefeMaskenStand, wieBeimVerlassen } from '@/components/antragsmaske/Antragsmaske';
 export { AntragFehler } from '@/lib/antragApi';
 export { baueHilfeRueckruf } from '@/components/antragsmaske/hilfe/rueckruf';
 `;
@@ -378,4 +378,24 @@ test('Dritte Runde Nr. 6 und 7: Unterlagenliste im Abdruck, Rückruf nach unterb
     assert.match(unterbrochen.message, /Das Absenden wurde unterbrochen\. Bitte prüfen, ob der Antrag angekommen ist\./);
     assert.ok(!unterbrochen.message.includes('noch nicht abgeschickt') && unterbrochen.message.includes('Sparte: ') && unterbrochen.message.includes('Schritt: Zusammenfassung'));
   } finally { delete globalThis.window; }
+});
+
+test('Vierte Runde M1: beim Wiederherstellen dieselben Umformungen wie beim Verlassen eines Feldes', () => {
+  const heute = new Date(2026, 11, 3);
+  const definition = m.DEFINITIONEN.ambulant;
+  const daten = {
+    ...m.startDaten(definition, {}),
+    geburtsdatum: '5.3.1990',
+    formular: { ...m.startDaten(definition, {}).formular, telefon: '0176/1234567', vorname: 'Test' },
+    antworten: { 2: { groesse: '1,78', gewicht: '75' }, '1b': 'nein' },
+  };
+  const neu = m.wieBeimVerlassen(definition, daten, heute);
+  assert.equal(neu.geburtsdatum, '05.03.1990');
+  assert.equal(neu.formular.telefon, '0176 1234567');
+  assert.equal(neu.formular.vorname, 'Test');
+  assert.equal(neu.antworten['1b'], 'nein');
+  const feld = definition.gesundheit.fragen.find((frage) => frage.id === '2')?.felder?.find((f) => f.id === 'groesse');
+  assert.equal(neu.antworten['2'].groesse, feld.bereinigen('1,78'));
+  // Schon umgeformte Werte bleiben gleich.
+  assert.deepEqual(m.wieBeimVerlassen(definition, neu, heute), neu);
 });

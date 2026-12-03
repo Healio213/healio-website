@@ -4,8 +4,9 @@ import React, {
 import {
   ArrowLeft, ArrowRight, CheckCircle2, Download, FileText, Inbox, Send, ShieldCheck,
 } from 'lucide-react';
+import { geburtsdatumEingabeBereinigt } from '@/data/sdkAmbulantAntrag';
 import {
-  altersgrenze, antwortenBereinigt, beginnOptionenAus, berechneBeitrag, eintrittsalter, euro, parseDatum,
+  altersgrenze, antwortenBereinigt, beginnOptionenAus, berechneBeitrag, eintrittsalter, euro, mobilnummerBereinigt, parseDatum,
   sichtbareFolgefragen, sichtbareFragen, stopWirkungDerFrage, tarifAngeboten,
 } from '@/lib/antragsmaske/regeln';
 import { baueSelbstantrag, bildschirmFuerFeld, datumText } from '@/lib/antragsmaske/vertrag';
@@ -275,6 +276,36 @@ function moeglicherBildschirm(definition, id) {
   return false;
 }
 
+// Beim Wiederherstellen dieselben Umformungen wie beim Verlassen eines Feldes (vierte Runde M1): Wer mitten im Tippen
+// neu lädt, hat das Feld nie verlassen. Geburtsdatum, Mobilnummer (Formularfelder vom Typ „mobil“) und Felder in
+// Gesundheitsfragen mit eigener Umformung (Größe, Gewicht). Die IBAN wird nie gemerkt.
+export function wieBeimVerlassen(definition, daten, heute = new Date()) {
+  const neu = { ...daten };
+  if (typeof neu.geburtsdatum === 'string' && neu.geburtsdatum) neu.geburtsdatum = geburtsdatumEingabeBereinigt(neu.geburtsdatum, heute);
+  const felder = [...(definition.person?.felder || []), ...(definition.person?.anschrift || [])];
+  if (neu.formular) {
+    neu.formular = { ...neu.formular };
+    felder.filter((feld) => feld.typ === 'mobil').forEach((feld) => {
+      if (typeof neu.formular[feld.id] === 'string') neu.formular[feld.id] = mobilnummerBereinigt(neu.formular[feld.id]);
+    });
+  }
+  if (neu.antworten) {
+    neu.antworten = { ...neu.antworten };
+    const umformen = (liste) => (liste || []).forEach((frage) => {
+      const wert = neu.antworten[frage.id];
+      if (Array.isArray(frage.felder) && wert && typeof wert === 'object') {
+        neu.antworten[frage.id] = Object.fromEntries(Object.entries(wert).map(([id, roh]) => {
+          const feld = frage.felder.find((eintrag) => eintrag.id === id);
+          return [id, feld?.bereinigen && typeof roh === 'string' ? feld.bereinigen(roh) : roh];
+        }));
+      }
+      umformen(frage.folgefragen);
+    });
+    umformen(definition.gesundheit?.fragen);
+  }
+  return neu;
+}
+
 // Liegt ein Bildschirm im Ablauf hinter der Zahlung? (ohne Dienst bekannt; zweite Runde Nr. 5)
 function hinterZahlung(definition, id) {
   const ablauf = (definition.ablauf || standardAblauf(definition)).map((eintrag) => eintrag.id);
@@ -370,7 +401,7 @@ export default function Antragsmaske({
     }
     if (gemerkt) {
       // Ein gemerkter Stand gilt vor Vorgaben aus der Adresse oder der Weiche. Bankdaten sind leer (nie gemerkt).
-      const neu = { ...startDaten(definition, {}), ...gemerkt.daten, ...(neueStufe ? { tarif: neueStufe } : {}) };
+      const neu = wieBeimVerlassen(definition, { ...startDaten(definition, {}), ...gemerkt.daten, ...(neueStufe ? { tarif: neueStufe } : {}) });
       // Gewählter Beginn, den es heute nicht mehr gibt (Monatswechsel): der nächstmögliche gilt, ohne Fehlermeldung.
       if (neu.beginnArt === 'anderer') {
         const wahl = beginnOptionenAus(definition.beginn, new Date());
@@ -401,6 +432,7 @@ export default function Antragsmaske({
   // Bei Zahn führt die Strecke den Vermerk mit (vorab.gesendet), damit kein Weg über Vorfragen oder Weiche ihn verliert.
   const [schonGesendet] = useState(() => Boolean(gemerkt?.gesendet || (merkenSchluessel && vorab?.gesendet)));
   const schonGesendetRef = useRef(schonGesendet);
+  const merkenSchluesselRef = useRef(merkenSchluessel);
   // Unbekannter gemerkter Schritt: bis zur Prüfung nichts zeigen statt kurz den Tarifschritt (dritte Runde Nr. 8).
   const [wartePruefung, setWartePruefung] = useState(() => Boolean(gemerkt && !gemerkt.pos && !neueStufe));
   const gesendetRef = useRef(null);
@@ -676,7 +708,9 @@ export default function Antragsmaske({
     // Über die Zahn-Weiche (vorab.zurueck) trägt jeder Eintrag der Maske maskeWeiche; ein Eintrag ohne dieses Zeichen gehört zur Weiche.
     // Nach dem Wiederherstellen bleibt die Tiefe des Eintrags (Neuladen behält den Verlauf), damit Zurück und Vor passen.
     const start = posRef.current;
-    const tiefe = gemerkt && window.history.state?.maskePos?.id === start.id && Number.isInteger(window.history.state?.maskeTiefe) ? window.history.state.maskeTiefe : 0;
+    // Auch wenn der Start vom gemerkten Schritt abweicht (Start in der Zahlung), bleibt die Tiefe des Eintrags; ein
+    // Zurück auf einen Eintrag mit demselben Bildschirm wird dann übersprungen (vierte Runde Nr. 5).
+    const tiefe = gemerkt && window.history.state?.maskePos && Number.isInteger(window.history.state?.maskeTiefe) ? window.history.state.maskeTiefe : 0;
     tiefeRef.current = tiefe;
     window.history.replaceState({
       ...window.history.state, maskePos: { id: start.id, aendern: null, uebersicht: false }, maskeTiefe: tiefe, ...(vorab?.zurueck ? { maskeWeiche: true } : {}),
@@ -686,7 +720,14 @@ export default function Antragsmaske({
       if (schonGesendetRef.current) return;
       if (vorabRef.current?.zurueck && !event.state?.maskeWeiche) { vorabRef.current.zurueck(datenRef.current); return; }
       const ziel = event.state?.maskePos;
+      const vorher = tiefeRef.current;
       tiefeRef.current = event.state?.maskeTiefe || 0;
+      // Nur mit Merken: Zurück auf einen Eintrag mit demselben Bildschirm (nach dem Start in der Zahlung) gleich weiter
+      // zurück, damit schon das erste Zurück sichtbar etwas tut.
+      if (merkenSchluesselRef.current && ziel && !ziel.aendern && ziel.id === posRef.current.id && tiefeRef.current < vorher && tiefeRef.current > 0) {
+        window.history.back();
+        return;
+      }
       setWiederDa(false);
       setBankHinweis(false);
       if (!ziel) { wechsle({ id: 'tarif', aendern: null, uebersicht: false }); return; }
@@ -1190,7 +1231,8 @@ export default function Antragsmaske({
           <WiederDa className="mt-5" mitBank={bankHinweis && pos.id === 'zahlung'} onZu={() => { setWiederDa(false); setBankHinweis(false); }} onNeu={neuStarten} />
         )}
         {weicheHinweis && <Callout tone="hinweis" className="mt-5" data-beitrag-geaendert="">{weicheHinweis}</Callout>}
-        {hilfeZeile && <HilfeTeil teil="zeile" art={hilfeZeile} className="mt-5" />}
+        {/* Solange der Hinweis mit dem Bank-Satz steht, nur dieser eine Kasten (vierte Runde Nr. 2). */}
+        {hilfeZeile && !(bankHinweis && merkenSchluessel) && <HilfeTeil teil="zeile" art={hilfeZeile} className="mt-5" />}
         <div className="mt-5 pb-6 sm:mt-8">{wartePruefung ? null : inhalt}</div>
         {/* Wie im Original: Datenschutzhinweise des Versicherers auf jeder Seite der Strecke (SDK, Paket 1 Punkt 11). */}
         {definition.versicherer.datenschutz && (

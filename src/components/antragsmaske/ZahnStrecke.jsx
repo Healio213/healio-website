@@ -28,7 +28,7 @@ import { berechneSelbstBeitrag } from '@/lib/antragApi';
 import {
   Button, Callout, FOKUS, FehlerText, Field, LINK, NeuerTab, OptionCard, TRENNUNG, buttonClass, cx, eingabeKlasse, fieldAria, schuetze, sofortScrollen,
 } from '@/components/antrag/ui';
-import Antragsmaske, { pruefeMaskenStand, startDaten } from './Antragsmaske';
+import Antragsmaske, { pruefeMaskenStand, startDaten, wieBeimVerlassen } from './Antragsmaske';
 import WiederDa from './WiederDa';
 import { GeteilteSeite, NitaDunkel, VertrauenPunkte } from './rahmen';
 import { TERMIN_LINK, telefonLink } from './teile';
@@ -83,7 +83,7 @@ function maskenDatenOk(alle) {
     const def = definitionFuerWeiche(DEFINITIONEN[produkt]);
     const geprueft = pruefeDaten(daten, def, startDaten(def, {}));
     if (!geprueft) return null;
-    neu[produkt] = geprueft;
+    neu[produkt] = wieBeimVerlassen(def, geprueft);
   }
   return neu;
 }
@@ -321,7 +321,8 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
   const [gemerkt] = useState(() => (merkenAn ? liesStand(MERKEN_ZAHN, { abdruck: zahnAbdruck(), pruefe: pruefeStrecke })?.inhalt || null : null));
   const [v, setV] = useState(() => gemerkt?.v || {});
   const [phase, setPhase] = useState(() => gemerkt?.phase || (ueberWahl ? 'maske' : 'fragen'));
-  const [geburtText, setGeburtText] = useState(() => gemerkt?.geburtText || '');
+  // Beim Wiederherstellen wie beim Verlassen des Feldes umgeformt (vierte Runde M1).
+  const [geburtText, setGeburtText] = useState(() => (gemerkt?.geburtText ? geburtsdatumEingabeBereinigt(gemerkt.geburtText, heute) : ''));
   const [plz, setPlz] = useState(() => gemerkt?.plz || '');
   const [haken, setHaken] = useState(() => gemerkt?.haken || false);
   const [versucht, setVersucht] = useState(false);

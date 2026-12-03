@@ -82,7 +82,7 @@
     "test:antrag-hilfe-bau": "node scripts/check-antrag-hilfe-bau.mjs",
     "test:antrag-merken": "node --test scripts/check-antrag-merken.mjs",
     "test:antrag-merken-rendered": "node scripts/check-antrag-merken-rendered.mjs",
-    "test:antrag-merken-vergleich": "node scripts/check-antrag-hilfe-vergleich.mjs --basis b48740e --grenze 5632",
+    "test:antrag-merken-vergleich": "node scripts/check-antrag-hilfe-vergleich.mjs --basis b48740e --grenze 6144",
     "vorschau:antrag-hilfe": "node scripts/vorschau-antrag-hilfe.mjs",
     "test:kernfeld-einstiege": "node scripts/check-kernfeld-einstiege.mjs",
     "test:baby-geplant-rechner": "node --test scripts/check-baby-geplant-rechner.mjs",

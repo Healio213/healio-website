@@ -32,7 +32,9 @@ const BASIS = args.includes('--basis') ? args[args.indexOf('--basis') + 1] : hil
 // Zahn-Strecke; erste Runde +3,9 kB, zweite Runde +5,3 kB mit Vermerk beim Absenden, Bildschirm „Ist dein Antrag schon
 // angekommen?“, Wortlaut-Abdruck und Härten). Verlangt waren 4.608 Bytes; das Nachladen des Hinweises sparte nur
 // 192 Bytes und wurde wieder entfernt (Bericht, zweite Runde). Gegen b48740e gilt nur der Anteil des Merkens.
-const GRENZE = args.includes('--grenze') ? Number(args[args.indexOf('--grenze') + 1]) : 7680;
+// Vierte Runde (Umformungen beim Wiederherstellen und kleine Sollte-Punkte): Grenze gegen b48740e auf 6.144 Bytes erhöht
+// (Freigabe der Koordination), gegen b343adb entsprechend 2 kB Hilfe plus 6 kB Merken.
+const GRENZE = args.includes('--grenze') ? Number(args[args.indexOf('--grenze') + 1]) : 8192;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'healio-hilfe-vergleich-'));
 const API = 'http://127.0.0.1:8842';
 const AN = 'http://127.0.0.1:3078';

@@ -189,6 +189,13 @@ async function ambulant(browser) {
   pruefe(hinweis.includes('Schön, dass du wieder da bist. Deine Eingaben sind noch da. Nur deine Bankverbindung speichern wir nicht, bitte gib sie noch einmal ein.') && hinweis.includes('Neu beginnen') && await page.locator('[data-merken-hinweis]').count() === 1, `${wo}: ein Hinweis mit dem Satz zur Bankverbindung`);
   const gezeigt = await page.evaluate(() => window.__bildschirme);
   pruefe(gezeigt[0] === 'zahlung' && !gezeigt.includes('zusammenfassung'), `${wo}: gleich mit der Zahlung, kein Aufblitzen (${gezeigt})`);
+  pruefe(!(await page.locator('[data-hilfe-zeile]').count()), `${wo}: nur ein Kasten, solange der Bank-Hinweis steht`);
+  // Vierte Runde Nr. 5: Schon das erste Zurück führt sichtbar einen Schritt zurück, Vor wieder in die Zahlung.
+  await page.goBack();
+  await bildschirm(page, 'anschrift');
+  pruefe(await page.inputValue('#feld-strasse') === 'Prüfweg', `${wo}: erstes Zurück nach dem Start in der Zahlung führt zur Anschrift`);
+  await page.goForward();
+  await bildschirm(page, 'zahlung');
   pruefe(await page.inputValue('#feld-iban').catch(() => '') === '' && !(await page.locator('input[name="kontoinhaber"]:checked').count()), `${wo}: Bankverbindung leer, Kontoinhaber nicht gewählt`);
   const nachher = schritte(mit, vorher);
   pruefe(nachher.length === 0, `${wo}: nach dem Neuladen kein Schritt doppelt gezählt (vorher ${schritteVorher.join(',')}, danach ${nachher.join(',') || 'nichts'})`);
@@ -247,6 +254,13 @@ async function bilder(browser) {
     await k.page.evaluate(() => window.scrollTo(0, 0));
     await k.page.click('[data-merken-neu]');
     pruefe((await k.page.textContent('[data-merken-hinweis]')).includes('Alle Eingaben löschen?'), `${wo}: Nachfrage`);
+    const [ja, ab] = [await k.page.locator('[data-merken-neu-ja]').boundingBox(), await k.page.locator('[data-merken-neu-abbrechen]').boundingBox()];
+    pruefe(Math.abs(ja.y - ab.y) < 2 && ab.x > ja.x, `${wo}: „Ja, neu beginnen“ und „Abbrechen“ in einer Zeile`);
+    if (breite < 1024) {
+      // Hinweis weggeklickt: die Hilfe-Zeile der Zahlung steht wieder da.
+      await k.page.click('[data-merken-zu]');
+      pruefe(await k.page.locator('[data-hilfe-zeile]').isVisible(), `${wo}: Hinweis weg, Hilfe-Zeile wieder da`);
+    }
     await foto(k.page, `${breite}-neu-beginnen-nachfrage`);
     await k.context.close();
   }
@@ -622,6 +636,7 @@ async function bilderGesendet(browser) {
     await k.page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
     await bildschirm(k.page, 'schon-gesendet');
     pruefe(!(await k.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)), `Bilder ${breite}: kein waagerechtes Scrollen`);
+    pruefe(await k.page.locator('[data-schon-gesendet] span.whitespace-nowrap', { hasText: 'E-Mail-Postfach' }).count() === 1, `Bilder ${breite}: „E-Mail-Postfach“ ohne Umbruch`);
     await foto(k.page, `${breite}-schon-gesendet`);
     await k.context.close();
   }
@@ -896,6 +911,44 @@ async function pfade(browser) {
   await context.close();
 }
 
+// ---- Vierte Runde M1: Neuladen mitten im Tippen (Feld nie verlassen) --------------------------------------------------
+async function mittenImTippen(browser) {
+  const { context, mit, page } = await kontext(browser, 390, 844);
+  const wo = 'Neuladen mitten im Tippen';
+  await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
+  await bildschirm(page, 'tarif');
+  // Datum in Kurzform tippen, Feld nicht verlassen, neu laden.
+  await page.locator('#feld-geburtsdatum').focus();
+  await page.keyboard.type('5.3.1990');
+  await page.waitForTimeout(300);
+  await neuLaden(page);
+  await bildschirm(page, 'tarif');
+  pruefe(await page.inputValue('#feld-geburtsdatum') === '05.03.1990', `${wo}: Datum in Kurzform wie beim Verlassen umgeformt (${await page.inputValue('#feld-geburtsdatum')})`);
+  await page.locator('label:has(input[name="tarif"][value="SPU"])').click();
+  await weiter(page);
+  await bildschirm(page, 'person'); await person(page); await weiter(page);
+  await bildschirm(page, 'unterlagenDownload'); await page.waitForSelector('[data-alle-downloads]'); await page.click('[data-alle-downloads]'); await weiter(page);
+  await bildschirm(page, 'erkl:erklaerungen'); await sdkErklaerungen(page); await weiter(page);
+  await bildschirm(page, 'beitrag'); await weiter(page);
+  await bildschirm(page, 'erkl:beratung'); for (const key of ['avoidAdvice', 'verzicht', 'vollmacht', 'gesundheitsdaten']) await page.locator(`label:has(#feld-${key})`).click(); await weiter(page);
+  await bildschirm(page, 'anschrift');
+  await page.fill('#feld-strasse', 'Prüfweg');
+  if (await page.locator('#feld-hausnummer').count()) await page.fill('#feld-hausnummer', '12');
+  await page.fill('#feld-plz', '20095'); await page.fill('#feld-ort', 'Hamburg'); await page.fill('#feld-email', 'test@healio.de');
+  // Mobilnummer mit Schrägstrich tippen, Feld nicht verlassen, neu laden.
+  await page.locator('#feld-telefon').focus();
+  await page.keyboard.type('0176/1234567');
+  await page.waitForTimeout(300);
+  await neuLaden(page);
+  await bildschirm(page, 'anschrift');
+  pruefe(await page.inputValue('#feld-telefon') === '0176 1234567', `${wo}: Mobilnummer wie beim Verlassen umgeformt (${await page.inputValue('#feld-telefon')})`);
+  await weiter(page);
+  await bildschirm(page, 'zahlung');
+  pruefe(true, `${wo}: „Weiter“ geht nach dem Neuladen in die Zahlung`);
+  await sauber(mit, wo);
+  await context.close();
+}
+
 async function starteBrowser() {
   try { return await chromium.launch({ headless: true }); } catch (fehler) {
     const ordner = path.join(process.env.HOME || '', 'Library/Caches/ms-playwright');
@@ -922,6 +975,7 @@ try {
   if (teil('zahnbank')) await zahnBank(browser);
   if (teil('zahngesendet')) await zahnGesendet(browser);
   if (teil('pfade')) await pfade(browser);
+  if (teil('tippen')) await mittenImTippen(browser);
   if (teil('aus')) {
     await starte({ ...VORSCHAU_ENV, VITE_ANTRAG_MERKEN: '0' });
     await aus(browser);
