@@ -256,12 +256,12 @@ async function bilder(browser) {
     pruefe((await k.page.textContent('[data-merken-hinweis]')).includes('Alle Eingaben löschen?'), `${wo}: Nachfrage`);
     const [ja, ab] = [await k.page.locator('[data-merken-neu-ja]').boundingBox(), await k.page.locator('[data-merken-neu-abbrechen]').boundingBox()];
     pruefe(Math.abs(ja.y - ab.y) < 2 && ab.x > ja.x, `${wo}: „Ja, neu beginnen“ und „Abbrechen“ in einer Zeile`);
+    await foto(k.page, `${breite}-neu-beginnen-nachfrage`);
     if (breite < 1024) {
       // Hinweis weggeklickt: die Hilfe-Zeile der Zahlung steht wieder da.
       await k.page.click('[data-merken-zu]');
       pruefe(await k.page.locator('[data-hilfe-zeile]').isVisible(), `${wo}: Hinweis weg, Hilfe-Zeile wieder da`);
     }
-    await foto(k.page, `${breite}-neu-beginnen-nachfrage`);
     await k.context.close();
   }
   // Hinweis in einem frühen Schritt (Deine Daten), drei Breiten.
