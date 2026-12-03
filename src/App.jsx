@@ -29,6 +29,7 @@ import {
 import { isAltersvorsorgeRoute } from '@/lib/altersvorsorgeStartinfo';
 import { initializeGoogleAds, syncGoogleAdsConsent } from '@/lib/google-ads';
 import { installiereLeistungswegZaehler } from '@/lib/anonyme-zaehler';
+import { merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
 
 // Dynamic Lazy Imports for Code Splitting based on routes
 const MainHomePage = React.lazy(() => import('@/pages/MainHomePage'));
@@ -171,6 +172,9 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = location.pathname.startsWith('/en') ? 'en' : 'de';
   }, [location.pathname]);
+
+  // Der Antrag merkt sich Eingaben (nur mit Schalter): Seitenwechsel aus /antrag/ hinaus löscht den gemerkten Stand.
+  useEffect(() => { merkenAusserhalbLoeschen(location.pathname); }, [location.pathname]);
 
   useEffect(() => {
     setAnalyticsRouteBlocked(isPrivateCheckRoute).catch(() => {});

@@ -89,7 +89,7 @@ export const TEXTE = Object.freeze({
   verlassen: {
     titel: 'Dein Antrag ist noch nicht abgeschickt',
     text: 'Deine Eingaben werden nicht gespeichert. Verlässt du die Seite, fängst du später von vorn an.',
-    textMerken: 'Deine Eingaben bleiben in diesem Tab erhalten. Schließt du den Tab, fängst du später von vorn an.',
+    // Mit Merken bleibt dieser Satz (zweite Runde M2): Wer die Antragsseiten verlässt, dessen gemerkter Stand wird gelöscht.
     schliessen: 'Fenster schließen und weiter ausfüllen',
     weiter: 'Weiter ausfüllen',
     hilfe: 'Hilfe holen',

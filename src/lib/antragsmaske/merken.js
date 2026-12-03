@@ -25,19 +25,25 @@ const speicher = (eigen) => {
   try { return typeof window !== 'undefined' ? window.sessionStorage : null; } catch { return null; }
 };
 
+// Schlüssel, die nie in einem Stand vorkommen dürfen (auf jeder Ebene, zweite Runde Nr. 10).
+export const VERBOTEN = Object.freeze(['__proto__', 'constructor', 'prototype']);
 const istObjekt = (wert) => Boolean(wert) && typeof wert === 'object' && !Array.isArray(wert);
 const istSchlicht = (wert) => wert === null || ['string', 'number', 'boolean'].includes(typeof wert);
 
 // Schlüssel des SEPA-Hakens einer Definition (fehlt er, gibt es keinen).
 export const sepaSchluessel = (definition) => definition?.zahlung?.sepa?.key || null;
+// Schlüssel des Hakens am Schluss der Zusammenfassung („Angaben bestätigt“). Er wird nie gemerkt (zweite Runde, M1):
+// Nach jedem Wiederherstellen bestätigt der Kunde bewusst neu.
+export const schlussSchluessel = (definition) => definition?.absenden?.bestaetigung?.key || null;
 
-// Angaben ohne Bankverbindung: IBAN, BIC, Bankname, Kontoinhaber, SEPA-Haken und dessen Zeitpunkt fallen weg.
+// Angaben ohne Bankverbindung und ohne Schluss-Haken: IBAN, BIC, Bankname, Kontoinhaber, SEPA-Haken, Schluss-Haken
+// und deren Zeitpunkte fallen weg.
 export function ohneBank(daten, definition) {
   if (!istObjekt(daten)) return daten;
-  const sepa = sepaSchluessel(definition);
+  const haken = [sepaSchluessel(definition), schlussSchluessel(definition)].filter(Boolean);
   const rest = Object.fromEntries(Object.entries(daten).filter(([key]) => !BANK_FELDER.includes(key)));
-  if (sepa && istObjekt(rest.erklaerungen)) rest.erklaerungen = Object.fromEntries(Object.entries(rest.erklaerungen).filter(([key]) => key !== sepa));
-  if (sepa && istObjekt(rest.zeitpunkte)) rest.zeitpunkte = Object.fromEntries(Object.entries(rest.zeitpunkte).filter(([key]) => key !== sepa));
+  if (istObjekt(rest.erklaerungen)) rest.erklaerungen = Object.fromEntries(Object.entries(rest.erklaerungen).filter(([key]) => !haken.includes(key)));
+  if (istObjekt(rest.zeitpunkte)) rest.zeitpunkte = Object.fromEntries(Object.entries(rest.zeitpunkte).filter(([key]) => !haken.includes(key)));
   return rest;
 }
 
@@ -55,21 +61,36 @@ export function frageKennungen(definition) {
   return ids;
 }
 
-// Abdruck des Produktstands: ändert sich Stand, Tarifliste, Fragen oder Erklärungen, passt ein alter Stand nicht mehr.
-export function abdruck(definition) {
-  if (!definition) return '';
-  const tarife = (definition.tarife || []).map((tarif) => tarif.id).join(',');
-  const bausteine = (definition.bausteine || []).map((baustein) => baustein.id).join(',');
-  const fragen = [...frageKennungen(definition)].sort().join(',');
-  const erklaerungen = (definition.erklaerungen || []).map((teil, stelle) => teil.id ?? stelle).join(',');
-  const text = [definition.produkt || definition.sparte, definition.pfad, definition.versicherer?.id, definition.stand, tarife, bausteine, fragen, erklaerungen].join('|');
-  // Kurzer Prüfwert (FNV-1a), damit der Speicher keine Fragenliste enthält.
+// Kurzer Prüfwert (FNV-1a), damit der Speicher weder Fragen noch Wortlaute enthält.
+export function pruefwert(text) {
   let wert = 0x811c9dc5;
   for (let stelle = 0; stelle < text.length; stelle += 1) {
     wert ^= text.charCodeAt(stelle);
     wert = Math.imul(wert, 0x01000193) >>> 0;
   }
   return wert.toString(36);
+}
+// Wortlaute als Text (Regeln als Text, Funktionen fallen weg).
+export const wortlautText = (wert) => JSON.stringify(wert ?? null, (key, teil) => (teil instanceof RegExp ? String(teil) : teil));
+
+// Abdruck des Produktstands: ändert sich Stand, Tarifliste, Fragen oder ein Wortlaut, passt ein alter Stand nicht mehr.
+// Seit der zweiten Runde (M3) mit Schlüsseln und Wortlauten aller Erklärungen, Einwilligungen und Bestätigungen
+// (Erklärungen, Deine Daten, Zahlung mit SEPA, Absenden, Gesundheitsfragen mit Vorspann, Unterlagen): Hat sich ein
+// Wortlaut seit dem Speichern geändert, wird der ganze Stand verworfen, kein Haken gilt für einen neuen Wortlaut.
+const abdruckSpeicher = new WeakMap();
+export function abdruck(definition) {
+  if (!definition) return '';
+  if (abdruckSpeicher.has(definition)) return abdruckSpeicher.get(definition);
+  const tarife = (definition.tarife || []).map((tarif) => tarif.id).join(',');
+  const bausteine = (definition.bausteine || []).map((baustein) => baustein.id).join(',');
+  const fragen = [...frageKennungen(definition)].sort().join(',');
+  const erklaerungen = (definition.erklaerungen || []).map((teil, stelle) => teil.id ?? stelle).join(',');
+  const wortlaute = pruefwert(wortlautText({
+    e: definition.erklaerungen, p: definition.person, z: definition.zahlung, a: definition.absenden, g: definition.gesundheit, u: definition.unterlagenDownload,
+  }));
+  const wert = pruefwert([definition.produkt || definition.sparte, definition.pfad, definition.versicherer?.id, definition.stand, tarife, bausteine, fragen, erklaerungen, wortlaute].join('|'));
+  abdruckSpeicher.set(definition, wert);
+  return wert;
 }
 
 // Prüft gemerkte Angaben gegen die heutige Maske: nur bekannte Felder mit passenden Typen, bekannte Tarife, Bausteine
@@ -103,7 +124,7 @@ export function pruefeDaten(daten, definition, vorlage) {
     if (!Object.entries(sauber.antworten).every(([key, wert]) => ids.has(key) && wert !== undefined && typeof wert !== 'function')) return null;
   }
   for (const key of ['bestaetigungen', 'erklaerungen', 'zeitpunkte', 'unterlagenGeoeffnet']) {
-    if (sauber[key] && !Object.values(sauber[key]).every(istSchlicht)) return null;
+    if (sauber[key] && !Object.entries(sauber[key]).every(([schluessel, wert]) => !VERBOTEN.includes(schluessel) && istSchlicht(wert))) return null;
   }
   return sauber;
 }
@@ -121,7 +142,9 @@ export function liesStand(schluessel, {
   if (!roh) return null;
   const weg = () => { try { ort.removeItem(voll); } catch { /* still */ } return null; };
   let eintrag;
-  try { eintrag = JSON.parse(roh); } catch { return weg(); }
+  try {
+    eintrag = JSON.parse(roh, (key, wert) => { if (VERBOTEN.includes(key)) throw new Error('verboten'); return wert; });
+  } catch { return weg(); }
   if (!istObjekt(eintrag) || eintrag.fassung !== MERKEN_FASSUNG || eintrag.abdruck !== erwartet || !Number.isFinite(eintrag.zeit)) return weg();
   if (!(jetzt - eintrag.zeit < verfallMs) || eintrag.zeit > jetzt + 60 * 1000) return weg();
   let geprueft = null;
@@ -139,6 +162,8 @@ export function schreibeStand(schluessel, inhalt, { abdruck: wert, jetzt = Date.
     }));
     return true;
   } catch {
+    // Volle Quote: den alten Stand nicht liegen lassen, sonst käme er ohne die letzten Eingaben zurück.
+    try { ort.removeItem(MERKEN_PRAEFIX + schluessel); } catch { /* still */ }
     return false;
   }
 }

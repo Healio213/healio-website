@@ -84,6 +84,15 @@ async function kontext(browser, breite = 390, hoehe = 844, { speicher = null, ge
       Object.defineProperty(window, 'sessionStorage', { get: sperre, configurable: true });
     });
   }
+  // Alle gezeigten Bildschirme seit dem Laden (für „kein Aufblitzen“ nach dem Wiederherstellen).
+  await context.addInitScript(() => {
+    window.__bildschirme = [];
+    const merke = () => {
+      const wert = document.querySelector('[data-bildschirm]')?.getAttribute('data-bildschirm');
+      if (wert && window.__bildschirme[window.__bildschirme.length - 1] !== wert) window.__bildschirme.push(wert);
+    };
+    new MutationObserver(merke).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-bildschirm'] });
+  });
   const mit = { zaehler: [], fremd: [], fehler: [] };
   await context.route('**/api/zaehler', async (route) => { mit.zaehler.push(JSON.parse(route.request().postData() || '{}')); await route.fulfill({ status: 204, body: '' }); });
   await context.route((url) => !['127.0.0.1', 'localhost'].includes(url.hostname), async (route) => { mit.fremd.push(new URL(route.request().url()).hostname); await route.abort(); });
@@ -176,7 +185,10 @@ async function ambulant(browser) {
   await bildschirm(page, 'zahlung');
   await page.waitForTimeout(800);
   pruefe(await page.locator('[data-merken-hinweis]').isVisible() && (await page.textContent('[data-merken-hinweis]')).includes('Schön, dass du wieder da bist. Deine Eingaben sind noch da.'), `${wo}: Hinweis nach dem Wiederherstellen`);
-  pruefe((await page.textContent('[data-merken-bank-hinweis]')).includes('Deine Bankverbindung speichern wir nicht. Bitte gib sie noch einmal ein.'), `${wo}: Hinweis zur Bankverbindung`);
+  const hinweis = await page.textContent('[data-merken-hinweis]');
+  pruefe(hinweis.includes('Schön, dass du wieder da bist. Deine Eingaben sind noch da. Nur deine Bankverbindung speichern wir nicht, bitte gib sie noch einmal ein.') && hinweis.includes('Neu beginnen') && await page.locator('[data-merken-hinweis]').count() === 1, `${wo}: ein Hinweis mit dem Satz zur Bankverbindung`);
+  const gezeigt = await page.evaluate(() => window.__bildschirme);
+  pruefe(gezeigt[0] === 'zahlung' && !gezeigt.includes('zusammenfassung'), `${wo}: gleich mit der Zahlung, kein Aufblitzen (${gezeigt})`);
   pruefe(await page.inputValue('#feld-iban').catch(() => '') === '' && !(await page.locator('input[name="kontoinhaber"]:checked').count()), `${wo}: Bankverbindung leer, Kontoinhaber nicht gewählt`);
   const nachher = schritte(mit, vorher);
   pruefe(nachher.length === 0, `${wo}: nach dem Neuladen kein Schritt doppelt gezählt (vorher ${schritteVorher.join(',')}, danach ${nachher.join(',') || 'nichts'})`);
@@ -187,7 +199,10 @@ async function ambulant(browser) {
   const zusammen = await page.textContent('[data-bildschirm="zusammenfassung"]');
   pruefe(zusammen.includes('Healio-Prüfung') && zusammen.includes('Prüfweg') && zusammen.includes('15.05.1990') && zusammen.includes('178'), `${wo}: Angaben und Antworten wieder da`);
   pruefe(schritte(mit, vorher).length === 0, `${wo}: Schritt Zusammenfassung zählt nicht noch einmal`);
+  pruefe(!(await page.locator('#feld-angabenBestaetigt').isChecked()), `${wo}: Schluss-Haken nicht gemerkt, neu zu bestätigen`);
   await page.locator('label:has(#feld-angabenBestaetigt)').click();
+  await page.waitForTimeout(200);
+  pruefe(!(await speicherText(page)).includes('angabenBestaetigt'), `${wo}: Schluss-Haken nicht im Speicher`);
   await page.click('#knopf-absenden');
   await page.waitForSelector('[data-danke]', { timeout: 15000 });
   pruefe((await merkSchluessel(page)).length === 0, `${wo}: nach dem Absenden ist der Speicher leer`);
@@ -228,8 +243,6 @@ async function bilder(browser) {
     const neu = await k.page.locator('[data-merken-neu]').boundingBox();
     pruefe(zu.width >= 44 && zu.height >= 44 && neu.height >= 44, `${wo}: Kreuz und „Neu beginnen“ ab 44 px`);
     await foto(k.page, `${breite}-zahlung-nach-wiederherstellen`);
-    await k.page.locator('[data-merken-bank-hinweis]').scrollIntoViewIfNeeded();
-    await foto(k.page, `${breite}-zahlung-bank-hinweis`);
     // Nachfrage bei „Neu beginnen“.
     await k.page.evaluate(() => window.scrollTo(0, 0));
     await k.page.click('[data-merken-neu]');
@@ -300,33 +313,30 @@ async function zurueckVor(browser) {
   await bildschirm(page, 'person'); await person(page); await weiter(page);
   await bildschirm(page, 'unterlagenDownload'); await page.waitForSelector('[data-alle-downloads]'); await page.click('[data-alle-downloads]'); await weiter(page);
   await bildschirm(page, 'erkl:erklaerungen');
-  // Andere Seite in diesem Tab, dann Browser-Zurück.
-  await page.goto(`${AN}/stationaer`, { waitUntil: 'domcontentloaded' });
-  await page.goBack({ waitUntil: 'networkidle' });
+  // Neuladen, dann Zurück und Vor innerhalb der Antragsseiten: Schritte mit Eingaben.
+  await neuLaden(page);
   await bildschirm(page, 'erkl:erklaerungen');
-  pruefe(await page.locator('[data-merken-hinweis]').count() === 1 || await page.locator('[data-bildschirm="erkl:erklaerungen"]').count() === 1, `${wo}: Zurück führt in denselben Schritt`);
-  // Innerhalb der Maske zurück (Browser) und vor.
   await page.goBack(); await bildschirm(page, 'unterlagenDownload');
   await page.goBack(); await bildschirm(page, 'person');
-  pruefe(await page.inputValue('#feld-nachname') === 'Healio-Prüfung', `${wo}: Browser-Zurück nach dem Wiederherstellen zeigt den Schritt davor mit Eingaben`);
+  pruefe(await page.inputValue('#feld-nachname') === 'Healio-Prüfung', `${wo}: Browser-Zurück nach dem Neuladen zeigt den Schritt davor mit Eingaben`);
   await page.goForward(); await bildschirm(page, 'unterlagenDownload');
   await page.goForward(); await bildschirm(page, 'erkl:erklaerungen');
   pruefe(true, `${wo}: Vor führt wieder in den späteren Schritt`);
-  // Vor über eine andere Seite: zurück auf die Produktseite, dann vor in die Maske.
-  await page.goto(`${AN}/stationaer`, { waitUntil: 'domcontentloaded' });
-  await page.goBack({ waitUntil: 'networkidle' }); await bildschirm(page, 'erkl:erklaerungen');
-  await page.goForward({ waitUntil: 'domcontentloaded' });
+  // Zweite Runde M2: Eine Seite außerhalb von /antrag/ im selben Tab löscht den Stand, auch bei einem echten Seitenaufruf.
+  await page.goto(`${AN}/stationaer`, { waitUntil: 'networkidle' });
+  pruefe((await merkSchluessel(page)).length === 0, `${wo}: Produktseite im selben Tab: Stand gelöscht`);
   await page.goBack({ waitUntil: 'networkidle' });
-  await bildschirm(page, 'erkl:erklaerungen');
-  pruefe(true, `${wo}: Vor und wieder Zurück über die Produktseite`);
-  // Kurzer Wechsel über einen neuen Aufruf der Adresse (wie ein Link zurück in den Antrag).
+  await bildschirm(page, 'tarif');
+  pruefe(await page.inputValue('#feld-geburtsdatum') === '' && !(await page.locator('[data-merken-hinweis]').count()), `${wo}: Zurück in den Antrag beginnt normal, ohne Hinweis`);
+  // Startseite und über einen Link zurück: ebenso von vorn.
+  await page.fill('#feld-geburtsdatum', '05.03.1990'); await page.locator('#feld-geburtsdatum').blur(); await page.waitForTimeout(300);
+  pruefe((await merkSchluessel(page)).length === 1, `${wo}: neue Eingabe wird wieder gemerkt`);
   await page.goto(`${AN}/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(500);
+  pruefe((await merkSchluessel(page)).length === 0, `${wo}: Startseite löscht den Stand`);
   await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
-  await bildschirm(page, 'erkl:erklaerungen');
-  pruefe(await page.locator('[data-merken-hinweis]').isVisible(), `${wo}: über einen Link zurück: derselbe Schritt mit Hinweis`);
-  await page.locator('[data-zurueck], button[aria-label="Zurück"]').first().click();
-  await bildschirm(page, 'unterlagenDownload');
-  pruefe(true, `${wo}: Knopf Zurück nach dem Wiederherstellen`);
+  await bildschirm(page, 'tarif');
+  pruefe(await page.inputValue('#feld-geburtsdatum') === '', `${wo}: über einen Link zurück beginnt normal`);
   await sauber(mit, wo);
   await context.close();
 }
@@ -486,7 +496,15 @@ async function hilfeTexte(browser) {
   await page.waitForTimeout(300);
   await page.click('header a[href="/stationaer"]');
   await page.waitForSelector('dialog[data-hilfe-fenster="verlassen"][open]');
-  pruefe((await page.textContent('dialog[data-hilfe-fenster="verlassen"]')).includes('Deine Eingaben bleiben in diesem Tab erhalten. Schließt du den Tab, fängst du später von vorn an.'), `${wo}: Text im Verlassen-Fenster`);
+  // Zweite Runde M2: Wer die Antragsseiten verlässt, dessen Stand wird gelöscht; der bisherige Satz stimmt also.
+  pruefe((await page.textContent('dialog[data-hilfe-fenster="verlassen"]')).includes('Verlässt du die Seite, fängst du später von vorn an.'), `${wo}: Text im Verlassen-Fenster passt zum Löschen beim Verlassen`);
+  await page.click('[data-verlassen-gehen]');
+  await page.waitForURL(/\/stationaer$/);
+  await page.waitForTimeout(300);
+  pruefe((await merkSchluessel(page)).length === 0, `${wo}: Seitenwechsel in der Anwendung aus /antrag/ hinaus löscht den Stand`);
+  await page.goBack({ waitUntil: 'networkidle' });
+  await bildschirm(page, 'tarif');
+  pruefe(await page.inputValue('#feld-geburtsdatum') === '' && !(await page.locator('[data-merken-hinweis]').count()), `${wo}: zurück in den Antrag beginnt normal, ohne Hinweis`);
   await sauber(mit, wo);
   await context.close();
 }
@@ -513,6 +531,225 @@ async function aus(browser) {
   await context.close();
 }
 
+// ---- Zweite Runde M1: Absenden abgebrochen und neu geladen, Fehlerantwort -------------------------------------------
+async function absendenUnterbrochen(browser) {
+  const wo = 'Absenden unterbrochen';
+  {
+    const { context, mit, page } = await kontext(browser, 390, 844);
+    await mock('/__test/zuruecksetzen', 'POST');
+    await ambulantBisZusammenfassung(page);
+    await weiter(page);
+    await bildschirm(page, 'zusammenfassung');
+    await page.locator('label:has(#feld-angabenBestaetigt)').click();
+    // Antwort kommt nie: Anfrage festhalten, dann neu laden.
+    let gehalten = 0;
+    await context.route(/\/antrag\/api\/selbstantrag$/, () => { gehalten += 1; });
+    await page.click('#knopf-absenden');
+    await page.waitForTimeout(800);
+    pruefe(gehalten === 1 && /"gesendet":\d+/.test(await speicherText(page)), `${wo}: „Absenden gestartet“ vermerkt`);
+    await page.unroute(/\/antrag\/api\/selbstantrag$/).catch(() => {});
+    await context.unroute(/\/antrag\/api\/selbstantrag$/);
+    await neuLaden(page);
+    await bildschirm(page, 'schon-gesendet');
+    const text = await page.textContent('[data-schon-gesendet]');
+    pruefe(text.includes('Ist dein Antrag schon angekommen?') && text.includes('Beim Absenden wurde die Seite neu geladen. Schau bitte kurz in dein E-Mail-Postfach. Ist unsere Bestätigung da, ist alles erledigt. Wenn nicht, melde dich bei uns, bevor du den Antrag noch einmal abschickst.'), `${wo}: ruhiger Bildschirm mit dem Wortlaut`);
+    pruefe(!(await page.locator('#knopf-absenden, [data-weiter]').count()) && (await page.textContent('[data-schon-gesendet] [data-hilfe-statt]')).trim() === 'Hilfe holen', `${wo}: kein Absenden, „Hilfe holen“ da`);
+    pruefe((await mock('/__test/letzter')).letzter === null, `${wo}: nichts angekommen (Attrappe)`);
+    await neuLaden(page);
+    await bildschirm(page, 'schon-gesendet');
+    pruefe(true, `${wo}: auch nach einem weiteren Neuladen kein Antrag zum Absenden`);
+    await page.click('[data-merken-neu]');
+    await page.click('[data-merken-neu-abbrechen]');
+    await page.click('[data-merken-neu]');
+    await page.click('[data-merken-neu-ja]');
+    await bildschirm(page, 'tarif');
+    pruefe(await page.inputValue('#feld-geburtsdatum') === '' && (await merkSchluessel(page)).length === 0, `${wo}: „Neu beginnen“ löscht und beginnt vorn`);
+    await sauber(mit, wo);
+    await context.close();
+  }
+  {
+    const { context, mit, page } = await kontext(browser, 390, 844);
+    await mock('/__test/zuruecksetzen', 'POST');
+    await ambulantBisZusammenfassung(page);
+    await weiter(page);
+    await bildschirm(page, 'zusammenfassung');
+    await page.locator('label:has(#feld-angabenBestaetigt)').click();
+    await mock('/__test/absenden-fehler', 'POST');
+    await page.click('#knopf-absenden');
+    await page.waitForSelector('[data-sendefehler]', { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const text = await speicherText(page);
+    pruefe(text.includes('healio.antrag.merken.ambulant') && !text.includes('"gesendet"'), `${wo}: Fehlerantwort: Vermerk wieder weg, Stand bleibt`);
+    await page.click('#knopf-absenden');
+    await page.waitForSelector('[data-danke]', { timeout: 15000 });
+    pruefe((await merkSchluessel(page)).length === 0, `${wo}: erneutes Senden normal, danach Speicher leer`);
+    await sauber(mit, wo);
+    await context.close();
+  }
+}
+
+// Bilder „Ist dein Antrag schon angekommen?“ bei 360, 390, 1280 (mit Hilfe) und ohne Hilfe nicht nötig (anderer Lauf).
+async function bilderGesendet(browser) {
+  const { context, page } = await kontext(browser, 390, 844);
+  await ambulantBisZusammenfassung(page);
+  await weiter(page);
+  await bildschirm(page, 'zusammenfassung');
+  await page.locator('label:has(#feld-angabenBestaetigt)').click();
+  await context.route(/\/antrag\/api\/selbstantrag$/, () => {});
+  await page.click('#knopf-absenden');
+  await page.waitForTimeout(800);
+  const stand = await speicherEintraege(page);
+  await context.close();
+  for (const [breite, hoehe] of [[360, 780], [390, 844], [1280, 800]]) {
+    const k = await kontext(browser, breite, hoehe, { speicher: stand });
+    await k.page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
+    await bildschirm(k.page, 'schon-gesendet');
+    pruefe(!(await k.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)), `Bilder ${breite}: kein waagerechtes Scrollen`);
+    await foto(k.page, `${breite}-schon-gesendet`);
+    await k.context.close();
+  }
+}
+
+// ---- Zweite Runde Nr. 6 bis 9: neue Stufe aus der Adresse, zahn:direkt, unbekannter Schritt, Herkunft --------------
+async function vorgaben(browser) {
+  {
+    const { context, mit, page } = await kontext(browser, 390, 844);
+    const wo = 'Neue Stufe aus der Adresse';
+    await page.goto(`${AN}/antrag/ambulant`, { waitUntil: 'networkidle' });
+    await bildschirm(page, 'tarif');
+    await page.fill('#feld-geburtsdatum', '15.05.1990'); await page.locator('#feld-geburtsdatum').blur();
+    await page.locator('label:has(input[name="tarif"][value="AP1"])').click();
+    await weiter(page); await bildschirm(page, 'person'); await person(page); await page.waitForTimeout(300);
+    // Wie ein neuer Klick auf der Produktseite: Stufe AP5 und ein anderes Geburtsjahr als Vorbelegung.
+    await page.evaluate(() => sessionStorage.setItem('healio.antragsmaske.vorbelegung', JSON.stringify({ sparte: 'ambulant', tarif: 'AP5', geburtsjahr: 1970, zeit: Date.now() })));
+    await neuLaden(page);
+    await bildschirm(page, 'tarif');
+    pruefe(await page.locator('input[name="tarif"][value="AP5"]').isChecked() && await page.inputValue('#feld-geburtsdatum') === '15.05.1990', `${wo}: neue Stufe gilt, Geburtsdatum bleibt`);
+    pruefe(await page.locator('[data-merken-hinweis]').isVisible(), `${wo}: Hinweis „Schön, dass du wieder da bist“`);
+    await weiter(page); await bildschirm(page, 'person');
+    pruefe(await page.inputValue('#feld-nachname') === 'Healio-Prüfung', `${wo}: der Rest bleibt`);
+    await sauber(mit, wo);
+    await context.close();
+  }
+  {
+    const { context, mit, page } = await kontext(browser, 390, 844);
+    const wo = 'Zahn mit Tarif aus der Adresse';
+    await context.addInitScript(() => {
+      if (window.location.protocol !== 'http:' || window.name === 'vorbelegt') return;
+      window.name = 'vorbelegt';
+      sessionStorage.setItem('healio.antragsmaske.vorbelegung', JSON.stringify({ sparte: 'zahn', tarif: 'KOMFORT', zeit: Date.now() }));
+    });
+    await page.goto(`${AN}/antrag/zahn`, { waitUntil: 'networkidle' });
+    await bildschirm(page, 'tarif');
+    await page.fill('#feld-geburtsdatum', '05.03.1990'); await page.locator('#feld-geburtsdatum').blur();
+    await page.fill('#feld-plzTarif', '94130');
+    await page.waitForSelector('[data-gesamtbeitrag]');
+    await weiter(page);
+    await bildschirm(page, 'hinweis');
+    await page.waitForTimeout(300);
+    await neuLaden(page);
+    await bildschirm(page, 'hinweis');
+    pruefe(await page.locator('[data-merken-hinweis]').isVisible() && (await merkSchluessel(page)).join() === 'healio.antrag.merken.zahn:direkt', `${wo}: nach dem Neuladen wieder in der Maske (zahn:direkt)`);
+    await sauber(mit, wo);
+    await context.close();
+  }
+  {
+    const { context, mit, page } = await kontext(browser, 390, 844);
+    const wo = 'Unbekannter Schritt';
+    await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
+    await bildschirm(page, 'tarif');
+    await page.fill('#feld-geburtsdatum', '05.03.1990'); await page.locator('#feld-geburtsdatum').blur();
+    await page.locator('label:has(input[name="tarif"][value="SPU"])').click(); await weiter(page);
+    await bildschirm(page, 'person'); await person(page); await weiter(page);
+    await bildschirm(page, 'unterlagenDownload');
+    await page.waitForTimeout(300);
+    await page.evaluate(() => {
+      const key = 'healio.antrag.merken.stationaer';
+      const eintrag = JSON.parse(sessionStorage.getItem(key));
+      eintrag.inhalt.pos = 'frage:gibtsnicht';
+      sessionStorage.setItem(key, JSON.stringify(eintrag));
+    });
+    await neuLaden(page);
+    await bildschirm(page, 'unterlagenDownload');
+    pruefe(await page.locator('[data-merken-hinweis]').isVisible(), `${wo}: Stand bleibt, erster ungültiger Schritt`);
+    await sauber(mit, wo);
+    await context.close();
+  }
+  {
+    const { context, mit, page } = await kontext(browser, 390, 844);
+    const wo = 'Herkunft';
+    await mock('/__test/zuruecksetzen', 'POST');
+    await context.addInitScript(() => {
+      if (window.location.protocol !== 'http:' || window.name === 'vorbelegt') return;
+      window.name = 'vorbelegt';
+      sessionStorage.setItem('healio.antragsmaske.vorbelegung', JSON.stringify({
+        sparte: 'stationaer', zeit: Date.now(), herkunft: { ref: null, utm: {}, einstiegsseite: '/stationaer', letzteSeite: '/ratgeber/pruefseite-herkunft', verweiser: null },
+      }));
+    });
+    await page.goto(`${AN}/antrag/stationaer`, { waitUntil: 'networkidle' });
+    await bildschirm(page, 'tarif');
+    await page.fill('#feld-geburtsdatum', '05.03.1990'); await page.locator('#feld-geburtsdatum').blur();
+    await page.locator('label:has(input[name="tarif"][value="SPU"])').click(); await weiter(page);
+    await bildschirm(page, 'person'); await person(page); await weiter(page);
+    await bildschirm(page, 'unterlagenDownload');
+    await neuLaden(page);
+    await bildschirm(page, 'unterlagenDownload');
+    await page.waitForSelector('[data-alle-downloads]'); await page.click('[data-alle-downloads]'); await weiter(page);
+    await bildschirm(page, 'erkl:erklaerungen'); await sdkErklaerungen(page); await weiter(page);
+    await bildschirm(page, 'beitrag'); await weiter(page);
+    await bildschirm(page, 'erkl:beratung'); for (const key of ['avoidAdvice', 'verzicht', 'vollmacht', 'gesundheitsdaten']) await page.locator(`label:has(#feld-${key})`).click(); await weiter(page);
+    await bildschirm(page, 'anschrift'); await anschrift(page); await weiter(page);
+    await bildschirm(page, 'zahlung'); await zahlung(page); await weiter(page);
+    await bildschirm(page, 'zusammenfassung');
+    await page.locator('label:has(#feld-angabenBestaetigt)').click();
+    await page.click('#knopf-absenden');
+    await page.waitForSelector('[data-danke]', { timeout: 15000 });
+    const { letzter } = await mock('/__test/letzter');
+    pruefe(letzter?.herkunft?.letzteSeite === '/ratgeber/pruefseite-herkunft' && letzter?.herkunft?.einstiegsseite === '/stationaer', `${wo}: letzte Seite und Einstieg auch nach dem Neuladen gesendet (${JSON.stringify(letzter?.herkunft)})`);
+    await sauber(mit, wo);
+    await context.close();
+  }
+}
+
+// ---- Zweite Runde Nr. 10: Bankdaten nie im Speicher, auch auf dem Zahn-Weg (Zahlung ausfüllen, zurück zur Weiche) ------
+async function zahnBank(browser) {
+  const { context, mit, page } = await kontext(browser, 390, 844);
+  const wo = 'Zahn Bank';
+  await page.goto(`${AN}/antrag/zahn`, { waitUntil: 'networkidle' });
+  await zahnVorab(page, [['V3', 'steht_an'], ['V3a', 'nein'], ['V4', '0'], ['V5', 'nein']], { plz: '94130', ziel: 'bayerische-sofort' });
+  await page.click('[data-weiche-weiter]');
+  await bildschirm(page, 'tarif');
+  await page.fill('#feld-geburtsdatum', '05.03.1990'); await page.locator('#feld-geburtsdatum').blur();
+  await page.waitForSelector('[data-gesamtbeitrag]');
+  await weiter(page); await bildschirm(page, 'hinweis'); await weiter(page);
+  for (const id of ['z1', 'z2', 'z3', 'z4', 'z5']) { await bildschirm(page, `frage:${id}`); await page.waitForTimeout(650); await page.click(`[data-bildschirm="frage:${id}"] [data-antwort="nein"]`); }
+  await bildschirm(page, 'beitrag'); await weiter(page);
+  await bildschirm(page, 'person');
+  await page.locator('label:has(input[name="anrede"][value="frau"])').click();
+  await page.fill('#feld-vorname', 'Test'); await page.fill('#feld-nachname', 'Healio-Prüfung'); await weiter(page);
+  await bildschirm(page, 'anschrift');
+  await page.fill('#feld-ort', 'Hamburg'); await page.fill('#feld-strasse', 'Prüfweg'); await page.fill('#feld-hausnummer', '12'); await page.fill('#feld-email', 'test@healio.de');
+  await page.locator('label:has(#feld-adresseBestaetigt)').click(); await weiter(page);
+  await bildschirm(page, 'zahlung');
+  await page.locator('label:has(input[name="kontoinhaber"][value="selbst"])').click();
+  await page.fill('#feld-iban', 'DE89 3704 0044 0532 0130 00'); await page.locator('#feld-iban').blur();
+  await page.locator('label:has(#feld-sepa)').click();
+  await page.waitForTimeout(300);
+  let text = await speicherText(page);
+  pruefe(text.includes('Healio-Prüfung') && !BANK_SPUREN.some((spur) => text.includes(spur)), `${wo}: Zahlung der Bayerischen ausgefüllt, keine Bankdaten im Speicher`);
+  // Zurück bis zur Weiche: die Angaben der Maske gehen in die Strecke, ohne Bank.
+  for (let mal = 0; mal < 20 && !(await page.locator('[data-weiche-ergebnis]').count()); mal += 1) {
+    await page.waitForTimeout(500);
+    await page.locator('button[aria-label="Zurück"]').first().click();
+  }
+  await page.waitForSelector('[data-weiche-ergebnis]');
+  await page.waitForTimeout(300);
+  text = await speicherText(page);
+  pruefe(text.includes('Healio-Prüfung') && !BANK_SPUREN.some((spur) => text.includes(spur)), `${wo}: zurück an der Weiche, keine Bankdaten im Speicher`);
+  await sauber(mit, wo);
+  await context.close();
+}
+
 async function starteBrowser() {
   try { return await chromium.launch({ headless: true }); } catch (fehler) {
     const ordner = path.join(process.env.HOME || '', 'Library/Caches/ms-playwright');
@@ -533,6 +770,10 @@ try {
   if (teil('gesperrt')) await gesperrt(browser);
   if (teil('hilfe')) await hilfeTexte(browser);
   if (teil('bilder')) await bilder(browser);
+  if (teil('senden')) await absendenUnterbrochen(browser);
+  if (teil('bilder')) await bilderGesendet(browser);
+  if (teil('vorgaben')) await vorgaben(browser);
+  if (teil('zahnbank')) await zahnBank(browser);
   if (teil('aus')) {
     await starte({ ...VORSCHAU_ENV, VITE_ANTRAG_MERKEN: '0' });
     await aus(browser);

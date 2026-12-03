@@ -8,7 +8,7 @@ import {
   HEALIO_ANTRAGSMASKE_UKV_ZAHN_AKTIV, HEALIO_PHONE_DISPLAY, HEALIO_PHONE_TEL, antragMerkenAktiv, antragTelefonAktiv,
 } from '@/config/contactChannels';
 import {
-  abdruck, liesStand, loescheAndereUnter, loescheStand, ohneBank, pruefeDaten, schreibeStand,
+  abdruck, liesStand, loescheAndereUnter, loescheStand, ohneBank, pruefeDaten, pruefwert, schreibeStand, wortlautText,
 } from '@/lib/antragsmaske/merken';
 import { DEFINITIONEN } from '@/data/antrag';
 import {
@@ -28,7 +28,7 @@ import { berechneSelbstBeitrag } from '@/lib/antragApi';
 import {
   Button, Callout, FOKUS, FehlerText, Field, LINK, NeuerTab, OptionCard, TRENNUNG, buttonClass, cx, eingabeKlasse, fieldAria, schuetze, sofortScrollen,
 } from '@/components/antrag/ui';
-import Antragsmaske, { startDaten } from './Antragsmaske';
+import Antragsmaske, { pruefeMaskenStand, startDaten } from './Antragsmaske';
 import WiederDa from './WiederDa';
 import { GeteilteSeite, NitaDunkel, VertrauenPunkte } from './rahmen';
 import { TERMIN_LINK, telefonLink } from './teile';
@@ -55,7 +55,18 @@ const MERKEN_ZAHN = 'zahn';
 const PRODUKTE_ZAHN = ['zahn', 'zahn-ukv'];
 const PHASEN = ['fragen', 'weiche', 'wechsel', 'maske'];
 const istObj = (wert) => Boolean(wert) && typeof wert === 'object' && !Array.isArray(wert);
-const zahnAbdruck = () => `w1.${abdruck(DEFINITIONEN.zahn)}.${abdruck(DEFINITIONEN['zahn-ukv'])}`;
+// Abdruck der Strecke: beide Gesellschaften in der Fassung der Weiche und der Wortlaut der Einwilligung vor den
+// Zahnfragen (zweite Runde M3: Haken nur zum selben Wortlaut).
+let zahnAbdruckWert = null;
+const zahnAbdruck = () => {
+  if (!zahnAbdruckWert) {
+    zahnAbdruckWert = `w2.${abdruck(definitionFuerWeiche(DEFINITIONEN.zahn))}.${abdruck(definitionFuerWeiche(DEFINITIONEN['zahn-ukv']))}.${pruefwert(wortlautText(EINWILLIGUNG))}`;
+  }
+  return zahnAbdruckWert;
+};
+const herkunftOkZahn = (herkunft) => herkunft === null || (istObj(herkunft) && Object.entries(herkunft).every(([key, wert]) => (
+  key === 'utm' ? istObj(wert) && Object.values(wert).every((teil) => teil === null || (typeof teil === 'string' && teil.length <= 500))
+    : ['ref', 'einstiegsseite', 'letzteSeite', 'verweiser'].includes(key) && (wert === null || (typeof wert === 'string' && wert.length <= 500)))));
 function vorfragenOk(v) {
   if (!istObj(v)) return false;
   return Object.entries(v).every(([key, wert]) => {
@@ -77,7 +88,7 @@ function maskenDatenOk(alle) {
 }
 function pruefeStrecke(inhalt) {
   if (!istObj(inhalt)) return null;
-  const erlaubt = ['v', 'phase', 'geburtText', 'plz', 'haken', 'produkt', 'maskenDaten', 'maskenRunde', 'wechsel', 'wechselPlz'];
+  const erlaubt = ['v', 'phase', 'geburtText', 'plz', 'haken', 'produkt', 'maskenDaten', 'maskenRunde', 'wechsel', 'wechselPlz', 'herkunft', 'zaehlHoechster'];
   if (!Object.keys(inhalt).every((key) => erlaubt.includes(key))) return null;
   const {
     v, phase, geburtText, plz, haken, produkt, maskenRunde, wechsel, wechselPlz,
@@ -85,6 +96,8 @@ function pruefeStrecke(inhalt) {
   if (!vorfragenOk(v) || !PHASEN.includes(phase) || typeof geburtText !== 'string' || typeof plz !== 'string' || typeof haken !== 'boolean') return null;
   if (!(produkt === null || PRODUKTE_ZAHN.includes(produkt)) || (phase === 'maske' && !produkt)) return null;
   if (!Number.isInteger(maskenRunde) || maskenRunde < 0 || typeof wechselPlz !== 'string') return null;
+  if (inhalt.herkunft !== undefined && !herkunftOkZahn(inhalt.herkunft)) return null;
+  if (inhalt.zaehlHoechster !== undefined && (!Number.isInteger(inhalt.zaehlHoechster) || inhalt.zaehlHoechster < 0 || inhalt.zaehlHoechster > 50)) return null;
   const maskenDaten = maskenDatenOk(inhalt.maskenDaten);
   if (!maskenDaten) return null;
   if (wechsel !== null) {
@@ -296,7 +309,11 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
   const [vorbelegung] = useState(() => holeVorbelegung(definition.pfad));
   // 22.11.2026 (Zahn an): Nur ein Tarif aus dem Link überspringt die Weiche. Die Abschlussknöpfe der Seiten
   // geben keinen mit (direkteMaske), sie führen immer in den Einstieg; Herkunft und Werbercode laufen trotzdem mit.
-  const ueberWahl = Boolean(vorbelegung.tarif);
+  // Zahn mit Tarif aus der Adresse: nach einem Neuladen ist die Vorbelegung verbraucht; ein gültiger Stand der direkten
+  // Maske (zahn:direkt) führt dann wieder direkt in die Maske (zweite Runde Nr. 7).
+  const [direktGemerkt] = useState(() => !vorbelegung.tarif && antragMerkenAktiv()
+    && Boolean(liesStand(`${MERKEN_ZAHN}:direkt`, { abdruck: abdruck(definition), pruefe: (inhalt) => pruefeMaskenStand(definition, inhalt) })));
+  const ueberWahl = Boolean(vorbelegung.tarif) || direktGemerkt;
   // Merken: der gemerkte Stand ist Startwert aller Zustände (nur mit Schalter, nicht bei einem Tarif aus dem Link).
   const merkenAn = antragMerkenAktiv() && !ueberWahl;
   const [gemerkt] = useState(() => (merkenAn ? liesStand(MERKEN_ZAHN, { abdruck: zahnAbdruck(), pruefe: pruefeStrecke })?.inhalt || null : null));
@@ -313,6 +330,11 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
   const [wechsel, setWechsel] = useState(() => gemerkt?.wechsel || null);
   const [wechselPlz, setWechselPlz] = useState(() => gemerkt?.wechselPlz || '');
   const [wiederDa, setWiederDa] = useState(Boolean(gemerkt));
+  // Herkunft über ein Neuladen (die Vorbelegung ist beim ersten Laden verbraucht) und der höchste gezeigte Schritt der
+  // Masken über alle Runden (Obergrenze fürs Vormerken der Zählung, zweite Runde Nr. 9 und 11).
+  const [herkunft] = useState(() => vorbelegung.herkunft || gemerkt?.herkunft || null);
+  const [zaehlHoechster, setZaehlHoechster] = useState(() => gemerkt?.zaehlHoechster || 0);
+  const vorbelegungMaske = herkunft && !vorbelegung.herkunft ? { ...vorbelegung, herkunft } : vorbelegung;
   const wiederRunde = useRef(gemerkt ? gemerkt.maskenRunde : null);
   const titelRef = useRef(null);
 
@@ -416,10 +438,12 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
       maskenRunde,
       wechsel,
       wechselPlz,
+      herkunft,
+      zaehlHoechster,
     }, { abdruck: zahnAbdruck() });
     if (phase === 'maske' && produkt) loescheAndereUnter(MERKEN_ZAHN, `${MERKEN_ZAHN}:${produkt}:${maskenRunde}`);
     else loescheAndereUnter(MERKEN_ZAHN, '');
-  }, [v, phase, geburtText, plz, haken, produkt, maskenDaten, maskenRunde, wechsel, wechselPlz]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [v, phase, geburtText, plz, haken, produkt, maskenDaten, maskenRunde, wechsel, wechselPlz, zaehlHoechster]); // eslint-disable-line react-hooks/exhaustive-deps
   // Der Hinweis nach dem Wiederherstellen geht mit dem nächsten Schritt weg.
   const wiederBildschirm = useRef(`${phase}:${schritt || ''}:${rwSchritt || ''}`);
   useEffect(() => {
@@ -457,10 +481,12 @@ export default function ZahnStrecke({ definition, neuBeginnen = null }) {
         definition={weicheDef}
         neuBeginnen={neuBeginnen}
         vorab={{
-          vorbelegung,
+          vorbelegung: vorbelegungMaske,
           weiche: true,
           merkenSchluessel: `${MERKEN_ZAHN}:${produkt}:${maskenRunde}`,
           merkenLoeschen,
+          zaehlHoechster: merkenAn ? zaehlHoechster : undefined,
+          meldeHoechster: merkenAn ? (n) => setZaehlHoechster((alt) => (n > alt ? n : alt)) : undefined,
           // Wiederhergestellte Strecke in der Maske: Hinweis auch dann, wenn die Maske selbst noch nichts gemerkt hatte.
           wiederDa: wiederDa && wiederRunde.current === maskenRunde,
           daten: start,

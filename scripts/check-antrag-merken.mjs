@@ -20,6 +20,8 @@ export { startDaten } from '@/components/antragsmaske/Antragsmaske';
 export { definitionFuerWeiche } from '@/data/antrag/zahnWeiche';
 export { merkeAlsGezaehlt, zaehleEinmal } from '@/lib/anonyme-zaehler';
 export { HEALIO_ANTRAG_MERKEN_AKTIV } from '@/config/contactChannels';
+export { merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
+export { pruefeMaskenStand } from '@/components/antragsmaske/Antragsmaske';
 `;
 
 let lauf = 0;
@@ -74,8 +76,8 @@ function ausgefuellt(definition) {
     bic: 'BYLADEM1001',
     bankname: 'Testbank Hamburg',
     kontoinhaber: 'selbst',
-    erklaerungen: { ...daten.erklaerungen, [sepa]: true, schluss: true },
-    zeitpunkte: { [sepa]: '2026-12-03T08:00:00.000Z', schluss: '2026-12-03T08:01:00.000Z' },
+    erklaerungen: { ...daten.erklaerungen, [sepa]: true, schluss: true, ...(m.schlussSchluessel(definition) ? { [m.schlussSchluessel(definition)]: true } : {}) },
+    zeitpunkte: { [sepa]: '2026-12-03T08:00:00.000Z', schluss: '2026-12-03T08:01:00.000Z', ...(m.schlussSchluessel(definition) ? { [m.schlussSchluessel(definition)]: '2026-12-03T08:02:00.000Z' } : {}) },
   };
 }
 
@@ -90,7 +92,8 @@ test('Bankdaten nie im Speicher (alle Sparten, auch über die Weiche)', () => {
       const daten = ausgefuellt(definition);
       assert.ok(m.schreibeStand(sparte, { daten: m.ohneBank(daten, definition) }, { abdruck: m.abdruck(definition), speicher }));
       const alles = speicher.alles();
-      for (const verboten of ['DE02', '1203', 'BYLADEM', 'Testbank', '"iban"', '"bic"', '"bankname"', '"kontoinhaber"', `"${sepa}"`]) {
+      const schluss = m.schlussSchluessel(definition);
+      for (const verboten of ['DE02', '1203', 'BYLADEM', 'Testbank', '"iban"', '"bic"', '"bankname"', '"kontoinhaber"', `"${sepa}"`, ...(schluss ? [`"${schluss}"`] : [])]) {
         assert.ok(!alles.includes(verboten), `${sparte}: ${verboten} steht nicht im Speicher`);
       }
       assert.ok(alles.includes('Healio-Prüfung') && alles.includes('"schluss"'), `${sparte}: übrige Angaben stehen drin`);
@@ -225,4 +228,95 @@ test('merkeAlsGezaehlt: vorgemerkte Schlüssel senden nichts, andere wie bisher'
     delete globalThis.window;
     delete globalThis.document;
   }
+});
+
+test('Zweite Runde M3: geänderter Wortlaut einer Erklärung, Einwilligung oder Bestätigung ändert den Abdruck', () => {
+  for (const sparte of SPARTEN) {
+    const definition = m.DEFINITIONEN[sparte];
+    const ab = m.abdruck(definition);
+    const kopie = (wert) => JSON.parse(m.wortlautText(wert));
+    const erkl = kopie(definition.erklaerungen);
+    // Irgendein Text in den Erklärungen leicht geändert.
+    const text = JSON.stringify(erkl);
+    const treffer = /"(haken|text|wortlaut|titel)":"([^"]{8,})"/.exec(text);
+    assert.ok(treffer, `${sparte}: Wortlaut gefunden`);
+    const geaendert = JSON.parse(text.replace(treffer[0], `"${treffer[1]}":"${treffer[2]} (neu)"`));
+    assert.notEqual(m.abdruck({ ...definition, erklaerungen: geaendert }), ab, `${sparte}: Erklärungen`);
+    assert.notEqual(m.abdruck({ ...definition, zahlung: { ...definition.zahlung, sepa: { ...definition.zahlung.sepa, haken: 'Neuer Wortlaut' } } }), ab, `${sparte}: SEPA`);
+    if (definition.absenden?.bestaetigung) assert.notEqual(m.abdruck({ ...definition, absenden: { ...definition.absenden, bestaetigung: { ...definition.absenden.bestaetigung, text: 'Neu' } } }), ab, `${sparte}: Bestätigung am Schluss`);
+    assert.notEqual(m.abdruck({ ...definition, person: { ...definition.person, neu: 'Bestätigung neu' } }), ab, `${sparte}: Deine Daten`);
+    // Ein alter Stand mit dem alten Abdruck wird verworfen.
+    const speicher = speicherAttrappe();
+    m.schreibeStand(sparte, { a: 1 }, { abdruck: ab, speicher });
+    assert.equal(m.liesStand(sparte, { abdruck: m.abdruck({ ...definition, erklaerungen: geaendert }), speicher }), null);
+  }
+});
+
+test('Zweite Runde M1: Schluss-Haken nie gemerkt, Vermerk „Absenden gestartet“ wird gelesen', () => {
+  const definition = m.DEFINITIONEN.ambulant;
+  const schluss = m.schlussSchluessel(definition);
+  assert.ok(schluss, 'Schluss-Haken bekannt');
+  const daten = m.ohneBank(ausgefuellt(definition), definition);
+  assert.equal(daten.erklaerungen[schluss], undefined);
+  assert.equal(daten.zeitpunkte[schluss], undefined);
+  globalThis.window = { location: { hostname: 'x' } };
+  try {
+    const stand = m.pruefeMaskenStand(definition, { daten, pos: 'zusammenfassung', hoechster: 10, start: Date.now() - 1000, gesendet: Date.now() - 10 });
+    assert.ok(stand && Number.isFinite(stand.gesendet), 'Vermerk kommt zurück');
+    assert.equal(m.pruefeMaskenStand(definition, { daten, pos: 'zusammenfassung', hoechster: 10, start: 1, gesendet: 'ja' }), null, 'falscher Vermerk: verworfen');
+    // Nr. 8: unbekannter Schritt verwirft nicht den Stand.
+    const unbekannt = m.pruefeMaskenStand(definition, { daten, pos: 'frage:gibtsnicht', hoechster: 3, start: 1 });
+    assert.ok(unbekannt && unbekannt.pos === null && unbekannt.daten.formular.nachname === 'Healio-Prüfung');
+    // Nr. 9: Herkunft ohne Personenbezug geprüft.
+    const herkunft = { ref: 'A7K2M9B4', utm: { utm_source: 'meta' }, einstiegsseite: '/ambulant', letzteSeite: '/ambulant', verweiser: null };
+    assert.deepEqual(m.pruefeMaskenStand(definition, { daten, pos: 'tarif', hoechster: 1, start: 1, herkunft }).herkunft, herkunft);
+    assert.equal(m.pruefeMaskenStand(definition, { daten, pos: 'tarif', hoechster: 1, start: 1, herkunft: { email: 'x' } }), null);
+  } finally {
+    delete globalThis.window;
+  }
+});
+
+test('Zweite Runde Nr. 10: verbotene Schlüssel auf jeder Ebene, volle Quote löscht den alten Stand', () => {
+  const speicher = speicherAttrappe();
+  const ab = 'x';
+  const zeit = Date.now();
+  for (const inner of ['{"erklaerungen":{"__proto__":true}}', '{"zeitpunkte":{"constructor":"x"}}', '{"v":{"prototype":1}}', '{"daten":{"antworten":{"a":{"__proto__":{"b":1}}}}}']) {
+    speicher.setItem(`${m.MERKEN_PRAEFIX}t`, `{"fassung":${m.MERKEN_FASSUNG},"abdruck":"x","zeit":${zeit},"inhalt":${inner}}`);
+    assert.equal(m.liesStand('t', { abdruck: ab, speicher }), null, inner);
+    assert.equal(speicher.length, 0);
+  }
+  const definition = m.DEFINITIONEN.ambulant;
+  const gut = m.ohneBank(ausgefuellt(definition), definition);
+  assert.equal(m.pruefeDaten({ ...gut, bestaetigungen: { constructor: true } }, definition, m.startDaten(definition, {})), null);
+  // Volle Quote: erst ein Stand, dann scheitert das Schreiben, der alte Stand ist weg.
+  let voll = false;
+  const quote = speicherAttrappe();
+  const setItem = quote.setItem;
+  quote.setItem = (key, wert) => { if (voll) throw new Error('QuotaExceededError'); setItem(key, wert); };
+  m.schreibeStand('ambulant', { a: 1 }, { abdruck: ab, speicher: quote });
+  assert.equal(quote.length, 1);
+  voll = true;
+  assert.equal(m.schreibeStand('ambulant', { a: 2 }, { abdruck: ab, speicher: quote }), false);
+  assert.equal(quote.length, 0, 'alter Stand gelöscht');
+});
+
+test('Zweite Runde M2: außerhalb von /antrag/ wird jeder gemerkte Stand gelöscht, nur mit Schalter', async () => {
+  const an = await lade({ DEV: true, VITE_ANTRAG_MERKEN: '1' });
+  const aus = await lade({ PROD: true, DEV: false });
+  const fuelle = () => {
+    const speicher = speicherAttrappe();
+    for (const key of ['ambulant', 'zahn', 'zahn:zahn:1']) speicher.setItem(`${m.MERKEN_PRAEFIX}${key}`, '{}');
+    speicher.setItem('healio.antragsmaske.vorbelegung', '{}');
+    speicher.setItem('fremd', '1');
+    return speicher;
+  };
+  for (const [modul, pfad, erwartet] of [[an, '/antrag/ambulant', 5], [an, '/antrag/zahn-ukv', 5], [an, '/ambulant', 2], [an, '/', 2], [an, '/antragx', 2], [aus, '/ambulant', 5]]) {
+    const speicher = fuelle();
+    globalThis.window = { sessionStorage: speicher };
+    try { modul.merkenAusserhalbLoeschen(pfad); } finally { delete globalThis.window; }
+    assert.equal(speicher.length, erwartet, `${pfad}`);
+  }
+  // Gesperrter Speicher: still.
+  globalThis.window = { get sessionStorage() { throw new Error('SecurityError'); } };
+  try { assert.doesNotThrow(() => an.merkenAusserhalbLoeschen('/')); } finally { delete globalThis.window; }
 });
