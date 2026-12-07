@@ -64,17 +64,31 @@ const landingUtm = typeof window !== 'undefined' ? readUtmFromSearch(window.loca
  * Nur die utm-Werte als Objekt, ohne Klick-Kennungen wie fbclid. Traegt die
  * aktuelle Adresse keine utm, gelten die der Einstiegsseite.
  */
+// Healios eigene Links (zum Beispiel Ratgeber-Knöpfe) tragen utm_source=healio.
+// Das ist ein Weg innerhalb von healio.de, keine Herkunft. Hat die Einstiegsseite
+// eigene utm, gelten diese; der interne Weg steht nur zusätzlich im Mailblock.
+const isInternalUtm = (utm) => String(utm?.utm_source || '').trim().toLowerCase() === 'healio';
+
 export const readCampaignUtm = (search) => {
-  const utm = readUtmFromSearch(search) || landingUtm;
+  const current = readUtmFromSearch(search);
+  const utm = current && isInternalUtm(current) && landingUtm && !isInternalUtm(landingUtm)
+    ? landingUtm
+    : (current || landingUtm);
   return utm ? { ...utm } : null;
 };
+
+const formatUtmLines = (utm) => Object.entries(utm).map(([key, value]) => `${key}: ${value}`);
 
 /** Kampagnenmerkmale als Textzeilen fuer die Anfrage-Mail an Healio. */
 export const describeCampaignSource = (search) => {
   const utm = readCampaignUtm(search);
-  return utm
-    ? Object.entries(utm).map(([key, value]) => `${key}: ${value}`).join('\n')
-    : 'keine Kampagnenmerkmale';
+  if (!utm) return 'keine Kampagnenmerkmale';
+  const lines = formatUtmLines(utm);
+  const current = readUtmFromSearch(search);
+  if (current && isInternalUtm(current) && !isInternalUtm(utm)) {
+    lines.push(`Weg über healio.de: ${formatUtmLines(current).join(', ')}`);
+  }
+  return lines.join('\n');
 };
 
 export const markCheckLeadPending = (key) => {
