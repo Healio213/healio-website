@@ -62,6 +62,7 @@ const ImpressumPage = () => {
                   <p className="pt-2">{t('impressum.register')}</p>
                   <p>{t('impressum.court')}</p>
                   <p>{t('impressum.taxNumber')}</p>
+                  <p>{t('impressum.vatId')}</p>
                   <p className="pt-2">{t('impressum.regNumber')}</p>
                   <p>{t('impressum.regOffice')}</p>
                   <p>{t('impressum.brokerRegistry').split(':')[0]}: <a href="https://www.vermittlerregister.info" target="_blank" rel="noopener noreferrer" className="text-healio-primary hover:underline">www.vermittlerregister.info</a></p>
