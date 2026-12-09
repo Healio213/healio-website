@@ -130,6 +130,7 @@ const KOPF = (titel) => `<!doctype html>
 <style>
   body{margin:0;padding:0;-webkit-text-size-adjust:100%;}
   a{color:#0b6048;}
+  a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;}
   @media (max-width:620px){
     .aussen{padding:16px 8px !important;}
     .innen{padding:26px 22px 8px !important;}
@@ -160,10 +161,16 @@ const KOPF = (titel) => `<!doctype html>
 </style></head>
 `;
 
-const knopf = (href, beschriftung) => `<table role="presentation" class="knopf" cellspacing="0" cellpadding="0" border="0" style="margin:26px 0 24px;">
+// Knopf: Outlook (Word-Engine) kennt weder Padding am Link noch abgerundete Ecken,
+// deshalb dort ein VML-Knopf; alle anderen Programme bekommen den normalen Link-Knopf.
+const knopf = (href, beschriftung) => {
+  const breite = Math.max(200, Math.round(String(beschriftung).length * 10 + 70));
+  return `<table role="presentation" class="knopf" cellspacing="0" cellpadding="0" border="0" style="margin:26px 0 24px;">
 <tr><td bgcolor="#25c990" style="border-radius:999px;background:#25c990;">
-<a href="${maskiere(href)}" style="display:inline-block;padding:15px 32px;font-family:${FONT};font-size:16px;font-weight:800;line-height:20px;color:#071726;text-decoration:none;border-radius:999px;">${maskiere(beschriftung)}</a>
+<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${maskiere(href)}" style="height:50px;v-text-anchor:middle;width:${breite}px;" arcsize="50%" stroke="f" fillcolor="#25c990"><center style="color:#071726;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">${maskiere(beschriftung)}</center></v:roundrect><![endif]-->
+<!--[if !mso]><!-- --><a href="${maskiere(href)}" style="display:inline-block;padding:15px 32px;font-family:${FONT};font-size:16px;font-weight:800;line-height:20px;color:#071726;text-decoration:none;border-radius:999px;">${maskiere(beschriftung)}</a><!--<![endif]-->
 </td></tr></table>`;
+};
 
 const absatz = (text) => {
   const html = maskiere(text).replace('[AMBULANT]',
@@ -214,11 +221,11 @@ ${koerper}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;">
-<tr><td class="leise" style="padding:22px 28px;font-family:${FONT};font-size:12px;line-height:1.7;color:#6b7c86;text-align:center;">
-${abmeldeUrl ? `Du willst diese Mails nicht mehr? <a href="${maskiere(abmeldeUrl)}" style="color:#6b7c86;text-decoration:underline;">Hier abmelden.</a><br>\n` : ''}${maskiere(fussHinweis)}<br>
+<tr><td class="leise" style="padding:22px 28px;font-family:${FONT};font-size:12px;line-height:1.7;color:#566872;text-align:center;">
+${abmeldeUrl ? `Du willst diese Mails nicht mehr? <a href="${maskiere(abmeldeUrl)}" style="color:#566872;text-decoration:underline;">Hier abmelden.</a><br>\n` : ''}${maskiere(fussHinweis)}<br>
 Healio GmbH · Arndtstraße 6 · 22085 Hamburg<br>
-<a href="${BASIS_URL}/impressum" style="color:#6b7c86;">Impressum</a> · <a href="${BASIS_URL}/datenschutz" style="color:#6b7c86;">Datenschutz</a> ·
-<a href="${BASIS_URL}/erstinformation" style="color:#6b7c86;">Erstinformation</a>
+<a href="${BASIS_URL}/impressum" style="color:#566872;">Impressum</a> · <a href="${BASIS_URL}/datenschutz" style="color:#566872;">Datenschutz</a> ·
+<a href="${BASIS_URL}/erstinformation" style="color:#566872;">Erstinformation</a>
 </td></tr></table>
 </td></tr></table>
 </body></html>
