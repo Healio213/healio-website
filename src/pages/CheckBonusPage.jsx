@@ -219,7 +219,7 @@ const CheckBonusPage = () => {
               <p>{form.bestaetigung}</p>
               <p>
                 {form.datenschutzVor}
-                <a href="/datenschutz" target="_blank" rel="noopener" className="font-semibold text-slate-600 underline underline-offset-2">
+                <a href="/datenschutz#bonus-check" target="_blank" rel="noopener" className="font-semibold text-slate-600 underline underline-offset-2">
                   {form.datenschutzLink}
                 </a>
                 .
