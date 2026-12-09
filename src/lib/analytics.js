@@ -14,6 +14,9 @@ const GA4_SCRIPT_SELECTOR = 'script[data-healio-ga4="true"]';
 // Seit Stapel 2 der Ratgeber-Serie (07.10.2026) auch die Krebsvorsorge-Ratgeber:
 // schon der Besuch kann etwas über die Gesundheit verraten (Art. 9 DSGVO).
 const ANALYTICS_EXCLUDED_PATHS = new Set([
+  // Bestätigung und Abmeldung der Eintragung /check/bonus (09.12.2026): Schlüssel in der Adresse, nie messen.
+  '/check/bonus/bestaetigt',
+  '/check/bonus/abmelden',
   // Prüfseite des Antrags mit Gesundheitsfragen und IBAN (09.11.2026): nie messen.
   '/antrag/pruefen',
   // Antragsgespräch mit Nita (10.11.2026): Personen- und Gesundheitsangaben im Gespräch, nie messen.

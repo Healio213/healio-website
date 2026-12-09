@@ -1,8 +1,12 @@
 {
   "regions": ["fra1"],
   "crons": [
-    { "path": "/api/kurzcheck-erinnerung", "schedule": "0 5 * * *" }
+    { "path": "/api/kurzcheck-erinnerung", "schedule": "0 5 * * *" },
+    { "path": "/api/check-bonus?schritt=serie", "schedule": "0 7 * * *" }
   ],
+  "functions": {
+    "api/check-bonus.js": { "maxDuration": 60 }
+  },
   "headers": [
     {
       "source": "/(.*)",

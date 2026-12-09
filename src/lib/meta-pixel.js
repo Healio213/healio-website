@@ -51,6 +51,8 @@ const META_PAGE_KEY_BY_PATH = Object.freeze({
   '/partner/leitfaden': 'praxis-leitfaden',
   // Meta-Zielseite Naturheilkunde zaehlt zum ambulanten Angebot.
   '/check/naturheilkunde': 'ambulant',
+  // Bonus-Check (08.12.2026) zählt ebenfalls zum ambulanten Angebot.
+  '/check/bonus': 'ambulant',
 });
 
 // Der Ratgeber hat Unterseiten (Advertorials, spaeter organische Artikel).
@@ -67,6 +69,9 @@ const META_PAGE_KEY_BY_PREFIX = Object.freeze({
 // Zusammenführen der Ratgeber-Serie (07.10.2026) also auch Babybonus, die drei
 // Familienplanungs-Ratgeber und die vier Krebsvorsorge-Ratgeber.
 const META_EXCLUDED_PATHS = new Set([
+  // Bestätigung und Abmeldung der Eintragung /check/bonus (09.12.2026): nie messen.
+  '/check/bonus/bestaetigt',
+  '/check/bonus/abmelden',
   // Zahn-Anlassseite (10.11.2026): strenger als /zahn, auch ohne Meta, weil schon der Besuch eine anstehende Behandlung verrät.
   '/zahn/behandlung-steht-an',
   // Prüfseite des Antrags mit Gesundheitsfragen und IBAN (09.11.2026): nie messen.
@@ -168,7 +173,7 @@ const META_EXCLUDED_PATHS = new Set([
 ]);
 
 // RechnerStart gilt nur fuer die Rechner- und Auswahlhilfe-Einstiege.
-const META_CALCULATOR_PATHS = new Set(['/ambulant', '/en/outpatient', '/zahn', '/en/dental']);
+const META_CALCULATOR_PATHS = new Set(['/ambulant', '/en/outpatient', '/zahn', '/en/dental', '/check/bonus']);
 
 const META_QUERY_ALLOWLIST = /^(?:utm_[a-z_]{1,30}|fbclid)$/i;
 const META_PIXEL_ID_PATTERN = /^\d{6,20}$/;

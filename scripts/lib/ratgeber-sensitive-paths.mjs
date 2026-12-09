@@ -72,6 +72,9 @@ export const NEW_SENSITIVE_RATGEBER_PATHS = Object.freeze([
 ]);
 
 export const EXPECTED_GOOGLE_META_EXCLUDED_PATHS = Object.freeze([
+  // Bestätigung und Abmeldung /check/bonus (09.12.2026): Schlüssel in der Adresse.
+  '/check/bonus/bestaetigt',
+  '/check/bonus/abmelden',
   // Zahn-Anlassseite (10.11.2026): strenger als /zahn, auch ohne Meta und Google Ads, weil schon der Besuch eine anstehende Behandlung verrät.
   '/zahn/behandlung-steht-an',
   // Prüfseite des Antrags mit Gesundheitsfragen und IBAN (09.11.2026): nie messen.
@@ -109,6 +112,8 @@ export const EXPECTED_GOOGLE_META_EXCLUDED_PATHS = Object.freeze([
 ]);
 
 export const EXPECTED_ANALYTICS_EXCLUDED_PATHS = Object.freeze([
+  '/check/bonus/bestaetigt',
+  '/check/bonus/abmelden',
   // Prüfseite des Antrags mit Gesundheitsfragen und IBAN (09.11.2026): nie messen.
   '/antrag/pruefen',
   // Antragsgespräch mit Nita (10.11.2026): Personen- und Gesundheitsangaben im Gespräch, nie messen.

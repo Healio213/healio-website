@@ -664,7 +664,11 @@ test('Erinnerung: nichts offen heißt keine Mail, Fehler sind im Cron-Lauf und i
 
 test('Cron läuft einmal am Tag auf die Erinnerung (Hobby-Tarif)', () => {
   const vercel = JSON.parse(read('vercel.json'));
-  assert.deepEqual(vercel.crons, [{ path: '/api/kurzcheck-erinnerung', schedule: '0 5 * * *' }]);
+  // Seit 09.12.2026 dazu der tägliche Lauf der Mailserie /check/bonus (api/check-bonus.js).
+  assert.deepEqual(vercel.crons, [
+    { path: '/api/kurzcheck-erinnerung', schedule: '0 5 * * *' },
+    { path: '/api/check-bonus?schritt=serie', schedule: '0 7 * * *' },
+  ]);
   assert.ok(fs.existsSync(new URL('../api/kurzcheck-erinnerung.js', import.meta.url)));
 });
 

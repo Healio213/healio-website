@@ -91,6 +91,9 @@ const RatgeberArtikelPage = React.lazy(() => import('@/pages/RatgeberArtikelPage
 const TikTokPage = React.lazy(() => import('@/pages/TikTokPage'));
 const CheckLandingPage = React.lazy(() => import('@/pages/CheckLandingPage'));
 const CheckDankePage = React.lazy(() => import('@/pages/CheckDankePage'));
+const CheckBonusPage = React.lazy(() => import('@/pages/CheckBonusPage'));
+const CheckBonusDankePage = React.lazy(() => import('@/pages/CheckBonusDankePage'));
+const CheckBonusSchluesselPage = React.lazy(() => import('@/pages/CheckBonusSchluesselPage'));
 const InstagramPage = React.lazy(() => import('@/pages/InstagramPage'));
 // Prüfseite des Antrags am Telefon mit Nita (09.11.2026): eigenständig, noindex, ohne Messung.
 const AntragPruefenPage = React.lazy(() => import('@/pages/AntragPruefenPage'));
@@ -353,6 +356,12 @@ function App() {
             <Route path="/check/naturheilkunde/danke" element={<CheckDankePage variant="naturheilkunde" />} />
             <Route path="/check/schwangerschaft" element={<CheckLandingPage variant="schwangerschaft" />} />
             <Route path="/check/schwangerschaft/danke" element={<CheckDankePage variant="schwangerschaft" />} />
+            {/* Bonus-Check (08.12.2026, Funnel-Bauplan): Bonusrechner und Eintragung, noindex, nicht in der Sitemap */}
+            <Route path="/check/bonus" element={<CheckBonusPage />} />
+            <Route path="/check/bonus/danke" element={<CheckBonusDankePage />} />
+            {/* Bestätigung und Abmeldung der Eintragung (09.12.2026): noindex, ohne Messung */}
+            <Route path="/check/bonus/bestaetigt" element={<CheckBonusSchluesselPage art="bestaetigen" />} />
+            <Route path="/check/bonus/abmelden" element={<CheckBonusSchluesselPage art="abmelden" />} />
 
             {/* Prüfseite des Antrags (09.11.2026): ohne Layout, noindex, kein Tracking.
                 Links zur Seite nur als echte Seitennavigation (Mail-Link), damit keine

@@ -6,7 +6,7 @@ import { useAmbulantStufe } from '@/lib/ambulant-stufe';
 import { buildSdkUrl, trackSdkClick, trackIkkClick, IKK_LINK } from '@/lib/sdk-url';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gift, ArrowRightLeft, Plus, Minus, Pencil, ChevronDown, HeartHandshake } from 'lucide-react';
+import { Gift, ArrowRightLeft, Plus, Minus, Pencil, ChevronDown, HeartHandshake, Check } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TextHighlight } from '@/components/ui/ScrollAnimation';
 import { trackEvent } from '@/lib/analytics';
@@ -75,6 +75,18 @@ const PREGNANT_SELECTION = {
   blutdruck: true,
 };
 
+// Schlanke Darstellung (/check/bonus): zuerst nur die häufigsten Aktivitäten.
+// Das Beispiel (EXAMPLE_SELECTION) liegt vollständig in dieser Liste.
+const SCHLANK_HAEUFIG = ['zahn', 'checkup', 'krebs', 'impfung', 'fitness', 'sport', 'kurs', 'bmi', 'blutdruck'];
+const SCHLANK_TEXT = {
+  hinweis: 'Ein Beispiel ist vorausgewählt. Passe es an, der Zuschuss im Jahr rechnet sofort mit.',
+  weitere: 'Weitere Aktivitäten anzeigen',
+  weniger: 'Weniger anzeigen',
+  soRechnen: 'So rechnen wir',
+  satzGedeckt: (jahr) => `In diesem Beispiel deckt der Zuschuss deinen Jahresbeitrag von ${jahr} € für Ambulant 100.`,
+  satzTeil: (zuschuss, jahr) => `Der Zuschuss trägt ${zuschuss} € von deinem Jahresbeitrag (${jahr} €) für Ambulant 100.`,
+};
+
 const IKK_BONUS_2026_INFO = 'https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf';
 
 // ctaOverride: { href, label } ersetzt den SDK-Abschluss-CTA, z.B. auf /zahn
@@ -93,6 +105,12 @@ const AmbulantBonusCalculator = ({
   bonusPayoutText,
   calculatorHint,
   embedded = false,
+  // schlank (08.12.2026, Zielseite /check/bonus): eigene, kurze Darstellung mit
+  // derselben Rechnung und denselben Werten. Siehe Block „Schlanke Darstellung“.
+  schlank = false,
+  // Nur /check/bonus (09.12.2026): meldet die drei Beträge für die Auswertung per
+  // Mail. Nie die angekreuzten Aktivitäten, darin stecken Gesundheitsangaben.
+  onErgebnis,
 }) => {
   const { t, i18n } = useTranslation('ambulant');
   const referrer = useReferrer();
@@ -148,6 +166,7 @@ const AmbulantBonusCalculator = ({
   const monatsbeitrag = customMonatsbeitrag ?? DEFAULT_MONATSBEITRAG;
   const [beitragEditing, setBeitragEditing] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [weitereOffen, setWeitereOffen] = useState(false);
   const beitragInputRef = useRef(null);
   const analyticsTimer = useRef(null);
   const usageTracked = useRef(false);
@@ -234,6 +253,11 @@ const AmbulantBonusCalculator = ({
   // 0-EUR-Aussagen (Healio/CONTENT-ROTE-LINIE-B2C.md).
   const bonusDecktBeispiel = effektivKosten === 0 && anrechenbarerZuschuss > 0;
 
+  useEffect(() => {
+    if (typeof onErgebnis !== 'function') return;
+    onErgebnis({ zuschuss: anrechenbarerZuschuss, jahresbeitrag, geldbonus: totalCashBonus });
+  }, [onErgebnis, anrechenbarerZuschuss, jahresbeitrag, totalCashBonus]);
+
   const trackUsage = useCallback(() => {
     if (totalSubsidyPotential === 0 || usageTracked.current) return;
     const tracked = trackEvent('bonus_calculator_used', {
@@ -260,6 +284,179 @@ const AmbulantBonusCalculator = ({
   // Parse title with <highlight> tags
   const rawTitle = t('bonusCalculator.title');
   const titleParts = rawTitle.split(/<highlight>(.*?)<\/highlight>/);
+
+  // ── Schlanke Darstellung (/check/bonus, 08.12.2026) ─────────────────────────
+  // Gleiche Auswahl, gleiche Rechnung (calculateIkkBonus), gleiche Werte. Zuerst
+  // die häufigsten Aktivitäten, der Rest im Aufklapper; Ergebnis kurz, Rechenweg
+  // unter „So rechnen wir“. Das vorausgewählte Beispiel liegt in der kurzen Liste.
+  if (schlank) {
+    const istHaeufig = (id) => SCHLANK_HAEUFIG.includes(id);
+    const haeufige = SCHLANK_HAEUFIG
+      .map((id) => ACTIVITIES.find((activity) => activity.id === id))
+      .filter(Boolean);
+    const weitere = ACTIVITIES.filter((activity) => !istHaeufig(activity.id));
+    const weitereGewaehlt = weitere.filter((activity) => Boolean(selectedActivities[activity.id])).length;
+
+    const zeile = (activity) => {
+      const isMulti = !!activity.countable;
+      const count = isMulti ? capActivityCount(selectedActivities[activity.id], activity.max) : 0;
+      const isActive = isMulti ? count > 0 : !!selectedActivities[activity.id];
+      const statusBlocked = activity.category === 'status' && isActive && !hasRegularActivity;
+      const betrag = (isMulti ? Math.max(count, 1) : 1) * activity.subsidy;
+      const rahmen = isActive ? 'border-healio-primary bg-healio-light' : 'border-gray-200 bg-white';
+      const text = (
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-bold leading-snug text-home-midnight">{activity.title}</span>
+          <span className={`mt-0.5 block text-sm leading-snug ${statusBlocked ? 'font-semibold text-amber-700' : 'text-gray-500'}`}>
+            {statusBlocked ? t('bonusCalculator.notCounted') : activity.desc}
+          </span>
+        </span>
+      );
+      if (!isMulti) {
+        return (
+          <button
+            key={activity.id}
+            type="button"
+            role="checkbox"
+            aria-checked={isActive}
+            onClick={() => handleToggle(activity.id)}
+            data-healio-calculator-zeile={activity.id}
+            className={`flex min-h-[60px] w-full items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left transition-colors ${rahmen}`}
+          >
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${isActive ? 'border-healio-primary bg-healio-primary text-white' : 'border-gray-300 bg-white'}`} aria-hidden="true">
+              {isActive ? <Check className="h-4 w-4" strokeWidth={3} /> : null}
+            </span>
+            {text}
+            <span className={`shrink-0 whitespace-nowrap text-base font-extrabold ${statusBlocked ? 'text-amber-700' : 'text-[#0b7a57]'}`}>{betrag} €</span>
+          </button>
+        );
+      }
+      return (
+        <div key={activity.id} data-healio-calculator-zeile={activity.id} className={`flex min-h-[60px] items-center gap-3 rounded-xl border-2 px-3 py-2 ${rahmen}`}>
+          {text}
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => handleCount(activity.id, -1, activity.max)}
+              aria-label={`${activity.title}: ${t('bonusCalculator.decrease')}`}
+              disabled={count <= 0}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 disabled:opacity-30"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+            <span className="w-6 text-center text-lg font-bold text-home-midnight" aria-live="polite">{count}</span>
+            <button
+              type="button"
+              onClick={() => handleCount(activity.id, 1, activity.max)}
+              aria-label={`${activity.title}: ${t('bonusCalculator.increase')}`}
+              disabled={count >= activity.max}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 disabled:opacity-30"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      );
+    };
+
+    const rechenZeile = (label, wert, stark = false) => (
+      <div className={`flex justify-between gap-3 py-1 ${stark ? 'font-extrabold text-white' : 'text-white/85'}`}>
+        <span>{label}</span>
+        <span className="shrink-0 whitespace-nowrap font-bold">{wert}</span>
+      </div>
+    );
+
+    return (
+      <section id="bonus-calculator" className="font-sans">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 lg:flex-row lg:gap-10">
+          <div className="w-full rounded-2xl border border-gray-100 bg-white p-4 shadow-lg sm:p-6 lg:w-[58%]">
+            <h2 className="text-xl font-extrabold text-home-midnight sm:text-2xl">{t('bonusCalculator.selectActivities')}</h2>
+            <p className="mt-1 text-sm leading-6 text-gray-600 sm:text-base">{SCHLANK_TEXT.hinweis}</p>
+
+            <div className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-1">
+              {haeufige.map(zeile)}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setWeitereOffen((offen) => !offen)}
+              aria-expanded={weitereOffen}
+              aria-controls="bonus-weitere"
+              className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 px-4 text-base font-bold text-home-midnight hover:border-gray-400"
+            >
+              {weitereOffen ? SCHLANK_TEXT.weniger : `${SCHLANK_TEXT.weitere} (${weitere.length})`}
+              {!weitereOffen && weitereGewaehlt > 0 ? <span className="text-sm font-semibold text-[#0b7a57]">{weitereGewaehlt} gewählt</span> : null}
+              <ChevronDown className={`h-5 w-5 transition-transform ${weitereOffen ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+
+            {weitereOffen ? (
+              <div id="bonus-weitere" className="mt-3">
+                <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-1">
+                  {weitere.map(zeile)}
+                </div>
+                <div className="mt-4 rounded-xl border border-home-mint/20 bg-healio-light p-4">
+                  <p className="text-base font-bold text-home-midnight">{t('bonusCalculator.trustNote')}</p>
+                  <p className="mt-1 text-sm leading-6 text-home-midnight">{t('bonusCalculator.trustNoteDesc')}</p>
+                </div>
+                <button type="button" onClick={handleReset} className="mt-3 text-sm font-medium text-gray-500 underline">
+                  {t('bonusCalculator.resetSelection')}
+                </button>
+              </div>
+            ) : null}
+
+            {hasBlockedStatusValue ? (
+              <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900" role="status">
+                {t('bonusCalculator.statusCondition')}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="w-full lg:sticky lg:top-6 lg:w-[42%]">
+            <div className="rounded-2xl bg-home-midnight p-5 text-white shadow-xl sm:p-7">
+              <p className="text-base font-semibold text-white/85">{t('bonusCalculator.yourBonus')}</p>
+              <p className="mt-1 text-5xl font-extrabold tracking-tight sm:text-6xl" aria-live="polite" aria-atomic="true">
+                {formatEuro(anrechenbarerZuschuss)} €
+              </p>
+              <p className="mt-3 text-base leading-7 text-white/90">
+                {bonusDecktBeispiel
+                  ? SCHLANK_TEXT.satzGedeckt(formatEuro(jahresbeitrag))
+                  : SCHLANK_TEXT.satzTeil(formatEuro(anrechenbarerZuschuss), formatEuro(jahresbeitrag))}
+              </p>
+              <p className="mt-2 text-sm leading-6 text-white/70">{t('bonusCalculator.choiceDisclaimer')}</p>
+
+              <a
+                href={ctaOverride?.href || '#auswertung'}
+                onClick={handleOverrideClick}
+                className="mt-5 inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-home-mint px-5 text-center text-base font-extrabold text-home-midnight transition hover:bg-home-mint-active"
+              >
+                {ctaOverride?.label || t('bonusCalculator.ctaCalculate')}
+              </a>
+
+              <details className="group mt-4 rounded-xl bg-white/10 px-4 py-1 text-sm">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-bold text-white [&::-webkit-details-marker]:hidden">
+                  {SCHLANK_TEXT.soRechnen}
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="pb-3 leading-6">
+                  <p className="pb-1 text-white/70">{tariffInfoText || t('bonusCalculator.tariffInfo')}</p>
+                  {rechenZeile(t('bonusCalculator.yourMonthly'), `${formatEuro(monatsbeitrag)} ${t('bonusCalculator.perMonth')}`)}
+                  {rechenZeile(t('bonusCalculator.yearlyContribution'), `${formatEuro(jahresbeitrag)} €`)}
+                  {rechenZeile(t('bonusCalculator.subsidyPotentialLabel'), `${formatEuro(totalSubsidyPotential)} €`)}
+                  {rechenZeile(t('bonusCalculator.eligibleSubsidyLabel'), `${formatEuro(anrechenbarerZuschuss)} €`, true)}
+                  {rechenZeile(t('bonusCalculator.effectiveCosts'), `${formatEuro(effektivKosten)} €`)}
+                  {rechenZeile(t('bonusCalculator.orCashBonus'), `${formatEuro(totalCashBonus)} €`)}
+                  {ungenutztesZuschusspotenzial > 0 ? (
+                    <p className="mt-2 text-white/75">{t('bonusCalculator.unusedPotential', { amount: formatEuro(ungenutztesZuschusspotenzial) })}</p>
+                  ) : null}
+                  <p className="mt-2 text-white/75">{t('bonusCalculator.effectiveNote')}</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="bonus-calculator" className={`scroll-mt-24 font-sans ${embedded ? 'bg-transparent py-0' : 'bg-white py-12 md:py-24'}`}>

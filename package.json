@@ -49,6 +49,7 @@
     "test:leitfaden": "node scripts/check-praxis-leitfaden-contract.mjs",
     "test:meta-check-consent": "node scripts/check-meta-check-consent-contract.mjs",
     "test:kurzcheck-lead": "node --test scripts/check-kurzcheck-lead-api.mjs",
+    "test:check-bonus": "node --test scripts/check-check-bonus-api.mjs",
     "test:ratgeber": "node scripts/check-ratgeber-contract.mjs && node scripts/check-ratgeber-beginn-regression.mjs",
     "test:ratgeber-build": "node scripts/check-ratgeber-build-output.mjs",
     "test:leistungsweg": "node scripts/check-leistungsweg-contract.mjs",
