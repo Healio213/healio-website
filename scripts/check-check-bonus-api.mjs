@@ -12,7 +12,7 @@ import test from 'node:test';
 import { createCheckBonusHandler, abmeldeSignatur, leseBasisUrl, pruefeEintragung } from '../api/check-bonus.js';
 import { CHECK_BONUS_FASSUNG } from '../shared/check-bonus-einwilligung.js';
 import { checkBonusTitel } from '../src/content/check-bonus.js';
-import { baueBestaetigungsmail, baueSerienmail, MAIL_NUMMERN } from '../shared/check-bonus-mails.js';
+import { baueBestaetigungsmail, baueSerienmail, abschlussUrl, MAIL_NUMMERN } from '../shared/check-bonus-mails.js';
 import { createVersand } from '../shared/check-bonus-versand.js';
 import { createFakeSupabase } from './lib/check-bonus-fake-supabase.mjs';
 
@@ -324,6 +324,54 @@ test('Mail 2: Rechenbeispiel geht auf (130 Euro Geldbonus, 390 Euro Zuschuss), k
     assert.match(fassung, /laut Satzung bis zu 500 Euro im Jahr/);
     assert.match(fassung, /130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss/);
     assert.doesNotMatch(fassung, /400 Euro|810|\[IKK_BEISPIEL\]/);
+  }
+});
+
+test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), kostenlos und unverbindlich', () => {
+  const opt = { vorname: 'Anna', abmeldeUrl: 'u' };
+  const voll = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 400, jahresbeitrag: 379.68, geldbonus: 133 } });
+  const teil = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 360, jahresbeitrag: 379.68, geldbonus: 120 } });
+  const ohne = baueSerienmail(1, opt);
+  for (const m of [voll, teil, ohne]) {
+    for (const f of [m.html, m.text]) {
+      assert.match(f, /Im Tarif Ambulant 100 der SDK sind es 100 Prozent, bis zu 1\.000 Euro in zwei Kalenderjahren, ohne Wartezeit für neue Behandlungen ab Versicherungsbeginn\./);
+      assert.match(f, /Bis 40 Jahre kann das den kompletten Beitrag von Ambulant 100 tragen\./);
+      assert.doesNotMatch(f, /reicht das für den kompletten Beitrag/);
+      assert.match(f, /Am schnellsten geht das im Gespräch: 45 Minuten per Video, kostenlos und unverbindlich\./);
+      assert.doesNotMatch(f, /ohne Gesundheitsfragen/i);
+    }
+  }
+  for (const f of [voll.html, voll.text]) {
+    assert.match(f, /Bei dir deckt der mögliche Zuschuss von 400 € den Jahresbeitrag von 379,68 € ganz, wie du oben in deinem Ergebnis siehst\./);
+    assert.doesNotMatch(f, /übrig bleiben/);
+  }
+  for (const f of [teil.html, teil.text]) {
+    assert.match(f, /Zuschuss von 360 € den Jahresbeitrag von 379,68 € zum Teil, übrig bleiben 19,68 € im Jahr/);
+  }
+  for (const f of [ohne.html, ohne.text]) {
+    assert.doesNotMatch(f, /Bei dir deckt|übrig bleiben|oben in deinem Ergebnis siehst/);
+  }
+  const ungueltig = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 1, jahresbeitrag: 0, geldbonus: 0 } });
+  assert.doesNotMatch(ungueltig.text, /Bei dir deckt/);
+});
+
+test('Runde 1: Abschlusslink nur in Mail 1, 3, 5 (HTML und Text), mit Messkennung; Mail 5 „bis zu 100 Prozent“', () => {
+  for (const nr of MAIL_NUMMERN) {
+    const mail = baueSerienmail(nr, { vorname: 'Anna', abmeldeUrl: 'u', ergebnis: { zuschuss: 1, jahresbeitrag: 2, geldbonus: 3 } });
+    const url = `https://healio.de/antrag/ambulant?utm_source=mailserie&utm_medium=email&utm_campaign=healio-bonus-serie&utm_content=mail${nr}_abschluss`;
+    const hat = [1, 3, 5].includes(nr);
+    assert.equal(abschlussUrl(nr), url);
+    assert.equal(mail.html.includes(url.replace(/&/g, '&amp;')), hat, `html mail ${nr}`);
+    assert.equal(mail.text.includes(url), hat, `text mail ${nr}`);
+    assert.equal(/Du weißt schon, was du willst\? Dann kannst du auch (<a [^>]*>)?direkt online abschließen/.test(mail.html), hat);
+    assert.equal(mail.text.includes('Du weißt schon, was du willst? Dann kannst du auch direkt online abschließen.'), hat);
+    assert.doesNotMatch(mail.html + mail.text, /\[ABSCHLUSS\]/);
+    assert.match(mail.html, /utm_content=mail\d_termin/);
+    if (hat) assert.ok(mail.html.indexOf('_termin') < mail.html.indexOf('_abschluss'), 'Terminknopf zuerst');
+  }
+  const fuenf = baueSerienmail(5, { vorname: 'Anna', abmeldeUrl: 'u' });
+  for (const f of [fuenf.html, fuenf.text]) {
+    assert.match(f, /übernimmt bis zu 100 Prozent für Heilpraktiker und Osteopathie/);
   }
 });
 

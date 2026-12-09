@@ -25,6 +25,7 @@ const KNOPF = '[KNOPF]';
 const ERGEBNIS = '[ERGEBNIS]';
 const IKK_ABSATZ = '[IKK]';
 const IKK_BEISPIEL = '[IKK_BEISPIEL]';
+const ABSCHLUSS = '[ABSCHLUSS]';
 
 // Mail 2, Rechenbeispiel je nach Versanddatum. Stand 2026 nachgerechnet mit der
 // Tabelle im Rechner (AmbulantBonusCalculator.jsx): zwei Zahnvorsorgen 10,
@@ -39,18 +40,32 @@ const ikkBeispiel = (jetzt) => ikkText(
   jetzt,
 );
 
-const mitIkk = (teil, jetzt) => {
-  if (teil === IKK_ABSATZ) return ikkAbsatz(jetzt);
+const mitIkk = (teil, jetzt, ergebnis = null) => {
+  if (teil === IKK_ABSATZ) return ikkAbsatz(jetzt, ergebnis);
   if (teil === IKK_BEISPIEL) return ikkBeispiel(jetzt);
   return teil;
 };
 
+// Mail 1, Satz zum eigenen Ergebnis (Zuschuss gegen Jahresbeitrag aus dem Ergebniskasten).
+// Drei Fälle: Zuschuss deckt den Beitrag ganz, deckt ihn zum Teil (Rest in Euro im Jahr),
+// oder es gibt kein Ergebnis (dann nur der neutrale Satz).
+export const ergebnisSatz = (ergebnis) => {
+  const zuschuss = Number(ergebnis?.zuschuss);
+  const beitrag = Number(ergebnis?.jahresbeitrag);
+  if (!Number.isFinite(zuschuss) || !Number.isFinite(beitrag) || beitrag <= 0) return '';
+  const rest = Math.round((beitrag - zuschuss) * 100) / 100;
+  if (rest <= 0) {
+    return ` Bei dir deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} ganz, wie du oben in deinem Ergebnis siehst.`;
+  }
+  return ` Bei dir deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} zum Teil, übrig bleiben ${euro(rest)} im Jahr, wie du oben in deinem Ergebnis siehst.`;
+};
+
 // Mail 1, IKK-Absatz je nach Versanddatum (siehe check-bonus-ikk-stand.js).
-const ikkAbsatz = (jetzt) => `Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. Bei der IKK classic gibt es laut Satzung ${ikkText(
+const ikkAbsatz = (jetzt, ergebnis) => `Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. Bei der IKK classic gibt es laut Satzung ${ikkText(
   'bis zu 810 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 700 Euro zusammen',
   'bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen',
   jetzt,
-)}. Bis 40 Jahre reicht das für den kompletten Beitrag von Ambulant 100. Wie viel dein Bonus bringt, hängt von deiner Kasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.`;
+)}. Bis 40 Jahre kann das den kompletten Beitrag von Ambulant 100 tragen.${ergebnisSatz(ergebnis)} Wie viel dein Bonus bringt, hängt von deiner Kasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.`;
 
 const MAILS = Object.freeze({
   1: {
@@ -59,10 +74,11 @@ const MAILS = Object.freeze({
     absaetze: [
       'hier ist deine Auswertung.',
       ERGEBNIS,
-      'Mit einem ambulanten Zusatzschutz zahlst du Heilpraktiker und Osteopathie nicht mehr allein. Im Tarif Ambulant 100 der SDK sind es bis zu 100 Prozent, ohne Wartezeit. Vorerkrankungen sind mit einem Zuschlag mitversichert. Für eine 30-Jährige kostet das 31,64 Euro im Monat.',
+      'Mit einem ambulanten Zusatzschutz zahlst du Heilpraktiker und Osteopathie nicht mehr allein. Im Tarif Ambulant 100 der SDK sind es 100 Prozent, bis zu 1.000 Euro in zwei Kalenderjahren, ohne Wartezeit für neue Behandlungen ab Versicherungsbeginn. Vorerkrankungen sind mit einem Zuschlag mitversichert. Für eine 30-Jährige kostet das 31,64 Euro im Monat.',
       IKK_ABSATZ,
-      'Am schnellsten geht das im Gespräch, 45 Minuten per Video.',
+      'Am schnellsten geht das im Gespräch: 45 Minuten per Video, kostenlos und unverbindlich.',
       KNOPF,
+      ABSCHLUSS,
     ],
   },
   2: {
@@ -84,6 +100,7 @@ const MAILS = Object.freeze({
       'Ja, im Antrag gibt es Gesundheitsfragen. Abgelehnt wirst du im ambulanten Tarif der SDK trotzdem nicht. Vorerkrankungen werden mit einem Zuschlag mitversichert und sind dann voll dabei. Einzelne Leistungen werden dabei nicht ausgeschlossen.',
       'Wie hoch ein Zuschlag bei dir wäre, sehen wir gemeinsam, bevor du irgendetwas unterschreibst.',
       KNOPF,
+      ABSCHLUSS,
     ],
   },
   4: {
@@ -102,9 +119,10 @@ const MAILS = Object.freeze({
     vorschau: 'Ein Termin, und du weißt, woran du bist.',
     absaetze: [
       'das war die letzte Mail dieser Reihe.',
-      'Kurz zusammengefasst: Ein ambulanter Zusatzschutz übernimmt Heilpraktiker und Osteopathie, deine Kasse kann den Beitrag über den Bonus mitbezahlen, und neue Behandlungen sind ab Beginn dabei. Gesundheitsfragen gibt es, eine Ablehnung nicht.',
+      'Kurz zusammengefasst: Ein ambulanter Zusatzschutz übernimmt bis zu 100 Prozent für Heilpraktiker und Osteopathie, deine Kasse kann den Beitrag über den Bonus mitbezahlen, und neue Behandlungen sind ab Beginn dabei. Gesundheitsfragen gibt es, eine Ablehnung nicht.',
       'Wenn du magst, rechnen wir das für dich durch. Wenn nicht, ist das auch in Ordnung. Unter [AMBULANT] findest du den Rechner jederzeit wieder.',
       KNOPF,
+      ABSCHLUSS,
     ],
   },
 });
@@ -138,6 +156,7 @@ const euro = (wert) => {
 };
 
 export const terminUrl = (nr) => `${BASIS_URL}/terminvereinbarung?utm_source=mailserie&utm_medium=email&utm_campaign=${SERIE}&utm_content=mail${nr}_termin`;
+export const abschlussUrl = (nr) => `${BASIS_URL}/antrag/ambulant?utm_source=mailserie&utm_medium=email&utm_campaign=${SERIE}&utm_content=mail${nr}_abschluss`;
 const ambulantUrl = `${BASIS_URL}/ambulant?utm_source=mailserie&utm_medium=email&utm_campaign=${SERIE}&utm_content=mail5_rechner`;
 
 const KOPF = (titel) => `<!doctype html>
@@ -198,6 +217,11 @@ const absatz = (text) => {
   return `<p style="margin:0 0 16px;">${html}</p>`;
 };
 
+const ABSCHLUSS_VOR = 'Du weißt schon, was du willst? Dann kannst du auch ';
+const ABSCHLUSS_LINK = 'direkt online abschließen';
+
+const abschlussAbsatz = (url) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;">${maskiere(ABSCHLUSS_VOR)}<a href="${maskiere(url)}" class="link" style="color:#0b6048;font-weight:700;">${ABSCHLUSS_LINK}</a>.</p>`;
+
 const ergebnisZeile = (label, wert, stark = false) => `<tr>
 <td style="padding:6px 0;font-family:${FONT};font-size:15px;line-height:1.4;color:#22313d;">${maskiere(label)}</td>
 <td align="right" class="${stark ? 'zahl' : ''}" style="padding:6px 0;font-family:${FONT};font-size:${stark ? '20px' : '15px'};font-weight:800;white-space:nowrap;color:${stark ? '#0b6048' : '#22313d'};">${maskiere(wert)}</td>
@@ -251,10 +275,11 @@ Healio GmbH · Arndtstraße 6 · 22085 Hamburg<br>
 </body></html>
 `;
 
-const textFassung = ({ vorname, absaetze, knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }) => {
+const textFassung = ({ vorname, absaetze, knopfText, knopfUrl, abschlussUrl: abschluss, ergebnis, abmeldeUrl, fussHinweis }) => {
   const zeilen = [`Hallo ${vorname},`, ''];
   for (const teil of absaetze) {
     if (teil === KNOPF) zeilen.push(`${knopfText}: ${knopfUrl}`, '');
+    else if (teil === ABSCHLUSS) zeilen.push(`${ABSCHLUSS_VOR}${ABSCHLUSS_LINK}.`, abschluss, '');
     else if (teil === ERGEBNIS) {
       if (ergebnis) {
         zeilen.push(
@@ -273,21 +298,22 @@ const textFassung = ({ vorname, absaetze, knopfText, knopfUrl, ergebnis, abmelde
   return zeilen.join('\n');
 };
 
-const baue = ({ vorlage, vorname, knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis, jetzt }) => {
+const baue = ({ vorlage, vorname, knopfText, knopfUrl, abschlussUrl: abschluss = '', ergebnis, abmeldeUrl, fussHinweis, jetzt }) => {
   const name = String(vorname || '').trim();
   const betreff = vorlage.betreff.replace('[Vorname]', name);
   const teile = [`<p style="margin:0 0 16px;">Hallo ${maskiere(name)},</p>`];
   for (const teil of vorlage.absaetze) {
     if (teil === KNOPF) teile.push(knopf(knopfUrl, knopfText));
+    else if (teil === ABSCHLUSS) teile.push(abschlussAbsatz(abschluss));
     else if (teil === ERGEBNIS) teile.push(ergebnisBlock(ergebnis));
-    else teile.push(absatz(mitIkk(teil, jetzt)));
+    else teile.push(absatz(mitIkk(teil, jetzt, ergebnis)));
   }
   teile.push('<p style="margin:0 0 16px;">Viele Grüße<br>Frank</p>');
   return {
     betreff,
     vorschau: vorlage.vorschau,
     html: huelle({ betreff, vorschau: vorlage.vorschau, koerper: teile.filter(Boolean).join('\n'), fussHinweis, abmeldeUrl }),
-    text: textFassung({ vorname: name, absaetze: vorlage.absaetze.map((teil) => mitIkk(teil, jetzt)), knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }),
+    text: textFassung({ vorname: name, absaetze: vorlage.absaetze.map((teil) => mitIkk(teil, jetzt, ergebnis)), knopfText, knopfUrl, abschlussUrl: abschluss, ergebnis, abmeldeUrl, fussHinweis }),
   };
 };
 
@@ -310,6 +336,7 @@ export const baueSerienmail = (nr, { vorname, abmeldeUrl, ergebnis = null, jetzt
     vorname,
     knopfText: 'Wunschtermin finden',
     knopfUrl: terminUrl(nr),
+    abschlussUrl: [1, 3, 5].includes(nr) ? abschlussUrl(nr) : '',
     ergebnis: nr === 1 ? ergebnis : null,
     jetzt,
     abmeldeUrl,
