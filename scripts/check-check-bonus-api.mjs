@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { createCheckBonusHandler, abmeldeSignatur, leseBasisUrl, pruefeEintragung } from '../api/check-bonus.js';
 import { CHECK_BONUS_FASSUNG } from '../shared/check-bonus-einwilligung.js';
+import { checkBonusTitel } from '../src/content/check-bonus.js';
 import { baueBestaetigungsmail, baueSerienmail, MAIL_NUMMERN } from '../shared/check-bonus-mails.js';
 import { createVersand } from '../shared/check-bonus-versand.js';
 import { createFakeSupabase } from './lib/check-bonus-fake-supabase.mjs';
@@ -289,7 +290,23 @@ test('Mailtexte: Wortlaut, Abmeldelink, keine Gedankenstriche, Werte maskiert', 
   assert.throws(() => baueSerienmail(2, { vorname: 'Anna' }), /abmeldelink_fehlt/);
   const boese = baueBestaetigungsmail({ vorname: '<script>', bestaetigungsUrl: 'https://healio.de/x?a="b' });
   assert.doesNotMatch(boese.html, /<script>/);
-  assert.match(baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u' }).html, /laut Satzung bis zu 500 Euro Zuschuss im Jahr/);
+});
+
+test('IKK-Werte stellen sich am Versanddatum um (Dreiklang bis 31.12.2026, Fassung A ab 01.01.2027)', () => {
+  const vor = Date.UTC(2026, 11, 31, 22, 59, 59);
+  const nach = Date.UTC(2026, 11, 31, 23, 0, 0);
+  const alt = baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: vor });
+  assert.match(alt.html, /laut Satzung bis zu 810 Euro Zuschuss im Jahr/);
+  assert.match(alt.html, /400 bis 700 Euro/);
+  assert.doesNotMatch(alt.html + alt.text, /500 Euro Zuschuss im Jahr/);
+  assert.match(alt.text, /bis zu 810 Euro/);
+  const neu = baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: nach });
+  assert.match(neu.html, /laut Satzung bis zu 500 Euro Zuschuss im Jahr/);
+  assert.match(neu.html, /400 bis 500 Euro/);
+  assert.doesNotMatch(neu.html + neu.text, /810|700 Euro/);
+  assert.match(checkBonusTitel(2, vor), /bis zu 810 Euro/);
+  assert.match(checkBonusTitel(2, nach), /bis zu 500 Euro/);
+  assert.equal(checkBonusTitel(1, vor), checkBonusTitel(1, nach));
 });
 
 test('Migration: RLS, keine Rechte für anon, keine Aktivitäten, Löschlauf', () => {

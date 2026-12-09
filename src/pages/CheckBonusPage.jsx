@@ -5,7 +5,7 @@ import SEOHead from '@/components/SEOHead';
 import CampaignShell from '@/components/campaign/CampaignShell';
 import AmbulantBonusCalculator from '@/components/sections/ambulant/AmbulantBonusCalculator';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
-import { CHECK_BONUS, CHECK_BONUS_TEXT, CHECK_BONUS_TITEL, leseTitelFassung } from '@/content/check-bonus';
+import { CHECK_BONUS, CHECK_BONUS_TEXT, checkBonusTitel, leseTitelFassung } from '@/content/check-bonus';
 import { markCheckLeadPending, readCampaignSearch, readCampaignUtm } from '@/lib/campaign-landing';
 import {
   FUNNEL_EINTRAGUNG_AKTIV,
@@ -104,7 +104,7 @@ const CheckBonusPage = () => {
       <section className="border-b border-slate-200/70 bg-white">
         <div className="mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-14">
           <h1 className="font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-home-midnight [text-wrap:balance] sm:text-5xl sm:leading-[1.05]">
-            {CHECK_BONUS_TITEL[fassung]}
+            {checkBonusTitel(fassung)}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700 sm:text-xl sm:leading-9">
             {text.lead}

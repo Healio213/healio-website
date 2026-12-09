@@ -11,6 +11,8 @@
  * prefers-color-scheme und [data-ogsc]. Alle Werte von außen werden maskiert.
  */
 
+import { ikkText } from './check-bonus-ikk-stand.js';
+
 export const SERIE = 'healio-bonus-serie';
 export const BASIS_URL = 'https://healio.de';
 export const LOGO_URL = `${BASIS_URL}/images/mail/healio-logo-weiss.png`;
@@ -21,6 +23,14 @@ export const SERIE_PLAN = Object.freeze({ 1: 0, 2: 1, 3: 2, 4: 3, 5: 5 });
 const FONT = "'Helvetica Neue',Helvetica,Arial,sans-serif";
 const KNOPF = '[KNOPF]';
 const ERGEBNIS = '[ERGEBNIS]';
+const IKK_ABSATZ = '[IKK]';
+
+// Mail 1, IKK-Absatz je nach Versanddatum (siehe check-bonus-ikk-stand.js).
+const ikkAbsatz = (jetzt) => `Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. Bei der IKK classic gibt es laut Satzung ${ikkText(
+  'bis zu 810 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 700 Euro zusammen',
+  'bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen',
+  jetzt,
+)}. Bis 40 Jahre reicht das für den kompletten Beitrag von Ambulant 100. Wie viel dein Bonus bringt, hängt von deiner Kasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.`;
 
 const MAILS = Object.freeze({
   1: {
@@ -30,7 +40,7 @@ const MAILS = Object.freeze({
       'hier ist deine Auswertung.',
       ERGEBNIS,
       'Mit einem ambulanten Zusatzschutz zahlst du Heilpraktiker und Osteopathie nicht mehr allein. Im Tarif Ambulant 100 der SDK sind es bis zu 100 Prozent, ohne Wartezeit. Vorerkrankungen sind mit einem Zuschlag mitversichert. Für eine 30-Jährige kostet das 31,64 Euro im Monat.',
-      'Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. Bei der IKK classic gibt es laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen. Bis 40 Jahre reicht das für den kompletten Beitrag von Ambulant 100. Wie viel dein Bonus bringt, hängt von deiner Kasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
+      IKK_ABSATZ,
       'Am schnellsten geht das im Gespräch, 45 Minuten per Video.',
       KNOPF,
     ],
@@ -236,21 +246,21 @@ const textFassung = ({ vorname, absaetze, knopfText, knopfUrl, ergebnis, abmelde
   return zeilen.join('\n');
 };
 
-const baue = ({ vorlage, vorname, knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }) => {
+const baue = ({ vorlage, vorname, knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis, jetzt }) => {
   const name = String(vorname || '').trim();
   const betreff = vorlage.betreff.replace('[Vorname]', name);
   const teile = [`<p style="margin:0 0 16px;">Hallo ${maskiere(name)},</p>`];
   for (const teil of vorlage.absaetze) {
     if (teil === KNOPF) teile.push(knopf(knopfUrl, knopfText));
     else if (teil === ERGEBNIS) teile.push(ergebnisBlock(ergebnis));
-    else teile.push(absatz(teil));
+    else teile.push(absatz(teil === IKK_ABSATZ ? ikkAbsatz(jetzt) : teil));
   }
   teile.push('<p style="margin:0 0 16px;">Viele Grüße<br>Frank</p>');
   return {
     betreff,
     vorschau: vorlage.vorschau,
     html: huelle({ betreff, vorschau: vorlage.vorschau, koerper: teile.filter(Boolean).join('\n'), fussHinweis, abmeldeUrl }),
-    text: textFassung({ vorname: name, absaetze: vorlage.absaetze, knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }),
+    text: textFassung({ vorname: name, absaetze: vorlage.absaetze.map((teil) => (teil === IKK_ABSATZ ? ikkAbsatz(jetzt) : teil)), knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }),
   };
 };
 
@@ -264,7 +274,7 @@ export const baueBestaetigungsmail = ({ vorname, bestaetigungsUrl }) => baue({
 });
 
 /** Mails 1 bis 5. Mail 1 trägt den Ergebnisblock, alle tragen den Abmeldelink. */
-export const baueSerienmail = (nr, { vorname, abmeldeUrl, ergebnis = null }) => {
+export const baueSerienmail = (nr, { vorname, abmeldeUrl, ergebnis = null, jetzt = Date.now() }) => {
   const vorlage = MAILS[nr];
   if (!vorlage) throw new Error('unbekannte_mail');
   if (!abmeldeUrl) throw new Error('abmeldelink_fehlt');
@@ -274,6 +284,7 @@ export const baueSerienmail = (nr, { vorname, abmeldeUrl, ergebnis = null }) => 
     knopfText: 'Wunschtermin finden',
     knopfUrl: terminUrl(nr),
     ergebnis: nr === 1 ? ergebnis : null,
+    jetzt,
     abmeldeUrl,
     fussHinweis: 'Du bekommst diese Mail, weil du auf healio.de eine Auswertung angefordert und deine Adresse bestätigt hast.',
   });

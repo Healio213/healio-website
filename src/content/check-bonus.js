@@ -3,12 +3,14 @@
  *
  * Wortlaute: Healio/Marketing/FUNNEL-BAUPLAN-HEALIO-KASSENBOOST-2026-12-08.md,
  * Abschnitt 6.1 (Dankeseite) und 6.5 (drei Überschriften). Die Seite erscheint
- * voraussichtlich nach dem 01.01.2027, IKK-Bonus deshalb nur mit Fassung A
- * („laut Satzung bis zu 500 Euro Zuschuss im Jahr“).
+ * voraussichtlich nach dem 01.01.2027. IKK-Werte nach Datum: bis 31.12.2026
+ * der Dreiklang (bis 810 Euro), ab 01.01.2027 Fassung A (bis zu 500 Euro),
+ * siehe shared/check-bonus-ikk-stand.js.
  *
  * Testregel aus dem Bauplan: Zwischen den Fassungen wechselt nur die Überschrift.
  */
 
+import { ikkText } from '../../shared/check-bonus-ikk-stand.js';
 import { CHECK_BONUS_EINWILLIGUNGEN, CHECK_BONUS_FASSUNG } from '../../shared/check-bonus-einwilligung.js';
 
 // Wortlaut der Einwilligung aus einer Quelle (Formular und Nachweis auf dem Server).
@@ -30,6 +32,15 @@ export const CHECK_BONUS_TITEL = {
   2: 'Bei der IKK classic laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz.',
   3: 'Du zahlst Heilpraktiker und Osteopathie selbst, obwohl deine Kasse mitzahlen könnte?',
 };
+
+// Überschrift 2 nennt die IKK-Zahl; sie wechselt am 01.01.2027 selbst (Stand beim Anzeigen).
+export const checkBonusTitel = (fassung, jetzt) => (fassung === 2
+  ? ikkText(
+    'Bei der IKK classic laut Satzung bis zu 810 Euro Zuschuss im Jahr für deinen Zusatzschutz.',
+    CHECK_BONUS_TITEL[2],
+    jetzt,
+  )
+  : CHECK_BONUS_TITEL[fassung]);
 
 export const leseTitelFassung = (search) => {
   const wert = new URLSearchParams(search || '').get('v');

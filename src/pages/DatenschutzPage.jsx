@@ -113,6 +113,15 @@ const DatenschutzPage = () => {
               <p>{t('datenschutz.kurzCheckStorage')}</p>
               <p>{t('datenschutz.kurzCheckRevocation')}</p>
 
+              <h3 id="bonus-check" className="scroll-mt-28 text-xl font-semibold mt-6 mb-3">{t('datenschutz.bonusCheckTitle')}</h3>
+              <p>{t('datenschutz.bonusCheckText')}</p>
+              <p>{t('datenschutz.bonusCheckConfirm')}</p>
+              <p>{t('datenschutz.bonusCheckLegalBasis')}</p>
+              <p>{t('datenschutz.bonusCheckRecipients')}</p>
+              <p>{t('datenschutz.bonusCheckStorage')}</p>
+              <p>{t('datenschutz.bonusCheckRevocation')}</p>
+              <p>{t('datenschutz.bonusCheckTracking')}</p>
+
               <h3 className="text-xl font-semibold mt-6 mb-3">{t('datenschutz.leitfadenTitle')}</h3>
               <p>{t('datenschutz.leitfadenText')}</p>
 
