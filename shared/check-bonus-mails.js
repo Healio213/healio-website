@@ -24,6 +24,26 @@ const FONT = "'Helvetica Neue',Helvetica,Arial,sans-serif";
 const KNOPF = '[KNOPF]';
 const ERGEBNIS = '[ERGEBNIS]';
 const IKK_ABSATZ = '[IKK]';
+const IKK_BEISPIEL = '[IKK_BEISPIEL]';
+
+// Mail 2, Rechenbeispiel je nach Versanddatum. Stand 2026 nachgerechnet mit der
+// Tabelle im Rechner (AmbulantBonusCalculator.jsx): zwei Zahnvorsorgen 10,
+// Check-up 10, Krebsfrüherkennung 10, Studio 25, Sportverein 25, BMI 25,
+// Blutdruck 25 = 130 Euro Geldbonus, als Zuschuss das Dreifache = 390 Euro.
+// Die Fassung ab 2027 nennt bewusst keine Einzelaktivitäten, bis die Tabelle
+// 2027 auf main liegt (Zweig feat/ikk-bonus-2027); sie rechnet nur das
+// Dreifache vor und nennt die Obergrenze laut Satzung.
+const ikkBeispiel = (jetzt) => ikkText(
+  'Sie ist bei der IKK classic. Sie geht zweimal im Jahr zur Zahnvorsorge, zum Check-up und zur Krebsvorsorge, trainiert im Studio und im Sportverein, und BMI und Blutdruck liegen im Normalbereich. Dafür gibt es 130 Euro Geldbonus. Statt des Geldes wählt sie den Zuschuss für ihre Zusatzversicherung. Dann zahlt die IKK das Dreifache, also 390 Euro, höchstens bis zur Höhe ihres Beitrags. Ihr Beitrag von rund 380 Euro ist damit bezahlt.',
+  'Sie ist bei der IKK classic, geht regelmäßig zur Vorsorge und treibt Sport. Statt des Geldbonus wählt sie den Zuschuss für ihre Zusatzversicherung. Dann zahlt die IKK das Dreifache, laut Satzung bis zu 500 Euro im Jahr und höchstens bis zur Höhe ihres Beitrags. Kommen bei ihr 130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss. Ihr Beitrag von rund 380 Euro ist damit bezahlt.',
+  jetzt,
+);
+
+const mitIkk = (teil, jetzt) => {
+  if (teil === IKK_ABSATZ) return ikkAbsatz(jetzt);
+  if (teil === IKK_BEISPIEL) return ikkBeispiel(jetzt);
+  return teil;
+};
 
 // Mail 1, IKK-Absatz je nach Versanddatum (siehe check-bonus-ikk-stand.js).
 const ikkAbsatz = (jetzt) => `Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. Bei der IKK classic gibt es laut Satzung ${ikkText(
@@ -51,7 +71,7 @@ const MAILS = Object.freeze({
     absaetze: [
       'ein Beispiel, damit es greifbar wird.',
       'Eine Frau, 30 Jahre, gesetzlich versichert, schließt Ambulant 100 ab. Das sind 31,64 Euro im Monat, rund 380 Euro im Jahr.',
-      'Sie ist bei der IKK classic, geht zur Zahnvorsorge, zum Check-up und trainiert im Studio. Statt des Geldbonus wählt sie den Zuschuss für ihre Zusatzversicherung. Dafür zahlt die IKK das Dreifache, höchstens bis zur Höhe ihres Beitrags. Kommen bei ihr 400 Euro Zuschuss zusammen, ist ihr Beitrag von rund 380 Euro damit bezahlt.',
+      IKK_BEISPIEL,
       'Bei dir sieht die Rechnung anders aus, weil Alter, Kasse und Aktivitäten anders sind. Genau das rechnen wir im Termin für dich durch.',
       KNOPF,
     ],
@@ -260,14 +280,14 @@ const baue = ({ vorlage, vorname, knopfText, knopfUrl, ergebnis, abmeldeUrl, fus
   for (const teil of vorlage.absaetze) {
     if (teil === KNOPF) teile.push(knopf(knopfUrl, knopfText));
     else if (teil === ERGEBNIS) teile.push(ergebnisBlock(ergebnis));
-    else teile.push(absatz(teil === IKK_ABSATZ ? ikkAbsatz(jetzt) : teil));
+    else teile.push(absatz(mitIkk(teil, jetzt)));
   }
   teile.push('<p style="margin:0 0 16px;">Viele Grüße<br>Frank</p>');
   return {
     betreff,
     vorschau: vorlage.vorschau,
     html: huelle({ betreff, vorschau: vorlage.vorschau, koerper: teile.filter(Boolean).join('\n'), fussHinweis, abmeldeUrl }),
-    text: textFassung({ vorname: name, absaetze: vorlage.absaetze.map((teil) => (teil === IKK_ABSATZ ? ikkAbsatz(jetzt) : teil)), knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }),
+    text: textFassung({ vorname: name, absaetze: vorlage.absaetze.map((teil) => mitIkk(teil, jetzt)), knopfText, knopfUrl, ergebnis, abmeldeUrl, fussHinweis }),
   };
 };
 

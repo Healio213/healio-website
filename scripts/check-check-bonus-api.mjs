@@ -309,6 +309,24 @@ test('IKK-Werte stellen sich am Versanddatum um (Dreiklang bis 31.12.2026, Fassu
   assert.equal(checkBonusTitel(1, vor), checkBonusTitel(1, nach));
 });
 
+test('Mail 2: Rechenbeispiel geht auf (130 Euro Geldbonus, 390 Euro Zuschuss), keine 400 Euro mehr', () => {
+  const vor = Date.UTC(2026, 11, 31, 22, 59, 59);
+  const nach = Date.UTC(2026, 11, 31, 23, 0, 0);
+  const alt = baueSerienmail(2, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: vor });
+  for (const fassung of [alt.html, alt.text]) {
+    assert.match(fassung, /130 Euro Geldbonus/);
+    assert.match(fassung, /das Dreifache, also 390 Euro/);
+    assert.match(fassung, /zweimal im Jahr zur Zahnvorsorge/);
+    assert.doesNotMatch(fassung, /400 Euro|\[IKK_BEISPIEL\]/);
+  }
+  const neu = baueSerienmail(2, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: nach });
+  for (const fassung of [neu.html, neu.text]) {
+    assert.match(fassung, /laut Satzung bis zu 500 Euro im Jahr/);
+    assert.match(fassung, /130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss/);
+    assert.doesNotMatch(fassung, /400 Euro|810|\[IKK_BEISPIEL\]/);
+  }
+});
+
 test('Migration: RLS, keine Rechte für anon, keine Aktivitäten, Löschlauf', () => {
   const sql = read('docs/supabase/2026-12-09_check_bonus_eintragungen.sql');
   for (const tabelle of ['public.check_bonus_eintragungen', 'private.check_bonus_nachweise', 'private.check_bonus_sperrliste']) {
