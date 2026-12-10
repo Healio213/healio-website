@@ -1,7 +1,8 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
+import { trackEvent } from '@/lib/analytics';
 
 const AmbulantBonusCalculator = React.lazy(() => import('@/components/sections/ambulant/AmbulantBonusCalculator'));
 
@@ -15,6 +16,9 @@ const COPY = {
     close: 'Bonus-Rechner schließen',
     disclosure: 'Beispiel mit dem Bonusmodell der IKK classic 2026. Maßgeblich sind immer die aktuellen Bedingungen der Krankenkasse.',
     secondaryCta: 'Krankenkassen mit KassenBoost vergleichen',
+    // Nebenweg zum Bonus-Check (Frank 10.12.2026: „Ja, verlinken“), nur Deutsch.
+    bonusCheckText: 'Lieber in Ruhe entscheiden? Im Bonus-Check rechnest du deinen Bonus noch einmal nach und bekommst die Auswertung per Mail.',
+    bonusCheckLink: 'Zum Bonus-Check',
   },
   en: {
     eyebrow: 'Try the bonus yourself',
@@ -60,6 +64,8 @@ const CompactBonusFeature = ({
   calculatorIntroNote,
   defaultOpen = false,
   mobileSwipe = false,
+  // Nur /ambulant: dezenter Textlink zum Bonus-Check unter dem Rechner (deutsche Seite).
+  bonusCheckLink = false,
 }) => {
   const { lang } = useLanguage();
   const { hash, key } = useLocation();
@@ -147,6 +153,18 @@ const CompactBonusFeature = ({
             }}
           />
           </Suspense>}
+          {bonusCheckLink && language === 'de' && (
+            <p className="mx-auto mt-6 max-w-4xl text-center text-base leading-7 text-home-slate" data-healio-bonus-check="ambulant">
+              {copy.bonusCheckText}{' '}
+              <Link
+                to="/check/bonus"
+                onClick={() => trackEvent('ambulant_bonus_check_link', { placement: 'bonusrechner' })}
+                className="home-focus py-2 font-display font-extrabold text-emerald-800 underline decoration-emerald-800/30 decoration-2 underline-offset-4 transition hover:text-home-midnight"
+              >
+                {copy.bonusCheckLink}
+              </Link>
+            </p>
+          )}
           <p className="mx-auto mt-6 max-w-4xl text-center text-base leading-7 text-slate-600">{copy.disclosure}</p>
         </div>
       </details>
