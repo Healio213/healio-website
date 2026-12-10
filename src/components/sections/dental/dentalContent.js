@@ -300,9 +300,10 @@ const de = {
   video: {
     eyebrow: 'Das Konzept in gut einer Minute',
     title: 'Dein Lächeln. Nicht nur Kassenstandard.',
-    badge: 'Bis zu 100 % Erstattung im Tarif ZahnPRIVAT 100',
-    subtitle: 'So sicherst du dir bis zu 100 % Erstattung der erstattungsfähigen Zahnkosten, einschließlich Kassenleistung.',
-    disclosure: 'Zahnstaffel, Gesundheitsangaben und Tarifbedingungen gelten. Bereits angeratene oder laufende Behandlungen brauchen einen gesonderten Prüfweg. Dein Kassenbonus kann den Beitrag je nach Kasse und Aktivitäten ganz oder teilweise ausgleichen.',
+    // Neuer Film v3b (10.12.2026): Text unter dem Video wortgleich laut ABNAHME.md des Films.
+    badge: '',
+    subtitle: '',
+    disclosure: 'Erstattung je nach gewähltem Tarif nach Abzug der Kassenleistung; in den ersten Jahren gelten Höchstbeträge je nach Tarif (Zahnstaffel), Annahme nach Gesundheitsprüfung. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus. Mit KI erstellt (Bild und Stimme).',
     text: 'Das Video zeigt dir, warum eine angeratene Behandlung einen anderen Weg braucht als Vorsorge, Leistungswunsch oder fehlende Zähne.',
     points: [
       'Wann Sofortschutz noch prüfbar sein kann',
