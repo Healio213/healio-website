@@ -85,7 +85,25 @@ const SCHLANK_TEXT = {
   soRechnen: 'So rechnen wir',
   satzGedeckt: (jahr) => `In diesem Beispiel deckt der Zuschuss deinen Jahresbeitrag von ${jahr} € für Ambulant 100.`,
   satzTeil: (zuschuss, jahr) => `Der Zuschuss trägt ${zuschuss} € von deinem Jahresbeitrag (${jahr} €) für Ambulant 100.`,
+  stand: 'Gerechnet mit den Bonuswerten der IKK classic ab 2027, laut Satzung höchstens 500 € Zuschuss im Jahr.',
 };
+
+// Nur die schlanke Darstellung (/check/bonus, Franks Vorgabe 10.12.2026): Bonuswerte
+// der IKK classic ab 2027 laut 81. Satzungsnachtrag (Healio/IKK-BONUS-UMSTELLUNG-2027.md):
+// Zahnvorsorge, zahnärztliche Früherkennung und Schutzimpfung 10 Euro (30 Euro Zuschuss),
+// vollständige Mutterschaftsvorsorge pauschal 100 Euro (300 Euro), Zuschuss höchstens
+// 500 Euro im Jahr. Alle übrigen Posten unverändert. Andere Seiten rechnen weiter wie bisher.
+const SCHLANK_WERTE_2027 = Object.freeze({
+  zahn: { cash: 10, subsidy: 30 },
+  zahnFrueh: { cash: 10, subsidy: 30 },
+  impfung: { cash: 10, subsidy: 30 },
+  mutterschaft: {
+    cash: 100, subsidy: 300, countable: false, max: undefined,
+    titel: 'Vollständige Mutterschaftsvorsorge', beschreibung: 'Alle Vorsorgen der Schwangerschaft, als ein Posten',
+  },
+});
+const SCHLANK_ZUSCHUSS_DECKEL = 500;
+const SCHLANK_DEFS = ACTIVITY_DEFS.map((def) => (SCHLANK_WERTE_2027[def.id] ? { ...def, ...SCHLANK_WERTE_2027[def.id] } : def));
 
 const IKK_BONUS_2026_INFO = 'https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf';
 
@@ -128,12 +146,13 @@ const AmbulantBonusCalculator = ({
     }
   };
 
-  const ACTIVITIES = useMemo(() => ACTIVITY_DEFS.map(def => ({
+  const aktiveDefs = schlank ? SCHLANK_DEFS : ACTIVITY_DEFS;
+  const ACTIVITIES = useMemo(() => aktiveDefs.map(def => ({
     ...def,
-    title: t(`bonusCalculator.activities.${def.id}.title`),
-    desc: t(`bonusCalculator.activities.${def.id}.desc`),
+    title: def.titel || t(`bonusCalculator.activities.${def.id}.title`),
+    desc: def.beschreibung || t(`bonusCalculator.activities.${def.id}.desc`),
     unit: t(`bonusCalculator.activities.${def.id}.unit`, { defaultValue: '' }),
-  })), [t]);
+  })), [t, aktiveDefs]);
 
   // Seitenspezifischer Orientierungswert; im eingebetteten Ambulant-Funnel
   // wird der aktuell veröffentlichte SDK-Wert explizit übergeben.
@@ -237,12 +256,16 @@ const AmbulantBonusCalculator = ({
   )), [hasRegularActivity, selectedActivities]);
 
   const { totalCashBonus, totalSubsidyPotential } = useMemo(() => {
-    return calculateIkkBonus({
-      activityDefs: ACTIVITY_DEFS,
+    const summe = calculateIkkBonus({
+      activityDefs: aktiveDefs,
       selectedActivities,
       hasRegularActivity,
     });
-  }, [hasRegularActivity, selectedActivities]);
+    // Ab 2027 zahlt die IKK classic laut Satzung höchstens 500 Euro Zuschuss im Jahr.
+    return schlank
+      ? { ...summe, totalSubsidyPotential: Math.min(summe.totalSubsidyPotential, SCHLANK_ZUSCHUSS_DECKEL) }
+      : summe;
+  }, [hasRegularActivity, selectedActivities, aktiveDefs, schlank]);
 
   const anrechenbarerZuschuss = Math.min(totalSubsidyPotential, jahresbeitrag);
   const effektivKosten = Math.max(0, Math.round((jahresbeitrag - anrechenbarerZuschuss) * 100) / 100);
@@ -423,6 +446,7 @@ const AmbulantBonusCalculator = ({
                   : SCHLANK_TEXT.satzTeil(formatEuro(anrechenbarerZuschuss), formatEuro(jahresbeitrag))}
               </p>
               <p className="mt-2 text-sm leading-6 text-white/70">{t('bonusCalculator.choiceDisclaimer')}</p>
+              <p className="mt-1 text-sm leading-6 text-white/70" data-check-bonus="ikk-stand">{SCHLANK_TEXT.stand}</p>
 
               <a
                 href={ctaOverride?.href || '#auswertung'}
@@ -443,7 +467,8 @@ const AmbulantBonusCalculator = ({
                   {rechenZeile(t('bonusCalculator.yearlyContribution'), `${formatEuro(jahresbeitrag)} €`)}
                   {rechenZeile(t('bonusCalculator.subsidyPotentialLabel'), `${formatEuro(totalSubsidyPotential)} €`)}
                   {rechenZeile(t('bonusCalculator.eligibleSubsidyLabel'), `${formatEuro(anrechenbarerZuschuss)} €`, true)}
-                  {rechenZeile(t('bonusCalculator.effectiveCosts'), `${formatEuro(effektivKosten)} €`)}
+                  {/* Keine pauschale „0 €“ (Rote Linie B2C): bei gedecktem Beitrag nur der bedingte Satz oben. */}
+                  {!bonusDecktBeispiel ? rechenZeile(t('bonusCalculator.effectiveCosts'), `${formatEuro(effektivKosten)} €`) : null}
                   {rechenZeile(t('bonusCalculator.orCashBonus'), `${formatEuro(totalCashBonus)} €`)}
                   {ungenutztesZuschusspotenzial > 0 ? (
                     <p className="mt-2 text-white/75">{t('bonusCalculator.unusedPotential', { amount: formatEuro(ungenutztesZuschusspotenzial) })}</p>

@@ -27,18 +27,13 @@ const IKK_ABSATZ = '[IKK]';
 const IKK_BEISPIEL = '[IKK_BEISPIEL]';
 const ABSCHLUSS = '[ABSCHLUSS]';
 
-// Mail 2, Rechenbeispiel je nach Versanddatum. Stand 2026 nachgerechnet mit der
-// Tabelle im Rechner (AmbulantBonusCalculator.jsx): zwei Zahnvorsorgen 10,
-// Check-up 10, Krebsfrüherkennung 10, Studio 25, Sportverein 25, BMI 25,
-// Blutdruck 25 = 130 Euro Geldbonus, als Zuschuss das Dreifache = 390 Euro.
-// Die Fassung ab 2027 nennt bewusst keine Einzelaktivitäten, bis die Tabelle
-// 2027 auf main liegt (Zweig feat/ikk-bonus-2027); sie rechnet nur das
-// Dreifache vor und nennt die Obergrenze laut Satzung.
-const ikkBeispiel = (jetzt) => ikkText(
-  'Sie ist bei der IKK classic. Sie geht zweimal im Jahr zur Zahnvorsorge, zum Check-up und zur Krebsvorsorge, trainiert im Studio und im Sportverein, und BMI und Blutdruck liegen im Normalbereich. Dafür gibt es 130 Euro Geldbonus. Statt des Geldes wählt sie den Zuschuss für ihre Zusatzversicherung. Dann zahlt die IKK das Dreifache, also 390 Euro, höchstens bis zur Höhe ihres Beitrags. Ihr Beitrag von rund 380 Euro ist damit bezahlt.',
-  'Sie ist bei der IKK classic, geht regelmäßig zur Vorsorge und treibt Sport. Statt des Geldbonus wählt sie den Zuschuss für ihre Zusatzversicherung. Dann zahlt die IKK das Dreifache, laut Satzung bis zu 500 Euro im Jahr und höchstens bis zur Höhe ihres Beitrags. Kommen bei ihr 130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss. Ihr Beitrag von rund 380 Euro ist damit bezahlt.',
-  jetzt,
-);
+// Mail 2, Rechenbeispiel nur mit Werten, die ab 2027 gelten (Franks Vorgabe
+// 10.12.2026): Dreifaches des Geldbonus, laut Satzung höchstens 500 Euro im Jahr.
+// Bewusst ohne Einzelaktivitäten. Bis 31.12.2026 mit „ab 2027“, danach ohne.
+const ikkBeispiel = (jetzt) => {
+  const deckel = ikkText('ab 2027 laut Satzung bis zu 500 Euro im Jahr', 'laut Satzung bis zu 500 Euro im Jahr', jetzt);
+  return `Sie ist bei der IKK classic, geht regelmäßig zur Vorsorge und treibt Sport. Statt des Geldbonus wählt sie den Zuschuss für ihre Zusatzversicherung. Dann zahlt die IKK das Dreifache, ${deckel} und höchstens bis zur Höhe ihres Beitrags. Kommen bei ihr 130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss. Ihr Beitrag von rund 380 Euro ist damit bezahlt.`;
+};
 
 const mitIkk = (teil, jetzt, ergebnis = null) => {
   if (teil === IKK_ABSATZ) return ikkAbsatz(jetzt, ergebnis);
@@ -60,12 +55,12 @@ export const ergebnisSatz = (ergebnis) => {
   return ` Bei dir deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} zum Teil, übrig bleiben ${euro(rest)} im Jahr, wie du oben in deinem Ergebnis siehst.`;
 };
 
-// Mail 1, IKK-Absatz je nach Versanddatum (siehe check-bonus-ikk-stand.js).
-const ikkAbsatz = (jetzt, ergebnis) => `Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. Bei der IKK classic gibt es laut Satzung ${ikkText(
-  'bis zu 810 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 700 Euro zusammen',
-  'bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen',
+// Mail 1, IKK-Absatz: nur Fassung A, bis 31.12.2026 mit „Ab 2027“ (siehe check-bonus-ikk-stand.js).
+const ikkAbsatz = (jetzt, ergebnis) => `Und jetzt der Teil, den kaum jemand kennt: Deine Krankenkasse kann diesen Beitrag mitbezahlen. ${ikkText(
+  'Ab 2027 gibt es bei der IKK classic',
+  'Bei der IKK classic gibt es',
   jetzt,
-)}. Bis 40 Jahre kann das den kompletten Beitrag von Ambulant 100 tragen.${ergebnisSatz(ergebnis)} Wie viel dein Bonus bringt, hängt von deiner Kasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.`;
+)} laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen. Bis 40 Jahre kann das den kompletten Beitrag von Ambulant 100 tragen.${ergebnisSatz(ergebnis)} Wie viel dein Bonus bringt, hängt von deiner Kasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.`;
 
 const MAILS = Object.freeze({
   1: {
@@ -238,7 +233,7 @@ ${ergebnisZeile('Möglicher Zuschuss für deinen Beitrag', euro(ergebnis.zuschus
 ${ergebnisZeile('Jahresbeitrag Ambulant 100 im Beispiel', euro(ergebnis.jahresbeitrag))}
 ${ergebnisZeile('Alternativ als Geldbonus', euro(ergebnis.geldbonus))}
 </table>
-<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.55;color:#46515e;" class="leise">Gerechnet mit den Bonuswerten der IKK classic. Geldbonus und Zuschuss gibt es nur alternativ, der Zuschuss ist auf deine nachgewiesenen Kosten begrenzt.</p>
+<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.55;color:#46515e;" class="leise">Gerechnet mit den Bonuswerten der IKK classic ab 2027. Geldbonus und Zuschuss gibt es nur alternativ, der Zuschuss ist auf deine nachgewiesenen Kosten begrenzt.</p>
 </td></tr></table>`;
 };
 

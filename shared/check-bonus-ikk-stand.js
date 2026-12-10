@@ -1,18 +1,15 @@
 /**
- * IKK-Werte nach Datum für Mails und Seitentexte des Bonus-Checks.
+ * Zeitbezug der IKK-Werte für Mails und Seitentexte des Bonus-Checks.
  *
- * Bis 31.12.2026 gilt der Dreiklang laut Satzung (bis 810 Euro, in der Regel
- * 400 bis 700 Euro, Schwangere bis 1.155 Euro). Ab 01.01.2027 gilt der 81.
- * Satzungsnachtrag mit Fassung A (Franks Wahl 26.10.2026): bis zu 500 Euro
- * Zuschuss im Jahr, in der Regel 400 bis 500 Euro, Schwangere allein mit der
- * vollständigen Mutterschaftsvorsorge 300 Euro. Übersicht aller Stellen:
- * Healio/IKK-BONUS-UMSTELLUNG-2027.md.
+ * Franks Vorgabe 10.12.2026: Die Strecke nennt nur noch die Werte der neuen
+ * Satzung (81. Satzungsnachtrag, Fassung A): laut Satzung bis zu 500 Euro
+ * Zuschuss im Jahr, in der Regel 400 bis 500 Euro. Wer jetzt abschließt, hat
+ * vom alten Wert 2026 nichts mehr. Der alte Dreiklang erscheint hier nirgends.
+ * Bis 31.12.2026 steht deshalb „ab 2027“ im Satz, ab 01.01.2027 entfällt der
+ * Zusatz. Übersicht: Healio/IKK-BONUS-UMSTELLUNG-2027.md.
  *
- * Der Stand wird immer zum Zeitpunkt der Verwendung bestimmt: beim Bau jeder
- * Mail (Versanddatum) und beim Anzeigen der Seite im Browser. Gleiche Grenze
- * wie src/lib/ikkBonusStand.js im Zweig feat/ikk-bonus-2027: 01.01.2027,
- * 00:00 Uhr in Hamburg (MEZ = UTC+1).
- *
+ * Der Stand wird zum Zeitpunkt der Verwendung bestimmt (Versanddatum der Mail,
+ * Anzeigen der Seite). Grenze: 01.01.2027, 00:00 Uhr in Hamburg (UTC+1).
  * Nur für Vorschau-Builds und Prüfskripte: VITE_IKK_BONUS_STAND (Vite) oder
  * IKK_BONUS_STAND (Node) mit 2026 oder 2027 erzwingt einen Stand.
  */
@@ -28,5 +25,6 @@ export const ikkBonusJahr = (jetzt = Date.now()) => (
   erzwungenerStand() ?? (jetzt >= IKK_BONUS_2027_AB_MS ? 2027 : 2026)
 );
 
-// Liefert bis 31.12.2026 den alten, ab 01.01.2027 den neuen Wert.
-export const ikkText = (bis2026, ab2027, jetzt) => (ikkBonusJahr(jetzt) >= 2027 ? ab2027 : bis2026);
+// Liefert bis 31.12.2026 die Fassung mit „ab 2027“, danach die ohne Zeitbezug.
+// Beide Fassungen nennen dieselben Werte (Fassung A).
+export const ikkText = (mitAb2027, ohneZeitbezug, jetzt) => (ikkBonusJahr(jetzt) >= 2027 ? ohneZeitbezug : mitAb2027);

@@ -292,39 +292,56 @@ test('Mailtexte: Wortlaut, Abmeldelink, keine Gedankenstriche, Werte maskiert', 
   assert.doesNotMatch(boese.html, /<script>/);
 });
 
-test('IKK-Werte stellen sich am Versanddatum um (Dreiklang bis 31.12.2026, Fassung A ab 01.01.2027)', () => {
+test('IKK-Werte nur nach Fassung A: bis 31.12.2026 mit „Ab 2027“, danach ohne, nie der alte Dreiklang', () => {
   const vor = Date.UTC(2026, 11, 31, 22, 59, 59);
   const nach = Date.UTC(2026, 11, 31, 23, 0, 0);
   const alt = baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: vor });
-  assert.match(alt.html, /laut Satzung bis zu 810 Euro Zuschuss im Jahr/);
-  assert.match(alt.html, /400 bis 700 Euro/);
-  assert.doesNotMatch(alt.html + alt.text, /500 Euro Zuschuss im Jahr/);
-  assert.match(alt.text, /bis zu 810 Euro/);
   const neu = baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: nach });
-  assert.match(neu.html, /laut Satzung bis zu 500 Euro Zuschuss im Jahr/);
-  assert.match(neu.html, /400 bis 500 Euro/);
-  assert.doesNotMatch(neu.html + neu.text, /810|700 Euro/);
-  assert.match(checkBonusTitel(2, vor), /bis zu 810 Euro/);
-  assert.match(checkBonusTitel(2, nach), /bis zu 500 Euro/);
+  for (const f of [alt.html, alt.text]) {
+    assert.match(f, /Ab 2027 gibt es bei der IKK classic laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen\./);
+  }
+  for (const f of [neu.html, neu.text]) {
+    assert.match(f, /Bei der IKK classic gibt es laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz, in der Regel kommen 400 bis 500 Euro zusammen\./);
+    assert.doesNotMatch(f, /Ab 2027 gibt es/);
+  }
+  for (const nr of MAIL_NUMMERN) {
+    for (const jetzt of [vor, nach]) {
+      const m = baueSerienmail(nr, { vorname: 'Anna', abmeldeUrl: 'u', jetzt, ergebnis: { zuschuss: 360, jahresbeitrag: 379.68, geldbonus: 120 } });
+      assert.doesNotMatch(m.html + m.text + m.betreff, /810|1\.155|400 bis 700|700 Euro/, `Mail ${nr}`);
+    }
+  }
+  assert.match(baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', ergebnis: { zuschuss: 1, jahresbeitrag: 2, geldbonus: 3 } }).html, /Bonuswerten der IKK classic ab 2027/);
+  assert.equal(checkBonusTitel(2, vor), 'Ab 2027 bei der IKK classic laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz.');
+  assert.equal(checkBonusTitel(2, nach), 'Bei der IKK classic laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz.');
   assert.equal(checkBonusTitel(1, vor), checkBonusTitel(1, nach));
 });
 
-test('Mail 2: Rechenbeispiel geht auf (130 Euro Geldbonus, 390 Euro Zuschuss), keine 400 Euro mehr', () => {
+test('Mail 2: Rechenbeispiel nur mit Werten ab 2027 (130 Euro Geldbonus, 390 Euro Zuschuss, höchstens 500 Euro)', () => {
   const vor = Date.UTC(2026, 11, 31, 22, 59, 59);
   const nach = Date.UTC(2026, 11, 31, 23, 0, 0);
   const alt = baueSerienmail(2, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: vor });
-  for (const fassung of [alt.html, alt.text]) {
-    assert.match(fassung, /130 Euro Geldbonus/);
-    assert.match(fassung, /das Dreifache, also 390 Euro/);
-    assert.match(fassung, /zweimal im Jahr zur Zahnvorsorge/);
-    assert.doesNotMatch(fassung, /400 Euro|\[IKK_BEISPIEL\]/);
-  }
   const neu = baueSerienmail(2, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: nach });
-  for (const fassung of [neu.html, neu.text]) {
-    assert.match(fassung, /laut Satzung bis zu 500 Euro im Jahr/);
-    assert.match(fassung, /130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss/);
-    assert.doesNotMatch(fassung, /400 Euro|810|\[IKK_BEISPIEL\]/);
+  for (const fassung of [alt.html, alt.text]) {
+    assert.match(fassung, /das Dreifache, ab 2027 laut Satzung bis zu 500 Euro im Jahr und höchstens bis zur Höhe ihres Beitrags/);
   }
+  for (const fassung of [neu.html, neu.text]) {
+    assert.match(fassung, /das Dreifache, laut Satzung bis zu 500 Euro im Jahr und höchstens bis zur Höhe ihres Beitrags/);
+  }
+  for (const fassung of [alt.html, alt.text, neu.html, neu.text]) {
+    assert.match(fassung, /130 Euro Geldbonus zusammen, werden daraus 390 Euro Zuschuss/);
+    assert.doesNotMatch(fassung, /400 Euro|810|zweimal im Jahr zur Zahnvorsorge|\[IKK_BEISPIEL\]/);
+  }
+});
+
+test('Rechner der Check-Seite: Werte ab 2027 und Deckel 500 nur in der schlanken Darstellung', () => {
+  const quelle = read('src/components/sections/ambulant/AmbulantBonusCalculator.jsx');
+  assert.match(quelle, /zahn: \{ cash: 10, subsidy: 30 \}/);
+  assert.match(quelle, /impfung: \{ cash: 10, subsidy: 30 \}/);
+  assert.match(quelle, /cash: 100, subsidy: 300, countable: false/);
+  assert.match(quelle, /const SCHLANK_ZUSCHUSS_DECKEL = 500;/);
+  assert.match(quelle, /return schlank\s*\? \{ \.\.\.summe, totalSubsidyPotential: Math\.min\(summe\.totalSubsidyPotential, SCHLANK_ZUSCHUSS_DECKEL\) \}\s*: summe;/);
+  assert.match(quelle, /Gerechnet mit den Bonuswerten der IKK classic ab 2027/);
+  assert.match(read('src/content/check-bonus.js'), /Bonuswerten der IKK classic ab 2027/);
 });
 
 test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), kostenlos und unverbindlich', () => {
