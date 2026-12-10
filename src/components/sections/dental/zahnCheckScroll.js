@@ -12,4 +12,5 @@ export const scrollToZahnCheck = (reduceMotion) => {
   const phone = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches;
   const target = (phone && document.getElementById(CARD_ID)) || document.getElementById(SECTION_ID);
   target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  return target;
 };
