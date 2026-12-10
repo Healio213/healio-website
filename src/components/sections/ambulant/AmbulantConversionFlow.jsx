@@ -751,6 +751,7 @@ const AmbulantConversionFlow = ({ fromBonusTopic = false, geburtsjahrEingabe, se
       <CompactBonusFeature
         className="order-2 bg-home-ice md:order-none"
         mobileSwipe
+        bonusCheckLink
         {...getAmbulantBonusFeatureProps(language, selectedTier, geburtsjahrEingabe)}
       />
 

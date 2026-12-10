@@ -1,5 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { trackEvent } from '@/lib/analytics';
 import { getDesktopLeadContent } from '@/components/desktop/desktopLeadContent';
 
 const HomeContributionExample = ({ language, compact = false, idPrefix = 'home-contribution' }) => {
@@ -58,6 +60,20 @@ const HomeContributionExample = ({ language, compact = false, idPrefix = 'home-c
           </summary>
           <div className="pb-2 pt-5">{exampleContent(true)}</div>
         </details>
+        {/* Nebenweg zum Bonus-Check (Frank 10.12.2026: „Ja, verlinken“), nur Deutsch,
+            ein Satz unter dem Beispiel. Hauptwege der Startseite bleiben unverändert. */}
+        {!english && (
+          <p className="mt-1 text-sm leading-6 text-[#334f46]" data-healio-bonus-check="startseite">
+            Wie viel kann dein Kassenbonus bei deinem Zusatzschutz mitzahlen? Im Bonus-Check rechnest du es nach und bekommst die Auswertung per Mail.{' '}
+            <Link
+              to="/check/bonus"
+              onClick={() => trackEvent('home_bonus_check_link', { placement: idPrefix === 'desktop-home-contribution' ? 'beispiel-desktop' : 'beispiel' })}
+              className="home-focus py-2 font-bold text-[#075f46] underline underline-offset-4 hover:text-home-midnight"
+            >
+              Zum Bonus-Check
+            </Link>
+          </p>
+        )}
         {!compact && <div className="hidden md:block">{exampleContent()}</div>}
       </div>
     </section>
