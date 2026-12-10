@@ -10,9 +10,9 @@ const DentalVideoSection = () => {
   return (
     <ExplainerVideoCard
       id="zahn-erklaervideo"
-      videoSrc="/videos/erklaerfilme/erklaervideo-zahn-v1.mp4"
-      poster="/videos/erklaerfilme/erklaervideo-zahn-v1-poster.jpg"
-      captionsSrc="/videos/erklaerfilme/erklaervideo-zahn-v1-de.vtt"
+      videoSrc="/videos/erklaerfilme/erklaervideo-zahn-v3b.mp4"
+      poster="/videos/erklaerfilme/erklaervideo-zahn-v3b-poster.jpg"
+      captionsSrc="/videos/erklaerfilme/erklaervideo-zahn-v3b-de.vtt"
       eyebrow={content.eyebrow}
       title={content.title}
       badge={content.badge}
