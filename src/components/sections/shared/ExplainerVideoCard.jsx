@@ -18,6 +18,8 @@ const ExplainerVideoCard = ({
   captionsSrc,
   captionsLang = 'de',
   captionsLabel = 'Deutsch',
+  // Optional: immer sichtbarer Bereich direkt unter dem Video (z. B. Knopf), nicht eingeklappt.
+  action,
   className = 'bg-home-ice',
 }) => {
   const headingId = `${id}-heading`;
@@ -52,6 +54,8 @@ const ExplainerVideoCard = ({
             captionsLabel={captionsLabel}
           />
         </div>
+
+        {action && <div className="px-3 pt-4 text-center sm:px-5">{action}</div>}
 
         {(subtitle || disclosure) && <div className="px-3 py-3 sm:px-5 sm:py-4">
           <MobileDetails summary={lang === 'en' ? 'About this video' : 'Hinweise zum Video'} className="text-slate-600">
