@@ -195,6 +195,18 @@ const DatenschutzPage = () => {
                   </p>
                 </>
               )}
+              <h3 id="telefon-nita" className="scroll-mt-28 text-xl font-semibold mt-6 mb-3">{t('datenschutz.telefonNitaTitle')}</h3>
+              <p>{t('datenschutz.telefonNitaText')}</p>
+              <p>{t('datenschutz.telefonNitaRecipients')}</p>
+              <p>{t('datenschutz.telefonNitaStorage')}</p>
+              {/*
+                Vorbereitet, erst sichtbar nach Benennung des Datenschutzbeauftragten und Einschalten
+                von Verlauf und Mitschrift (Vorlage: Healio/Telefon-Aufzeichnung-Datenschutz-2026-12-09/
+                03_Datenschutzerklärung-Ergänzung.md): Kontakt Datenschutzbeauftragter, Gesprächsverlauf
+                (13 Monate, Art. 6 Abs. 1 lit. f, Widerspruch), Mitschrift nur mit Zustimmung (30/90 Tage,
+                Art. 6 Abs. 1 lit. a, Freiwilligkeit, Widerruf), Gesundheitsangaben im Antrag (Art. 9),
+                Hinweis keine automatisierte Entscheidung.
+              */}
               <h3 className="text-xl font-semibold mt-6 mb-3">{t('datenschutz.calendarTitle')}</h3>
               <p>{t('datenschutz.calendarText')}</p>
               <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-healio-primary hover:underline">Google: Privacy Policy / Datenschutzerklärung</a></p>
