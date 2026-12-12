@@ -33,11 +33,11 @@
     "ctaHint": "100 % kostenfrei · Keine Kündigungspflicht · Kein Vertreterbesuch"
   },
   "explanationVideo": {
-    "eyebrow": "ERKLÄRVIDEO · 2 MINUTEN",
+    "eyebrow": "ERKLÄRVIDEO · 1 MINUTE",
     "title": "Du zahlst jeden Monat. Wir zeigen dir, wie du mehr davon hast.",
     "aria": "Erklärvideo: Warum es HEALIO gibt und worauf es bei Kasse, Bonus und Zusatzschutz ankommt",
     "subtitle": "Warum es HEALIO gibt und worauf es bei Kasse, Bonus und Zusatzschutz ankommt.",
-    "disclosure": "Dein Bonus hängt von Krankenkasse und nachgewiesenen Aktivitäten ab. Er kann den Versicherungsbeitrag ganz oder teilweise ausgleichen."
+    "disclosure": "Die gezeigte Sprecherin Nita ist eine KI-generierte digitale Assistentin der Healio GmbH. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse, deren aktueller Satzung und deinen Aktivitäten ab. Wir rechnen deinen individuellen Vorteil offen vor deiner Entscheidung für dich aus. Alle Leistungen, Grenzen und Beiträge richten sich nach dem jeweiligen Tarif und den geltenden Versicherungsbedingungen. Dein Kassenbonus kann den Versicherungsbeitrag ganz oder teilweise ausgleichen."
   },
   "seo": {
     "title": "Versicherungen für Privatkunden & Unternehmen | Healio",
@@ -371,7 +371,7 @@
       "cta": "Jetzt kostenfrei prüfen"
     },
     "explanationVideo": {
-      "title": "Healio in 2 Minuten"
+      "title": "Healio in einer Minute"
     }
   }
 }

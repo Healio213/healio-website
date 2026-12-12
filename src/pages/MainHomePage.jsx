@@ -54,14 +54,14 @@ const MainHomePage = () => {
       />
       <article className="w-full overflow-hidden bg-white">
         <HomeHero />
-        {/* Erklärfilm Startseite (V2 seit 11.10.2026, nur Deutsch): eine schlanke Karte
+        {/* Erklärfilm Startseite (V5 seit 12.12.2026, nur Deutsch): eine schlanke Karte
             direkt nach dem Einstieg, danach Ablauf und Produkte wie bisher. */}
         {lang === 'de' && (
           <ExplainerVideoCard
             id="startseite-erklaervideo"
-            videoSrc="/videos/erklaerfilme/erklaervideo-startseite-v2.mp4"
-            poster="/videos/erklaerfilme/erklaervideo-startseite-v2-poster.jpg"
-            captionsSrc="/videos/erklaerfilme/erklaervideo-startseite-v2-de.vtt"
+            videoSrc="/videos/erklaerfilme/erklaervideo-startseite-v5.mp4"
+            poster="/videos/erklaerfilme/erklaervideo-startseite-v5-poster.jpg"
+            captionsSrc="/videos/erklaerfilme/erklaervideo-startseite-v5-de.vtt"
             eyebrow={t('explanationVideo.eyebrow')}
             title={<><span className="md:hidden">{t('mobile.explanationVideo.title')}</span><span className="hidden md:inline">{t('explanationVideo.title')}</span></>}
             subtitle={t('explanationVideo.subtitle')}
