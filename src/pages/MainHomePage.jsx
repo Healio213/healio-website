@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '@/lib/analytics';
 import SEOHead from '@/components/SEOHead';
 import HomeHero from '@/components/home/HomeHero';
 import HomeContributionExample from '@/components/home/HomeContributionExample';
@@ -68,6 +70,21 @@ const MainHomePage = () => {
             disclosure={t('explanationVideo.disclosure')}
             ariaLabel={t('explanationVideo.aria')}
             className="bg-white"
+            action={(
+              // Der Film endet mit der Aufforderung, direkt unter dem Video einen Bereich zu wählen.
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                {[['ambulant', 'Ambulant'], ['zahn', 'Zahn'], ['stationaer', 'Stationär']].map(([key, label]) => (
+                  <Link
+                    key={key}
+                    to={getPath(key)}
+                    onClick={() => trackEvent('startseite_video_bereich_klick', { bereich: key, herkunft: 'video' })}
+                    className="inline-flex min-h-14 items-center justify-center rounded-full bg-home-mint px-2 font-display text-base font-extrabold text-home-midnight shadow-[0_12px_30px_rgba(37,201,144,0.28)] transition hover:-translate-y-0.5 hover:bg-home-mint-active focus:outline-none focus-visible:ring-2 focus-visible:ring-home-mint focus-visible:ring-offset-4 motion-reduce:transform-none sm:text-lg"
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            )}
           />
         )}
         {GUIDED_CALLBACK_ENABLED ? <GuidedJourney product="any" showImages /> : <HomeContributionExample language={lang} />}
