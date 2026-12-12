@@ -256,7 +256,6 @@ const ErstinformationPage = () => {
                 <p>{t('erstinformation.advice.offered')}</p>
                 <div className="legal-print-avoid rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 print:bg-white">
                   <p className="font-semibold text-slate-950">{t('erstinformation.advice.remuneration')}</p>
-                  <p className="mt-3">{t('erstinformation.advice.noOtherRemuneration')}</p>
                 </div>
               </div>
             </SectionHeading>

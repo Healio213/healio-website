@@ -206,8 +206,7 @@
     "advice": {
       "title": "Beratung und Art der Vergütung",
       "offered": "Die Healio GmbH bietet Beratung im Zusammenhang mit der Vermittlung von Versicherungsverträgen an.",
-      "remuneration": "Für die Vermittlung und Betreuung von Versicherungsverträgen erhält die Healio GmbH ausschließlich eine Courtage beziehungsweise Provision vom Versicherungsunternehmen. Diese Vergütung ist in der Versicherungsprämie enthalten.",
-      "noOtherRemuneration": "Kunden zahlen keine gesonderte direkte Vergütung an die Healio GmbH. Weitere Vergütungen, andere Zuwendungen oder eine Kombination verschiedener Vergütungsarten werden nicht bezogen."
+      "remuneration": "Die Healio GmbH erhält für die Vermittlung eine Courtage vom Versicherer, die in der Versicherungsprämie enthalten ist; andere Zuwendungen erhält sie nicht."
     },
     "participations": {
       "title": "Beteiligungsverhältnisse",
