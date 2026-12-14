@@ -17,11 +17,13 @@ import {
 } from '@/components/ui/select';
 import { Loader2, Send } from 'lucide-react';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 
 const ContactFormSection = () => {
   const { t } = useTranslation('contact');
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const mailPruefung = useEmailPruefung({ id: 'email', anrede: 'sie' });
   const [formData, setFormData] = useState({
     vorname: '',
     nachname: '',
@@ -54,6 +56,11 @@ const ContactFormSection = () => {
     }
 
     setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(formData.email, { telefon: formData.telefon });
+    if (!mailCheck.weiter) {
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       await emailjsService.sendEmail({
@@ -62,7 +69,7 @@ const ContactFormSection = () => {
         phone: formData.telefon,
         company: "",
         message: `Interesse: ${formData.interesse}\n\nNachricht:\n${formData.nachricht}`
-      }, "Startseite");
+      }, "Startseite", { emailUnsicher: mailCheck.unsicher });
 
       toast({
         title: t('form.success'),
@@ -154,10 +161,12 @@ const ContactFormSection = () => {
                   maxLength={254}
                   value={formData.email}
                   onChange={handleChange}
+                  {...mailPruefung.feld}
                   placeholder="max@beispiel.de"
                   required
                   className="bg-slate-50 border-slate-200 focus-visible:ring-[#25c990]"
                 />
+                <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setFormData((prev) => ({ ...prev, email: neu }))} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="telefon">{t('contactForm.phone')}</Label>

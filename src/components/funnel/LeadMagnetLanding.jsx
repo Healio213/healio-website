@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDownToLine, ArrowRight, Check, CalendarClock } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { beschreibtDurch, useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { emailjsService } from '@/services/emailjsService';
 
 /**
@@ -18,6 +19,7 @@ const LeadMagnetLanding = ({ config }) => {
   const [form, setForm] = useState({ name: '', email: '', company: '', consent: false });
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const mailPruefung = useEmailPruefung({ id: 'funnel-email', anrede: 'sie' });
 
   const update = (field) => (event) => {
     const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
@@ -46,6 +48,11 @@ const LeadMagnetLanding = ({ config }) => {
     }
 
     setStatus('sending');
+    const mailCheck = await mailPruefung.vorAbsenden(form.email);
+    if (!mailCheck.weiter) {
+      setStatus('idle');
+      return;
+    }
     try {
       await emailjsService.sendEmail(
         {
@@ -166,13 +173,16 @@ const LeadMagnetLanding = ({ config }) => {
                         type="email"
                         required
                         aria-invalid={Boolean(error) && !form.email.trim()}
-                        aria-describedby={error ? 'funnel-error' : undefined}
+                        aria-describedby={beschreibtDurch(error && 'funnel-error', mailPruefung.feld['aria-describedby'])}
                         autoComplete="email"
                         value={form.email}
                         onChange={update('email')}
+                        onBlur={mailPruefung.feld.onBlur}
+                        onInput={mailPruefung.feld.onInput}
                         className="mt-2 w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-white placeholder:text-slate-500 focus:border-[#25c990] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25c990]"
                         placeholder="name@beispiel.de"
                       />
+                      <EmailHinweis pruefung={mailPruefung} variante="dunkel" onUebernehmen={(neu) => setForm((prev) => ({ ...prev, email: neu }))} />
                     </div>
 
                     <div>

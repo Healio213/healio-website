@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Loader2, Phone } from 'lucide-react';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { beschreibtDurch, useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { HEALIO_PHONE_DISPLAY, HEALIO_PHONE_TEL } from '@/config/contactChannels';
 import WhatsAppHaekchen from '@/components/forms/WhatsAppHaekchen';
 import { emailjsService } from '@/services/emailjsService';
@@ -70,6 +71,7 @@ const DentalCallbackForm = ({ herkunft = '/zahn', startThema = '', text = STANDA
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [sentWhatsapp, setSentWhatsapp] = useState(false);
+  const mailPruefung = useEmailPruefung({ id: 'zahn-rueckruf-email', anrede: 'du' });
 
   const setField = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -96,6 +98,11 @@ const DentalCallbackForm = ({ herkunft = '/zahn', startThema = '', text = STANDA
     }
 
     setStatus('sending');
+    const mailCheck = await mailPruefung.vorAbsenden(form.email, { telefon: form.telefon });
+    if (!mailCheck.weiter) {
+      setStatus('idle');
+      return;
+    }
     const topic = TOPICS.find((item) => item.value === form.thema)?.label || 'nicht angegeben';
     const time = TIMES.find((item) => item.value === form.zeit)?.label || 'Egal';
     try {
@@ -104,7 +111,7 @@ const DentalCallbackForm = ({ herkunft = '/zahn', startThema = '', text = STANDA
         from_email: form.email.trim(),
         phone: form.telefon.trim(),
         message: `Rückrufwunsch von healio.de${herkunft}\nThema: ${topic}\nBeste Zeit: ${time}\n\n${form.nachricht.trim()}`,
-      }, 'Zahnseite Rückruf', { whatsapp: whatsappOption({ checked: form.whatsapp, phone: form.telefon }) });
+      }, 'Zahnseite Rückruf', { whatsapp: whatsappOption({ checked: form.whatsapp, phone: form.telefon }), emailUnsicher: mailCheck.unsicher });
       trackEvent('zahn_rueckruf_gesendet', { thema: form.thema || 'keins' });
       setSentWhatsapp(Boolean(form.whatsapp) && form.telefon.trim() !== '');
       setStatus('sent');
@@ -208,11 +215,14 @@ const DentalCallbackForm = ({ herkunft = '/zahn', startThema = '', text = STANDA
                   autoComplete="email"
                   value={form.email}
                   onChange={(event) => setField('email', event.target.value)}
+                  onBlur={mailPruefung.feld.onBlur}
+                  onInput={mailPruefung.feld.onInput}
                   aria-invalid={errors.email ? 'true' : undefined}
-                  aria-describedby={errors.email ? 'zahn-rueckruf-email-fehler' : undefined}
+                  aria-describedby={beschreibtDurch(errors.email && 'zahn-rueckruf-email-fehler', mailPruefung.feld['aria-describedby'])}
                   className={`mt-2 ${inputClass}`}
                 />
                 {errors.email ? <p id="zahn-rueckruf-email-fehler" className="mt-2 text-sm font-semibold text-[#c2412d]">{errors.email}</p> : null}
+                <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setField('email', neu)} />
               </div>
 
               <ChoiceGroup legend="Worum geht es?" name="thema" options={TOPICS} value={form.thema} onChange={setField} />

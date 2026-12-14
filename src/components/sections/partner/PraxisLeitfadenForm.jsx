@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, ArrowRight } from 'lucide-react';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { META_LEITFADEN_KEY, trackMetaLead } from '@/lib/meta-pixel';
 import { trackEvent } from '@/lib/analytics';
 import { isLeitfadenCampaign, readCampaignSearch } from '@/lib/campaign-landing';
@@ -71,6 +72,8 @@ const PraxisLeitfadenForm = () => {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  // Der Leitfaden kommt per Mail: ohne gültige Adresse nützt auch die Telefonnummer nichts.
+  const mailPruefung = useEmailPruefung({ id: 'leitfaden-email', anrede: 'du' });
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
@@ -109,6 +112,11 @@ const PraxisLeitfadenForm = () => {
 
     setErrorMessage('');
     setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(email);
+    if (!mailCheck.weiter) {
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       const response = await fetch(LEITFADEN_ENDPOINT, {
@@ -183,9 +191,11 @@ const PraxisLeitfadenForm = () => {
           maxLength={254}
           value={formData.email}
           onChange={handleChange}
+          {...mailPruefung.feld}
           placeholder="anna@praxis-beispiel.de"
           className={fieldClass}
         />
+        <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setFormData((previous) => ({ ...previous, email: neu }))} />
       </div>
 
       <div className="space-y-2">

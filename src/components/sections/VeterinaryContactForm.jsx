@@ -11,6 +11,7 @@ import { Check, Loader2, Send } from 'lucide-react';
 import { emailjsService } from '@/services/emailjsService';
 import { useLanguage } from '@/hooks/useLanguage';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 
 const NEXT_STEP_KEYS = ['profile', 'comparison', 'reply'];
 const REVIEW_ORDER_VERSION = 'tier-pruefauftrag-v1-2026-08-30';
@@ -22,6 +23,7 @@ const VeterinaryContactForm = ({ selection, onSelectionChange }) => {
   const { getPath } = useLanguage();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const mailPruefung = useEmailPruefung({ id: 'vet-email', anrede: 'du' });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -59,6 +61,11 @@ const VeterinaryContactForm = ({ selection, onSelectionChange }) => {
     event.preventDefault();
     if (isHoneypotFilled(event.currentTarget)) return;
     setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(formData.email);
+    if (!mailCheck.weiter) {
+      setIsSubmitting(false);
+      return;
+    }
 
     const animalLabel = t(`finder.animals.${formData.animal_type}.title`);
     const coverageLabel = t(`finder.coverage.${formData.coverage}.title`);
@@ -184,7 +191,8 @@ const VeterinaryContactForm = ({ selection, onSelectionChange }) => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="vet-email" className="font-display text-sm font-bold text-[#334a4e]">{t('form.fields.email')}</Label>
-                  <Input id="vet-email" name="email" type="email" maxLength={254} autoComplete="email" required value={formData.email} onChange={handleChange} className={FIELD_CLASS} />
+                  <Input id="vet-email" name="email" type="email" maxLength={254} autoComplete="email" required value={formData.email} onChange={handleChange} {...mailPruefung.feld} className={FIELD_CLASS} />
+                  <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setFormData((current) => ({ ...current, email: neu }))} />
                 </div>
               </div>
 

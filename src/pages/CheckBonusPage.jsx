@@ -5,6 +5,7 @@ import SEOHead from '@/components/SEOHead';
 import CampaignShell from '@/components/campaign/CampaignShell';
 import AmbulantBonusCalculator from '@/components/sections/ambulant/AmbulantBonusCalculator';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { beschreibtDurch, useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { CHECK_BONUS, CHECK_BONUS_TEXT, checkBonusTitel, leseTitelFassung } from '@/content/check-bonus';
 import { markCheckLeadPending, readCampaignSearch, readCampaignUtm } from '@/lib/campaign-landing';
 import {
@@ -39,6 +40,8 @@ const CheckBonusPage = () => {
   const [fehler, setFehler] = useState({});
   const [sendet, setSendet] = useState(false);
   const [sendeFehler, setSendeFehler] = useState(false);
+  // Ergebnis und Serie kommen per Mail: ohne echte Adresse kommt nichts an.
+  const mailPruefung = useEmailPruefung({ id: 'check-bonus-email', anrede: 'du' });
   // Nur die drei Beträge aus dem Rechner, nie die angekreuzten Aktivitäten.
   const ergebnisRef = useRef(null);
   const geladenAm = useRef(Date.now());
@@ -75,6 +78,11 @@ const CheckBonusPage = () => {
     if (!FUNNEL_EINTRAGUNG_AKTIV) { weiter(); return; }
 
     setSendet(true);
+    const mailCheck = await mailPruefung.vorAbsenden(email);
+    if (!mailCheck.weiter) {
+      setSendet(false);
+      return;
+    }
     try {
       await sendeBonusEintragung({
         vorname: sauberVorname,
@@ -178,12 +186,15 @@ const CheckBonusPage = () => {
                   maxLength={200}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onBlur={mailPruefung.feld.onBlur}
+                  onInput={mailPruefung.feld.onInput}
                   aria-invalid={Boolean(fehler.email)}
-                  aria-describedby={fehler.email ? 'check-bonus-email-fehler' : undefined}
+                  aria-describedby={beschreibtDurch(fehler.email && 'check-bonus-email-fehler', mailPruefung.feld['aria-describedby'])}
                   className={feldKlasse(fehler.email)}
                 />
                 {fehler.email ? <span id="check-bonus-email-fehler" className="mt-1.5 block text-sm font-semibold text-red-600">{fehler.email}</span> : null}
               </label>
+              <EmailHinweis pruefung={mailPruefung} onUebernehmen={setEmail} className="-mt-2" />
             </div>
 
             <label htmlFor="check-bonus-serie" className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">

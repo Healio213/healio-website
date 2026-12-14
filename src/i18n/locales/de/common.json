@@ -133,5 +133,23 @@
         "source": "Stiftung Warentest · 09/2026"
       }
     }
+  },
+  "emailCheck": {
+    "sie": {
+      "vorschlag": "Meinten Sie {{email}}?",
+      "uebernehmen": "Ja, übernehmen",
+      "behalten": "Ihre Eingabe stimmt? Dann senden Sie einfach noch einmal ab.",
+      "unbekannt": "Diese E-Mail-Adresse scheint es nicht zu geben. Bitte prüfen Sie sie noch einmal.",
+      "unbekanntTelefon": "Stimmt sie doch, senden Sie einfach noch einmal ab. Wir melden uns dann telefonisch.",
+      "platzhalter": "Bitte geben Sie Ihre echte E-Mail-Adresse ein, damit Ihre Unterlagen ankommen."
+    },
+    "du": {
+      "vorschlag": "Meintest du {{email}}?",
+      "uebernehmen": "Ja, übernehmen",
+      "behalten": "Deine Eingabe stimmt? Dann schick einfach noch einmal ab.",
+      "unbekannt": "Diese E-Mail-Adresse scheint es nicht zu geben. Bitte prüf sie noch einmal.",
+      "unbekanntTelefon": "Stimmt sie doch, schick einfach noch einmal ab. Wir melden uns dann telefonisch.",
+      "platzhalter": "Bitte gib deine echte E-Mail-Adresse ein, damit deine Unterlagen ankommen."
+    }
   }
 }

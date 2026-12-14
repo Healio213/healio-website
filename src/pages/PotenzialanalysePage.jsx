@@ -12,6 +12,7 @@ import { HEALIO_PHONE_DISPLAY } from '@/config/contactChannels';
 import { emailjsService } from '@/services/emailjsService';
 import Header from '@/components/Header';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { beschreibtDurch, useEmailPruefung } from '@/components/forms/EmailPruefung';
 import SEOHead from '@/components/SEOHead';
 import { useLanguage } from '@/hooks/useLanguage';
 import {
@@ -37,6 +38,7 @@ const PotenzialanalysePage = () => {
   const [submitError, setSubmitError] = useState(null);
   const [submitStatus, setSubmitStatus] = useState('');
   const submitLockRef = useRef(false);
+  const mailPruefung = useEmailPruefung({ id: 'email', anrede: 'sie' });
   
   const initialFormState = {
     name: '',
@@ -107,6 +109,13 @@ const PotenzialanalysePage = () => {
     }
 
     submitLockRef.current = true;
+    setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(formData.email, { telefon: formData.phone });
+    if (!mailCheck.weiter) {
+      submitLockRef.current = false;
+      setIsSubmitting(false);
+      return;
+    }
     try {
       sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
     } catch {
@@ -122,7 +131,7 @@ const PotenzialanalysePage = () => {
         phone: formData.phone,
         company: formData.company,
         message: `Mitarbeiteranzahl: ${formData.mitarbeiteranzahl}\nFokus bAV: ${formData.fokus_bav}\nFokus bKV: ${formData.fokus_bkv}`
-      }, 'Potenzialanalyse');
+      }, 'Potenzialanalyse', { emailUnsicher: mailCheck.unsicher });
 
       const delivery = { anfrage: 'fulfilled' };
       const createdAt = Date.now();
@@ -279,11 +288,14 @@ const PotenzialanalysePage = () => {
                   disabled={isSubmitting || submissionComplete}
                   autoComplete="email"
                   required
+                  onBlur={mailPruefung.feld.onBlur}
+                  onInput={mailPruefung.feld.onInput}
                   aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  aria-describedby={beschreibtDurch(errors.email && 'email-error', mailPruefung.feld['aria-describedby'])}
                   className={`py-3 px-4 border-gray-200 focus-visible:ring-gray-300 shadow-sm text-gray-900 ${errors.email ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                 />
                 {errors.email && <p id="email-error" className="text-sm text-red-600">{errors.email}</p>}
+                <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setFormData((prev) => ({ ...prev, email: neu }))} />
               </div>
 
               <div className="space-y-2">

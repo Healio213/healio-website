@@ -18,6 +18,7 @@ import { Send, Phone, Mail, CheckCircle, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { emailjsService } from '@/services/emailjsService';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 
 const Contact = () => {
   const { t } = useTranslation('contact');
@@ -25,6 +26,7 @@ const Contact = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const mailPruefung = useEmailPruefung({ id: 'email', anrede: 'sie' });
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -62,6 +64,11 @@ const Contact = () => {
     }
 
     setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(formData.email, { telefon: formData.phone });
+    if (!mailCheck.weiter) {
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       await emailjsService.sendEmail({
@@ -70,7 +77,7 @@ const Contact = () => {
         phone: formData.phone,
         company: "",
         message: `Unternehmen: ${formData.company}\nMitarbeiter: ${formData.employees}\nFokus: ${formData.focus}`
-      }, "Kontakt");
+      }, "Kontakt", { emailUnsicher: mailCheck.unsicher });
 
       toast({
         title: t('form.success'),
@@ -205,9 +212,11 @@ const Contact = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
+                  {...mailPruefung.feld}
                   className="w-full text-white bg-white/[0.08] border-white/15 h-12 placeholder:text-slate-500 focus:border-healio-primary focus:ring-healio-primary/20"
                   placeholder="name@unternehmen.de"
                 />
+                <EmailHinweis pruefung={mailPruefung} variante="dunkel" onUebernehmen={(neu) => setFormData((prev) => ({ ...prev, email: neu }))} />
               </div>
 
               <div className="space-y-2">

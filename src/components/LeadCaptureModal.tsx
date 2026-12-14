@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, type FormEvent, type MouseEvent } f
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import FormHoneypot, { isHoneypotFilled } from './forms/FormHoneypot.jsx';
+import EmailHinweis, { beschreibtDurch, useEmailPruefung } from './forms/EmailPruefung.jsx';
 import { trackGoogleAdsLead } from '../lib/google-ads.js';
 import { getLeadCaptureCopy } from '../lib/lead-capture-copy.js';
 import {
@@ -35,6 +36,8 @@ export default function LeadCaptureModal({ isOpen, onClose, targetUrl, trackingC
   const [submitting, setSubmitting] = useState(false);
   const [shortLoading, setShortLoading] = useState(false);
   const [captured, setCaptured] = useState(false);
+  // Ohne Warten: Das Rechnerfenster muss im selben Klick reserviert werden.
+  const mailPruefung = useEmailPruefung({ id: 'lead-capture-email', anrede: 'du' });
   const firstNameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const activeRef = useRef(false);
@@ -89,6 +92,7 @@ export default function LeadCaptureModal({ isOpen, onClose, targetUrl, trackingC
       emailRef.current?.focus();
       return;
     }
+    if (!mailPruefung.vorAbsendenSofort(address).weiter) return;
     const destination = validateApplicationUrl(targetUrl);
     const sourcePage = sanitizeLeadSourcePage(window.location.pathname);
     if (!destination || !sourcePage) {
@@ -219,7 +223,8 @@ export default function LeadCaptureModal({ isOpen, onClose, targetUrl, trackingC
               </div>
               <div>
                 <label htmlFor="lead-capture-email" className="mb-2 block text-sm font-medium text-slate-200">{copy.emailLabel}</label>
-                <input ref={emailRef} id="lead-capture-email" name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" placeholder={copy.emailPlaceholder} value={email} onChange={(event) => { setEmail(event.target.value); requestIdRef.current = null; timestampRef.current = null; }} disabled={submitting} aria-invalid={errorField === 'email'} aria-describedby={errorField === 'email' ? 'lead-capture-error' : undefined} className="min-h-12 w-full rounded-xl border border-[#233044] bg-home-midnight px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-home-mint focus:outline-none focus:ring-1 focus:ring-home-mint disabled:opacity-60" />
+                <input ref={emailRef} id="lead-capture-email" name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" placeholder={copy.emailPlaceholder} value={email} onChange={(event) => { setEmail(event.target.value); requestIdRef.current = null; timestampRef.current = null; }} onBlur={mailPruefung.feld.onBlur} onInput={mailPruefung.feld.onInput} disabled={submitting} aria-invalid={errorField === 'email'} aria-describedby={beschreibtDurch(errorField === 'email' && 'lead-capture-error', mailPruefung.feld['aria-describedby'])} className="min-h-12 w-full rounded-xl border border-[#233044] bg-home-midnight px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-home-mint focus:outline-none focus:ring-1 focus:ring-home-mint disabled:opacity-60" />
+                <EmailHinweis pruefung={mailPruefung} variante="dunkel" onUebernehmen={(neu: string) => { setEmail(neu); requestIdRef.current = null; timestampRef.current = null; }} />
               </div>
               {error && <p id="lead-capture-error" role="alert" className="text-sm leading-6 text-amber-300">{error}</p>}
               <button type="submit" disabled={submitting} aria-busy={submitting} className="flex min-h-12 w-full items-center justify-center rounded-xl bg-home-mint px-4 py-3.5 text-center text-sm font-bold leading-5 text-home-midnight transition-colors hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-home-mint disabled:cursor-wait disabled:opacity-70">{shortLoading ? copy.loading : copy.submit}</button>

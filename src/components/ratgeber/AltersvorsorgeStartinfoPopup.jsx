@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Bell, CheckCircle2, X } from 'lucide-react';
 import FormHoneypot, { HONEYPOT_FIELD_NAME, isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { STARTINFO_CONSENT_TEXT, STARTINFO_CONSENT_VERSION, STARTINFO_EVENT } from '@/lib/altersvorsorgeStartinfo';
 
 const SESSION_KEY = 'healio-altersvorsorge-startinfo-dismissed';
@@ -18,6 +19,8 @@ const AltersvorsorgeStartinfoPopup = () => {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [ready, setReady] = useState(null);
+  // Die Startinfos kommen nur nach Bestätigung per Mail: eine falsche Adresse hilft niemandem.
+  const mailPruefung = useEmailPruefung({ id: 'startinfo-email', anrede: 'du' });
 
   const close = () => { remember(); setOpen(false); };
 
@@ -84,6 +87,11 @@ const AltersvorsorgeStartinfoPopup = () => {
     const data = new FormData(form);
     setStatus('sending');
     setError('');
+    const mailCheck = await mailPruefung.vorAbsenden(String(data.get('email') || ''));
+    if (!mailCheck.weiter) {
+      if (mountedRef.current) setStatus('idle');
+      return;
+    }
     const controller = new AbortController();
     requestRef.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), 20000);
@@ -139,7 +147,7 @@ const AltersvorsorgeStartinfoPopup = () => {
           {ready === false ? <p role="status" className="mt-5 rounded-xl bg-slate-50 p-4 text-base leading-7">Die direkte Anmeldung ist gerade nicht verfügbar. <Link to="/kontakt" onClick={close} className="font-semibold text-emerald-800 underline">Schreib uns über das Kontaktformular.</Link></p> : (
             <form method="post" action="/kontakt" onSubmit={submit} className="mt-6 space-y-4">
               <div><label htmlFor="startinfo-name" className="block text-base font-semibold">Dein Name</label><input id="startinfo-name" name="first_name" autoComplete="given-name" required maxLength={80} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700" /></div>
-              <div><label htmlFor="startinfo-email" className="block text-base font-semibold">Deine E-Mail-Adresse</label><input id="startinfo-email" name="email" type="email" autoComplete="email" required maxLength={254} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700" /></div>
+              <div><label htmlFor="startinfo-email" className="block text-base font-semibold">Deine E-Mail-Adresse</label><input id="startinfo-email" name="email" type="email" autoComplete="email" required maxLength={254} {...mailPruefung.feld} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700" /><EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => { const feld = document.getElementById('startinfo-email'); if (feld) feld.value = neu; }} /></div>
               <FormHoneypot />
               <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-600"><input name="consent" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-emerald-700" /><span>{STARTINFO_CONSENT_TEXT} Mehr zur Verarbeitung in unserer <Link to="/datenschutz#altersvorsorge-startinfos" className="text-emerald-800 underline">Datenschutzerklärung</Link>.</span></label>
               {error && <p role="alert" className="text-base leading-7 text-red-700">{error}</p>}

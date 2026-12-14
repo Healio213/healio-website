@@ -16,6 +16,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import ProductTicker from '@/components/sections/ProductTicker';
 import { HEALIO_WHATSAPP_URL } from '@/config/contactChannels';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { buildAltersvorsorgeKontaktMessage } from '@/lib/altersvorsorgeArtikelCheck';
 
 const KontaktPage = () => {
@@ -28,6 +29,7 @@ const KontaktPage = () => {
   const canonicalUrl = lang === 'en' ? 'https://healio.de/en/contact' : 'https://healio.de/kontakt';
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const mailPruefung = useEmailPruefung({ id: 'email', anrede: 'du' });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -57,6 +59,11 @@ const KontaktPage = () => {
     }
 
     setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(formData.email, { telefon: formData.phone });
+    if (!mailCheck.weiter) {
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       await emailjsService.sendEmail({
@@ -65,7 +72,7 @@ const KontaktPage = () => {
         phone: formData.phone,
         company: "", // Required to be empty string per task 9
         message: `Unternehmen: ${formData.company}\n\nNachricht:\n${formData.message}`
-      }, "Kontakt");
+      }, "Kontakt", { emailUnsicher: mailCheck.unsicher });
 
       toast({
         title: t('form.success'),
@@ -271,9 +278,11 @@ const KontaktPage = () => {
                       required 
                       value={formData.email} 
                       onChange={handleChange} 
+                      {...mailPruefung.feld}
                       className="w-full text-slate-900 bg-slate-50 h-12 border-slate-200 focus:border-home-mint focus:ring-home-mint"
                       placeholder={t('form.emailPlaceholder')} 
                     />
+                    <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setFormData((prev) => ({ ...prev, email: neu }))} />
                   </div>
 
                   <div className="space-y-2">

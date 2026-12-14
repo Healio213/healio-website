@@ -21,6 +21,8 @@ const toPlacementToken = (value) => (
     .slice(0, 60) || 'unbekannt'
 );
 
+export const EMAIL_UNSICHER_ZEILE = 'Achtung: Die E-Mail-Adresse ließ sich nicht bestätigen (Domain nicht gefunden). Bitte telefonisch melden.';
+
 export const emailjsService = {
   normalizeData: (data, pageSource) => ({
     from_name: data.from_name || "",
@@ -36,9 +38,15 @@ export const emailjsService = {
   // campaign: false, wenn das Formular den Block „Kampagne“ schon selbst schreibt.
   // whatsapp: nur Privatkunden-Formulare mit dem freiwilligen WhatsApp-Häkchen
   // (whatsappOption aus @/lib/whatsapp-nita). Ohne Option bleibt alles wie bisher.
-  sendEmail: async (formData, pageSource, { track = true, campaign = true, whatsapp = null } = {}) => {
+  // emailUnsicher: Die Domain der E-Mail-Adresse ließ sich nicht finden
+  // (src/lib/emailCheck.js), die Person hat trotzdem mit Telefonnummer
+  // abgeschickt. Die Zentrale bekommt dann email_unsicher und ruft an.
+  sendEmail: async (formData, pageSource, { track = true, campaign = true, whatsapp = null, emailUnsicher = false } = {}) => {
     let response;
     const normalizedParams = emailjsService.normalizeData(formData, pageSource);
+    if (emailUnsicher) {
+      normalizedParams.message = [normalizedParams.message, '', EMAIL_UNSICHER_ZEILE].join('\n');
+    }
     // utm-Werte der Einstiegsseite, damit jede Anfrage ihre Herkunft
     // mitbringt, auch wenn jemand vorher weitergeklickt hat.
     const utm = readCampaignUtm(window.location.search);
@@ -55,6 +63,7 @@ export const emailjsService = {
     // Wortlaut als Beleg an die Zentrale, sonst fehlt das Feld ganz.
     const whatsappJa = Boolean(whatsapp?.einwilligung) && String(normalizedParams.phone).trim() !== '';
     if (whatsappJa) zentraleAnfrage.whatsapp = { einwilligung: true, text: String(whatsapp.text || '') };
+    if (emailUnsicher) zentraleAnfrage.email_unsicher = true;
     const zentrale = sendeAnZentrale(zentraleAnfrage);
     try {
       if (campaign && readCampaignUtm(window.location.search)) {
@@ -69,6 +78,7 @@ export const emailjsService = {
         {
           ...normalizedParams,
           gclid,
+          email_unsicher: emailUnsicher ? 'ja' : '',
           to_email: 'info@healio.de',
         }
       );

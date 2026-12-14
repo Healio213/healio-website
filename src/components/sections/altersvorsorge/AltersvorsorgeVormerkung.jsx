@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { getAltersvorsorgeArticleSource, trackAltersvorsorgeFunnel } from '@/lib/altersvorsorgeAnalytics';
 import { emailjsService } from '@/services/emailjsService';
 import { berechneZulagen, formatEuroDE } from '@/lib/altersvorsorgeZulagen';
@@ -59,6 +60,12 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
     if (!pendingRef.current) { setStatus('idle'); setSavedValue(null); setError(''); firstNameRef.current?.focus({ preventScroll: true }); }
   }, [requestNumber]);
 
+  const mailPruefung = useEmailPruefung({ id: 'vormerkung-email', anrede: 'du' });
+  const setzeEmail = (neu) => {
+    const feld = typeof document !== 'undefined' ? document.getElementById('vormerkung-email') : null;
+    if (feld) feld.value = neu;
+  };
+
   const beginForm = (event) => {
     if (['first_name', 'email', 'phone'].includes(event.target.name) && !formStarted.current) {
       formStarted.current = trackAltersvorsorgeFunnel('form_start', 'inline_form');
@@ -75,6 +82,12 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
     const mitTelefon = String(data.get('phone') || '').trim() !== '';
     pendingRef.current = true;
     setStatus('sending'); setError('');
+    const mailCheck = await mailPruefung.vorAbsenden(String(data.get('email') || ''), { telefon: String(data.get('phone') || '') });
+    if (!mailCheck.weiter) {
+      pendingRef.current = false;
+      if (mountedRef.current) setStatus('idle');
+      return;
+    }
     try {
       await emailjsService.sendEmail({
         from_name: String(data.get('first_name')).trim(), from_email: String(data.get('email')).trim(),
@@ -87,7 +100,7 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
       // Wie alle Formulare: Erfolg an GA4 (generate_lead), Google Ads und Meta, jeweils
       // nur mit Einwilligung und ohne Kontaktdaten; Kampagnenblock für die Mail an
       // Healio. Franks Auftrag 09.11.2026 („hole das nach mit der Nachverfolgung“).
-      }, 'Altersvorsorge Vormerkung');
+      }, 'Altersvorsorge Vormerkung', { emailUnsicher: mailCheck.unsicher });
       trackAltersvorsorgeFunnel('lead', 'inline_form');
       if (!mountedRef.current) return;
       setSavedValue(snapshot); setStatus('success'); setPhone(''); setConsent(false);
@@ -115,7 +128,8 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
             <fieldset disabled={status === 'sending'} className="grid min-w-0 gap-4 sm:grid-cols-2">
               <legend className="sr-only">Deine Kontaktdaten</legend>
               <label htmlFor="vormerkung-name" className="text-base font-semibold text-slate-800">Vorname<input ref={firstNameRef} id="vormerkung-name" name="first_name" required maxLength={80} autoComplete="given-name" className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus-visible:outline-emerald-700" /></label>
-              <label htmlFor="vormerkung-email" className="text-base font-semibold text-slate-800">E-Mail-Adresse<input id="vormerkung-email" name="email" type="email" required maxLength={254} autoComplete="email" className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus-visible:outline-emerald-700" /></label>
+              <label htmlFor="vormerkung-email" className="text-base font-semibold text-slate-800">E-Mail-Adresse<input id="vormerkung-email" name="email" type="email" required maxLength={254} autoComplete="email" {...mailPruefung.feld} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus-visible:outline-emerald-700" /></label>
+              <EmailHinweis pruefung={mailPruefung} onUebernehmen={setzeEmail} className="sm:col-span-2 sm:-mt-2" />
               <label htmlFor="vormerkung-phone" className="text-base font-semibold text-slate-800 sm:col-span-2">Mobilnummer für Rückfragen (optional)<input id="vormerkung-phone" name="phone" type="tel" maxLength={40} pattern={String.raw`[+0-9][0-9\s\/\(\)\.\+\-]{5,39}`} autoComplete="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setConsent(false); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus-visible:outline-emerald-700" /></label>
               <FormHoneypot id="vormerkung-website" />
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-600 sm:col-span-2"><input name="consent" type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-emerald-700" /><span>{vormerkungConsent(phone.trim() !== '')} Mehr dazu in der <Link to="/datenschutz" className="font-semibold text-emerald-800 underline">Datenschutzerklärung</Link>.</span></label>

@@ -6,6 +6,7 @@ import { emailjsService } from '@/services/emailjsService';
 import { describeCampaignSource, markCheckLeadPending, readCampaignSearch } from '@/lib/campaign-landing';
 import { buildKurzcheckRequest, readKurzcheckContact } from '@/lib/kurzcheck-request';
 import WhatsAppHaekchen from '@/components/forms/WhatsAppHaekchen';
+import EmailHinweis, { beschreibtDurch, useEmailPruefung } from '@/components/forms/EmailPruefung';
 import { hasConsent } from '@/lib/consent';
 import { whatsappOption } from '@/lib/whatsapp-nita';
 import { zaehle, zaehleEinmal } from '@/lib/anonyme-zaehler';
@@ -95,6 +96,7 @@ const KurzCheck = ({ config }) => {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState(DEFAULT_SUBMIT_ERROR);
+  const mailPruefung = useEmailPruefung({ id: 'check-email', anrede: 'du' });
 
   const totalSteps = config.steps.length + 1;
   const isContactStep = stepIndex === config.steps.length;
@@ -162,7 +164,7 @@ const KurzCheck = ({ config }) => {
     }
   };
 
-  const sendByMail = async ({ firstName, telefon, email, whatsapp }) => {
+  const sendByMail = async ({ firstName, telefon, email, whatsapp, emailUnsicher }) => {
     // Sicherung gegen eine falsche Konfiguration: nie eine Gesundheitsangabe per EmailJS.
     if (config.consent.healthData) throw new Error('health_data_requires_eu_route');
     await emailjsService.sendEmail({
@@ -178,7 +180,7 @@ const KurzCheck = ({ config }) => {
         'Kampagne:',
         describeCampaignSource(location.search),
       ].join('\n'),
-    }, config.pageSource, { track: false, campaign: false, whatsapp: whatsappOption({ checked: whatsapp, phone: telefon }) });
+    }, config.pageSource, { track: false, campaign: false, whatsapp: whatsappOption({ checked: whatsapp, phone: telefon }), emailUnsicher });
   };
 
   const handleSubmit = async (event) => {
@@ -194,7 +196,16 @@ const KurzCheck = ({ config }) => {
       return;
     }
 
+    // Tippfehler und nicht vorhandene Domains abfangen, bevor etwas rausgeht.
+    // Auf dem EU-Weg nimmt die Funktion keine weiteren Felder an; dort geht nur
+    // die Anfrage selbst, ohne Kennzeichen (dieser Weg schickt keine Mail an die Person).
     setStatus('sending');
+    const mailCheck = await mailPruefung.vorAbsenden(contact.email, { telefon: normalizeKurzcheckPhone(contact.telefon) });
+    if (!mailCheck.weiter) {
+      setStatus('idle');
+      return;
+    }
+
     const { firstName, phone: telefon, email } = readKurzcheckContact(contact);
     // Das WhatsApp-Häkchen gibt es nur auf dem Mailweg ohne Gesundheitsangabe.
     const whatsappAngeboten = !config.endpoint && !config.consent.healthData;
@@ -204,7 +215,7 @@ const KurzCheck = ({ config }) => {
       if (config.endpoint) {
         await sendToEuRoute();
       } else {
-        await sendByMail({ firstName, telefon, email, whatsapp });
+        await sendByMail({ firstName, telefon, email, whatsapp, emailUnsicher: mailCheck.unsicher });
       }
     } catch (error) {
       const fieldError = FIELD_ERRORS[error?.code];
@@ -336,11 +347,14 @@ const KurzCheck = ({ config }) => {
               maxLength={254}
               value={contact.email}
               onChange={(event) => setField('email', event.target.value)}
+              onBlur={mailPruefung.feld.onBlur}
+              onInput={mailPruefung.feld.onInput}
               aria-invalid={errors.email ? 'true' : undefined}
-              aria-describedby={errors.email ? 'check-email-fehler' : undefined}
+              aria-describedby={beschreibtDurch(errors.email && 'check-email-fehler', mailPruefung.feld['aria-describedby'])}
               className={inputClass}
             />
             {errors.email ? <p id="check-email-fehler" className="mt-2 text-sm font-semibold text-[#c2412d]">{errors.email}</p> : null}
+            <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setField('email', neu)} />
           </div>
 
           <div>

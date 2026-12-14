@@ -179,7 +179,7 @@ const harness = async (mode = 'modal', { popupBlocked = false, ignoreAbort = fal
       input.dispatchEvent(new window.Event('input', { bubbles: true }));
     });
   };
-  const fill = async (firstName = 'Test', email = 'test@example.test') => {
+  const fill = async (firstName = 'Test', email = 'lisa.meier@praxis-meier.de') => {
     await setInput('firstName', firstName); await setInput('email', email);
   };
   const submit = async () => act(() => document.querySelector('form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
@@ -385,7 +385,7 @@ test('ARAG-Angebot bleibt eine eigene Anfrage auch nach früherem Guide; kein ex
 test('gültiger Submit reserviert synchron einen leeren Tab und navigiert erst nach bestätigtem POST', async () => {
   const h = await harness();
   try {
-    await h.fill(' Test ', ' test@example.test ');
+    await h.fill(' Test ', ' lisa.meier@praxis-meier.de ');
     await h.submit();
     assert.deepEqual(h.order.map(([type]) => type), ['open', 'fetch']);
     assert.deepEqual(h.order[0], ['open', 'about:blank', '_blank']);
@@ -394,7 +394,7 @@ test('gültiger Submit reserviert synchron einen leeren Tab und navigiert erst n
     assert.equal(h.tabs[0].document.querySelector('meta[name="referrer"]').content, 'no-referrer');
     assert.equal(h.requests[0].url, '/api/lead-capture');
     const sent = JSON.parse(h.requests[0].options.body);
-    assert.equal(sent.firstName, 'Test'); assert.equal(sent.email, 'test@example.test');
+    assert.equal(sent.firstName, 'Test'); assert.equal(sent.email, 'lisa.meier@praxis-meier.de');
     assert.equal(sent.sourcePage, '/zahn'); assert.equal(sent.targetUrl, targetUrl);
     assert.equal(sent.trackingCategory, 'zahn-antrag');
     assert.deepEqual(Object.keys(sent).sort(), ['email', 'firstName', 'sourcePage', 'targetUrl', 'timestamp', 'trackingCategory']);
@@ -426,7 +426,7 @@ test('CMS-Anfrage zählt nach Bestätigung einmal mit Zustimmung, unabhängig vo
     assert.match(params.send_to, /\/27UQCIu4iZIdEK_jvuVE$/);
     assert.deepEqual(Object.keys(params).sort(), ['page_location', 'page_referrer', 'page_title', 'send_to']);
     assert.equal(params.page_title, 'Healio');
-    assert(!JSON.stringify(params).includes('test@example.test'));
+    assert(!JSON.stringify(params).includes('lisa.meier@praxis-meier.de'));
     assert(!JSON.stringify(params).includes('utm_campaign'));
     h.setPopupBlocked(false);
     await h.click('a[target="_blank"]');
@@ -447,7 +447,7 @@ test('bestätigte CMS-Anfrage ohne Marketingzustimmung sendet keine Google-Conve
 test('ungültige E-Mail und reiner Leerzeichenname öffnen keinen Tab und senden nichts', async () => {
   const h = await harness();
   try {
-    await h.fill('   ', 'test@example.test'); await h.submit();
+    await h.fill('   ', 'lisa.meier@praxis-meier.de'); await h.submit();
     assert.equal(document.activeElement.name, 'firstName');
     assert.match(document.querySelector('[role="alert"]').textContent, /Vornamen/);
     assert.equal(document.querySelector('input[name="firstName"]').getAttribute('aria-invalid'), 'true');
@@ -474,7 +474,7 @@ test('Fehler erhält Felder, schließt den reservierten Tab und Retry behält UU
     assert.equal(h.tabs[0].closed, true);
     assert.equal(h.tabs[0].destination, undefined);
     assert.equal(document.querySelector('input[name="firstName"]').value, 'Test');
-    assert.equal(document.querySelector('input[name="email"]').value, 'test@example.test');
+    assert.equal(document.querySelector('input[name="email"]').value, 'lisa.meier@praxis-meier.de');
     assert.equal(h.capture.hasCapturedLeadThisSession(), false); assert.equal(window.sessionStorage.length, 0);
     await h.act(() => new Promise((resolve) => nativeSetTimeout(resolve, 5)));
     await h.submit();
@@ -527,7 +527,7 @@ test('Ladetext endet nach einer Sekunde, laufende Anfrage bleibt gesperrt und Ti
     await h.fireTimer(12000);
     assert.equal(h.requests[0].options.signal.aborted, true);
     assert.equal(h.tabs[0].closed, true); assert.equal(h.tabs[0].destination, undefined);
-    assert.equal(document.querySelector('input[name="email"]').value, 'test@example.test');
+    assert.equal(document.querySelector('input[name="email"]').value, 'lisa.meier@praxis-meier.de');
     assert.equal(document.querySelector('button[type="submit"]').disabled, false);
     assert.equal(h.capture.hasCapturedLeadThisSession(), false);
   } finally { await h.cleanup(); }
@@ -619,7 +619,7 @@ test('ständig gemountetes Modal ignoriert eine alte Erfolgsantwort nach targetU
     await h.changeTarget(nextUrl);
     assert.equal(h.requests[0].options.signal.aborted, true);
     assert.equal(h.tabs[0].closed, true);
-    await h.fill('Neue Anfrage', 'neue-anfrage@example.test'); await h.submit();
+    await h.fill('Neue Anfrage', 'neue-anfrage@praxis-meier.de'); await h.submit();
     assert.equal(h.requests.length, 2);
     assert.notEqual(h.requests[0].options.headers['X-Idempotency-Key'], h.requests[1].options.headers['X-Idempotency-Key']);
     await h.respond(0);
@@ -644,7 +644,7 @@ test('Erfolgsantwort nach abgelaufenem Abort darf keine Sitzung oder Weiterleitu
     await h.respond(0);
     assert.equal(h.capture.hasCapturedLeadThisSession(), false); assert.equal(window.sessionStorage.length, 0);
     assert.equal(h.tabs[0].closed, true); assert.equal(h.tabs[0].destination, undefined);
-    assert.equal(document.querySelector('input[name="email"]').value, 'test@example.test');
+    assert.equal(document.querySelector('input[name="email"]').value, 'lisa.meier@praxis-meier.de');
     assert.equal(h.callbacks.opened, 0); assert.equal(h.callbacks.closed, 0);
     assert(document.querySelector('[role="alert"]'));
   } finally { await h.cleanup(); }
@@ -790,7 +790,7 @@ test('englischer Dialog behält Sprache, Eingaben, UUID und Popup-Fallback bei V
       assert.equal(field.getAttribute('aria-invalid'), 'false');
       assert.equal(field.getAttribute('aria-describedby'), null);
     }
-    assert.equal(document.querySelector('input[name="email"]').value, 'test@example.test');
+    assert.equal(document.querySelector('input[name="email"]').value, 'lisa.meier@praxis-meier.de');
     await h.submit();
     assert.equal(h.requests[0].options.headers['X-Idempotency-Key'], h.requests[1].options.headers['X-Idempotency-Key']);
     assert.equal(h.requests[0].options.body, h.requests[1].options.body);

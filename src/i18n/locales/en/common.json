@@ -132,5 +132,23 @@
         "source": "Stiftung Warentest · 09/2026"
       }
     }
+  },
+  "emailCheck": {
+    "sie": {
+      "vorschlag": "Did you mean {{email}}?",
+      "uebernehmen": "Yes, use it",
+      "behalten": "Your entry is correct? Then simply submit again.",
+      "unbekannt": "This email address does not seem to exist. Please check it again.",
+      "unbekanntTelefon": "If it is correct, simply submit again. We will then get in touch by phone.",
+      "platzhalter": "Please enter your real email address so that your documents reach you."
+    },
+    "du": {
+      "vorschlag": "Did you mean {{email}}?",
+      "uebernehmen": "Yes, use it",
+      "behalten": "Your entry is correct? Then simply submit again.",
+      "unbekannt": "This email address does not seem to exist. Please check it again.",
+      "unbekanntTelefon": "If it is correct, simply submit again. We will then get in touch by phone.",
+      "platzhalter": "Please enter your real email address so that your documents reach you."
+    }
   }
 }

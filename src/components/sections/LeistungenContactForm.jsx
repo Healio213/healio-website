@@ -9,11 +9,13 @@ import { Label } from '@/components/ui/label';
 import { Loader2, Send } from 'lucide-react';
 import { emailjsService } from '@/services/emailjsService';
 import FormHoneypot, { isHoneypotFilled } from '@/components/forms/FormHoneypot';
+import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung';
 
 const LeistungenContactForm = () => {
   const { t } = useTranslation('contact');
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const mailPruefung = useEmailPruefung({ id: 'email', anrede: 'du' });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -28,6 +30,11 @@ const LeistungenContactForm = () => {
     e.preventDefault();
     if (isHoneypotFilled(e.currentTarget)) return;
     setIsSubmitting(true);
+    const mailCheck = await mailPruefung.vorAbsenden(formData.email, { telefon: formData.phone });
+    if (!mailCheck.weiter) {
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       await emailjsService.sendEmail({
@@ -36,7 +43,7 @@ const LeistungenContactForm = () => {
         phone: formData.phone,
         company: "",
         message: "Allgemeine Leistungsanfrage"
-      }, "Leistungen");
+      }, "Leistungen", { emailUnsicher: mailCheck.unsicher });
       
       toast({
         title: t('form.success'),
@@ -69,7 +76,8 @@ const LeistungenContactForm = () => {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">{t('form.email')}</Label>
-                <Input id="email" name="email" type="email" maxLength={254} required value={formData.email} onChange={handleChange} className="bg-slate-50 text-slate-900 border-slate-200 focus:border-[#10B981] focus:ring-[#10B981]" />
+                <Input id="email" name="email" type="email" maxLength={254} required value={formData.email} onChange={handleChange} {...mailPruefung.feld} className="bg-slate-50 text-slate-900 border-slate-200 focus:border-[#10B981] focus:ring-[#10B981]" />
+                <EmailHinweis pruefung={mailPruefung} onUebernehmen={(neu) => setFormData((prev) => ({ ...prev, email: neu }))} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="phone">{t('form.phone')}</Label>
