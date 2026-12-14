@@ -6,11 +6,13 @@
  * Grundregeln:
  * - Angenommen wird nur die Domain ({ "domain": "gmx.de" }), nie die ganze
  *   Adresse. Andere Felder führen zur Ablehnung.
- * - Gefragt wird das DNS nach MX-Einträgen, ersatzweise nach A- oder
- *   AAAA-Einträgen (RFC 5321: ohne MX gilt der A-Eintrag als Mailserver).
- *   Ein „Null-MX“ (RFC 7505) heißt: Die Domain nimmt keine Mail an.
- * - ok:false gibt es nur, wenn das DNS klar sagt, dass es die Domain oder
- *   einen Mailweg nicht gibt. Zeitüberschreitung oder Serverfehler ergeben
+ * - Gefragt wird das DNS nur nach MX-Einträgen. Kein Ersatz über A/AAAA:
+ *   Vertippte Domains (gmxx.de, gmial.com, t-onlne.de) sind meist geparkt,
+ *   haben einen A-Eintrag, aber keinen Mailserver; Brevo lief dort in einen
+ *   Verbindungs-Timeout. Ein „Null-MX“ (RFC 7505, Ziel „.“) heißt ebenfalls:
+ *   Die Domain nimmt keine Mail an.
+ * - ok:false gibt es nur, wenn das DNS klar sagt, dass es die Domain nicht
+ *   gibt (NXDOMAIN) oder dass sie keinen MX-Eintrag hat. Zeitüberschreitung oder Serverfehler ergeben
  *   ok:true: Eine echte Anfrage darf nie an der Prüfung scheitern.
  * - Es wird nichts geloggt, auch nicht die Domain.
  * - Nur POST, nur kleine Körper, Bremse je Anschluss gegen Schleifen.
@@ -116,8 +118,9 @@ export const leseDomain = (payload) => {
 const fehlerCode = (error) => (error && typeof error.code === 'string' ? error.code : '');
 
 /**
- * true: Domain hat einen Mailweg oder die Prüfung ist offen geblieben.
- * false: Domain gibt es nicht, oder sie hat weder MX noch A/AAAA, oder Null-MX.
+ * true: Domain hat mindestens einen echten MX-Eintrag, oder die Prüfung ist
+ * offen geblieben (DNS-Fehler, Zeitüberschreitung).
+ * false: Domain gibt es nicht, sie hat keinen MX-Eintrag oder nur einen Null-MX.
  */
 export const pruefeDomain = async (domain, { resolver, timeoutMs = PRUEF_TIMEOUT_MS } = {}) => {
   if (!istGueltigeDomain(domain)) return false;
@@ -127,25 +130,16 @@ export const pruefeDomain = async (domain, { resolver, timeoutMs = PRUEF_TIMEOUT
   const ablauf = (async () => {
     try {
       const mx = await dns.resolveMx(domain);
-      if (Array.isArray(mx) && mx.length > 0) {
-        // Null-MX: genau ein Eintrag mit leerem Ziel.
-        const nullMx = mx.length === 1 && (mx[0]?.exchange === '' || mx[0]?.exchange === '.');
-        return !nullMx;
-      }
+      if (!Array.isArray(mx)) return true;
+      const echte = mx.filter((eintrag) => {
+        const ziel = String(eintrag?.exchange ?? '').trim();
+        return ziel !== '' && ziel !== '.';
+      });
+      return echte.length > 0;
     } catch (error) {
-      if (!NICHT_VORHANDEN.has(fehlerCode(error))) return true;
-      if (fehlerCode(error) === 'ENOTFOUND' || fehlerCode(error) === 'NXDOMAIN') return false;
+      // NXDOMAIN oder keine MX-Einträge: kein Mailempfang. Alles andere bleibt offen.
+      return !NICHT_VORHANDEN.has(fehlerCode(error));
     }
-    // Kein MX: ersatzweise A oder AAAA.
-    for (const abfrage of ['resolve4', 'resolve6']) {
-      try {
-        const eintraege = await dns[abfrage](domain);
-        if (Array.isArray(eintraege) && eintraege.length > 0) return true;
-      } catch (error) {
-        if (!NICHT_VORHANDEN.has(fehlerCode(error))) return true;
-      }
-    }
-    return false;
   })();
   try {
     return await Promise.race([ablauf, zeitUm]);

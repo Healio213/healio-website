@@ -119,11 +119,11 @@ const resolverMit = ({ mx, a, aaaa }) => ({
   resolve6: async () => { if (aaaa instanceof Error) throw aaaa; return aaaa; },
 });
 
-test('Domainprüfung der Funktion: MX, ersatzweise A, sonst nein', async () => {
+test('Domainprüfung der Funktion: nur ein echter MX zählt, kein Ersatz über A/AAAA', async () => {
   assert.equal(await pruefeDomain('gmx.de', { resolver: resolverMit({ mx: [{ exchange: 'mx00.emig.gmx.net', priority: 10 }] }) }), true);
-  assert.equal(await pruefeDomain('nur-a.de', { resolver: resolverMit({ mx: fehler('ENODATA'), a: ['192.0.2.1'] }) }), true);
-  assert.equal(await pruefeDomain('nur-aaaa.de', { resolver: resolverMit({ mx: fehler('ENODATA'), a: fehler('ENODATA'), aaaa: ['2001:db8::1'] }) }), true);
-  assert.equal(await pruefeDomain('leer.de', { resolver: resolverMit({ mx: fehler('ENODATA'), a: fehler('ENODATA'), aaaa: fehler('ENODATA') }) }), false);
+  assert.equal(await pruefeDomain('geparkt.de', { resolver: resolverMit({ mx: fehler('ENODATA'), a: ['192.0.2.1'], aaaa: ['2001:db8::1'] }) }), false, 'geparkt: nur A/AAAA');
+  assert.equal(await pruefeDomain('leer-mx.de', { resolver: resolverMit({ mx: [], a: ['192.0.2.1'] }) }), false, 'leere MX-Liste');
+  assert.equal(await pruefeDomain('null-mx-punkt.de', { resolver: resolverMit({ mx: [{ exchange: '.', priority: 0 }] }) }), false);
   assert.equal(await pruefeDomain('gibtsnicht.de', { resolver: resolverMit({ mx: fehler('ENOTFOUND') }) }), false);
   assert.equal(await pruefeDomain('null-mx.de', { resolver: resolverMit({ mx: [{ exchange: '', priority: 0 }] }) }), false);
   assert.equal(await pruefeDomain('servfail.de', { resolver: resolverMit({ mx: fehler('ESERVFAIL') }) }), true, 'Serverfehler gilt als ok');
@@ -160,6 +160,8 @@ test('echtes DNS (nur mit EMAIL_PRUEFEN_ECHT=1)', { skip: process.env.EMAIL_PRUE
   assert.equal(await pruefeDomain('gmx.de'), true, 'gmx.de');
   assert.equal(await pruefeDomain('healio.de'), true, 'healio.de');
   assert.equal(await pruefeDomain('xq7-nicht-vorhanden-healio.de'), false, 'nicht vorhandene Domain');
-  const gmxx = await pruefeDomain('gmxx.de');
-  console.log(`gmxx.de: ok=${gmxx}`);
+  assert.equal(await pruefeDomain('gmxx.de'), false, 'gmxx.de: geparkt, kein MX');
+  // gmial.com antwortet auf MX-Anfragen mit SERVFAIL: DNS-Fehler gelten als ok,
+  // dort fängt nur der Tippfehler-Vorschlag.
+  assert.equal(await pruefeDomain('t-onlne.de'), false, 't-onlne.de: geparkt, kein MX');
 });
