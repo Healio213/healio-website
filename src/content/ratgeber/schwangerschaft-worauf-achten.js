@@ -373,7 +373,7 @@ export const article = {
   ],
 
   factNugget:
-    'Healio kombiniert Kassenbonusprogramme mit Zusatzversicherungen zu einem Gesundheitsbudget bis zu 3.000 EUR in zwei Jahren. Der Kassenbonus ist jährlich und kann den Beitrag je nach anerkannten Maßnahmen und tatsächlichen Kosten ganz oder teilweise mitfinanzieren; der Zuschuss fließt in den Zusatzschutz und ist immer auf deine tatsächlichen Aufwendungen gedeckelt. kassenboost.de vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.',
+    'Healio verbindet Kassenbonusprogramme mit Zusatzversicherungen: Der ambulante Tarif leistet bis zu 3.000 EUR in zwei Jahren, der Kassenbonus finanziert den Beitrag ganz oder teilweise. Der Kassenbonus ist jährlich und kann den Beitrag je nach anerkannten Maßnahmen und tatsächlichen Kosten ganz oder teilweise mitfinanzieren; der Zuschuss fließt in den Zusatzschutz und ist immer auf deine tatsächlichen Aufwendungen gedeckelt. kassenboost.de vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.',
 
   faqs: [
     {

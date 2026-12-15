@@ -89,7 +89,7 @@ export const LEAD_MAGNETS = {
       'Die Rollentrennung: Was eine Praxis allgemein sagen darf und ab wo es Versicherungsberatung wäre.',
       'Der erste Schritt, der Ihre Praxis nichts kostet und nichts verspricht: Über kassenboost.de sieht der Patient selbst nach, welche gesetzliche Kasse für ihn am meisten hergibt, und was seine eigene über Bonusprogramm und Satzung schon vorsieht.',
       'Warum Auslegen und Aushändigen zwei verschiedene Dinge sind und warum diese Unterscheidung die saubere Linie ist.',
-      'Wie aus Kassenbonus und einem Zusatzschutz je nach Tarif und persönlichen Voraussetzungen ein Gesundheitsbudget von bis zu 3.000 EUR in zwei Jahren werden kann.',
+      'Wie ein Zusatzschutz je nach Tarif bis zu 3.000 EUR in zwei Jahren leistet und der Kassenbonus den Beitrag ganz oder teilweise ausgleichen kann.',
       'Der erste Tag: Eine nach Versicherungsbeginn neu begonnene Behandlung ist ohne Wartezeit mitversichert. Was für eine laufende Behandlung gilt und wer das klärt.',
       'Formulierungshilfen für Empfang und Behandlungsraum, die niemanden überreden.',
     ],

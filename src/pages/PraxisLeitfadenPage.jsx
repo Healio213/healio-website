@@ -12,8 +12,8 @@ const nutzen = [
   {
     kind: 'budget',
     tone: 'mint',
-    title: 'Wie aus Kassenbonus und Zusatzschutz ein Budget wird',
-    text: 'Mit einem durchgerechneten Beispiel: welcher Betrag aus dem Bonusprogramm der Kasse kommt, welcher Teil aus dem Zusatzschutz, und was in zwei Jahren zusammenkommt.',
+    title: 'Wie Kassenbonus und Zusatzschutz zusammenspielen',
+    text: 'Mit einem durchgerechneten Beispiel: was der Tarif in zwei Jahren leistet und wie der Kassenbonus den Beitrag ganz oder teilweise ausgleicht.',
   },
   {
     kind: 'calendar',

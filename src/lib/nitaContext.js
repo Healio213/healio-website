@@ -102,7 +102,7 @@ const FIRST_MESSAGES = {
   de: {
     outpatient: {
       global_launcher: 'Hallo, ich bin Nita. Soll ich dir den ambulanten Schutz kurz erklären, die Tarife einordnen oder dich beim Abschluss begleiten?',
-      delayed_prompt: 'Sehr gern. Beim ambulanten Healio-Konzept kombinierst du Zusatzschutz und auf Wunsch einen passenden Kassenbonus. So kann ein Gesundheitsbudget von bis zu 3.000 EUR in 2 Jahren entstehen. Soll ich dir zuerst die Leistungen erklären oder direkt beim Tarifabschluss helfen?',
+      delayed_prompt: 'Sehr gern. Beim ambulanten Healio-Konzept kombinierst du Zusatzschutz und auf Wunsch einen passenden Kassenbonus. Der Tarif leistet bis zu 3.000 EUR in 2 Jahren, der Kassenbonus kann den Beitrag ganz oder teilweise finanzieren. Soll ich dir zuerst die Leistungen erklären oder direkt beim Tarifabschluss helfen?',
     },
     dental: {
       global_launcher: 'Hallo, ich bin Nita. Soll ich dir den Zahn-Check erklären, eine allgemeine Tariffrage beantworten oder dich beim Abschluss begleiten?',
