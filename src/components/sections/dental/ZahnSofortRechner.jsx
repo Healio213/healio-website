@@ -203,6 +203,26 @@ const ZahnSofortRechner = ({ texte, abschluss = null }) => {
               <Zeile label={textErgebnis.bleibt} wert={formatEuro(ergebnis.bleibt1)} stark />
               {ergebnis.zweiJahre && <Zeile label={textErgebnis.bleibtZweiJahre} wert={formatEuro(ergebnis.bleibt2)} stark eingerueckt />}
             </dl>
+            <div data-zahn-gegenueberstellung className="mt-5 border-t border-white/15 pt-4">
+              <h4 className="font-display text-lg font-extrabold leading-snug text-white">{textErgebnis.gegenueberKopf}</h4>
+              <dl className="mt-2">
+                <Zeile label={textErgebnis.gegenueberKosten} wert={formatEuro(ergebnis.baustein)} />
+                {ergebnis.zweiJahre ? (
+                  <>
+                    <Zeile label={textErgebnis.gegenueberEinJahr} wert={formatEuro(ergebnis.sofort1)} />
+                    <Zeile label={textErgebnis.gegenueberZweiJahre} wert={formatEuro(ergebnis.sofort2)} />
+                    <Zeile label={textErgebnis.gegenueberSaldoEinJahr} wert={formatEuro(ergebnis.sofort1 - ergebnis.baustein)} />
+                    <Zeile label={textErgebnis.gegenueberSaldoZweiJahre} wert={formatEuro(ergebnis.sofort2 - ergebnis.baustein)} />
+                  </>
+                ) : (
+                  <>
+                    <Zeile label={textErgebnis.gegenueberEinzeln} wert={formatEuro(ergebnis.sofort1)} />
+                    <Zeile label={textErgebnis.gegenueberSaldo} wert={formatEuro(ergebnis.sofort1 - ergebnis.baustein)} />
+                  </>
+                )}
+              </dl>
+              <p className="mt-3 text-base leading-6 text-[#d5e2e7]">{textErgebnis.gegenueberHinweis}</p>
+            </div>
             {notiz && <p className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-base font-semibold leading-6 text-white">{notiz}</p>}
             <p className="mt-5 text-base leading-6 text-[#d5e2e7]">{textErgebnis.kosten}</p>
             <p className="mt-3 text-base leading-6 text-[#bdced6]">

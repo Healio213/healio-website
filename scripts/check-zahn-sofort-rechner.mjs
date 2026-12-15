@@ -160,3 +160,19 @@ test('Datenschutz: Logik und Oberfläche speichern und senden nichts', () => {
     }
   }
 });
+
+// 15.12.2026: Gegenüberstellung Leistung und Kosten (Franks Zahlen: 29,90 EUR mal 24 = 717,60 EUR,
+// 750 EUR je Kalenderjahr, bis 1.500 EUR in zwei Kalenderjahren).
+test('Gegenüberstellung: 717,60 EUR Kosten, ein Jahr endet bei 750 EUR, zwei Jahre bis 1.500 EUR', () => {
+  const r = berechneZahnSofort({ gesamt: '3000', kasse: '600', tarif: 'komfort', art: 'regel', vorsorge: false, beginnMonat: 1 }, { anteilig: false });
+  assert.equal(r.baustein, 71760);
+  assert.equal(formatEuro(r.baustein), '717,60 EUR');
+  assert.equal(r.sofort1, 75000);
+  assert.equal(r.sofort2, 150000);
+  assert.equal(r.sofort1 - r.baustein, 3240);
+  assert.equal(r.sofort2 - r.baustein, 78240);
+  const quelle = readFileSync(new URL('../src/components/sections/dental/ZahnSofortRechner.jsx', import.meta.url), 'utf8');
+  assert.match(quelle, /data-zahn-gegenueberstellung/);
+  const inhalt = readFileSync(new URL('../src/content/zahnAnlaesse/behandlung-steht-an.js', import.meta.url), 'utf8');
+  assert.match(inhalt, /endet die Leistung bei 750 EUR/);
+});
