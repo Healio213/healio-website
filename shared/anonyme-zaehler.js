@@ -14,6 +14,9 @@ export const ZAEHLER_EREIGNISSE = Object.freeze([
   'antrag_schritt', 'antrag_fehler', 'kurzcheck_begonnen', 'formular_begonnen', 'termin_klick',
   // Hilfe-Knöpfe der Antragsmaske: ziel = <sparte>-<kanal>.
   'antrag_hilfe_klick',
+  // 16.12.2026 (docs/supabase/2026-12-16_anonyme_zaehler_seitenaufruf.sql): Aufruf einer Seite aus SEITENAUFRUF_SEITEN,
+  // nur von_pfad, ziel leer.
+  'seitenaufruf',
 ]);
 const EREIGNIS_SET = new Set(ZAEHLER_EREIGNISSE);
 
@@ -40,6 +43,14 @@ export const LEISTUNGSSEITEN = Object.freeze([
   '/en/services',
 ]);
 const LEISTUNGSSEITEN_SET = new Set(LEISTUNGSSEITEN);
+
+// Seitenaufruf (16.12.2026): nur diese Seiten, nie Suchteil, Anker oder Ratgeber. Der Pfad ist zugleich die einzige
+// Angabe; Besucher werden nicht wiedererkannt, ein Aufruf ist eine Zeile mit Datum, Pfad und Gerät.
+export const SEITENAUFRUF_SEITEN = Object.freeze([
+  '/', '/ambulant', '/zahn', '/stationaer', '/kassenbonus', '/schwangerschaft', '/hebammen', '/partner',
+  '/antrag/ambulant', '/antrag/zahn', '/antrag/stationaer',
+]);
+const SEITENAUFRUF_SET = new Set(SEITENAUFRUF_SEITEN);
 
 export const KURZCHECK_VARIANTEN = Object.freeze(['naturheilkunde', 'schwangerschaft']);
 const KURZCHECK_VARIANTEN_SET = new Set(KURZCHECK_VARIANTEN);
@@ -126,6 +137,10 @@ export const baueZaehlerEintrag = (ereignis, { vonPfad, ziel = null } = {}, gera
     if (!KURZCHECK_VARIANTEN_SET.has(ziel)) return null;
     return { ereignis, von_pfad: von, ziel, geraet };
   }
+  if (ereignis === 'seitenaufruf') {
+    if (!SEITENAUFRUF_SET.has(von) || (ziel !== null && ziel !== undefined)) return null;
+    return { ereignis, von_pfad: von, ziel: null, geraet };
+  }
   // sdk_klick, formular_begonnen, termin_klick: nur die Seite, auf der es geschah.
   // sdk_klick: nur die Seite, auf der der Rechner geöffnet wurde.
   if (ziel !== null && ziel !== undefined) return null;
@@ -146,6 +161,15 @@ export const baueZaehlerNutzlast = (ereignis, angaben = {}) => {
 // Handys tragen „Mobi“ (Android, Firefox, Opera) oder „iPhone“/„iPod“ in der
 // Kennung. Tablets und alles Unklare zählen als desktop.
 const MOBIL_KENNUNG = /Mobi|iPhone|iPod/i;
+
+// Automatisierte Browser (Prüfläufe, Claude-Sitzungen, Suchmaschinen-Abrufe) zählen nie. Die Funktion erkennt sie an der
+// Browserkennung der Anfrage und verwirft die Zählung; gespeichert wird die Kennung nie.
+const AUTOMATISIERT_KENNUNG = /HeadlessChrome|Headless|PhantomJS|Puppeteer|Playwright|Selenium|WebDriver|Lighthouse|PageSpeed|Googlebot|bingbot|\bbot\b|crawler|spider|curl\/|python-requests|node-fetch|axios/i;
+
+/** True, wenn die Browserkennung auf einen automatisierten Browser oder Abruf hindeutet. */
+export const istAutomatisierterBrowser = (userAgent) => (
+  typeof userAgent === 'string' && AUTOMATISIERT_KENNUNG.test(userAgent.slice(0, 512))
+);
 
 /** Gerät aus der Browserkennung, nur „mobil“ oder „desktop“. */
 export const geraetAusUserAgent = (userAgent) => (

@@ -22,6 +22,8 @@
  *   kurzcheck_begonnen     Erste Antwort im Kurzcheck (ziel = Variante)
  *   formular_begonnen      Erste Eingabe in einem Anfrage-Formular (nur von_pfad)
  *   termin_klick           Klick auf einen Termin-Link (nur von_pfad)
+ *   seitenaufruf           Aufruf einer der Seiten aus SEITENAUFRUF_SEITEN (16.12.2026,
+ *                          nur von_pfad), höchstens einmal je Seitenwechsel
  *
  * Grundregeln, die dieses Modul technisch erzwingt:
  * - Kein Cookie, kein localStorage, kein sessionStorage, keine Nutzer- oder
@@ -53,6 +55,7 @@ export {
   ANTRAG_HILFE_ZIELE,
   ANTRAG_SCHRITT_ZIELE,
   KURZCHECK_VARIANTEN,
+  SEITENAUFRUF_SEITEN,
   LEISTUNGSSEITEN,
   ZAEHLER_EREIGNISSE,
   ZAEHLER_PFAD_MUSTER,

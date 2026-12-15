@@ -28,7 +28,7 @@ import {
 } from '@/lib/meta-pixel';
 import { isAltersvorsorgeRoute } from '@/lib/altersvorsorgeStartinfo';
 import { initializeGoogleAds, syncGoogleAdsConsent } from '@/lib/google-ads';
-import { installiereLeistungswegZaehler } from '@/lib/anonyme-zaehler';
+import { installiereLeistungswegZaehler, zaehle } from '@/lib/anonyme-zaehler';
 import { merkenAusserhalbLoeschen } from '@/lib/antragsmaske/merkenAusserhalb';
 
 // Dynamic Lazy Imports for Code Splitting based on routes
@@ -207,6 +207,13 @@ function App() {
   // Anonymer Zähler ohne Cookies für Klicks zu den Leistungsseiten, auf allen
   // Seiten und unabhängig vom Cookie-Banner (src/lib/anonyme-zaehler.js).
   useEffect(() => { if (!GUIDED_CALLBACK_PREVIEW) return installiereLeistungswegZaehler(); }, []);
+
+  // Seitenaufrufe anonym zählen (16.12.2026): nur die festen Seiten aus shared/anonyme-zaehler.js, nur der Pfad, höchstens
+  // einmal je Seitenwechsel (nicht bei jedem Neuzeichnen), ohne Cookie und Kennung, nie bei eigenem Besuch oder Prüfläufen.
+  useEffect(() => {
+    if (GUIDED_CALLBACK_PREVIEW) return;
+    zaehle('seitenaufruf', { vonPfad: location.pathname });
+  }, [location.pathname]);
 
   useEffect(() => {
     if (GUIDED_CALLBACK_PREVIEW) return undefined;

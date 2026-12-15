@@ -129,6 +129,9 @@ async function klickInMaske(browser, zustimmung) {
   pruefe(ereignisse(mitschnitt, 'sdk_klick').length === 0, `Klick in die Maske${zustimmung ? ' (mit Zustimmung)' : ''}: kein sdk_klick`);
   const s1 = ereignisse(mitschnitt, 'antrag_schritt');
   pruefe(s1.length === 1 && s1[0].ziel === 'ambulant-s1' && s1[0].von_pfad === '/antrag/ambulant', 'Maske geöffnet: antrag_schritt ambulant-s1 genau einmal');
+  // 16.12.2026: Seitenaufrufe, je Seitenwechsel einmal, nur Pfad (kein Ziel), nie mehr als die festen Seiten.
+  const sa = ereignisse(mitschnitt, 'seitenaufruf');
+  pruefe(sa.length === 2 && sa[0].von_pfad === '/ambulant' && sa[1].von_pfad === '/antrag/ambulant' && sa.every((eintrag) => eintrag.ziel === null && Object.keys(eintrag).length === 3), `Seitenaufrufe: genau /ambulant, dann /antrag/ambulant, nur drei Felder (${JSON.stringify(sa)})`);
   if (zustimmung) pruefe(mitschnitt.google.length > 0, 'Kontrolle: mit Zustimmung wird Google angefragt (Nachweis, dass der Fänger wirkt)');
   await context.close();
 }

@@ -24,7 +24,7 @@
  */
 
 import crypto from 'node:crypto';
-import { geraetAusUserAgent, pruefeZaehlerEintrag } from '../shared/anonyme-zaehler.js';
+import { geraetAusUserAgent, istAutomatisierterBrowser, pruefeZaehlerEintrag } from '../shared/anonyme-zaehler.js';
 
 const ALLOWED_ORIGINS = new Set(['https://healio.de', 'https://www.healio.de']);
 const MAX_BODY_BYTES = 1024;
@@ -115,6 +115,12 @@ export default async function handler(req, res) {
   const origin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
   if (!ALLOWED_ORIGINS.has(origin)) {
     res.status(403).json({ error: 'forbidden_origin' });
+    return;
+  }
+
+  // Automatisierte Browser zählen nie (16.12.2026): still verwerfen, die Kennung wird nicht gespeichert.
+  if (istAutomatisierterBrowser(req.headers['user-agent'])) {
+    noContent(res);
     return;
   }
 

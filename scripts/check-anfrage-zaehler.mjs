@@ -51,7 +51,7 @@ check(baueZaehlerEintrag('sdk_klick', { vonPfad: '/ambulant', ziel: 'x' }) === n
 check(baueZaehlerEintrag('kurzcheck_abgeschickt', { vonPfad: '/check/naturheilkunde', ziel: 'naturheilkunde' })?.ziel === 'naturheilkunde', 'Kurzcheck mit Variante.');
 check(baueZaehlerEintrag('kurzcheck_abgeschickt', { vonPfad: '/check/naturheilkunde', ziel: 'tk' }) === null, 'Unbekannte Variante wird verworfen.');
 check(baueZaehlerEintrag('page_view', { vonPfad: '/' }) === null, 'Nur die vier festen Ereignisse.');
-check(JSON.stringify(regeln.ZAEHLER_EREIGNISSE) === JSON.stringify(['leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg', 'antrag_schritt', 'antrag_fehler', 'kurzcheck_begonnen', 'formular_begonnen', 'termin_klick', 'antrag_hilfe_klick']), 'Genau elf Ereignisse.');
+check(JSON.stringify(regeln.ZAEHLER_EREIGNISSE) === JSON.stringify(['leistungsweg_klick', 'sdk_klick', 'kurzcheck_abgeschickt', 'versicherer_klick', 'antragsweg', 'antrag_schritt', 'antrag_fehler', 'kurzcheck_begonnen', 'formular_begonnen', 'termin_klick', 'antrag_hilfe_klick', 'seitenaufruf']), 'Genau zwölf Ereignisse (seitenaufruf seit 16.12.2026).');
 check(JSON.stringify(baueZaehlerEintrag('antragsweg', { vonPfad: '/ambulant', ziel: 'ambulant-allein' }, 'mobil'))
   === JSON.stringify({ ereignis: 'antragsweg', von_pfad: '/ambulant', ziel: 'ambulant-allein', geraet: 'mobil' }), 'Antragsweg hat genau vier Felder.');
 check(regeln.ANTRAGSWEG_ZIELE.length === 9
@@ -253,6 +253,29 @@ check((await rufe({ origin: 'https://evil.example', body: gueltig })).res.status
 check((await rufe({ origin: 'https://healio-git-x.vercel.app', body: gueltig })).aufrufe.length === 0, 'Vorschau-Deployments schreiben nicht in die Produktionszahlen.');
 check((await rufe({ body: { ...gueltig, ziel: '/kontakt' } })).res.statusCode === 400, 'Ungültiges Ziel: 400, nichts gespeichert.');
 check((await rufe({ body: 'x'.repeat(2000) })).aufrufe.length === 0, 'Zu großer Inhalt wird verworfen.');
+// 16.12.2026: Seitenaufruf und automatisierte Browser.
+{
+  const { res, aufrufe } = await rufe({ body: { ereignis: 'seitenaufruf', von_pfad: '/zahn', ziel: null } });
+  check(res.statusCode === 204 && aufrufe.length === 1, 'Seitenaufruf einer festen Seite wird gezählt.');
+  check(JSON.stringify(JSON.parse(aufrufe[0].init.body)) === JSON.stringify({ ereignis: 'seitenaufruf', von_pfad: '/zahn', ziel: null, geraet: 'mobil' }), 'Seitenaufruf trägt nur Ereignis, Pfad und Gerät.');
+  for (const pfad of ['/', '/ambulant', '/stationaer', '/kassenbonus', '/schwangerschaft', '/hebammen', '/partner', '/antrag/ambulant', '/antrag/zahn', '/antrag/stationaer']) {
+    check((await rufe({ body: { ereignis: 'seitenaufruf', von_pfad: pfad, ziel: null } })).aufrufe.length === 1, `Seitenaufruf ${pfad} zählt.`);
+  }
+  for (const pfad of ['/ratgeber/tk-bonusprogramm-2026', '/kontakt', '/en/dental', '/antrag/pruefen']) {
+    check((await rufe({ body: { ereignis: 'seitenaufruf', von_pfad: pfad, ziel: null } })).res.statusCode === 400, `Seitenaufruf ${pfad} ist nicht erlaubt.`);
+  }
+  check((await rufe({ body: { ereignis: 'seitenaufruf', von_pfad: '/zahn', ziel: '/ambulant' } })).res.statusCode === 400, 'Seitenaufruf ohne Ziel.');
+}
+{
+  const kopf = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36';
+  const { res, aufrufe } = await rufe({ body: { ereignis: 'seitenaufruf', von_pfad: '/zahn', ziel: null }, userAgent: kopf });
+  check(res.statusCode === 204 && aufrufe.length === 0, 'Headless-Browser zählen nie (Funktion verwirft still).');
+  for (const kennung of ['Playwright/1.4', 'Lighthouse', 'Googlebot/2.1', 'python-requests/2.31']) {
+    check((await rufe({ body: gueltig, userAgent: kennung })).aufrufe.length === 0, `Kennung ${kennung} zählt nie.`);
+  }
+  check((await rufe({ body: gueltig, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15' })).aufrufe.length === 1, 'Normaler Desktop-Browser zählt.');
+  check(regeln.istAutomatisierterBrowser(kopf) === true && regeln.istAutomatisierterBrowser(IPHONE_UA) === false, 'istAutomatisierterBrowser erkennt Headless und lässt Handys durch.');
+}
 {
   const { res, aufrufe } = await rufe({ body: gueltig, env: {} });
   check(res.statusCode === 204 && aufrufe.length === 0, 'Ohne Konfiguration still 204.');
@@ -305,11 +328,23 @@ check(!/supabase\/migrations/.test(path.relative(root, 'docs/supabase/2026-11-02
   );
 }
 {
+  // Erweiterung 16.12.2026: seitenaufruf. Eigene SQL-Datei, nicht ausgeführt, schreibt Listen und Regel vollständig neu.
+  const sqlW = read('docs/supabase/2026-12-16_anonyme_zaehler_seitenaufruf.sql');
+  const sqlWCode = sqlW.replace(/--.*$/gm, '').replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')');
+  const ereignisListeW = `('${regeln.ZAEHLER_EREIGNISSE.join("', '")}')`;
+  check(/NICHT AUSGEFÜHRT/.test(sqlW) && /^begin;/.test(sqlW) && /\ncommit;\n/.test(sqlW), 'Seitenaufruf-SQL liegt vorbereitet als eine Transaktion und ist nicht angewendet.');
+  check(sqlWCode.includes(`check (ereignis in ${ereignisListeW})`) && sqlWCode.includes(`and ereignis in ${ereignisListeW}`), 'Seitenaufruf-SQL: CHECK und Einfügeregel kennen genau die Ereignisse aus shared/anonyme-zaehler.js.');
+  check(sqlWCode.includes("check ((ereignis in ('sdk_klick', 'formular_begonnen', 'termin_klick', 'seitenaufruf')) = (ziel is null))"), 'Seitenaufruf-SQL: Ziel ist bei seitenaufruf leer.');
+  check(regeln.SEITENAUFRUF_SEITEN.every((seite) => sqlWCode.includes(`'${seite}'`)) && /for insert to anon with check \(tag = current_date/.test(sqlWCode), 'Seitenaufruf-SQL: nur die festen Seiten, anon darf nur einfügen, nur mit heutigem Datum.');
+  check(!/grant|revoke|create table|alter table public\.anonyme_zaehler (add|drop) column/i.test(sqlWCode.replace(/drop constraint|add constraint/gi, '')), 'Seitenaufruf-SQL ändert keine Rechte und keine Spalten.');
+}
+{
   // Erweiterung 02.12.2026: Schritt-Ereignisse. 2026-12-02_anonyme_zaehler_schritte.sql schreibt die Listen vollständig neu
   // (alle bisherigen Ereignisse bleiben). Nur CHECKs und Einfügeregel, keine neue Spalte, keine neuen Rechte.
   const sqlV = read('docs/supabase/2026-12-02_anonyme_zaehler_schritte.sql');
   const sqlVCode = sqlV.replace(/--.*$/gm, '').replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')');
-  const ereignisListe = `('${regeln.ZAEHLER_EREIGNISSE.join("', '")}')`;
+  // Die Datei vom 02.12. kennt seitenaufruf nicht (kam am 16.12.2026 dazu, eigene SQL-Datei).
+  const ereignisListe = `('${regeln.ZAEHLER_EREIGNISSE.filter((e) => e !== 'seitenaufruf').join("', '")}')`;
   check(/NICHT AUSGEFÜHRT/.test(sqlV) && /^begin;/.test(sqlV) && /\ncommit;\n/.test(sqlV), 'Erweiterung liegt vorbereitet als eine Transaktion und ist nicht angewendet.');
   check(sqlVCode.includes(`check (ereignis in ${ereignisListe})`), 'Erweiterung: CHECK auf genau die Ereignisse aus shared/anonyme-zaehler.js.');
   check(sqlVCode.includes(`and ereignis in ${ereignisListe}`), 'Erweiterung: Einfügeregel für anon kennt genau dieselben Ereignisse.');
