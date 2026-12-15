@@ -301,4 +301,7 @@ expect(sanitizeReferrer('HP%0Aevil') === null, 'Nicht freigegebene Zeichen müss
 expect(!/@\/hooks\//.test(sdkUrl), 'Die reine SDK-URL-Hilfe darf keinen React-Hook importieren.');
 expect(/German form/i.test(read('src/i18n/locales/en/ambulant.json')), 'Die englische Ambulant-Seite muss die deutschsprachige Abschlussstrecke benennen.');
 
+// 15.12.2026: Wo „IKK-Bonus sichern“ wirbt (gemeinsamer Abschnitt auf /ambulant, /zahn, /stationaer), steht die Gegenrechnung Zusatzbeitrag.
+expect(/data-ikk-zusatzbeitrag/.test(read('src/components/sections/ambulant/AmbulantIKKWechsel.jsx')) && /Rechne den Zusatzbeitrag mit ein/.test(read('src/i18n/locales/de/ambulant.json')), 'Der IKK-Wechsel-Abschnitt braucht den Satz zur Gegenrechnung des Zusatzbeitrags.');
+
 console.log('Conversion-Disclosure-Contract erfüllt: vier klare Produktfunnels, starke Bonuschance und sichtbare Bedingungen.');

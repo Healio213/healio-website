@@ -205,6 +205,13 @@ const AmbulantIKKWechsel = ({ variant = 'ambulant', mobileSwipe = false, sealsIn
               />
             </button>
           </div>
+          {/* 15.12.2026: Gegenrechnung Zusatzbeitrag immer dazu (eigene Regel), kurz und sachlich. */}
+          <p data-ikk-zusatzbeitrag="" className="mx-auto mt-4 max-w-2xl text-center text-base leading-7 text-slate-700">
+            {t('ikkWechsel.zusatzbeitragHinweis')}{' '}
+            <Link to={lang === 'en' ? '/en/kassenboost' : '/kassenboost'} data-healio-nita-avoid className="font-bold text-emerald-800 underline decoration-home-mint/50 decoration-2 underline-offset-4 hover:text-emerald-950">
+              {t('ikkWechsel.zusatzbeitragLink')}
+            </Link>
+          </p>
           {/* Frank 01.11.2026: Auf /ambulant ersetzt dieser Abschnitt die
               Zwei-Wege-Karten; deren KassenBoost-Link wandert hierher (wie dort
               erst ab md, am Handy bleibt es bei den zwei Knöpfen). */}
