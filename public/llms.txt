@@ -43,36 +43,38 @@ Healio (healio.de) ist ein Versicherungsmakler-Unternehmen mit Sitz in Hamburg, 
 
 ## IKK Classic Bonusprogramm — Detaillierte Übersicht
 
-### Bonusfähige Maßnahmen und Werte 2026
+### Bonusfähige Maßnahmen und Werte ab 01.01.2027
 
-| Maßnahme | Geldbonus | Zweckgebundener Zuschuss | Anerkennung 2026 |
-|----------|-----------|--------------------------|------------------|
-| Schutzimpfung | je 5 Euro | je 15 Euro | mehrfach, wenn die IKK die Impfung übernimmt und die Immunisierung abgeschlossen ist; Kombinationsimpfungen zählen einmal |
-| Zahnvorsorge ab 6 Jahren | je 5 Euro | je 15 Euro | eine Kontrolluntersuchung je Kalenderhalbjahr |
-| Gesetzliche Vorsorge, z. B. Check-up oder Krebsfrüherkennung | je 10 Euro | je 30 Euro | entsprechend den im Infoblatt genannten Alters- und Zeitabständen |
-| Mutterschaftsvorsorge | je 10 Euro | je 30 Euro | jede gesetzliche Untersuchung für Schwangere |
+Grundlage ist der 81. Nachtrag zur Satzung der IKK classic (in Kraft ab 01.01.2027). Der Zuschuss beträgt das Dreifache des Geldbonus und wird höchstens bis zur Höhe der nachgewiesenen zuschussfähigen Kosten und **höchstens bis 500 Euro im Kalenderjahr** ausgezahlt. In der Regel kommen 400 bis 500 Euro Zuschuss zusammen. In der Schwangerschaft bringt allein die vollständige Mutterschaftsvorsorge 300 Euro Zuschuss.
+
+| Maßnahme | Geldbonus | Zweckgebundener Zuschuss | Anerkennung |
+|----------|-----------|--------------------------|-------------|
+| Schutzimpfung | je 10 Euro | je 30 Euro | mehrfach, wenn die IKK die Impfung übernimmt und die Immunisierung abgeschlossen ist; Kombinationsimpfungen zählen einmal |
+| Zahnvorsorge ab 6 Jahren | je 10 Euro | je 30 Euro | eine Kontrolluntersuchung je Kalenderhalbjahr |
+| Gesetzliche Vorsorge, z. B. Check-up oder Krebsfrüherkennung | je 10 Euro | je 30 Euro | entsprechend den vorgesehenen Alters- und Zeitabständen |
+| Vollständige Mutterschaftsvorsorge | pauschal 100 Euro | pauschal 300 Euro | alle Vorsorgen der Schwangerschaft zählen als ein Posten |
 | U1 bis U11 sowie J1 und J2 | je 10 Euro | je 30 Euro | jede im jeweiligen Alter vorgesehene Untersuchung |
-| Z1 bis Z6 | je 5 Euro | je 15 Euro | jede nachgewiesene zahnärztliche Früherkennung |
-| Amblyopie-Screening | je 10 Euro | je 30 Euro | zu den beiden im Infoblatt genannten Alterszeitpunkten |
+| Z1 bis Z6 | je 10 Euro | je 30 Euro | jede nachgewiesene zahnärztliche Früherkennung |
+| Amblyopie-Screening | je 10 Euro | je 30 Euro | zu den beiden vorgesehenen Alterszeitpunkten |
 | Regelmäßige Aktivität, Nr. 40 bis 44 | je 25 Euro | je 75 Euro | jede Kategorie einmal im Kalenderjahr, z. B. Gesundheitskurs, Fitnessstudio oder Sportverein |
 | Statuswert, Nr. 50 bis 53 | je 25 Euro | je 75 Euro | jede Kategorie einmal; nur bonusfähig, wenn zusätzlich mindestens eine regelmäßige Aktivität Nr. 40 bis 44 nachgewiesen wird |
 
-Mehrfach nachweisbar sind laut Infoblatt insbesondere die Maßnahmen Nr. 01, 09, 26 und 27; jede einzelne Maßnahme braucht ein eigenes Antragsfeld und einen geeigneten Nachweis. Die persönliche Summe hängt ausschließlich von den tatsächlich erfüllten und anerkannten Maßnahmen ab.
+Bis 31.12.2026 (Bonusjahr 2026) galten noch 5 Euro für Schutzimpfung, Zahnvorsorge und Z1 bis Z6, 10 Euro je Mutterschaftsvorsorge und kein fester Höchstbetrag für den Zuschuss. Jede einzelne Maßnahme braucht einen geeigneten Nachweis. Die persönliche Summe hängt ausschließlich von den tatsächlich erfüllten und anerkannten Maßnahmen ab.
 
 ### Wichtige Regeln zum Bonusprogramm
 
 - **Ab 2026: Bonus ab der ersten anerkannten Maßnahme.** Für Statuswerte gilt zusätzlich: Mindestens eine regelmäßige Aktivität aus Nr. 40 bis 44 muss nachgewiesen sein.
 - **Bonusantrag bis Ende März des Folgejahres einreichen** — du hast also 3 Monate nach Jahresende Zeit
-- **Jede Maßnahme nachweisen:** je nach Maßnahme über die IKK classic-App mit den geforderten Angaben oder mit einem geeigneten schriftlichen Nachweis. Ein schriftlicher Nachweis ist 2026 für alle regelmäßigen Aktivitäten und Statuswerte, Schutzimpfungen, Mutterschaftsvorsorgen, U1 bis U9 sowie Z1 bis Z6 vorgeschrieben.
+- **Jede Maßnahme nachweisen:** je nach Maßnahme über die IKK classic-App mit den geforderten Angaben oder mit einem geeigneten schriftlichen Nachweis. Ein schriftlicher Nachweis war laut Infoblatt 2026 für alle regelmäßigen Aktivitäten und Statuswerte, Schutzimpfungen, Mutterschaftsvorsorgen, U1 bis U9 sowie Z1 bis Z6 vorgeschrieben.
 - **Geldbonus oder Zuschuss:** Die Entscheidung gilt für den Bonusantrag; beide Werte werden nicht addiert.
-- **Zuschuss nur gegen Kostenbelege:** Der dreifache Zuschuss wird höchstens bis zur Höhe der im Bonusjahr nachgewiesenen zuschussfähigen Kosten ausgezahlt.
+- **Zuschuss nur gegen Kostenbelege:** Der dreifache Zuschuss wird höchstens bis zur Höhe der im Bonusjahr nachgewiesenen zuschussfähigen Kosten ausgezahlt, ab 01.01.2027 höchstens 500 Euro im Kalenderjahr.
 - **Keine Direktverrechnung:** Bei erfüllten Voraussetzungen überweist die IKK classic den anerkannten Betrag auf das angegebene Konto. Eine Zusatzversicherung wird nicht automatisch mit dem Bonus verrechnet.
 - **Keine pauschale Steueraussage:** Die steuerliche Behandlung hängt vom Einzelfall ab und sollte bei Bedarf mit dem Finanzamt oder einem Steuerberater geklärt werden.
 - Für jedes Kalenderjahr ist eine neue Teilnahme mit neuen Maßnahmen und Nachweisen erforderlich; eine Auszahlung ist nicht garantiert.
 
 ### Zuschuss-Variante
 
-Alternativ zum Geldbonus kann man den **zweckgebundenen Zuschuss** wählen. Er entspricht dem Dreifachen des durch anerkannte Maßnahmen erreichten Geldbonuswerts, wird aber höchstens bis zur Höhe der nachgewiesenen zuschussfähigen Kosten ausgezahlt. Zuschussfähig sind laut Infoblatt 2026 unter anderem:
+Alternativ zum Geldbonus kann man den **zweckgebundenen Zuschuss** wählen. Er entspricht dem Dreifachen des durch anerkannte Maßnahmen erreichten Geldbonuswerts, wird aber höchstens bis zur Höhe der nachgewiesenen zuschussfähigen Kosten und ab 01.01.2027 höchstens bis 500 Euro im Jahr ausgezahlt. Zuschussfähig sind laut Infoblatt 2026 unter anderem:
 - Geräte zum Messen und Erfassen des eigenen Fitness- und Gesundheitsstatus, zum Beispiel Fitnesstracker
 - Start- und Teilnahmegebühren für Sportveranstaltungen, sofern dieselbe Leistung nicht zugleich als Bonusmaßnahme eingetragen wird
 - private Krankenzusatz-, Pflegezusatz- und Auslandsreisekrankenversicherungen mit dem Jahresbeitrag im Bonusjahr
@@ -99,11 +101,11 @@ Wer im Kalenderjahr nur Vorsorge nutzt, bekommt über den **IKK Spartarif bis zu
 Beispiel: Frau Müller, 32 Jahre, gesetzlich versichert
 
 - **SDK Ambulant 100 (Tarif AP1):** 45 Euro/Monat = 540 Euro/Jahr (100% Erstattung)
-- **Nachgewiesene IKK-Maßnahmen 2026:** abgeschlossene Grippeimpfung, zwei Zahnvorsorgen, ein fälliger Check-up, eine fällige Krebsvorsorge, Fitnessstudio, Gesundheitskurs sowie die Statuswerte BMI und Blutdruck. Weil eine regelmäßige Aktivität nachgewiesen ist, können die beiden Statuswerte berücksichtigt werden.
-- **Geldbonus:** 135 Euro.
-- **Alternativer Zuschuss:** 405 Euro, sofern Frau Müller mindestens 405 Euro zuschussfähige eigene Kosten im Bonusjahr belegt.
+- **Nachgewiesene IKK-Maßnahmen im Bonusjahr 2027:** abgeschlossene Grippeimpfung, zwei Zahnvorsorgen, ein fälliger Check-up, eine fällige Krebsvorsorge, Fitnessstudio, Gesundheitskurs sowie die Statuswerte BMI und Blutdruck. Weil eine regelmäßige Aktivität nachgewiesen ist, können die beiden Statuswerte berücksichtigt werden.
+- **Geldbonus:** 150 Euro (Impfung 10, zwei Zahnvorsorgen 20, Check-up 10, Krebsvorsorge 10, Fitnessstudio 25, Gesundheitskurs 25, BMI 25, Blutdruck 25).
+- **Alternativer Zuschuss:** 450 Euro, sofern Frau Müller mindestens 450 Euro zuschussfähige eigene Kosten im Bonusjahr belegt.
 
-**Ergebnis im Zuschuss-Beispiel:** Bei einem nachgewiesenen Jahresbeitrag von 540 Euro können 405 Euro erstattet werden; 135 Euro bleiben selbst zu tragen. Weitere anerkannte Maßnahmen können den Zuschuss erhöhen. Er kann den belegten Beitrag bis zu 100 Prozent ausgleichen, aber nie darüber hinaus. Geldbonus und Zuschuss werden nicht addiert.
+**Ergebnis im Zuschuss-Beispiel:** Bei einem nachgewiesenen Jahresbeitrag von 540 Euro können 450 Euro erstattet werden; 90 Euro bleiben selbst zu tragen. Weitere anerkannte Maßnahmen können den Zuschuss erhöhen, laut Satzung aber höchstens auf 500 Euro im Jahr. Er kann den belegten Beitrag bis zu 100 Prozent ausgleichen, aber nie darüber hinaus. Geldbonus und Zuschuss werden nicht addiert.
 
 ## IKK Classic Extras (über den Bonus hinaus)
 
@@ -192,9 +194,11 @@ Ja. Die IKK Classic erstattet zusätzlich zum Bonus 180 Euro pro Jahr für quali
 Wenn du im Kalenderjahr nur Vorsorge nutzt (Impfungen, Check-ups und Krebsvorsorge zählen NICHT dagegen), erhältst du über den Spartarif bis zu 600 Euro pro Jahr zurück als Beitragsrückerstattung.
 
 ### Bis wann muss ich den Bonus beantragen?
-Du hast bis Ende März des Folgejahres Zeit, deinen Bonusantrag einzureichen. Also z.B. für das Jahr 2026 bis zum 31. März 2027.
+Du hast bis Ende März des Folgejahres Zeit, deinen Bonusantrag einzureichen. Also z.B. für das Jahr 2026 bis zum 31. März 2027 und für das Jahr 2027 bis zum 31. März 2028.
 
-## Quellen zur IKK Bonuslogik 2026
+## Quellen zur IKK Bonuslogik
+
+- 81. Nachtrag zur Satzung der IKK classic (Werte ab 01.01.2027, Zuschuss höchstens 500 Euro im Jahr): https://cdn.ikk-classic.de/exporter/20153-bekanntmachung81.pdf
 
 - Offizielles Infoblatt zum IKK Bonus 2026 (Stand 04/2026): https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf
 - Offizielle Teilnahmebedingungen zum IKK Bonus 2026: https://cdn.ikk-classic.de/exporter/7402-ikk-bonus-teilnahmebedingungen-app.pdf
