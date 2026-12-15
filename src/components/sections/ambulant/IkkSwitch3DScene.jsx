@@ -211,7 +211,7 @@ const IkkSwitch3DScene = ({ variant = 'ambulant' }) => {
         <div className="ikk-clay-journey__fund ikk-clay-journey__fund--destination">
           <small>{t('ikkWechsel.threeD.destinationKicker')}</small>
           <strong>{t('ikkWechsel.threeD.destinationFund')}</strong>
-          <span>{t('ikkWechsel.threeD.bonusValue')} {t('ikkWechsel.threeD.bonusLabel')}</span>
+          <span style={{ hyphens: 'none', WebkitHyphens: 'none' }}>{t('ikkWechsel.threeD.bonusValue')} {t('ikkWechsel.threeD.bonusLabel')}</span>
         </div>
 
         <div className="ikk-clay-journey__continuity">

@@ -48,11 +48,11 @@
       "label": "Ambulant-Budget"
     },
     "dental": {
-      "value": "bis 1.500 €",
+      "value": "bis 1.500\u00a0€",
       "label": "Zahn-Sofortschutz"
     },
     "bonus": {
-      "value": "bis 500 €",
+      "value": "bis 500\u00a0€",
       "label": "IKK-Bonus/Jahr"
     }
   },
