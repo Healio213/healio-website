@@ -41,6 +41,8 @@
     "test:route-keys": "node scripts/check-route-keys.mjs",
     "test:ambulant-bonus": "npm run test:ambulant-bonus-model && npm run test:ambulant-bonus-rendered",
     "test:ambulant-bonus-model": "node scripts/check-ambulant-bonus-calculator-model.mjs",
+    "test:ikk-bonus-2027": "node scripts/check-ikk-bonus-2027-contract.mjs",
+    "test:ikk-bonus-2027-rendered": "node scripts/check-ikk-bonus-2027-rendered.mjs",
     "test:ambulant-bonus-rendered": "node scripts/check-ambulant-bonus-calculator-rendered.mjs",
     "test:appointment": "node --test scripts/check-appointment-booking.mjs && node scripts/check-appointment-rendered.mjs",
     "test:pregnancy": "node --test scripts/check-pregnancy-bonus-model.mjs && node scripts/check-pregnancy-integration.mjs && node scripts/check-pregnancy-bonus-rendered.mjs && node scripts/check-bruno-ambulant-rendered.mjs && node scripts/check-bruno-final-flow.mjs && node scripts/check-pregnancy-guidance-rendered.mjs",

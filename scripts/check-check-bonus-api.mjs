@@ -17,6 +17,10 @@ import { createVersand } from '../shared/check-bonus-versand.js';
 import { createFakeSupabase } from './lib/check-bonus-fake-supabase.mjs';
 
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+// Die Prüfungen setzen den IKK-Stand selbst über den Zeitpunkt (jetzt). Ein von außen
+// erzwungener Stand (IKK_BONUS_STAND=2026|2027) würde ihn überdecken.
+delete process.env.IKK_BONUS_STAND;
 const TOKEN = 'x'.repeat(40);
 const LINK = 'l'.repeat(40);
 const CRON = 'c'.repeat(40);
@@ -310,7 +314,8 @@ test('IKK-Werte nur nach Fassung A: bis 31.12.2026 mit „Ab 2027“, danach ohn
       assert.doesNotMatch(m.html + m.text + m.betreff, /810|1\.155|400 bis 700|700 Euro/, `Mail ${nr}`);
     }
   }
-  assert.match(baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', ergebnis: { zuschuss: 1, jahresbeitrag: 2, geldbonus: 3 } }).html, /Bonuswerten der IKK classic ab 2027/);
+  assert.match(baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: vor, ergebnis: { zuschuss: 1, jahresbeitrag: 2, geldbonus: 3 } }).html, /Bonuswerten der IKK classic ab 2027\./);
+  assert.match(baueSerienmail(1, { vorname: 'Anna', abmeldeUrl: 'u', jetzt: nach, ergebnis: { zuschuss: 1, jahresbeitrag: 2, geldbonus: 3 } }).html, /Bonuswerten der IKK classic 2027\./);
   assert.equal(checkBonusTitel(2, vor), 'Ab 2027 bei der IKK classic laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz.');
   assert.equal(checkBonusTitel(2, nach), 'Bei der IKK classic laut Satzung bis zu 500 Euro Zuschuss im Jahr für deinen Zusatzschutz.');
   assert.equal(checkBonusTitel(1, vor), checkBonusTitel(1, nach));
@@ -333,13 +338,16 @@ test('Mail 2: Rechenbeispiel nur mit Werten ab 2027 (130 Euro Geldbonus, 390 Eur
   }
 });
 
-test('Rechner der Check-Seite: Werte ab 2027 und Deckel 500 nur in der schlanken Darstellung', () => {
+// Seit 15.12.2026 (Franks Entscheidung) rechnen alle Darstellungen des Rechners mit
+// den Werten ab 2027 und demselben Deckel; die schlanke Darstellung zeigt dieselben Zahlen wie bisher.
+test('Rechner: Werte ab 2027 und Deckel 500 in allen Darstellungen, auch auf der Check-Seite', () => {
   const quelle = read('src/components/sections/ambulant/AmbulantBonusCalculator.jsx');
-  assert.match(quelle, /zahn: \{ cash: 10, subsidy: 30 \}/);
-  assert.match(quelle, /impfung: \{ cash: 10, subsidy: 30 \}/);
-  assert.match(quelle, /cash: 100, subsidy: 300, countable: false/);
-  assert.match(quelle, /const SCHLANK_ZUSCHUSS_DECKEL = 500;/);
-  assert.match(quelle, /return schlank\s*\? \{ \.\.\.summe, totalSubsidyPotential: Math\.min\(summe\.totalSubsidyPotential, SCHLANK_ZUSCHUSS_DECKEL\) \}\s*: summe;/);
+  assert.match(quelle, /\{ id: 'zahn', cash: 10, subsidy: 30,/);
+  assert.match(quelle, /\{ id: 'impfung', cash: 10, subsidy: 30,/);
+  assert.match(quelle, /\{ id: 'mutterschaft', cash: 100, subsidy: 300 \}/);
+  assert.match(quelle, /subsidyCap: IKK_ZUSCHUSS_DECKEL,/);
+  assert.doesNotMatch(quelle, /SCHLANK_WERTE_2027|SCHLANK_ZUSCHUSS_DECKEL/);
+  assert.match(read('src/lib/ikkBonusStand.js'), /export const IKK_ZUSCHUSS_DECKEL = 500;/);
   assert.match(quelle, /Gerechnet mit den Bonuswerten der IKK classic ab 2027/);
   assert.match(read('src/content/check-bonus.js'), /Bonuswerten der IKK classic ab 2027/);
 });

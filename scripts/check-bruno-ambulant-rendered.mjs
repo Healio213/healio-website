@@ -64,7 +64,8 @@ try {
       });
     return {
       hasContinuation: Boolean(document.querySelector('#bonus-topic-continuation-heading')),
-      calculatorControls: document.querySelectorAll('button[aria-label="Mutterschaftsvorsorge: Anzahl erhöhen"]').length,
+      // Seit den Werten ab 2027 ist die Mutterschaftsvorsorge kein Zähler mehr; die Schutzimpfung schon.
+      calculatorControls: document.querySelectorAll('button[aria-label="Schutzimpfung: Anzahl erhöhen"]').length,
       content,
       heroTitle: hero.querySelector('h1').innerText.replace(/\s+/g, ' ').trim(),
       heroText: hero.textContent,

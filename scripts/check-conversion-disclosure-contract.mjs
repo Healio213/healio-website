@@ -103,9 +103,11 @@ expect(!/bis zu 100 %[^'\n]{0,40}ausgleich|Bis zu 100 % können möglich|Ja, bis
 expect(/Wie viel, hängt von deiner Kasse/i.test(read('src/components/sections/ambulant/AmbulantAufEinenBlick.jsx')), 'Der Bonus-Hinweis braucht die persönliche Berechnungsgrundlage in Sichtnähe.');
 expect(!/AmbulantIKKWechsel|KassenBoostChoiceHint|AmbulantBonusCalculator/.test(ambulantPage), 'Ambulant darf keine alte IKK- oder Doppelrechner-Strecke mehr rendern.');
 
-// Gemeinsamer Bonusrechner: 2026-Logik trennt Geldbonus und Zuschuss fachlich sauber.
-expect(/cash:\s*5,\s*subsidy:\s*15/.test(bonusCalculator) && /cash:\s*25,\s*subsidy:\s*75/.test(bonusCalculator), 'Der Bonusrechner muss Geldbonus und dreifachen Zuschuss getrennt modellieren.');
-expect(/id:\s*'mutterschaft'[\s\S]*?countable:\s*true/.test(bonusCalculator), 'Mutterschaftsvorsorge muss je nachgewiesener Untersuchung zählbar sein.');
+// Gemeinsamer Bonusrechner: Werte ab 2027 (81. Satzungsnachtrag, Franks Entscheidung
+// 15.12.2026) trennen Geldbonus und Zuschuss fachlich sauber.
+expect(/cash:\s*10,\s*subsidy:\s*30/.test(bonusCalculator) && /cash:\s*25,\s*subsidy:\s*75/.test(bonusCalculator), 'Der Bonusrechner muss Geldbonus und dreifachen Zuschuss getrennt modellieren.');
+expect(/\{ id: 'mutterschaft', cash: 100, subsidy: 300 \}/.test(bonusCalculator), 'Die vollständige Mutterschaftsvorsorge zählt ab 2027 als ein Posten (100 EUR Geldbonus, 300 EUR Zuschuss).');
+expect(/subsidyCap:\s*IKK_ZUSCHUSS_DECKEL/.test(bonusCalculator), 'Der Zuschuss muss auf den Höchstbetrag laut Satzung (500 EUR im Jahr) gedeckelt sein.');
 expect(/category:\s*'status'/.test(bonusCalculator) && /!hasRegularActivity/.test(bonusCalculator), 'Statuswerte dürfen nur zusammen mit einer regelmäßigen Aktivität zählen.');
 expect(/Math\.min\(totalSubsidyPotential,\s*jahresbeitrag\)/.test(bonusCalculator), 'Der Versicherungszuschuss muss auf den nachgewiesenen Jahresbeitrag gedeckelt sein.');
 expect(!/nettoErgebnis|resultPlus/.test(bonusCalculator), 'Ein nicht auszahlbarer Zuschussüberschuss darf nicht als Plus erscheinen.');

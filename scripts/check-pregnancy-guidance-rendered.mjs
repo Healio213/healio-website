@@ -175,14 +175,14 @@ try {
     await page.locator('#familien-einstieg-hinweis a[href="#bonus-example"]').click();
     await page.waitForFunction(() => location.hash === '#bonus-example' && document.querySelector('#bonus-example').open);
     await assertPrivacyUnchanged('Open calculator', true);
-    await page.locator('input[name="checkups"]').fill('10');
-    for (const name of ['course', 'studio', 'bmi', 'bloodPressure', 'dentalFirst', 'dentalSecond']) await page.locator(`input[name="${name}"]`).click();
+    // Werte ab Bonusjahr 2027: vollständige Mutterschaftsvorsorge als Häkchen, Zuschuss höchstens 500 EUR.
+    for (const name of ['checkups', 'course', 'studio', 'bmi', 'bloodPressure', 'dentalFirst', 'dentalSecond']) await page.locator(`input[name="${name}"]`).click();
     const output = label => page.$eval(`output[aria-label="${label}"]`, node => Number(node.textContent.replace(/EUR|€/g, '').trim().replace(/\./g, '').replace(',', '.')));
-    assert.equal(await output('Zuschusspotenzial'), 630, 'The existing calculator remains usable after the pregnancy decision');
-    assert.equal(await output('Geldbonus'), 210, 'The legitimate alternative Geldbonus remains intact');
+    assert.equal(await output('Zuschusspotenzial'), 500, 'The existing calculator remains usable after the pregnancy decision');
+    assert.equal(await output('Geldbonus'), 220, 'The legitimate alternative Geldbonus remains intact');
     await page.locator('input[name="eligiblePaidPremium"]').fill('800');
-    assert.equal(await output('Anrechenbarer Zuschuss'), 630);
-    assert.equal(await output('Verbleibender Eigenanteil'), 170);
+    assert.equal(await output('Anrechenbarer Zuschuss'), 500);
+    assert.equal(await output('Verbleibender Eigenanteil'), 300);
     assert.deepEqual(await links(), ['#bonus-example', '/ambulant?src=reel-f05#tarifwahl'], 'Calculator answers and stage never enter the onward URL');
     const onward = new URL((await links())[1], origin);
     assert.deepEqual([...onward.searchParams.keys()], ['src'], 'No stage/answer parameters go to /ambulant');
@@ -202,7 +202,7 @@ try {
       return forbiddenHost.test(url.hostname) || /\/api\/(?:analytics|.*events)/i.test(url.pathname) || record.method !== 'GET';
     });
     assert.deepEqual(forbiddenRequests, [], 'No attempted Google/Meta hosts, analytics/event endpoints or outbound submissions, including after reload');
-    results.push({ width, requests: viewportRequests.length, table: layout.tableVisible, mobileCards: layout.mobileCards, choices: 3, calculator: '630 EUR Zuschuss / 210 EUR Geldbonus', privacy: 'unchanged' });
+    results.push({ width, requests: viewportRequests.length, table: layout.tableVisible, mobileCards: layout.mobileCards, choices: 3, calculator: '500 EUR Zuschuss / 220 EUR Geldbonus', privacy: 'unchanged' });
     await page.close();
   }
 

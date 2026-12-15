@@ -29,7 +29,13 @@ assert.match(de.impact.items[1].detail, /fehlenden Zähnen/);
 assert.match(de.impact.items[2].detail, /Chefarztbehandlung/);
 assert.match(de.impact.disclaimer, /nicht automatisch/);
 assert.match(de.impact.disclaimer, /IKK classic/);
-assert.match(de.impact.disclaimer, /700 EUR\+/);
+// IKK-Werte ab 2027 (Franks Entscheidung 15.12.2026): bis 31.12.2026 mit „ab 2027“, ab
+// 01.01.2027 legt src/i18n/ikkBonus2027.js die Fassung ohne Zeitbezug darüber.
+assert.match(de.impact.disclaimer, /ab 2027 laut Satzung bis zu 500 EUR im Jahr/);
+assert.doesNotMatch(de.impact.disclaimer, /700|810/);
+const { IKK_BONUS_2027_TEXTE } = await import('../src/i18n/ikkBonus2027.js');
+assert.match(IKK_BONUS_2027_TEXTE.de.about.impact.disclaimer, /laut Satzung bis zu 500 EUR im Jahr/);
+assert.doesNotMatch(IKK_BONUS_2027_TEXTE.de.about.impact.disclaimer, /ab 2027|700|810/);
 
 assert.equal(de.routes.items.length, 3);
 assert.deepEqual(de.routes.items.map((item) => item.routeKey), ['leistungen', 'partner', 'unternehmen']);

@@ -26,8 +26,9 @@ assert.match(layout, /productSalesRoutes[\s\S]*'\/kassenboost'/);
 assert.match(layout, /productSalesRoutes[\s\S]*'\/en\/kassenboost'/);
 assert.match(layout, /productSalesRoutes\.has\(pathname\)/);
 assert.match(footer, /!hideAppPromotion &&/);
-assert.match(i18n, /kassenboost: deKassenBoost/);
-assert.match(i18n, /kassenboost: enKassenBoost/);
+// Seit dem Umbau auf nachgeladene Namensräume lädt i18n.js jede Datei unter
+// locales/<sprache>/ über import.meta.glob, also auch kassenboost.json.
+assert.match(i18n, /import\.meta\.glob\('\.\/locales\/\*\/\*\.json'\)/);
 
 assert.equal(
   de.privacy.confirmation,
@@ -41,8 +42,10 @@ assert.equal(de.seo.ogImageAlt, 'KassenBoost und Healio: vergleichen, Bonus nutz
 assert.equal(en.seo.ogImageAlt, 'KassenBoost and Healio: compare, use your bonus, get covered');
 assert.equal(de.employer.ctaHref, '/unternehmen#healio-belegschaft');
 assert.equal(en.employer.ctaHref, '/en/companies#healio-belegschaft');
-assert.equal(de.bonus.exampleLabel, 'Belegtes Beispiel, IKK classic, Bonusjahr 2026');
-assert.equal(en.bonus.exampleLabel, 'Verified example, IKK classic, bonus year 2026');
+// IKK-Werte ab 2027 (Franks Entscheidung 15.12.2026): 100 EUR Geldbonus oder
+// 300 EUR Zuschuss passen zum Bonusjahr 2027 (Deckel 500 EUR).
+assert.equal(de.bonus.exampleLabel, 'Beispiel, IKK classic, Bonusjahr 2027');
+assert.equal(en.bonus.exampleLabel, 'Example, IKK classic, bonus year 2027');
 
 assert.match(page, /https:\/\/kassenboost\.de\/\?utm_source=healio&utm_medium=bridge&utm_campaign=kassenboost/);
 assert.match(page, /ogImage="https:\/\/healio\.de\/images\/kassenboost-bridge-og\.png"/);

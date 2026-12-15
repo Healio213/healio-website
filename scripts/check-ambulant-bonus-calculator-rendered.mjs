@@ -92,24 +92,45 @@ try {
     incrementLabel: 'Schutzimpfung: Anzahl erhöhen',
     attempts: 20,
   });
-  const maternityCheckups = await exerciseCounter({
-    incrementLabel: 'Mutterschaftsvorsorge: Anzahl erhöhen',
+  const childCheckups = await exerciseCounter({
+    incrementLabel: 'U-Untersuchungen (U1-U11): Anzahl erhöhen',
     attempts: 20,
   });
-  assert.deepEqual({ vaccinations, maternityCheckups }, {
+  // Werte ab 2027 (81. Satzungsnachtrag, Franks Entscheidung 15.12.2026): Schutzimpfung
+  // 10 EUR Geldbonus, also 30 EUR Zuschuss je Impfung.
+  assert.deepEqual({ vaccinations, childCheckups }, {
     vaccinations: {
       count: 8,
       disabled: true,
       maxText: 'max. 8',
-      subsidyPotential: '120 €',
+      subsidyPotential: '240 €',
     },
-    maternityCheckups: {
-      count: 15,
+    childCheckups: {
+      count: 12,
       disabled: true,
-      maxText: 'max. 15',
-      subsidyPotential: '450 €',
+      maxText: 'max. 12',
+      subsidyPotential: '360 €',
     },
   }, 'Countable bonus activities must stop at their documented UI and calculation caps.');
+
+  // Die vollständige Mutterschaftsvorsorge zählt ab 2027 als ein Posten (100 EUR, 300 EUR Zuschuss).
+  const maternity = await page.evaluate(() => {
+    const reset = [...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Auswahl zurücksetzen');
+    reset?.click();
+    const toggle = [...document.querySelectorAll('[role="checkbox"]')]
+      .find((node) => (node.getAttribute('aria-label') || '').startsWith('Vollständige Mutterschaftsvorsorge.'));
+    toggle?.click();
+    return {
+      counter: Boolean(document.querySelector('button[aria-label^="Vollständige Mutterschaftsvorsorge: Anzahl"], button[aria-label^="Mutterschaftsvorsorge: Anzahl"]')),
+      label: toggle?.getAttribute('aria-label') || '',
+    };
+  });
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  const maternitySubsidy = await page.evaluate(() => [...document.querySelectorAll('span')]
+    .find((node) => node.textContent.trim() === 'Erreichtes Zuschusspotenzial:')?.parentElement?.lastElementChild?.textContent.trim() || '');
+  assert.equal(maternity.counter, false, 'Maternity care is one item from 2027, not a counter.');
+  assert.match(maternity.label, /100 Geldbonus, 300 Zuschuss/);
+  assert.equal(maternitySubsidy, '300 €');
 
   const readDentalBonusCard = async ({ route, amount, cta }) => {
     await page.goto(`http://127.0.0.1:${address.port}${route}`, { waitUntil: 'domcontentloaded' });
@@ -134,10 +155,11 @@ try {
 
   const germanDentalBonus = await readDentalBonusCard({
     route: '/zahn',
-    amount: '810 EUR',
+    amount: '500 EUR',
     cta: 'Zahn-Check starten',
   });
-  assert.match(germanDentalBonus.cardText, /Höchstwert laut Satzung 2026 · passende Nachweise · anerkannte Eigenkosten/);
+  assert.match(germanDentalBonus.cardText, /Höchstbetrag laut Satzung ab 2027 · passende Nachweise · anerkannte Eigenkosten/);
+  assert.doesNotMatch(germanDentalBonus.cardText, /810|1\.155|400 bis 700/);
   assert.match(germanDentalBonus.cardText, /tatsächlich erreichbare.*hängt von den aktuellen Bonusbedingungen ab/i);
   const germanDentalTarget = new URL(germanDentalBonus.ctaHref, `http://127.0.0.1:${address.port}/zahn`);
   assert.equal(germanDentalTarget.pathname, '/zahn', 'The German dental bonus CTA must stay on its route.');
@@ -145,10 +167,10 @@ try {
 
   const englishDentalBonus = await readDentalBonusCard({
     route: '/en/dental',
-    amount: '€810',
+    amount: '€500',
     cta: 'Start the dental check',
   });
-  assert.match(englishDentalBonus.cardText, /Maximum under the 2026 statutes · suitable evidence · recognised out-of-pocket costs/);
+  assert.match(englishDentalBonus.cardText, /Maximum under the statutes from 2027 · suitable evidence · recognised out-of-pocket costs/);
   assert.match(englishDentalBonus.cardText, /actually available depends on the current bonus terms/i);
   const englishDentalTarget = new URL(englishDentalBonus.ctaHref, `http://127.0.0.1:${address.port}/en/dental`);
   assert.equal(englishDentalTarget.pathname, '/en/dental', 'The English dental bonus CTA must stay on its route.');

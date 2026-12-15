@@ -71,7 +71,9 @@ try {
   const initialStorage = await storage();
   const initial = await page.$$eval('input', nodes => nodes.filter(node => node.name).map(node => ({ name: node.name, value: node.value, checked: node.checked, type: node.type })));
   assert(initial.every(input => input.type !== 'checkbox' || !input.checked), 'No evidence may be assumed at entry');
-  assert(['', '0'].includes(initial.find(input => input.name === 'checkups')?.value));
+  // Werte ab Bonusjahr 2027: die vollständige Mutterschaftsvorsorge ist ein Häkchen (Franks Entscheidung 15.12.2026).
+  assert.equal(initial.find(input => input.name === 'checkups')?.type, 'checkbox');
+  assert.equal(initial.find(input => input.name === 'checkups')?.checked, false);
   assert.equal(initial.find(input => input.name === 'eligiblePaidPremium')?.value, '');
   const output = label => page.$eval(`output[aria-label="${label}"]`, node => Number(node.textContent.replace(/EUR|€/g, '').trim().replace(/\./g, '').replace(',', '.')));
   assert(await page.$('#bonus-example'), 'The illustration must have a compact expandable entry');
@@ -93,11 +95,12 @@ try {
     await page.type(`input[name="${name}"]`, value);
     assert.equal(await page.$eval(`input[name="${name}"]`, node => node.value), value, `Input ${name} must reflect the replacement value`);
   };
-  await fill('checkups', '10');
+  await page.click('input[name="checkups"]');
+  assert.equal(await output('Zuschusspotenzial'), 300, 'Complete maternity care alone brings 300 EUR');
   for (const name of ['course', 'studio', 'bmi', 'bloodPressure', 'dentalFirst', 'dentalSecond']) await page.click(`input[name="${name}"]`);
-  assert.equal(await output('Zuschusspotenzial'), 630);
-  assert.equal(await output('Geldbonus'), 210);
-  assert.match(await page.$eval('#bonus-example', node => node.textContent), /eine Person.*Bonusjahr 2026/, 'The single-person, single-year scenario must be explicit without a declaration');
+  assert.equal(await output('Zuschusspotenzial'), 500, 'Subsidy is capped at 500 EUR per year from 2027');
+  assert.equal(await output('Geldbonus'), 220);
+  assert.match(await page.$eval('#bonus-example', node => node.textContent), /eine Person.*Bonusjahr 2027/, 'The single-person, single-year scenario must be explicit without a declaration');
   assert.equal(await page.$eval('#bonus-conditions', node => node.open), false);
   await page.$eval('#bonus-conditions > summary', node => node.scrollIntoView({ behavior: 'instant', block: 'center' }));
   await page.locator('#bonus-conditions > summary').click();
@@ -109,19 +112,19 @@ try {
   await toggleExample();
   assert.equal(await page.$eval('#bonus-example', node => node.open), false);
   await toggleExample();
-  assert.equal(await output('Zuschusspotenzial'), 630, 'Collapsing must preserve the current local example');
+  assert.equal(await output('Zuschusspotenzial'), 500, 'Collapsing must preserve the current local example');
   await fill('eligiblePaidPremium', '132,39');
   assert.equal(await output('Anrechenbarer Zuschuss'), 132.39);
   assert.equal(await output('Verbleibender Eigenanteil'), 0);
   await fill('eligiblePaidPremium', '800');
-  assert.equal(await output('Anrechenbarer Zuschuss'), 630);
-  assert.equal(await output('Verbleibender Eigenanteil'), 170);
+  assert.equal(await output('Anrechenbarer Zuschuss'), 500);
+  assert.equal(await output('Verbleibender Eigenanteil'), 300);
   for (const name of ['course', 'studio']) {
     await page.$eval(`input[name="${name}"]`, node => node.scrollIntoView({ behavior: 'instant', block: 'center' }));
     await page.locator(`input[name="${name}"]`).click();
     await page.waitForFunction(name => !document.querySelector(`input[name="${name}"]`).checked, { timeout: 5000 }, name);
   }
-  assert.equal(await output('Zuschusspotenzial'), 330, 'Status values require a regular activity');
+  assert.equal(await output('Zuschusspotenzial'), 360, 'Status values require a regular activity');
   assert.equal(await storage(), initialStorage, 'Personal selections must stay out of browser storage');
   const next = await page.$('a[href="/ambulant?src=reel-f05#tarifwahl"]');
   assert(next, 'Onward link must preserve only neutral campaign source');
@@ -156,7 +159,7 @@ try {
   assert.equal(Boolean(await page.$('[aria-label="Sprachpanel mit Nita öffnen"]')), HEALIO_VOICE_CONTACT_ENABLED, 'The normal site voice launcher must follow the operational contact flag');
   assert(await page.$('[data-healio-whatsapp="floating"]'), 'The normal site must retain its WhatsApp launcher');
   assert.deepEqual(errors, []);
-  console.log('Pregnancy rendered flow passed: collapsed illustration, native CTA/toggle, conditions, empty/630/partial/premium/status cases, no stored answers, links, schema, 1440/390/320px.');
+  console.log('Pregnancy rendered flow passed: collapsed illustration, native CTA/toggle, conditions, empty/300/500-cap/partial/premium/status cases, no stored answers, links, schema, 1440/390/320px.');
 } finally {
   await browser?.close();
   await server.close();
