@@ -321,7 +321,7 @@ const de = {
     cta: 'Zahn-Check starten',
     link: 'Krankenkasse passend zum Tarif finden',
     stamp: 'Laut Satzung bis zu',
-    // Werte des 81. Satzungsnachtrags der IKK classic (Franks Entscheidung 15.12.2026):
+    // Werte des 81. Satzungsnachtrags der IKK classic (Stand 15.12.2026 nach Franks Vorgabe 10.12.2026):
     // bis 31.12.2026 mit „Ab 2027“, danach ohne Zeitbezug.
     amount: '500 EUR',
     question: 'Wie viel davon holst du raus?',

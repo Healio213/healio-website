@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 const model = await import('../src/lib/pregnancyBonus.js').catch(() => ({}));
-// Werte ab Bonusjahr 2027 (81. Satzungsnachtrag, Franks Entscheidung 15.12.2026):
+// Werte ab Bonusjahr 2027 (81. Satzungsnachtrag, Stand 15.12.2026 nach Franks Vorgabe 10.12.2026):
 // vollständige Mutterschaftsvorsorge pauschal 100 EUR (300 EUR Zuschuss), Zahnvorsorge
 // je 10 EUR (30 EUR), Zuschuss höchstens 500 EUR im Jahr.
 const full = { checkups: true, course: true, studio: true, bmi: true, bloodPressure: true, dentalFirst: true, dentalSecond: true, sameYear: true };

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { calculatePregnancyBonus, PREGNANCY_BONUS_ITEMS, PREGNANCY_SUBSIDY_CAP } from '@/lib/pregnancyBonus';
 
-// Werte ab Bonusjahr 2027 (81. Satzungsnachtrag, Franks Entscheidung 15.12.2026):
+// Werte ab Bonusjahr 2027 (81. Satzungsnachtrag, Stand 15.12.2026 nach Franks Vorgabe 10.12.2026):
 // Die vollständige Mutterschaftsvorsorge zählt als ein Posten, Zuschuss höchstens 500 EUR.
 
 const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });

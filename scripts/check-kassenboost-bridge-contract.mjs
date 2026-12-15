@@ -42,7 +42,7 @@ assert.equal(de.seo.ogImageAlt, 'KassenBoost und Healio: vergleichen, Bonus nutz
 assert.equal(en.seo.ogImageAlt, 'KassenBoost and Healio: compare, use your bonus, get covered');
 assert.equal(de.employer.ctaHref, '/unternehmen#healio-belegschaft');
 assert.equal(en.employer.ctaHref, '/en/companies#healio-belegschaft');
-// IKK-Werte ab 2027 (Franks Entscheidung 15.12.2026): 100 EUR Geldbonus oder
+// IKK-Werte ab 2027 (Stand 15.12.2026 nach Franks Vorgabe 10.12.2026): 100 EUR Geldbonus oder
 // 300 EUR Zuschuss passen zum Bonusjahr 2027 (Deckel 500 EUR).
 assert.equal(de.bonus.exampleLabel, 'Beispiel, IKK classic, Bonusjahr 2027');
 assert.equal(en.bonus.exampleLabel, 'Example, IKK classic, bonus year 2027');

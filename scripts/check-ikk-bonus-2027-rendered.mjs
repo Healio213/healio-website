@@ -4,7 +4,7 @@
  * Startet den Vite-Server zweimal, einmal mit Stand 2026 (bis 31.12.2026) und
  * einmal mit Stand 2027 (ab 01.01.2027) über VITE_IKK_BONUS_STAND, und liest
  * den sichtbaren Text der betroffenen Seiten.
- * Franks Entscheidung 15.12.2026: Werbe- und Produktseiten zeigen in beiden
+ * Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: Werbe- und Produktseiten zeigen in beiden
  * Ständen keine alten Werte, bis 31.12.2026 mit „ab 2027“ im Satz. Ratgeber
  * dürfen bis 31.12.2026 die Werte 2026 zeigen, im Stand 2027 nicht mehr.
  * Der Kassenbonus-Film ist in beiden Ständen ausgeblendet.

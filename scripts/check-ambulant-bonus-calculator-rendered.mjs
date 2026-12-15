@@ -96,7 +96,7 @@ try {
     incrementLabel: 'U-Untersuchungen (U1-U11): Anzahl erhöhen',
     attempts: 20,
   });
-  // Werte ab 2027 (81. Satzungsnachtrag, Franks Entscheidung 15.12.2026): Schutzimpfung
+  // Werte ab 2027 (81. Satzungsnachtrag, Stand 15.12.2026 nach Franks Vorgabe 10.12.2026): Schutzimpfung
   // 10 EUR Geldbonus, also 30 EUR Zuschuss je Impfung.
   assert.deepEqual({ vaccinations, childCheckups }, {
     vaccinations: {

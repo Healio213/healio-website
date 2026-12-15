@@ -17,7 +17,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import ExplainerVideoCard from '@/components/sections/shared/ExplainerVideoCard';
 import { createFAQSchema, createServiceSchema, createWebPageSchema } from '@/lib/createSchemaMarkup';
 
-// Erklärfilm Kassenbonus: ausgeblendet seit Franks Entscheidung 15.12.2026, weil
+// Erklärfilm Kassenbonus: ausgeblendet seit dem Stand 15.12.2026 nach Franks Vorgabe 10.12.2026, weil
 // die Fassung v1 im Ton die IKK-Werte 2026 nennt (810 / 400 bis 700 / 1.155 EUR).
 // Hier die neu vertonte Fassung mit den Werten ab 2027 eintragen (Sprechtext T5 in
 // Healio/IKK-BONUS-UMSTELLUNG-2027.md), Form:

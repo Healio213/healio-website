@@ -71,7 +71,7 @@ try {
   const initialStorage = await storage();
   const initial = await page.$$eval('input', nodes => nodes.filter(node => node.name).map(node => ({ name: node.name, value: node.value, checked: node.checked, type: node.type })));
   assert(initial.every(input => input.type !== 'checkbox' || !input.checked), 'No evidence may be assumed at entry');
-  // Werte ab Bonusjahr 2027: die vollständige Mutterschaftsvorsorge ist ein Häkchen (Franks Entscheidung 15.12.2026).
+  // Werte ab Bonusjahr 2027: die vollständige Mutterschaftsvorsorge ist ein Häkchen (Stand 15.12.2026 nach Franks Vorgabe 10.12.2026).
   assert.equal(initial.find(input => input.name === 'checkups')?.type, 'checkbox');
   assert.equal(initial.find(input => input.name === 'checkups')?.checked, false);
   assert.equal(initial.find(input => input.name === 'eligiblePaidPremium')?.value, '');

@@ -2,7 +2,7 @@
  * Übersetzungen ab 01.01.2027 (81. Satzungsnachtrag der IKK classic, Zuschuss
  * höchstens 500 EUR im Jahr, Fassung A aus Healio/IKK-BONUS-UMSTELLUNG-2027.md).
  *
- * Franks Entscheidung 15.12.2026: Die Übersetzungsdateien nennen schon jetzt die
+ * Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: Die Übersetzungsdateien nennen schon jetzt die
  * Werte ab 2027, mit „ab 2027“ im Satz. i18n.js legt ab 01.01.2027 diese
  * Teilbäume darüber, damit der Zeitbezug entfällt. Hier stehen nur Schlüssel,
  * deren Wortlaut sich zum Jahreswechsel ändert; Texte, die vorher und nachher

@@ -36,7 +36,7 @@ const TOPICS = {
     path: '/schwangerschaft',
     // Kopfzeile nach Eisert: Ergebnis, Bedingung, Einwand gleich vorweg.
     // Werte des 81. Satzungsnachtrags der IKK classic (höchstens 500 EUR Zuschuss im Jahr).
-    // Bis 31.12.2026 mit „ab 2027“ (Franks Entscheidung 15.12.2026), danach ohne Zeitbezug.
+    // Bis 31.12.2026 mit „ab 2027“ (Stand 15.12.2026 nach Franks Vorgabe 10.12.2026), danach ohne Zeitbezug.
     title: ikkText(
       'Schwanger? Ab 2027 sind laut Satzung <highlight>bis zu 500\u00a0EUR</highlight> für dich drin.',
       'Schwanger? Laut Satzung sind <highlight>bis zu 500\u00a0EUR</highlight> für dich drin.',

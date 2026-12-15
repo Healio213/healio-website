@@ -29,7 +29,7 @@ assert.match(de.impact.items[1].detail, /fehlenden Zähnen/);
 assert.match(de.impact.items[2].detail, /Chefarztbehandlung/);
 assert.match(de.impact.disclaimer, /nicht automatisch/);
 assert.match(de.impact.disclaimer, /IKK classic/);
-// IKK-Werte ab 2027 (Franks Entscheidung 15.12.2026): bis 31.12.2026 mit „ab 2027“, ab
+// IKK-Werte ab 2027 (Stand 15.12.2026 nach Franks Vorgabe 10.12.2026): bis 31.12.2026 mit „ab 2027“, ab
 // 01.01.2027 legt src/i18n/ikkBonus2027.js die Fassung ohne Zeitbezug darüber.
 assert.match(de.impact.disclaimer, /ab 2027 laut Satzung bis zu 500 EUR im Jahr/);
 assert.doesNotMatch(de.impact.disclaimer, /700|810/);

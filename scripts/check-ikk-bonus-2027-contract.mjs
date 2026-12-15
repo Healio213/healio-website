@@ -2,7 +2,7 @@
  * Prüfvertrag IKK-Bonus-Umstellung (81. Satzungsnachtrag, Zuschuss höchstens
  * 500 EUR im Jahr ab 01.01.2027).
  *
- * Franks Entscheidung 15.12.2026: Rechner rechnen ab sofort mit den Werten
+ * Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: Rechner rechnen ab sofort mit den Werten
  * 2027 und dem Deckel 500 EUR. Werbe- und Produktseiten nennen bis 31.12.2026
  * die neuen Werte mit „ab 2027“, ab 01.01.2027 ohne Zeitbezug; ein alter Wert
  * steht dort in keinem Stand. Ratgeber und Blog schalten erst am 01.01.2027

@@ -18,7 +18,7 @@ import { BEISPIEL_GRUPPE } from '@/data/sdkAmbulantBeitraege';
 import { useLanguage } from '@/hooks/useLanguage';
 
 // IKK classic Bonustabelle ab 2027 (81. Satzungsnachtrag, Healio/IKK-BONUS-UMSTELLUNG-2027.md).
-// Franks Entscheidung 15.12.2026: alle Rechner (/ambulant, /zahn, /stationaer,
+// Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: alle Rechner (/ambulant, /zahn, /stationaer,
 // /check/bonus) rechnen ab sofort mit diesen Werten und dem Deckel von 500 EUR.
 // Geldbonus und Zuschuss sind Alternativen; der Zuschuss beträgt das Dreifache
 // des Geldbonus, höchstens die nachgewiesenen zuschussfähigen Kosten und

@@ -2,7 +2,7 @@
  * Ratgeber ab dem IKK-Bonusjahr 2027.
  *
  * Bis 31.12.2026 bleiben die Artikel unverändert (Dreiklang 810 / 400 bis 700 /
- * 1.155 EUR als Werte 2026; Franks Entscheidung 15.12.2026: Ratgeber und Blog
+ * 1.155 EUR als Werte 2026; Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: Ratgeber und Blog
  * schalten erst am 01.01.2027 per Datum um). Ab 01.01.2027 ersetzen
  * RatgeberArtikelPage und das FAQ-Schema in scripts/seo-routes.mjs je Artikel die hier gelisteten Sätze durch die Fassung
  * nach dem 81. Satzungsnachtrag (Zuschuss höchstens 500 EUR im Jahr), ohne

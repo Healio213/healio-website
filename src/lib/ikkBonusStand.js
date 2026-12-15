@@ -12,7 +12,7 @@
  * - Vollständige Mutterschaftsvorsorge pauschal 100 EUR Geldbonus statt
  *   10 EUR je Untersuchung.
  *
- * Franks Entscheidung 15.12.2026 (Regel 10.12.): Alle Rechner rechnen ab sofort
+ * Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: Alle Rechner rechnen ab sofort
  * mit diesen Werten und dem Deckel von 500 EUR. Seitentexte nennen bis
  * 31.12.2026 die neuen Werte mit „ab 2027“ im Satz und springen ab 01.01.2027
  * auf die Fassung ohne Zeitbezug. Es gibt genau einen Datumsschalter:
