@@ -148,3 +148,11 @@ test('F6 Altersgrenze: keine Meldung „Bitte wähle eine Stufe.“, ohne Grenze
   const ohneGrenze = m.fehlerTarif(stationaer, { ...daten, geburtsdatum: '05.03.1990' }, { heute, beginn: { iso: '2027-01-01' }, grenze: null });
   assert.ok(ohneGrenze.some((f) => f.key === 'tarif' && f.text === 'Bitte wähle eine Stufe.'));
 });
+
+// 15.12.2026: Die Option „Rückwirkend ab …“ braucht den Hinweis nach SDK AVB Teil I 1.751 Abschnitt 4 Abs. 1 und 2:
+// Der Schutz beginnt nicht vor Abschluss des Vertrags, frühere Versicherungsfälle sind nicht gedeckt.
+test('Rückwirkend ab: Hinweis, dass früher eingetretene Fälle nicht gedeckt sind', () => {
+  const quelle = fs.readFileSync(path.join(SRC, 'components/antragsmaske/SchrittTarif.jsx'), 'utf8');
+  assert.match(quelle, /data-rueckwirkend-hinweis/);
+  assert.match(quelle, /Der Schutz beginnt nicht vor dem Abschluss des Vertrags\. Für Versicherungsfälle, die vorher eingetreten sind, wird nicht geleistet\./);
+});

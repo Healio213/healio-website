@@ -489,6 +489,11 @@ export default function SchrittTarif({
               Später beginnen
             </OptionCard>
           )}
+          {beginnWahl.frueher && daten.beginnArt === 'anderer' && daten.beginnIso === beginnWahl.frueher.iso && (
+            <p data-rueckwirkend-hinweis="" className="sm:col-span-2 text-base leading-7 text-home-slate">
+              Der Schutz beginnt nicht vor dem Abschluss des Vertrags. Für Versicherungsfälle, die vorher eingetreten sind, wird nicht geleistet.
+            </p>
+          )}
           {anderer && daten.beginnIso !== beginnWahl.frueher?.iso && (
             <div className="sm:col-span-2 sm:max-w-sm">
               <label htmlFor="feld-beginnDatum" className="sr-only">Beginn am</label>
