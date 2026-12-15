@@ -1,3 +1,5 @@
+import { applyBlogIkkBonus2027 } from './blogIkkBonus2027.js';
+
 const EDITORIAL_UPDATE_AT = '2026-09-02T00:00:00.000Z';
 
 const CURRENT_BONUS_WORDING = 'Ein passender Kassenbonus kann den individuellen Versicherungsbeitrag abhängig von Kasse, Aktivitäten, Nachweisen und Tarif bis zu 100 % reduzieren.';
@@ -209,7 +211,10 @@ function replaceLiteralsDeep(value, replacements) {
 
 export function applyBlogEditorialFixes(article) {
   if (!article || typeof article !== 'object') return article;
+  return applyBlogIkkBonus2027(applyArticleFixes(article));
+}
 
+function applyArticleFixes(article) {
   const fixes = ARTICLE_FIXES[article.slug];
   if (!fixes) return article;
 

@@ -19,6 +19,7 @@ import { ambulantAnlassSeoRoute } from '../src/content/ambulantAnlaesse/seo.js';
 import { zahnAnlassSeiten } from '../src/content/zahnAnlaesse/index.js';
 import { zahnAnlassSeoRoute } from '../src/content/zahnAnlaesse/seo.js';
 import { applyBlogEditorialFixes } from '../src/lib/blogEditorialFixes.js';
+import { ratgeberMitIkkStand } from '../src/content/ikkBonus2027Ratgeber.js';
 import { AMBULANT_FAQS } from '../src/components/sections/ambulant/ambulantFaqs.js';
 import { ZAHN_DIREKT_FAQ } from '../src/components/sections/dental/dentalContent.js';
 import { antragTelefonAktiv, antragsmaskeAktiv, antragswahlAktiv } from '../src/config/contactChannels.js';
@@ -73,7 +74,11 @@ const ratgeberSchema = (article) => {
     }),
   ];
 
-  if (article.faqs?.length) graph.push(createFAQSchema(article.faqs));
+  // Ab 01.01.2027 gelten in den FAQ dieselben IKK-Ersetzungen wie auf der Seite
+  // (src/content/ikkBonus2027Ratgeber.js), damit ein Bau nach dem Jahreswechsel
+  // keine Werte 2026 im statischen HTML hinterlässt.
+  const faqs = ratgeberMitIkkStand(article.slug, article.faqs || []);
+  if (faqs.length) graph.push(createFAQSchema(faqs));
 
   return graph;
 };
@@ -534,7 +539,7 @@ export const seoRoutes = [
   {
     path: '/blog/kassenbonus-was-ist-drin',
     title: 'Kassenbonus: Was ist das, und wie viel ist wirklich drin? | Healio',
-    description: 'Kassenbonus einfach erklärt: Definition, IKK-Beispiel laut Satzung bis zu 810 EUR und wie dein Bonus zum Zuschuss für deinen Zusatzschutz wird.',
+    description: 'Kassenbonus einfach erklärt: Definition, IKK-Beispiel laut Satzung ab 2027 bis zu 500 EUR und wie dein Bonus zum Zuschuss für deinen Zusatzschutz wird.',
     canonical: 'https://healio.de/blog/kassenbonus-was-ist-drin',
     lang: 'de',
   },

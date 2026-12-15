@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import RatgeberArticleLayout from '@/components/ratgeber/RatgeberArticleLayout';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { RATGEBER_GROUP_OF, RATGEBER_LOADERS } from '@/content/ratgeber/registry.loaders';
+import { ratgeberMitIkkStand } from '@/content/ikkBonus2027Ratgeber';
 
 /**
  * Artikelseite /ratgeber/:slug.
@@ -22,7 +23,7 @@ const lazyArticleFor = (slug) => {
     LazyArticle = React.lazy(() => load().then(
       ({ article }) => ({
         default: function LoadedRatgeberArticle() {
-          return <RatgeberArticleLayout article={article} groupId={groupId} />;
+          return <RatgeberArticleLayout article={ratgeberMitIkkStand(slug, article)} groupId={groupId} />;
         },
       }),
       (error) => {
