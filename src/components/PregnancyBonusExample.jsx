@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { calculatePregnancyBonus, PREGNANCY_BONUS_ITEMS } from '@/lib/pregnancyBonus';
+import { calculatePregnancyBonus, PREGNANCY_BONUS_ITEMS, PREGNANCY_SUBSIDY_CAP } from '@/lib/pregnancyBonus';
+
+// Werte ab Bonusjahr 2027 (81. Satzungsnachtrag, Franks Entscheidung 15.12.2026):
+// Die vollständige Mutterschaftsvorsorge zählt als ein Posten, Zuschuss höchstens 500 EUR.
 
 const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const money = (v) => (typeof v === 'number' && Number.isFinite(v) ? eur.format(v) : null);
@@ -26,11 +29,12 @@ const REGULAR_SUBSIDY = Math.max(...PREGNANCY_BONUS_ITEMS.filter((item) => item.
 const unlockAmount = (selection) => REGULAR_SUBSIDY + PREGNANCY_BONUS_ITEMS
   .filter((item) => item.category === 'status' && selection[item.id] === true)
   .reduce((sum, item) => sum + item.subsidy, 0);
-const unlockText = (selection) => {
+const unlockText = (selection, potential) => {
   const bmi = selection.bmi === true;
   const pressure = selection.bloodPressure === true;
   const counted = bmi && pressure ? 'BMI und Blutdruck zählen' : bmi ? 'der BMI zählt' : 'der Blutdruck zählt';
-  return `Mit einem Kurs oder einer Studio-Mitgliedschaft kämen in diesem Beispiel bis zu ${money(unlockAmount(selection))} dazu, weil dann auch ${counted}.`;
+  const amount = Math.max(0, Math.min(unlockAmount(selection), PREGNANCY_SUBSIDY_CAP - potential));
+  return `Mit einem Kurs oder einer Studio-Mitgliedschaft kämen in diesem Beispiel bis zu ${money(amount)} dazu, weil dann auch ${counted}.`;
 };
 
 const CHECKS = [
@@ -79,12 +83,16 @@ export default function PregnancyBonusExample() {
               <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-home-ice text-2xl text-home-midnight"><span className="group-open/example:hidden">+</span><span className="hidden group-open/example:inline">−</span></span>
             </summary>
             <div className="border-t border-home-slate/15 px-5 pb-5 sm:px-8 sm:pb-8">
-              <p className="mt-5 text-base leading-relaxed text-home-slate">Wir rechnen beispielhaft für eine Person im Bonusjahr 2026 nach dem IKK-classic-Modell. Deine Auswahl bleibt nur in diesem Browser und wird nicht an Healio übermittelt.</p>
+              <p className="mt-5 text-base leading-relaxed text-home-slate">Wir rechnen beispielhaft für eine Person im Bonusjahr 2027 nach dem IKK-classic-Modell, mit höchstens {money(PREGNANCY_SUBSIDY_CAP)} Zuschuss im Jahr. Deine Auswahl bleibt nur in diesem Browser und wird nicht an Healio übermittelt.</p>
           <div className="mt-5 grid gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-[3fr_2fr]" role="group" aria-label="Bonusbeispiel Schwangerschaft">
             <div>
-              <label htmlFor="checkups" className="block font-semibold">Schwangerschaftsvorsorgen</label>
-              <p id="checkups-hint" className="text-base leading-relaxed text-home-slate">Wie viele gesetzliche Vorsorgeuntersuchungen möchtest du im Beispiel berücksichtigen?</p>
-              <input id="checkups" name="checkups" type="number" min="0" step="1" inputMode="numeric" aria-describedby="checkups-hint" value={selection.checkups ?? ''} onChange={update} className={`${field} max-w-[8rem]`} />
+              <div className="flex items-start gap-3">
+                <input id="checkups" name="checkups" type="checkbox" checked={selection.checkups === true} onChange={update} aria-describedby="checkups-hint" className={`mt-1 h-5 w-5 shrink-0 rounded accent-home-mint ${focus}`} />
+                <div>
+                  <label htmlFor="checkups" className="block font-semibold">Alle Vorsorgen der Schwangerschaft</label>
+                  <p id="checkups-hint" className="text-base leading-relaxed text-home-slate">Die vollständige Mutterschaftsvorsorge zählt bei der IKK classic als ein Posten.</p>
+                </div>
+              </div>
 
               <fieldset className="mt-6">
                 <legend className="font-semibold">Was soll noch dazukommen?</legend>
@@ -128,7 +136,7 @@ export default function PregnancyBonusExample() {
               {blockedText(result.blockedStatus) && (
                 <p className="mt-5 rounded-2xl bg-white p-4 text-base leading-relaxed">
                   {blockedText(result.blockedStatus)}{' '}
-                  <span className="mt-2 block font-semibold">{unlockText(selection)}</span>
+                  <span className="mt-2 block font-semibold">{unlockText(selection, result.potential)}</span>
                 </p>
               )}
               <p className="mt-5 text-base leading-relaxed text-home-slate">Unverbindliches Rechenbeispiel. Die Auszahlung richtet sich nach den Voraussetzungen und der Anerkennung durch die IKK classic. Tarifleistungen sind hier nicht enthalten.</p>
@@ -137,7 +145,7 @@ export default function PregnancyBonusExample() {
               <details id="bonus-conditions" className="mt-6 border-t border-home-slate/20 pt-5">
                 <summary className={`-my-2.5 cursor-pointer py-2.5 font-semibold md:my-0 md:py-0 ${focus}`}>Gut zu wissen</summary>
                 <ul className="mt-4 max-w-prose list-disc space-y-3 pl-5 text-base leading-relaxed text-home-slate hyphens-auto [hyphenate-limit-chars:10_4_4]">
-                  <li>Dieses Beispiel zeigt die Maßnahmen aus dem Reel für eine Person im Bonusjahr 2026, nicht das gesamte Bonusprogramm. Es ist kein Antrag und prüft keinen persönlichen Anspruch.</li>
+                  <li>Dieses Beispiel zeigt ausgewählte Maßnahmen für eine Person im Bonusjahr 2027, nicht das gesamte Bonusprogramm. Es ist kein Antrag und prüft keinen persönlichen Anspruch.</li>
                   <li>In der Schwangerschaft wird ärztlich beurteilt, welcher BMI angemessen ist. BMI und Blutdruck zählen nur zusammen mit einer regelmäßigen bonusfähigen Aktivität. Hier im Rechner sind das Kurs oder Studio. Die Seite gibt keine Empfehlungen, wie du bestimmte Werte erreichst.</li>
                   <li>Für die Auszahlung gelten die Teilnahmebedingungen und Nachweise der IKK classic. Je nach Maßnahme kann auch innerhalb der IKK-App bestätigt werden. Die IKK kann weitere Nachweise anfordern; die Auswahl hier ersetzt ihre Anerkennung nicht.</li>
                   <li>Gesetzliche Schwangerschaftsvorsorgen zählen, zusätzliche Selbstzahlertests nicht. Kurse müssen anerkannt sein; beim Fitnessstudio zählt eine aktive Mitgliedschaft.</li>

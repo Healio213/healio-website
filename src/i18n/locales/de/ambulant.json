@@ -442,9 +442,9 @@
         "desc": "Frauen 50 bis 75, alle 2 Jahre"
       },
       "mutterschaft": {
-        "title": "Mutterschaftsvorsorge",
-        "desc": "Je gesetzlich vorgesehener Untersuchung",
-        "unit": "Untersuchung(en)"
+        "title": "Vollständige Mutterschaftsvorsorge",
+        "desc": "Alle Vorsorgen der Schwangerschaft, zählt als ein Posten",
+        "unit": ""
       },
       "kind": {
         "title": "U-Untersuchungen (U1-U11)",
@@ -524,7 +524,7 @@
     "increase": "Anzahl erhöhen",
     "trustNote": "Nachweise einfach digital einreichen",
     "trustNoteDesc": "Für Vorsorge und Zahnvorsorge genügt in der Regel der Eintrag im Antrag mit Praxis und Datum. Für Sport, Kurse, BMI, Blutdruck, Schutzimpfungen und Mutterschaftsvorsorgen verlangt die IKK classic einen schriftlichen Nachweis, zum Beispiel Teilnahmebescheinigung, Impfausweis oder Mutterpass. Für den Zuschuss weist du zusätzlich Versicherungsart, Zeitraum und gezahlten Beitrag nach.",
-    "officialSource": "Offizielles IKK-Infoblatt 2026 (Stand 04/2026)",
+    "officialSource": "Satzung der IKK classic ab 01.01.2027 (81. Nachtrag)",
     "resetSelection": "Auswahl zurücksetzen",
     "yourBonus": "Möglicher Zuschuss zu deinem Beitrag:",
     "tariffInfo": "Tarif Ambulant 100 (AP1), 100 % Erstattung",
@@ -536,6 +536,7 @@
     "subsidyPotentialLabel": "Erreichtes Zuschusspotenzial:",
     "eligibleSubsidyLabel": "Für diesen Beitrag anrechenbar:",
     "orCashBonus": "Alternativ als Geldbonus:",
+    "subsidyCapNote": "Ab 2027 zahlt die IKK classic laut Satzung höchstens {{amount}} € Zuschuss im Jahr, auch wenn deine Maßnahmen rechnerisch mehr ergeben.",
     "unusedPotential": "{{amount}} € weiteres Zuschusspotenzial wären nur mit zusätzlichen nachgewiesenen zuschussfähigen Kosten nutzbar. Es wird nicht als Plus ausgezahlt.",
     "editHint": "Klicke auf den Beitrag, um deinen individuellen Betrag einzugeben (inkl. Risikozuschlag).",
     "customPremiumNote": "Dein Beitrag bleibt erhalten. Prüfe ihn bei einer anderen Tarifstufe erneut.",
@@ -552,7 +553,7 @@
     "pregnantLabel": "Ich bin schwanger",
     "pregnantHint": "Rechnet mit allen Vorsorgen in der Schwangerschaft.",
     "pregnantResultTitle": "Gerechnet, wenn du alle Vorsorgen und Aktivitäten in der Schwangerschaft wahrnimmst.",
-    "pregnantResultText": "Der Bonus bezahlt deinen Zusatzschutz, dein Gesundheitsbudget bleibt bestehen. Das ist der Höchstwert laut Satzung, wenn alles gleichzeitig zutrifft.",
+    "pregnantResultText": "Der Bonus bezahlt deinen Zusatzschutz, dein Gesundheitsbudget bleibt bestehen. Ab 2027 bringt die vollständige Mutterschaftsvorsorge allein 300 EUR Zuschuss, insgesamt zahlt die IKK classic höchstens 500 EUR im Jahr.",
     "pregnantLink": "Mehr zur Schwangerschaft"
   },
   "beispielrechnung": {
@@ -704,8 +705,8 @@
       "destinationFund": "IKK classic",
       "continuity": "Versicherungsschutz bleibt lückenlos",
       "continuitySub": "Du wechselst nur die gesetzliche Krankenkasse",
-      "bonusValue": "700 EUR+",
-      "bonusLabel": "Bonus möglich",
+      "bonusValue": "ab 2027 bis 500 EUR",
+      "bonusLabel": "Zuschuss im Jahr",
       "flowLabel": "Der Bonus unterstützt deinen Beitrag",
       "variants": {
         "ambulant": {

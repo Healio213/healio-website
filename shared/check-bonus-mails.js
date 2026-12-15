@@ -223,7 +223,7 @@ const ergebnisZeile = (label, wert, stark = false) => `<tr>
 </tr>`;
 
 /** Ergebnisblock in Mail 1: nur die drei Beträge aus dem Rechner. */
-const ergebnisBlock = (ergebnis) => {
+const ergebnisBlock = (ergebnis, jetzt) => {
   if (!ergebnis) return '';
   return `<table role="presentation" class="kasten" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 20px;background:#f4faf7;border:1px solid #dcebe4;border-radius:14px;">
 <tr><td style="padding:16px 20px;">
@@ -233,7 +233,7 @@ ${ergebnisZeile('Möglicher Zuschuss für deinen Beitrag', euro(ergebnis.zuschus
 ${ergebnisZeile('Jahresbeitrag Ambulant 100 im Beispiel', euro(ergebnis.jahresbeitrag))}
 ${ergebnisZeile('Alternativ als Geldbonus', euro(ergebnis.geldbonus))}
 </table>
-<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.55;color:#46515e;" class="leise">Gerechnet mit den Bonuswerten der IKK classic ab 2027. Geldbonus und Zuschuss gibt es nur alternativ, der Zuschuss ist auf deine nachgewiesenen Kosten begrenzt.</p>
+<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.55;color:#46515e;" class="leise">${ikkText('Gerechnet mit den Bonuswerten der IKK classic ab 2027.', 'Gerechnet mit den Bonuswerten der IKK classic 2027.', jetzt)} Geldbonus und Zuschuss gibt es nur alternativ, der Zuschuss ist auf deine nachgewiesenen Kosten begrenzt.</p>
 </td></tr></table>`;
 };
 
@@ -300,7 +300,7 @@ const baue = ({ vorlage, vorname, knopfText, knopfUrl, abschlussUrl: abschluss =
   for (const teil of vorlage.absaetze) {
     if (teil === KNOPF) teile.push(knopf(knopfUrl, knopfText));
     else if (teil === ABSCHLUSS) teile.push(abschlussAbsatz(abschluss));
-    else if (teil === ERGEBNIS) teile.push(ergebnisBlock(ergebnis));
+    else if (teil === ERGEBNIS) teile.push(ergebnisBlock(ergebnis, jetzt));
     else teile.push(absatz(mitIkk(teil, jetzt, ergebnis)));
   }
   teile.push('<p style="margin:0 0 16px;">Viele Grüße<br>Frank</p>');

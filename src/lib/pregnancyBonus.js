@@ -1,16 +1,22 @@
 import { calculateIkkBonus } from './ikkBonusCalculator.js';
+import { IKK_ZUSCHUSS_DECKEL } from './ikkBonusStand.js';
 
-// IKK classic 2026, checked 2026-09-08 against the programme and factsheet.
-// This is a limited illustration, not a fund comparison or an award decision.
+// IKK classic ab Bonusjahr 2027 (81st statute amendment, see ikkBonusStand.js):
+// complete maternity care counts once with 100 EUR (300 EUR subsidy), dental
+// 10 EUR, subsidy capped at 500 EUR per year. Frank 15.12.2026: the example
+// uses these values from now on. This is a limited illustration, not a fund
+// comparison or an award decision.
 export const PREGNANCY_BONUS_ITEMS = [
-  { id: 'checkups', cash: 10, subsidy: 30, countable: true, max: Number.MAX_SAFE_INTEGER },
+  { id: 'checkups', cash: 100, subsidy: 300 },
   { id: 'course', cash: 25, subsidy: 75, category: 'regular' },
   { id: 'studio', cash: 25, subsidy: 75, category: 'regular' },
   { id: 'bmi', cash: 25, subsidy: 75, category: 'status' },
   { id: 'bloodPressure', cash: 25, subsidy: 75, category: 'status' },
-  { id: 'dentalFirst', cash: 5, subsidy: 15 },
-  { id: 'dentalSecond', cash: 5, subsidy: 15 },
+  { id: 'dentalFirst', cash: 10, subsidy: 30 },
+  { id: 'dentalSecond', cash: 10, subsidy: 30 },
 ];
+
+export const PREGNANCY_SUBSIDY_CAP = IKK_ZUSCHUSS_DECKEL;
 
 export function calculatePregnancyBonus(selection = {}, eligiblePaidPremium) {
   const selectedActivities = {};
@@ -27,6 +33,7 @@ export function calculatePregnancyBonus(selection = {}, eligiblePaidPremium) {
     activityDefs: PREGNANCY_BONUS_ITEMS,
     selectedActivities: selection.sameYear === true ? selectedActivities : {},
     hasRegularActivity,
+    subsidyCap: PREGNANCY_SUBSIDY_CAP,
   });
   const text = String(eligiblePaidPremium ?? '').trim();
   const validPremium = /^\d+(?:[.,]\d{1,2})?$/.test(text);

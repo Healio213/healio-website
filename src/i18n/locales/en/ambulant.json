@@ -394,9 +394,9 @@
         "desc": "Women 50 to 75, every 2 years"
       },
       "mutterschaft": {
-        "title": "Maternity checkup",
-        "desc": "Per statutory pregnancy examination",
-        "unit": "examination(s)"
+        "title": "Complete maternity care",
+        "desc": "All pregnancy check-ups, counted as one item",
+        "unit": ""
       },
       "kind": {
         "title": "Child checkups (U1–U11)",
@@ -476,7 +476,7 @@
     "increase": "Increase count",
     "trustNote": "Submit proof digitally",
     "trustNoteDesc": "Bonus activities require proof accepted by IKK classic, such as confirmation in the app, a participation certificate or a stamp. For a subsidy towards an insurance premium, you also provide evidence of the insurance type, period and premium paid.",
-    "officialSource": "Official IKK 2026 information sheet (April 2026)",
+    "officialSource": "IKK classic statutes from 1 January 2027 (81st amendment)",
     "resetSelection": "Reset selection",
     "yourBonus": "Potential subsidy towards your premium:",
     "tariffInfo": "Plan Ambulant 100 (AP1), 100% reimbursement",
@@ -488,6 +488,7 @@
     "subsidyPotentialLabel": "Subsidy potential earned:",
     "eligibleSubsidyLabel": "Eligible for this premium:",
     "orCashBonus": "Alternatively as a cash bonus:",
+    "subsidyCapNote": "From 2027 IKK classic pays a subsidy of at most €{{amount}} per year under its statutes, even if your activities would add up to more.",
     "unusedPotential": "A further €{{amount}} of subsidy potential would require additional documented eligible costs; it is not paid out as a surplus.",
     "editHint": "Click on the premium to enter your individual amount (incl. risk surcharge).",
     "customPremiumNote": "Your entered premium is kept. Check it again if you select a different tier.",
@@ -504,7 +505,7 @@
     "pregnantLabel": "I am pregnant",
     "pregnantHint": "Calculates with all pregnancy check-ups.",
     "pregnantResultTitle": "Calculated if you attend all check-ups and take part in all activities during pregnancy.",
-    "pregnantResultText": "The bonus pays for your supplementary cover and your health budget stays in place. This is the maximum under the statutes if everything applies at once.",
+    "pregnantResultText": "The bonus pays for your supplementary cover and your health budget stays in place. From 2027, complete maternity care alone brings a EUR 300 subsidy; IKK classic pays at most EUR 500 per year in total.",
     "pregnantLink": "More on pregnancy"
   },
   "beispielrechnung": {
@@ -656,8 +657,8 @@
       "destinationFund": "IKK classic",
       "continuity": "Your cover continues seamlessly",
       "continuitySub": "You only change statutory health fund",
-      "bonusValue": "EUR 700+",
-      "bonusLabel": "bonus possible",
+      "bonusValue": "from 2027 up to EUR 500",
+      "bonusLabel": "subsidy a year",
       "flowLabel": "The bonus supports your premium",
       "variants": {
         "ambulant": {

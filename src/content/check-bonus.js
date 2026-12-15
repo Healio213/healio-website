@@ -68,7 +68,10 @@ export const CHECK_BONUS_TEXT = {
     fehlerSenden: 'Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an info@healio.de.',
   },
   fussnoten: [
-    'Beispielrechnung mit dem Tarif Ambulant 100 der SDK und den Bonuswerten der IKK classic ab 2027. Der Bonus wird nicht bar ausgezahlt, er bezahlt als Zuschuss den Beitrag deines Zusatzschutzes.',
+    ikkText(
+      'Beispielrechnung mit dem Tarif Ambulant 100 der SDK und den Bonuswerten der IKK classic ab 2027. Der Bonus wird nicht bar ausgezahlt, er bezahlt als Zuschuss den Beitrag deines Zusatzschutzes.',
+      'Beispielrechnung mit dem Tarif Ambulant 100 der SDK und den Bonuswerten der IKK classic 2027. Der Bonus wird nicht bar ausgezahlt, er bezahlt als Zuschuss den Beitrag deines Zusatzschutzes.',
+    ),
   ],
 };
 

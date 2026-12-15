@@ -11,25 +11,31 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { TextHighlight } from '@/components/ui/ScrollAnimation';
 import { trackEvent } from '@/lib/analytics';
 import { calculateIkkBonus, capActivityCount } from '@/lib/ikkBonusCalculator';
+import { IKK_ZUSCHUSS_DECKEL, ikkText } from '@/lib/ikkBonusStand';
 import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import LeadCaptureLink from '@/components/LeadCaptureLink';
 import { BEISPIEL_GRUPPE } from '@/data/sdkAmbulantBeitraege';
 import { useLanguage } from '@/hooks/useLanguage';
 
-// IKK classic Bonustabelle 2026. Geldbonus und Zuschuss sind Alternativen;
-// der Zuschuss beträgt das Dreifache des Geldbonus und ist auf die
-// nachgewiesenen zuschussfähigen Kosten begrenzt.
+// IKK classic Bonustabelle ab 2027 (81. Satzungsnachtrag, Healio/IKK-BONUS-UMSTELLUNG-2027.md).
+// Franks Entscheidung 15.12.2026: alle Rechner (/ambulant, /zahn, /stationaer,
+// /check/bonus) rechnen ab sofort mit diesen Werten und dem Deckel von 500 EUR.
+// Geldbonus und Zuschuss sind Alternativen; der Zuschuss beträgt das Dreifache
+// des Geldbonus, höchstens die nachgewiesenen zuschussfähigen Kosten und
+// höchstens IKK_ZUSCHUSS_DECKEL im Jahr. Gegenüber 2026 geändert: Zahnvorsorge,
+// zahnärztliche Früherkennung und Schutzimpfung 10 statt 5 EUR, vollständige
+// Mutterschaftsvorsorge pauschal 100 EUR statt 10 EUR je Untersuchung.
 const ACTIVITY_DEFS = [
   // Gesetzliche Vorsorge und Impfungen
   // Bestehende Rechnergrenze für den jährlichen Beispielpfad.
-  { id: 'impfung', cash: 5, subsidy: 15, countable: true, max: 8 },
-  { id: 'zahn', cash: 5, subsidy: 15, countable: true, max: 2 },
-  { id: 'zahnFrueh', cash: 5, subsidy: 15, countable: true, max: 6 },
+  { id: 'impfung', cash: 10, subsidy: 30, countable: true, max: 8 },
+  { id: 'zahn', cash: 10, subsidy: 30, countable: true, max: 2 },
+  { id: 'zahnFrueh', cash: 10, subsidy: 30, countable: true, max: 6 },
   { id: 'hautkrebs', cash: 10, subsidy: 30 },
   { id: 'ultraschall', cash: 10, subsidy: 30 },
   { id: 'mammographie', cash: 10, subsidy: 30 },
-  // Bis zu 15 Mutterschaftsvorsorgen sind bonusfähig (Hinweis IKK classic, 10.04.2026).
-  { id: 'mutterschaft', cash: 10, subsidy: 30, countable: true, max: 15 },
+  // Die vollständige Mutterschaftsvorsorge zählt ab 2027 als ein Posten.
+  { id: 'mutterschaft', cash: 100, subsidy: 300 },
   { id: 'kind', cash: 10, subsidy: 30, countable: true, max: 12 },
   { id: 'jugend', cash: 10, subsidy: 30, countable: true, max: 2 },
   { id: 'amblyopie', cash: 10, subsidy: 30, countable: true, max: 2 },
@@ -54,12 +60,13 @@ const ACTIVITY_DEFS = [
 
 // Schalter „Ich bin schwanger“ (Frank 11.10.2026, Korb korrigiert 16.10.2026): derselbe Korb
 // wie die IKK-Kachel auf kassenboost.de, jeder Posten steht in Infoblatt 04/2026 und § 34 der
-// Satzung: 12 Mutterschaftsvorsorgen, 2 Schutzimpfungen, Check-up, Krebsfrüherkennung,
-// 2 Zahnvorsorgen, fünf regelmäßige Aktivitäten, vier Statuswerte. 385 EUR Geldbonus,
-// Zuschuss zusammen 1.155 EUR. Ultraschall (Nr. 08, Männer ab 65), Z1 bis Z6 (Bonuskonto
+// Satzung: vollständige Mutterschaftsvorsorge, 2 Schutzimpfungen, Check-up,
+// Krebsfrüherkennung, 2 Zahnvorsorgen, fünf regelmäßige Aktivitäten, vier Statuswerte.
+// Mit den Werten ab 2027 sind das 385 EUR Geldbonus und rechnerisch 1.155 EUR Zuschuss,
+// ausgezahlt höchstens 500 EUR. Ultraschall (Nr. 08, Männer ab 65), Z1 bis Z6 (Bonuskonto
 // des Kindes) und Nichtraucher (kein Satzungsposten) gehören nicht hinein.
 const PREGNANT_SELECTION = {
-  mutterschaft: 12,
+  mutterschaft: true,
   impfung: 2,
   checkup: true,
   krebs: true,
@@ -85,27 +92,15 @@ const SCHLANK_TEXT = {
   soRechnen: 'So rechnen wir',
   satzGedeckt: (jahr) => `In diesem Beispiel deckt der Zuschuss deinen Jahresbeitrag von ${jahr} € für Ambulant 100.`,
   satzTeil: (zuschuss, jahr) => `Der Zuschuss trägt ${zuschuss} € von deinem Jahresbeitrag (${jahr} €) für Ambulant 100.`,
-  stand: 'Gerechnet mit den Bonuswerten der IKK classic ab 2027, laut Satzung höchstens 500 € Zuschuss im Jahr.',
+  // Zur Anzeige ausgewertet, damit ein über Mitternacht offener Tab mitwechselt.
+  stand: () => ikkText(
+    'Gerechnet mit den Bonuswerten der IKK classic ab 2027, laut Satzung höchstens 500 € Zuschuss im Jahr.',
+    'Gerechnet mit den Bonuswerten der IKK classic 2027, laut Satzung höchstens 500 € Zuschuss im Jahr.',
+  ),
 };
 
-// Nur die schlanke Darstellung (/check/bonus, Franks Vorgabe 10.12.2026): Bonuswerte
-// der IKK classic ab 2027 laut 81. Satzungsnachtrag (Healio/IKK-BONUS-UMSTELLUNG-2027.md):
-// Zahnvorsorge, zahnärztliche Früherkennung und Schutzimpfung 10 Euro (30 Euro Zuschuss),
-// vollständige Mutterschaftsvorsorge pauschal 100 Euro (300 Euro), Zuschuss höchstens
-// 500 Euro im Jahr. Alle übrigen Posten unverändert. Andere Seiten rechnen weiter wie bisher.
-const SCHLANK_WERTE_2027 = Object.freeze({
-  zahn: { cash: 10, subsidy: 30 },
-  zahnFrueh: { cash: 10, subsidy: 30 },
-  impfung: { cash: 10, subsidy: 30 },
-  mutterschaft: {
-    cash: 100, subsidy: 300, countable: false, max: undefined,
-    titel: 'Vollständige Mutterschaftsvorsorge', beschreibung: 'Alle Vorsorgen der Schwangerschaft, als ein Posten',
-  },
-});
-const SCHLANK_ZUSCHUSS_DECKEL = 500;
-const SCHLANK_DEFS = ACTIVITY_DEFS.map((def) => (SCHLANK_WERTE_2027[def.id] ? { ...def, ...SCHLANK_WERTE_2027[def.id] } : def));
-
-const IKK_BONUS_2026_INFO = 'https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf';
+// Offizielle Quelle der Werte ab 2027: 81. Satzungsnachtrag der IKK classic.
+const IKK_BONUS_QUELLE = 'https://cdn.ikk-classic.de/exporter/20153-bekanntmachung81.pdf';
 
 // ctaOverride: { href, label } ersetzt den SDK-Abschluss-CTA, z.B. auf /zahn
 // (dort soll der Button zur Tarif-Weiche scrollen statt zur SDK-Strecke).
@@ -146,13 +141,12 @@ const AmbulantBonusCalculator = ({
     }
   };
 
-  const aktiveDefs = schlank ? SCHLANK_DEFS : ACTIVITY_DEFS;
-  const ACTIVITIES = useMemo(() => aktiveDefs.map(def => ({
+  const ACTIVITIES = useMemo(() => ACTIVITY_DEFS.map(def => ({
     ...def,
-    title: def.titel || t(`bonusCalculator.activities.${def.id}.title`),
-    desc: def.beschreibung || t(`bonusCalculator.activities.${def.id}.desc`),
+    title: t(`bonusCalculator.activities.${def.id}.title`),
+    desc: t(`bonusCalculator.activities.${def.id}.desc`),
     unit: t(`bonusCalculator.activities.${def.id}.unit`, { defaultValue: '' }),
-  })), [t, aktiveDefs]);
+  })), [t]);
 
   // Seitenspezifischer Orientierungswert; im eingebetteten Ambulant-Funnel
   // wird der aktuell veröffentlichte SDK-Wert explizit übergeben.
@@ -165,7 +159,7 @@ const AmbulantBonusCalculator = ({
   // Altersgerecht (Marktanalyse W5, 06.10.2026): Die Beispielbeiträge gelten
   // für 30-Jährige (/stationaer, /ambulant 21 bis 30). Die Hautkrebsvorsorge
   // zählt erst ab 35 und ist deshalb nicht vorausgewählt; sonst wirkte SP2 im
-  // Beispiel fast voll gedeckt. 120 EUR Geldbonus, also 360 EUR Zuschuss.
+  // Beispiel fast voll gedeckt. Mit den Werten ab 2027 130 EUR Geldbonus, also 390 EUR Zuschuss.
   const EXAMPLE_SELECTION = {
     kurs: true,
     fitness: true,
@@ -255,17 +249,14 @@ const AmbulantBonusCalculator = ({
     activity.category === 'status' && Boolean(selectedActivities[activity.id])
   )), [hasRegularActivity, selectedActivities]);
 
-  const { totalCashBonus, totalSubsidyPotential } = useMemo(() => {
-    const summe = calculateIkkBonus({
-      activityDefs: aktiveDefs,
-      selectedActivities,
-      hasRegularActivity,
-    });
-    // Ab 2027 zahlt die IKK classic laut Satzung höchstens 500 Euro Zuschuss im Jahr.
-    return schlank
-      ? { ...summe, totalSubsidyPotential: Math.min(summe.totalSubsidyPotential, SCHLANK_ZUSCHUSS_DECKEL) }
-      : summe;
-  }, [hasRegularActivity, selectedActivities, aktiveDefs, schlank]);
+  // Zuschuss laut Satzung ab 2027 höchstens IKK_ZUSCHUSS_DECKEL im Jahr.
+  const { totalCashBonus, totalSubsidyPotential, uncappedSubsidyPotential } = useMemo(() => calculateIkkBonus({
+    activityDefs: ACTIVITY_DEFS,
+    selectedActivities,
+    hasRegularActivity,
+    subsidyCap: IKK_ZUSCHUSS_DECKEL,
+  }), [hasRegularActivity, selectedActivities]);
+  const zuschussGedeckelt = uncappedSubsidyPotential > IKK_ZUSCHUSS_DECKEL;
 
   const anrechenbarerZuschuss = Math.min(totalSubsidyPotential, jahresbeitrag);
   const effektivKosten = Math.max(0, Math.round((jahresbeitrag - anrechenbarerZuschuss) * 100) / 100);
@@ -446,7 +437,7 @@ const AmbulantBonusCalculator = ({
                   : SCHLANK_TEXT.satzTeil(formatEuro(anrechenbarerZuschuss), formatEuro(jahresbeitrag))}
               </p>
               <p className="mt-2 text-sm leading-6 text-white/70">{t('bonusCalculator.choiceDisclaimer')}</p>
-              <p className="mt-1 text-sm leading-6 text-white/70" data-check-bonus="ikk-stand">{SCHLANK_TEXT.stand}</p>
+              <p className="mt-1 text-sm leading-6 text-white/70" data-check-bonus="ikk-stand">{SCHLANK_TEXT.stand()}</p>
 
               <a
                 href={ctaOverride?.href || '#auswertung'}
@@ -672,7 +663,7 @@ const AmbulantBonusCalculator = ({
                   {t('bonusCalculator.trustNoteDesc')}
                 </p>
                 <a
-                  href={IKK_BONUS_2026_INFO}
+                  href={IKK_BONUS_QUELLE}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex text-sm font-bold text-home-midnight underline decoration-home-mint underline-offset-2 hover:text-healio-primary-dark"
@@ -763,6 +754,11 @@ const AmbulantBonusCalculator = ({
                     <span>{t('bonusCalculator.subsidyPotentialLabel')}</span>
                     <span className="ml-auto shrink-0 whitespace-nowrap font-bold">{formatEuro(totalSubsidyPotential)} €</span>
                   </div>
+                  {zuschussGedeckelt && (
+                    <p className="mb-1 text-left text-base leading-relaxed text-white/85" data-healio-calculator="subsidy-cap">
+                      {t('bonusCalculator.subsidyCapNote', { amount: formatEuro(IKK_ZUSCHUSS_DECKEL) })}
+                    </p>
+                  )}
                   <div className="flex flex-wrap justify-between gap-x-3 text-left text-base pt-2 border-t border-white/30 font-extrabold text-green-100">
                     <span>{t('bonusCalculator.eligibleSubsidyLabel')}</span>
                     <span className="ml-auto shrink-0 whitespace-nowrap">{formatEuro(anrechenbarerZuschuss)} €</span>
