@@ -61,9 +61,9 @@ const MainHomePage = () => {
         {lang === 'de' && (
           <ExplainerVideoCard
             id="startseite-erklaervideo"
-            videoSrc="/videos/erklaerfilme/erklaervideo-startseite-v5.mp4"
-            poster="/videos/erklaerfilme/erklaervideo-startseite-v5-poster.jpg"
-            captionsSrc="/videos/erklaerfilme/erklaervideo-startseite-v5-de.vtt"
+            videoSrc="/videos/erklaerfilme/erklaervideo-startseite-v6.mp4"
+            poster="/videos/erklaerfilme/erklaervideo-startseite-v6-poster.jpg"
+            captionsSrc="/videos/erklaerfilme/erklaervideo-startseite-v6-de.vtt"
             eyebrow={t('explanationVideo.eyebrow')}
             title={<><span className="md:hidden">{t('mobile.explanationVideo.title')}</span><span className="hidden md:inline">{t('explanationVideo.title')}</span></>}
             subtitle={t('explanationVideo.subtitle')}
