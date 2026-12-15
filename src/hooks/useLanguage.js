@@ -18,6 +18,7 @@ export const routeMap = {
     vorsorgeRechner: '/unternehmen/vorsorge-rechner',
     partner: '/partner',
     hebammen: '/hebammen',
+    schwangerschaft: '/schwangerschaft',
     heilberufeVorsorge: '/heilberufe-vorsorge',
     kontakt: '/kontakt',
     terminvereinbarung: '/terminvereinbarung',
