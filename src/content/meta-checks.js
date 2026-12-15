@@ -11,6 +11,7 @@
  */
 
 import { NATURHEILKUNDE_THEMEN } from './kurzcheck-themen.js';
+import { ikkText } from '../lib/ikkBonusStand.js';
 
 export const KRANKENKASSEN = [
   { value: 'tk', label: 'TK' },
@@ -109,7 +110,10 @@ export const META_CHECKS = {
     seoDescription: 'Prüfe in 45 Sekunden, welcher Zusatzschutz Feinultraschall, Toxoplasmose und Streptokokken erstattet und wie viel dein Kassenbonus zum Beitrag beisteuert.',
     badge: 'Vorsorge-Extras · Kurzcheck',
     title: 'Feinultraschall und Bluttests selbst zahlen?',
-    lead: 'Der Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit. Den Beitrag kann dein Kassenbonus mitzahlen: laut Satzung der IKK classic bis zu 810 € im Jahr, für Schwangere im besten Fall bis zu 1.155 €, in der Regel 400 bis 700 €.',
+    lead: ikkText(
+      'Der Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit. Den Beitrag kann dein Kassenbonus mitzahlen: bei der IKK classic ab 2027 laut Satzung bis zu 500 € im Jahr. Die vollständige Mutterschaftsvorsorge allein bringt 300 €.',
+      'Der Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit. Den Beitrag kann dein Kassenbonus mitzahlen: laut Satzung der IKK classic bis zu 500 € im Jahr. Die vollständige Mutterschaftsvorsorge allein bringt 300 €.',
+    ),
     // Einschränkungen direkt bei den Aussagen, nicht erst im Kleingedruckten.
     heroNote: 'Beantworte die Gesundheitsfragen im Antrag vollständig. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
     bullets: ['Vorsorge ohne Wartezeit', 'Je nach Tarif 50 bis 100 %'],

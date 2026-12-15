@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ikkText } from '@/lib/ikkBonusStand';
 import { Link } from 'react-router-dom';
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-home-midnight';
@@ -18,7 +19,10 @@ const coverage = [
   {
     label: 'Kassenbonus',
     statutory: 'Je nach Kasse.',
-    extra: 'IKK classic in der Schwangerschaft laut Satzung bis 1.155 EUR, realistisch 400 bis 700 EUR, als Zuschuss für deinen Schutz.',
+    extra: ikkText(
+      'IKK classic ab 2027 laut Satzung bis 500 EUR im Jahr, die vollständige Mutterschaftsvorsorge allein bringt 300 EUR, als Zuschuss für deinen Schutz.',
+      'IKK classic laut Satzung bis 500 EUR im Jahr, die vollständige Mutterschaftsvorsorge allein bringt 300 EUR, als Zuschuss für deinen Schutz.',
+    ),
   },
 ];
 

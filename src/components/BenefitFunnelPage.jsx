@@ -6,6 +6,7 @@ import SEOHead from '@/components/SEOHead';
 import HighlightText from '@/components/ui/HighlightText';
 import MobileSwipeRow from '@/components/ui/MobileSwipeRow';
 import PregnancyBonusExample from '@/components/PregnancyBonusExample';
+import { ikkText } from '@/lib/ikkBonusStand';
 import { AlreadyPregnantNotice, PregnancyCoverageComparison, PregnancyStageEntry } from '@/components/PregnancyGuidance';
 import IkkKassenSiegel from '@/components/sections/shared/IkkKassenSiegel';
 import ZweiWegeFinanzierung from '@/components/sections/shared/ZweiWegeFinanzierung';
@@ -34,9 +35,17 @@ const TOPICS = {
   pregnancy: {
     path: '/schwangerschaft',
     // Kopfzeile nach Eisert: Ergebnis, Bedingung, Einwand gleich vorweg.
-    title: 'Schwanger? Laut Satzung sind <highlight>bis zu 1.155\u00a0EUR</highlight> für dich drin.',
+    // Werte des 81. Satzungsnachtrags der IKK classic (höchstens 500 EUR Zuschuss im Jahr).
+    // Bis 31.12.2026 mit „ab 2027“ (Franks Entscheidung 15.12.2026), danach ohne Zeitbezug.
+    title: ikkText(
+      'Schwanger? Ab 2027 sind laut Satzung <highlight>bis zu 500\u00a0EUR</highlight> für dich drin.',
+      'Schwanger? Laut Satzung sind <highlight>bis zu 500\u00a0EUR</highlight> für dich drin.',
+    ),
     lead: 'So viel Zuschuss kann dir die IKK classic in der Schwangerschaft zahlen. Nutz den Zuschuss für den Schutz, der jetzt zu dir passt: ambulant für deine Vorsorge, stationär für dich und dein Kind.',
-    leadSecondary: 'Der Höchstwert gilt, wenn du alle Vorsorgen und Aktivitäten nachweist. In der breiten Masse sind es 400 bis 700 EUR im Jahr. Wo Schutz jetzt nicht mehr greift, sagen wir dir genauso deutlich.',
+    leadSecondary: ikkText(
+      'Ab 2027 bringt allein die vollständige Mutterschaftsvorsorge 300 EUR Zuschuss, mit ein paar weiteren Maßnahmen erreichst du den Höchstbetrag. Wo Schutz jetzt nicht mehr greift, sagen wir dir genauso deutlich.',
+      'Allein die vollständige Mutterschaftsvorsorge bringt 300 EUR Zuschuss, mit ein paar weiteren Maßnahmen erreichst du den Höchstbetrag. Wo Schutz jetzt nicht mehr greift, sagen wir dir genauso deutlich.',
+    ),
     seoTitle: 'Zusatzversicherung schwanger: was jetzt noch geht | Healio',
     seoDescription: 'Der ambulante Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit. Stationär ist diese Geburt zu spät. Dazu der Kassenbonus, der den Beitrag mitträgt.',
     protectionTitle: 'Vorsorge ohne Wartezeit',
@@ -51,7 +60,7 @@ const TOPICS = {
 // Wohlfühl-Atmosphäre). Aussagen aus Titel, Bonus-Abschnitt, paths[0] und
 // hospitalArguments[0]; jede Karte springt zu ihrem Abschnitt.
 const heroOffers = [
-  { href: '#bonus-check', code: 'Kassenbonus', label: 'Bis zu 1.155\u00a0EUR laut Satzung', note: 'IKK classic, jede Vorsorge zählt einzeln', tone: 'rose' },
+  { href: '#bonus-check', code: 'Kassenbonus', label: 'Bis zu 500\u00a0EUR laut Satzung', note: ikkText('IKK classic ab 2027, die Vorsorge allein bringt 300\u00a0EUR', 'IKK classic, die Vorsorge allein bringt 300\u00a0EUR'), tone: 'rose' },
   { href: '#zusatzschutz', code: 'Ambulant, jetzt', label: 'Vorsorge ohne Wartezeit', note: 'Der Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn', tone: 'mint' },
   { href: '#klinikschutz', code: 'Dein Kind', label: 'Ohne Gesundheitsprüfung versichert', note: 'Wenn ein Elternteil rechtzeitig im Klinik-Tarif versichert ist', tone: 'butter' },
 ];
@@ -108,7 +117,8 @@ const commonFaq = [
   ['Kann der Bonus meinen Beitrag bezahlen?', 'Er kann den Beitrag teilweise oder vollständig ausgleichen, wenn anerkannte Maßnahmen und zuschussfähige Kosten ausreichen. Der Versicherungsbeitrag bleibt fällig. Die Krankenkasse prüft deine Nachweise und zahlt den anerkannten Bonus später aus. Geldbonus und zweckgebundener Zuschuss sind Alternativen, nicht zwei zusätzliche Zahlungen.'],
   ['Muss ich die Krankenkasse wechseln?', 'Nein. Passenden Zusatzschutz kannst du unabhängig von einem Kassenwechsel prüfen. Welche Bonusmöglichkeiten du hast, hängt von deiner Krankenkasse und ihren Teilnahmebedingungen ab.'],
 ];
-const film = [['10 gesetzliche Schwangerschaftsvorsorgen', '300 EUR'], ['Ein anerkannter Kurs und aktive Studio-Mitgliedschaft', '150 EUR'], ['Anerkannter BMI und Blutdruck, mit erforderlicher Aktivität', '150 EUR'], ['Zahnvorsorge in beiden Halbjahren', '30 EUR']];
+// Rechenbeispiel mit den Werten ab Bonusjahr 2027: 510 EUR rechnerisch, ausgezahlt höchstens 500 EUR.
+const film = [['Vollständige Mutterschaftsvorsorge', '300 EUR'], ['Ein anerkannter Kurs und aktive Studio-Mitgliedschaft', '150 EUR'], ['Zahnvorsorge in beiden Halbjahren', '60 EUR']];
 
 // Kurzfassung für die Karten; die vollständigen Texte stehen im Aufklapper.
 // Einschränkungen (limit: true) stehen mit Hinweis-Symbol, nie mit Haken.
@@ -180,8 +190,11 @@ export default function BenefitFunnelPage() {
     ['Ich bin in der 20. Woche. Lohnt sich ein ambulanter Tarif überhaupt noch?', 'Der Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit, und gilt je zwei Kalenderjahre. Ob sich der Beitrag für dich rechnet, hängt davon ab, wie viele Selbstzahlerleistungen bei dir noch anstehen.'],
     ['Was ist mit Komplikationen, wenn ich jetzt abschließe?', 'In Deutschland zahlt der ambulante Tarif weder die Entbindung noch die Behandlung von Beschwerden oder Komplikationen wegen der Schwangerschaft. Auf Auslandsreisen sind Komplikationen in der Schwangerschaft, Frühgeburten bis zum Ende der 36. Schwangerschaftswoche und Fehlgeburten dagegen versichert.'],
     ['Wer zahlt meine Hebamme?', 'Die Hebammenhilfe in der Schwangerschaft, bei der Geburt und im Wochenbett zahlt deine Krankenkasse, auch den Rückbildungskurs. Bei der SDK übernehmen die Klinik-Tarife SP1 und SP2 zusätzlich die gesondert berechenbaren Leistungen einer Beleghebamme bei der Geburt im Krankenhaus. Die Betreuung zu Hause, Hausgeburt und Geburtshaus gehören dort nicht dazu. Ist die Schwangerschaft beim Antrag schon ärztlich festgestellt, gilt das bei der SDK nicht. Bei der Bayerischen erstatten die Klinik-Tarife Komfort und Prestige laut Produktunterlagen Hebammenkosten, die über die Leistungen der Krankenkasse hinausgehen, auch für privat abrechnende Hebammen. Für die Entbindung gilt eine Wartezeit von acht Monaten, und eine beim Antrag schon bestehende Schwangerschaft ist nicht mitversichert.'],
-    ['Muss ich für den Bonus jede Vorsorge einzeln einreichen?', 'Ja. Jede Mutterschaftsvorsorge bekommt ein eigenes Antragsfeld, und ein schriftlicher Nachweis ist Pflicht. Der Mutterpass reicht dafür aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen. Alle Maßnahmen müssen in dasselbe Kalenderjahr fallen. Für das Bonusjahr 2026 muss dein vollständiger Antrag bis zum 31.03.2027 bei der IKK classic sein.'],
-    ['Wie entstehen die bis zu 3.000 EUR Gesundheitsbudget?', 'Im SDK-Tarif Ambulant 100 (AP1) gibt es je zwei Kalenderjahre vier getrennte Leistungstöpfe: bis zu 1.000 EUR für Naturheilverfahren, 500 EUR für Sehhilfen, 500 EUR für Vorsorge, Impfungen und Präventionskurse sowie 1.000 EUR für Hilfsmittel nach GKV-Vorleistung und gesetzliche Zuzahlungen. Erstattet werden versicherte Kosten innerhalb dieser Grenzen, keine pauschale Barauszahlung. Maßgeblich sind Versicherungsbeginn und Tarifbedingungen. Das 630-EUR-Bonusbeispiel ist davon getrennt: Ein anerkannter Bonuszuschuss kann den Beitrag mitfinanzieren, erhöht aber nicht die Leistungstöpfe.'],
+    ikkText(
+      ['Wie zählt die Vorsorge in der Schwangerschaft für den Bonus?', 'Ab 2027 zählt die vollständige Mutterschaftsvorsorge bei der IKK classic als ein Posten. Das sind 100 EUR Geldbonus oder 300 EUR Zuschuss. Ein schriftlicher Nachweis ist Pflicht, der Mutterpass reicht dafür aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen. Alle Maßnahmen müssen in dasselbe Kalenderjahr fallen. Den Antrag für das Bonusjahr 2026 reichst du bis zum 31.03.2027 ein, für 2027 bis zum 31.03.2028.'],
+      ['Wie zählt die Vorsorge in der Schwangerschaft für den Bonus?', 'Die vollständige Mutterschaftsvorsorge zählt bei der IKK classic als ein Posten. Das sind 100 EUR Geldbonus oder 300 EUR Zuschuss. Ein schriftlicher Nachweis ist Pflicht, der Mutterpass reicht dafür aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen. Alle Maßnahmen müssen in dasselbe Kalenderjahr fallen. Für das Bonusjahr 2027 muss dein vollständiger Antrag bis zum 31.03.2028 bei der IKK classic sein.'],
+    ),
+    ['Wie entstehen die bis zu 3.000 EUR Gesundheitsbudget?', 'Im SDK-Tarif Ambulant 100 (AP1) gibt es je zwei Kalenderjahre vier getrennte Leistungstöpfe: bis zu 1.000 EUR für Naturheilverfahren, 500 EUR für Sehhilfen, 500 EUR für Vorsorge, Impfungen und Präventionskurse sowie 1.000 EUR für Hilfsmittel nach GKV-Vorleistung und gesetzliche Zuzahlungen. Erstattet werden versicherte Kosten innerhalb dieser Grenzen, keine pauschale Barauszahlung. Maßgeblich sind Versicherungsbeginn und Tarifbedingungen. Das Bonusbeispiel ist davon getrennt: Ein anerkannter Bonuszuschuss kann den Beitrag mitfinanzieren, erhöht aber nicht die Leistungstöpfe.'],
     ['Wie läuft der Antrag ab?', ambulantDirekt
       ? 'Du wählst auf der nächsten Seite deine Stufe und kommst von dort direkt in unseren Online-Antrag. Dort gibst du Geburtsdatum und Versicherungsbeginn ein und siehst deinen Beitrag. Danach folgen die Gesundheitsfragen, deine Antragsdaten und eine Zusammenfassung, bevor du den Antrag abschickst. Einen Termin brauchst du nicht.'
       : 'Du wählst auf der nächsten Seite deine Stufe und öffnest den Rechner der SDK in einem neuen Tab. Dort gibst du Versicherungsbeginn, Geburtsdatum und Geschlecht ein und siehst deinen Beitrag. Danach folgen deine Antragsdaten mit den Gesundheitsfragen und eine Zusammenfassung, bevor du den Antrag abschickst. Einen Termin brauchst du nicht.'],
@@ -441,17 +454,23 @@ export default function BenefitFunnelPage() {
               <summary className={`${summaryTap} cursor-pointer font-semibold ${focus}`}>Was du dafür brauchst und wie gerechnet wird</summary>
               <div className="mt-4 max-w-prose space-y-3 text-base leading-relaxed text-home-slate">
                 <ul className="list-disc space-y-2 pl-5">
-                  <li>Einen schriftlichen Nachweis je Untersuchung, der Mutterpass reicht aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen</li>
-                  <li>Ein eigenes Antragsfeld je Vorsorge, alle Maßnahmen im selben Kalenderjahr</li>
-                  <li>Für das Bonusjahr 2026 den vollständigen Antrag bis zum 31.03.2027</li>
+                  <li>Einen schriftlichen Nachweis, der Mutterpass reicht aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen</li>
+                  <li>Alle Maßnahmen im selben Kalenderjahr</li>
+                  <li>{ikkText(
+                    'Den vollständigen Antrag für das Bonusjahr 2026 bis zum 31.03.2027, für 2027 bis zum 31.03.2028',
+                    'Für das Bonusjahr 2027 den vollständigen Antrag bis zum 31.03.2028',
+                  )}</li>
                 </ul>
-                <p>Die bis zu 1.155 EUR sind ein rechnerischer Höchstwert aus der Satzung, in dem alles gleichzeitig zutrifft, und keine Summe, die die IKK classic irgendwo zusagt. In der breiten Masse landen aktive Versicherte bei 400 bis 700 EUR im Jahr.</p>
-                <p>Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten ausgezahlt. Aus rechnerisch 405 EUR Zuschuss werden bei 240 EUR Jahresbeitrag also 240 EUR, nie mehr.</p>
-                <p className="font-semibold text-home-midnight">Rechenbeispiel für eine Person im Bonusjahr 2026: 630 EUR Zuschuss oder alternativ 210 EUR Geldbonus</p>
+                <p>Die bis zu 500 EUR sind der Höchstbetrag, den die IKK classic laut Satzung ab 2027 im Jahr als Zuschuss zahlt. Er gilt, wenn genug anerkannte Maßnahmen zusammenkommen, und ist keine Zusage.</p>
+                <p>{ikkText(
+                  'Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten und ab 2027 höchstens bis 500 EUR im Jahr ausgezahlt. Aus rechnerisch 405 EUR Zuschuss werden bei 240 EUR Jahresbeitrag also 240 EUR, nie mehr.',
+                  'Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten und höchstens bis 500 EUR im Jahr ausgezahlt. Aus rechnerisch 405 EUR Zuschuss werden bei 240 EUR Jahresbeitrag also 240 EUR, nie mehr.',
+                )}</p>
+                <p className="font-semibold text-home-midnight">Rechenbeispiel für eine Person im Bonusjahr 2027: rechnerisch 510 EUR, ausgezahlt höchstens 500 EUR Zuschuss, oder alternativ 170 EUR Geldbonus</p>
                 <dl className="divide-y divide-home-slate/20 hyphens-auto [hyphenate-limit-chars:10_4_4]">{film.map(([label, amount]) => (
                   <div key={label} className="flex justify-between gap-5 py-2"><dt className="min-w-0">{label}</dt><dd className="shrink-0 font-semibold">{amount}</dd></div>
                 ))}</dl>
-                <p>Die IKK classic prüft die Voraussetzungen und Nachweise, nicht wir. Deinen Bonus beantragst du später direkt bei deiner Krankenkasse, zum Beispiel in der IKK-classic-App. Bonusregeln: <a href="https://www.ikk-classic.de/pk/rv/produkte/bonusprogramm" className={textLink}>IKK classic</a> und <a href="https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf" className={textLink}>Infoblatt 2026</a>.</p>
+                <p>Die IKK classic prüft die Voraussetzungen und Nachweise, nicht wir. Deinen Bonus beantragst du später direkt bei deiner Krankenkasse, zum Beispiel in der IKK-classic-App. Bonusregeln: <a href="https://www.ikk-classic.de/pk/rv/produkte/bonusprogramm" className={textLink}>IKK classic</a> und <a href="https://cdn.ikk-classic.de/exporter/20153-bekanntmachung81.pdf" className={textLink}>81. Satzungsnachtrag</a>.</p>
               </div>
             </details>
           </div>
