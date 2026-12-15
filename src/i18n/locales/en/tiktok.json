@@ -52,14 +52,14 @@
       "label": "Dental instant cover"
     },
     "bonus": {
-      "value": "€700+",
+      "value": "up to €500",
       "label": "IKK bonus/year"
     }
   },
   "poweredBy": "Powered by",
   "sdk": "SDK Insurance",
   "ikk": "IKK classic",
-  "footnote": "* Your result depends on your health insurer, activities, evidence and eligible costs. IKK classic: EUR 700+ annual subsidy potential may be possible; we calculate it individually.",
+  "footnote": "* Your result depends on your health insurer, activities, evidence and eligible costs. IKK classic: from 2027 a subsidy of up to EUR 500 per year under the statutes; we calculate it individually.",
   "links": {
     "home": "healio.de",
     "impressum": "Legal Notice",

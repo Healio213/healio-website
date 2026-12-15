@@ -52,14 +52,14 @@
       "label": "Zahn-Sofortschutz"
     },
     "bonus": {
-      "value": "700 €+",
+      "value": "bis 500 €",
       "label": "IKK-Bonus/Jahr"
     }
   },
   "poweredBy": "Powered by",
   "sdk": "SDK Versicherung",
   "ikk": "IKK classic",
-  "footnote": "* Wie viel dein Kassenbonus bringt, hängt von Krankenkasse, Aktivitäten, Nachweisen und anrechenbaren Kosten ab. IKK classic: 700 EUR+ Zuschusspotenzial pro Jahr möglich; wir rechnen es individuell für dich aus.",
+  "footnote": "* Wie viel dein Kassenbonus bringt, hängt von Krankenkasse, Aktivitäten, Nachweisen und anrechenbaren Kosten ab. IKK classic: ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr; wir rechnen es individuell für dich aus.",
   "links": {
     "home": "healio.de",
     "impressum": "Impressum",
