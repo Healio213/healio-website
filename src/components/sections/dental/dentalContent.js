@@ -9,6 +9,7 @@
 // Kieferorthopädie hat in 6.2.4 keine solche Rückblickfrist. Die neun lokalen
 // Ergebniswege bleiben eine Orientierung, die Aufnahme entscheidet der Antrag.
 import { ZAHN_BEISPIELPREIS } from '../../../data/zahnBeispielpreis.js';
+import { ikkText } from '../../../lib/ikkBonusStand.js';
 
 const de = {
   hero: {
@@ -320,10 +321,15 @@ const de = {
     cta: 'Zahn-Check starten',
     link: 'Krankenkasse passend zum Tarif finden',
     stamp: 'Laut Satzung bis zu',
-    amount: '810 EUR',
+    // Werte des 81. Satzungsnachtrags der IKK classic (Franks Entscheidung 15.12.2026):
+    // bis 31.12.2026 mit „Ab 2027“, danach ohne Zeitbezug.
+    amount: '500 EUR',
     question: 'Wie viel davon holst du raus?',
-    stampLabel: 'Höchstwert laut Satzung 2026 · passende Nachweise · anerkannte Eigenkosten',
-    condition: 'Alles ausgeschöpft, ohne Schwangerschaft; in der Schwangerschaft bis zu 1.155 EUR. In der breiten Masse sind es 400 bis 700 EUR; der tatsächlich erreichbare Zuschuss hängt von den aktuellen Bonusbedingungen ab.',
+    stampLabel: 'Höchstbetrag laut Satzung ab 2027 · passende Nachweise · anerkannte Eigenkosten',
+    condition: ikkText(
+      'Ab 2027 höchstens 500 EUR Zuschuss im Jahr, auch in der Schwangerschaft. In der Regel sind es 400 bis 500 EUR; der tatsächlich erreichbare Zuschuss hängt von den aktuellen Bonusbedingungen ab.',
+      'Höchstens 500 EUR Zuschuss im Jahr, auch in der Schwangerschaft. In der Regel sind es 400 bis 500 EUR; der tatsächlich erreichbare Zuschuss hängt von den aktuellen Bonusbedingungen ab.',
+    ),
   },
   process: {
     eyebrow: 'Einfach erklärt',
@@ -678,10 +684,13 @@ const en = {
     cta: 'Start the dental check',
     link: 'Find the health fund for your tariff',
     stamp: 'Up to, under the statutes',
-    amount: '€810',
+    amount: '€500',
     question: 'How much of it can you unlock?',
-    stampLabel: 'Maximum under the 2026 statutes · suitable evidence · recognised out-of-pocket costs',
-    condition: 'Everything used, without pregnancy; during pregnancy up to €1,155. Most people reach 400 to 700 EUR; the subsidy actually available depends on the current bonus terms.',
+    stampLabel: 'Maximum under the statutes from 2027 · suitable evidence · recognised out-of-pocket costs',
+    condition: ikkText(
+      'From 2027 a subsidy of at most €500 per year, also during pregnancy. Most people reach 400 to 500 EUR; the subsidy actually available depends on the current bonus terms.',
+      'A subsidy of at most €500 per year, also during pregnancy. Most people reach 400 to 500 EUR; the subsidy actually available depends on the current bonus terms.',
+    ),
   },
   process: {
     ...de.process,

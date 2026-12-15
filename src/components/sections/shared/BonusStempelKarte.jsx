@@ -3,7 +3,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { getDentalContent } from '@/components/sections/dental/dentalContent';
 
 /**
- * Bonus-Stempel: die Karte mit der Figur, "Laut Satzung bis zu 810 EUR" und
+ * Bonus-Stempel: die Karte mit der Figur, "Laut Satzung bis zu 500 EUR" und
  * "Wie viel davon holst du raus?" (Vorgabe 06.10.2026: auch auf /ambulant
  * und /stationaer, nicht nur auf /zahn).
  *

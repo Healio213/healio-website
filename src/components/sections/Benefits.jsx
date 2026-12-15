@@ -24,7 +24,7 @@ const benefitsData = [{
   description: "Professionelle Zahnreinigung und Vorsorge werden über den Bonus voll finanziert."
 }, {
   kind: 'bonus', tone: 'butter',
-  title: "IKK Bonus bis 700€+",
+  title: "IKK Bonus bis 500 €",
   description: "Sichere dir jährlich einen riesigen Bonus für deine gesunden Aktivitäten."
 }, {
   kind: 'protection', tone: 'lavender',
