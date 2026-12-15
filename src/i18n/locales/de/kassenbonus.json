@@ -40,7 +40,7 @@
     "title": "Lass deinen Kassenbonus nicht liegen: Prüfe deinen möglichen Zuschuss.",
     "aria": "Erklärvideo: Kassenbonus und möglichen Zuschuss nutzen",
     "subtitle": "Wie normale Alltagsaktivitäten deinen Zusatzschutz mitfinanzieren können.",
-    "disclosure": "Bonus und Zuschuss hängen von deiner Krankenkasse, nachgewiesenen Maßnahmen und anerkannten eigenen Kosten ab. Die 810 EUR im Video sind kein allgemeiner Höchstbetrag des IKK-Bonusprogramms."
+    "disclosure": "Bonus und Zuschuss hängen von deiner Krankenkasse, nachgewiesenen Maßnahmen und anerkannten eigenen Kosten ab. Bei der IKK classic gibt es ab 2027 laut Satzung höchstens 500 EUR Zuschuss im Jahr."
   },
   "paths": {
     "eyebrow": "Was zählt für dich?",
@@ -48,11 +48,11 @@
     "description": "Wähle deinen Startpunkt. KassenBoost zeigt dir Beitrag, erreichbaren Bonus und passende Leistungen trotzdem gemeinsam, klar voneinander getrennt.",
     "triggerKicker": "Mögliches IKK-Bonus-Rechenbeispiel",
     "triggerQuestion": "Wie viel davon erreichst du?",
-    "triggerAmount": "1.155 EUR",
-    "triggerScenario": "Belegter Höchstwert 2026",
+    "triggerAmount": "500 EUR",
+    "triggerScenario": "Höchstbetrag laut Satzung ab 2027",
     "triggerTerms": "Zweckgebunden · bei anerkannten eigenen Kosten",
     "triggerCta": "Meinen Kassenvorteil prüfen",
-    "triggerNote": "385 EUR Geldbonus × 3, unter anderem mit 12 anerkannten Mutterschaftsvorsorgen und weiteren Maßnahmen im selben Bonusjahr. Kein typischer Wert; Geldbonus oder Zuschuss, nicht beides. Zuschuss höchstens bis zu den anerkannten eigenen Kosten.",
+    "triggerNote": "Dreifacher Geldbonus, ab 2027 höchstens 500 EUR Zuschuss im Jahr. Die vollständige Mutterschaftsvorsorge allein bringt 300 EUR. Geldbonus oder Zuschuss, nicht beides. Zuschuss höchstens bis zu den anerkannten eigenen Kosten.",
     "selectLabel": "Vergleichsziel auswählen",
     "resultLabel": "Darauf kommt es an",
     "items": [

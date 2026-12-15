@@ -17,6 +17,14 @@ import { useLanguage } from '@/hooks/useLanguage';
 import ExplainerVideoCard from '@/components/sections/shared/ExplainerVideoCard';
 import { createFAQSchema, createServiceSchema, createWebPageSchema } from '@/lib/createSchemaMarkup';
 
+// Erklärfilm Kassenbonus: ausgeblendet seit Franks Entscheidung 15.12.2026, weil
+// die Fassung v1 im Ton die IKK-Werte 2026 nennt (810 / 400 bis 700 / 1.155 EUR).
+// Hier die neu vertonte Fassung mit den Werten ab 2027 eintragen (Sprechtext T5 in
+// Healio/IKK-BONUS-UMSTELLUNG-2027.md), Form:
+// { video: '/videos/erklaerfilme/….mp4', poster: '….jpg', captions: '…-de.vtt' }.
+// Die Dateien der Fassung v1 bleiben in public/videos/erklaerfilme liegen.
+const KASSENBONUS_FILM = null;
+
 const KASSENBOOST_URL = 'https://kassenboost.de/?utm_source=healio&utm_medium=website&utm_campaign=kassenbonus#vergleich';
 const PATH_ICON_KIND = {
   contribution: 'money',
@@ -192,13 +200,14 @@ const KassenbonusPage = () => {
         </section>
 
         {/* Erklärfilm Kassenbonus (08.10.2026, nur Deutsch): nach dem Einstieg,
-            vor den zwei Wegen. */}
-        {lang === 'de' && (
+            vor den zwei Wegen. Ausgeblendet, bis eine Fassung mit den Werten ab
+            2027 in KASSENBONUS_FILM steht. */}
+        {lang === 'de' && KASSENBONUS_FILM && (
           <ExplainerVideoCard
             id="kassenbonus-erklaervideo"
-            videoSrc="/videos/erklaerfilme/erklaervideo-kassenbonus-v1.mp4"
-            poster="/videos/erklaerfilme/erklaervideo-kassenbonus-v1-poster.jpg"
-            captionsSrc="/videos/erklaerfilme/erklaervideo-kassenbonus-v1-de.vtt"
+            videoSrc={KASSENBONUS_FILM.video}
+            poster={KASSENBONUS_FILM.poster}
+            captionsSrc={KASSENBONUS_FILM.captions}
             eyebrow={t('explanationVideo.eyebrow')}
             title={t('explanationVideo.title')}
             subtitle={t('explanationVideo.subtitle')}
