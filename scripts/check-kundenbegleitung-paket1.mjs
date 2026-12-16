@@ -37,6 +37,7 @@ const seite = (Komponente, props = {}) => rendere(React.createElement(MemoryRout
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
 const lies = (datei) => fs.readFileSync(path.join(root, datei), 'utf8');
 
+const mails = await server.ssrLoadModule('/shared/check-bonus-mails.js');
 const inhalt = await server.ssrLoadModule('/src/content/check-bonus.js');
 const schluesselSeite = await server.ssrLoadModule('/src/pages/CheckBonusSchluesselPage.jsx');
 
@@ -74,4 +75,16 @@ test('A: Abmeldeseite bleibt unverändert', async () => {
 
 test('A: vorgerenderter Seitentitel in seo-routes passt zum Startzustand', () => {
   assert.match(lies('scripts/seo-routes.mjs'), /path: '\/check\/bonus\/bestaetigt',\s*title: 'Adresse bestätigen \| Healio'/);
+});
+
+// ---------------------------------------------------------------- B
+test('B: Bestätigungsmail kündigt beide Schritte an, Gestaltung und Knopf bleiben', () => {
+  const m = mails.baueBestaetigungsmail({ vorname: 'Test Person', bestaetigungsUrl: 'https://healio.de/check/bonus/bestaetigt?k=beispiel' });
+  const satz = 'Klicke auf den Link und bestätige deine Adresse anschließend auf der Seite mit „Adresse bestätigen“.';
+  assert.ok(m.html.includes(satz), 'HTML nennt beide Schritte');
+  assert.ok(m.text.includes(satz), 'Textfassung nennt beide Schritte');
+  assert.match(m.html, /bestaetigt\?k=beispiel/);
+  assert.match(m.html, /Healio/);
+  assert.match(m.html, /Der Link gilt 48 Stunden/);
+  assert.doesNotMatch(m.vorschau, /Ein Klick/, 'Vorschauzeile verspricht nicht nur einen Klick');
 });

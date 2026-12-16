@@ -126,9 +126,10 @@ export const MAIL_NUMMERN = Object.freeze([1, 2, 3, 4, 5]);
 
 const BESTAETIGUNG = Object.freeze({
   betreff: 'Bitte bestätige deine Adresse',
-  vorschau: 'Ein Klick, dann schicken wir dir deine Auswertung.',
+  vorschau: 'Zwei kurze Schritte, dann schicken wir dir deine Auswertung.',
   absaetze: [
     'bitte bestätige kurz, dass diese Adresse dir gehört. Danach schicken wir dir deine Auswertung aus dem Bonus-Check.',
+    'Klicke auf den Link und bestätige deine Adresse anschließend auf der Seite mit „Adresse bestätigen“.',
     KNOPF,
     'Der Link gilt 48 Stunden. Hast du nichts angefordert, ignoriere diese Mail einfach. Dann hörst du nichts mehr von uns.',
   ],
