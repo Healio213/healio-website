@@ -115,8 +115,8 @@ export const CHECK_BONUS_BESTAETIGT = {
   schrittText: 'Lass uns 45 Minuten draufschauen. Wir rechnen mit dir, welcher Schutz zu dir passt und wie viel davon deine Kasse mitbezahlt.',
   terminKnopf: 'Termin wählen',
   ungueltigTitel: 'Dieser Link gilt nicht mehr.',
-  ungueltigText: 'Der Link ist abgelaufen oder wurde schon benutzt. Trag dich einfach noch einmal ein, dann schicken wir dir einen neuen.',
-  ungueltigKnopf: 'Zum Bonus-Check',
+  ungueltigText: 'Der Link gilt nach 48 Stunden nicht mehr und lässt sich nur einmal benutzen. Gib deine Angaben im Bonus-Check einfach noch einmal ein, dann schicken wir dir einen neuen Link.',
+  ungueltigKnopf: 'Zurück zum Bonus-Check',
   fehlerTitel: 'Das hat gerade nicht geklappt.',
   fehlerText: 'Bitte versuch es in ein paar Minuten noch einmal oder schreib uns an kundenservice@healio.de.',
 };

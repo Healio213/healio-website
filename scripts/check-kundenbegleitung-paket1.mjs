@@ -108,3 +108,13 @@ test('C: Mail 1 sagt „In diesem Beispiel“ mit Beispielbeitrag und „Bei dir
     assert.doesNotMatch(f, /In diesem Beispiel deckt/);
   }
 });
+
+// ---------------------------------------------------------------- D
+test('D: abgelaufener Link nennt 48 Stunden, neue Eingabe und führt zurück auf /check/bonus', () => {
+  const t = inhalt.CHECK_BONUS_BESTAETIGT;
+  assert.match(t.ungueltigText, /48 Stunden/);
+  assert.match(t.ungueltigText, /Angaben im Bonus-Check .*noch einmal ein/);
+  assert.equal(inhalt.CHECK_BONUS.path, '/check/bonus');
+  assert.match(lies('src/pages/CheckBonusSchluesselPage.jsx'), /href=\{CHECK_BONUS\.path\}[^>]*>\{text\.ungueltigKnopf\}/);
+  assert.doesNotMatch(t.ungueltigText + t.ungueltigTitel, /–|—/);
+});
