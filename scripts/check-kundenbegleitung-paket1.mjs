@@ -132,16 +132,18 @@ test('E: Laufband auf /kontakt enthält den alten Wortlaut nicht mehr', () => {
 });
 
 // ---------------------------------------------------------------- F
-test('F: Schalter der zweiten Danke-Seite ist standardmäßig aus und nennt die Entscheidung', () => {
-  assert.equal(inhalt.CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST, false);
-  assert.match(lies('src/content/check-bonus.js'), /wartet auf Franks Entscheidung, Funnel-Bauplan 6\.1\s*\nexport const CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST = false;/);
+test('F: Schalter der zweiten Danke-Seite ist eingeschaltet (Franks Entscheidung 16.12.2026)', () => {
+  assert.equal(inhalt.CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST, true);
+  assert.match(lies('src/content/check-bonus.js'), /Franks Entscheidung 16\.12\.2026: eingeschaltet\.\s*\nexport const CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST = true;/);
 });
 
-test('F: Schalter aus ergibt den bisherigen Inhalt mit Termin, Aufgabe und Abschluss', async () => {
+test('F: vorgerenderter Seitentitel der Danke-Seite passt zur eingeschalteten Fassung', () => {
+  assert.match(lies('scripts/seo-routes.mjs'), /path: '\/check\/bonus\/danke',\s*title: 'Bitte bestätige deine E-Mail-Adresse \| Healio'/);
+});
+
+test('F: Schalter aus ergibt weiterhin den bisherigen Inhalt mit Termin, Aufgabe und Abschluss', async () => {
   const Danke = (await server.ssrLoadModule('/src/pages/CheckBonusDankePage.jsx')).default;
-  const standard = await seite(Danke);
   const aus = await seite(Danke, { bestaetigenZuerst: false });
-  assert.equal(standard.html, aus.html, 'ohne Angabe gilt der Schalter aus');
   const t = inhalt.CHECK_BONUS_DANKE;
   assert.match(aus.titel, /Deine Auswertung ist unterwegs \| Healio/);
   assert.ok(aus.html.includes(t.titelOhneName.replace(/&/g, '&amp;')));
@@ -154,6 +156,8 @@ test('F: Schalter aus ergibt den bisherigen Inhalt mit Termin, Aufgabe und Absch
 test('F: Schalter an zeigt genau eine Hauptaufgabe ohne Termin- und Abschlussknopf', async () => {
   const Danke = (await server.ssrLoadModule('/src/pages/CheckBonusDankePage.jsx')).default;
   const an = await seite(Danke, { bestaetigenZuerst: true });
+  const standard = await seite(Danke);
+  assert.equal(standard.html, an.html, 'ohne Angabe gilt der Schalter an');
   assert.match(an.titel, /Bitte bestätige deine E-Mail-Adresse \| Healio/);
   assert.match(/<h1[^>]*>(.*?)<\/h1>/s.exec(an.html)[1], /^Bitte bestätige deine E-Mail-Adresse$/);
   assert.ok(an.html.includes('Öffne die Mail von Frank Steinfurt. Klicke auf den Link und bestätige deine Adresse anschließend auf der Seite.'));
@@ -206,4 +210,23 @@ test('H: Hinweise stammen aus freigegebenen Texten', () => {
   const mail4 = lies('shared/check-bonus-mails.js');
   assert.ok(mail4.includes('Jede neue Behandlung danach ist dabei, ohne Wartezeit.'));
   assert.ok(mail4.includes('lohnt es sich also, den Schutz vorher abzuschließen'));
+});
+
+// ---------------------------------------------------------------- Dauer
+test('Dauer: Fußzeile, Partnerseite und Praxis-Danke nennen 45 Minuten, Buchung bucht 45', () => {
+  const stellen = {
+    'de/common.json': lies('src/i18n/locales/de/common.json'),
+    'en/common.json': lies('src/i18n/locales/en/common.json'),
+    'de/partner.json': lies('src/i18n/locales/de/partner.json'),
+    'en/partner.json': lies('src/i18n/locales/en/partner.json'),
+    'PraxisLeitfadenDankePage.jsx': lies('src/pages/PraxisLeitfadenDankePage.jsx'),
+  };
+  assert.match(stellen['de/common.json'], /45 Minuten\. Unverbindlich/);
+  assert.match(stellen['en/common.json'], /45 minutes\. No obligation/);
+  assert.equal((stellen['de/partner.json'].match(/45[ -]Minuten|45-minütig/g) || []).length, 9);
+  assert.equal((stellen['en/partner.json'].match(/45[ -]minutes?/g) || []).length, 9);
+  for (const [name, q] of Object.entries(stellen)) {
+    assert.doesNotMatch(q, /\b30[\s-]*(?:Minuten|minutes?|minütig)/i, `${name}: keine 30 Minuten für das buchbare Gespräch`);
+  }
+  assert.match(lies('src/lib/appointmentBooking.js'), /durationMinutes: 45/);
 });
