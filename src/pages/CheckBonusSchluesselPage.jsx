@@ -18,7 +18,7 @@ import { sendeSchluessel } from '@/lib/check-bonus-eintragung';
  * Seiten messen nichts (Sperrlisten in analytics.js, meta-pixel.js, google-ads.js).
  */
 const ART = {
-  bestaetigen: { text: CHECK_BONUS_BESTAETIGT, seoTitel: 'Adresse bestätigt | Healio', seoText: 'Bestätigung deiner Adresse für die Auswertung aus dem Healio Bonus-Check.', icon: '/images/friendly-icons/document-check.webp' },
+  bestaetigen: { text: CHECK_BONUS_BESTAETIGT, seoTitel: null, seoText: 'Bestätigung deiner Adresse für die Auswertung aus dem Healio Bonus-Check.', icon: '/images/friendly-icons/document-check.webp' },
   abmelden: { text: CHECK_BONUS_ABGEMELDET, seoTitel: 'Abgemeldet | Healio', seoText: 'Abmeldung von den Mails zum Healio Bonus-Check.', icon: '/images/friendly-icons/privacy-lock.webp' },
 };
 
@@ -32,6 +32,16 @@ const leseSchluessel = () => {
   try { window.history.replaceState(window.history.state, '', window.location.pathname); } catch { /* egal */ }
   return k;
 };
+
+// Überschrift und Tab-Titel folgen dem Zustand. Der Startzustand (auch im vorgerenderten HTML)
+// ist „Adresse bestätigen“, nie „Adresse bestätigt“ und nie „Link gilt nicht mehr“.
+export const ueberschriftFuerStand = (text, stand) => ({
+  start: text.bereitTitel, bereit: text.bereitTitel, laden: text.ladenTitel, ok: text.titel, schon: text.schonTitel, ungueltig: text.ungueltigTitel, fehler: text.fehlerTitel,
+})[stand];
+
+export const seoTitelFuerStand = (text, stand) => ({
+  start: text.seoTitelVorher, bereit: text.seoTitelVorher, laden: text.seoTitelVorher, ok: text.seoTitelErfolg, schon: text.seoTitelErfolg, ungueltig: text.seoTitelUngueltig, fehler: text.seoTitelFehler,
+})[stand];
 
 const CheckBonusSchluesselPage = ({ art }) => {
   const { text, seoTitel, seoText, icon } = ART[art];
@@ -57,16 +67,15 @@ const CheckBonusSchluesselPage = ({ art }) => {
       .catch(() => setStand('fehler'));
   };
 
-  const titel = {
-    start: text.bereitTitel, bereit: text.bereitTitel, laden: text.ladenTitel, ok: text.titel, schon: text.schonTitel, ungueltig: text.ungueltigTitel, fehler: text.fehlerTitel,
-  }[stand];
+  const titel = ueberschriftFuerStand(text, stand);
+  const seoTitelJeStand = art === 'bestaetigen' ? seoTitelFuerStand(text, stand) : seoTitel;
   const absatz = {
     start: text.bereitText, bereit: text.bereitText, laden: '', ok: text.text, schon: text.schonText, ungueltig: text.ungueltigText, fehler: text.fehlerText,
   }[stand];
 
   return (
     <CampaignShell trustNote={null}>
-      <SEOHead title={seoTitel} description={seoText} canonicalUrl={`https://healio.de${text.path}`} robots="noindex, nofollow" />
+      <SEOHead title={seoTitelJeStand} description={seoText} canonicalUrl={`https://healio.de${text.path}`} robots="noindex, nofollow" />
 
       <section className="border-b border-slate-200/70 bg-white">
         <div className="mx-auto max-w-2xl px-4 pb-10 pt-10 text-center sm:px-6 sm:pb-14 sm:pt-14" aria-live="polite">

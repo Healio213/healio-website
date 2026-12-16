@@ -98,11 +98,16 @@ export const CHECK_BONUS_TERMIN_PFAD = '/terminvereinbarung?utm_source=healio&ut
 // Seiten nach dem Link in der Bestätigungsmail und nach der Abmeldung (09.12.2026).
 export const CHECK_BONUS_BESTAETIGT = {
   path: '/check/bonus/bestaetigt',
-  bereitTitel: 'Fast geschafft.',
+  // Tab-Titel und Überschrift folgen dem Zustand: vorher „Adresse bestätigen“, erst nach Erfolg „Adresse bestätigt“.
+  bereitTitel: 'Adresse bestätigen.',
   bereitText: 'Ein Klick noch, dann schicken wir dir deine Auswertung.',
   knopf: 'Adresse bestätigen',
   ladenTitel: 'Einen Moment, wir bestätigen deine Adresse.',
   titel: 'Adresse bestätigt.',
+  seoTitelVorher: 'Adresse bestätigen | Healio',
+  seoTitelErfolg: 'Adresse bestätigt | Healio',
+  seoTitelUngueltig: 'Link gilt nicht mehr | Healio',
+  seoTitelFehler: 'Das hat nicht geklappt | Healio',
   text: 'Danke. Deine Auswertung ist jetzt unterwegs und liegt gleich in deinem Postfach.',
   schonTitel: 'Deine Adresse ist schon bestätigt.',
   schonText: 'Deine Auswertung ist bereits unterwegs. Schau auch im Spam-Ordner nach, falls du sie nicht findest.',

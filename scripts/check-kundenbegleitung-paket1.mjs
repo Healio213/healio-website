@@ -1,0 +1,77 @@
+/**
+ * Prüfungen zu Paket 1 „Kundenbegleitung“ (Bonuscheck, Kontaktleiste), 16.12.2026.
+ * Leicht: Node und Vite-SSR, kein Browser, kein Netz, kein Versand.
+ *
+ * Aufruf: npm run test:kundenbegleitung
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { Writable } from 'node:stream';
+import { fileURLToPath } from 'node:url';
+import { test, after } from 'node:test';
+import { createServer } from 'vite';
+import React from 'react';
+import { renderToPipeableStream } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const server = await createServer({
+  root,
+  logLevel: 'silent',
+  appType: 'custom',
+  ssr: { external: ['react', 'react-dom', 'react-i18next', 'react-helmet', 'react-router-dom', 'i18next', 'framer-motion'] },
+  server: { middlewareMode: true },
+});
+after(() => server.close());
+await server.ssrLoadModule('/src/i18n/i18n.js');
+
+const rendere = (element) => new Promise((resolve, reject) => {
+  let html = '';
+  const senke = new Writable({ write(teil, _e, weiter) { html += teil; weiter(); } });
+  senke.on('finish', () => resolve({ html, titel: Helmet.renderStatic().title.toString() }));
+  const strom = renderToPipeableStream(element, { onAllReady() { strom.pipe(senke); }, onError: reject });
+});
+const seite = (Komponente, props = {}) => rendere(React.createElement(MemoryRouter, null, React.createElement(Komponente, props)));
+const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
+const lies = (datei) => fs.readFileSync(path.join(root, datei), 'utf8');
+
+const inhalt = await server.ssrLoadModule('/src/content/check-bonus.js');
+const schluesselSeite = await server.ssrLoadModule('/src/pages/CheckBonusSchluesselPage.jsx');
+
+// ---------------------------------------------------------------- A
+test('A: Bestätigungsseite, Titel und Überschrift je Zustand', () => {
+  const t = inhalt.CHECK_BONUS_BESTAETIGT;
+  const { ueberschriftFuerStand, seoTitelFuerStand } = schluesselSeite;
+  for (const stand of ['start', 'bereit']) {
+    assert.equal(seoTitelFuerStand(t, stand), 'Adresse bestätigen | Healio');
+    assert.match(ueberschriftFuerStand(t, stand), /^Adresse bestätigen\.?$/);
+  }
+  for (const stand of ['ok', 'schon']) {
+    assert.equal(seoTitelFuerStand(t, stand), 'Adresse bestätigt | Healio');
+  }
+  assert.match(ueberschriftFuerStand(t, 'ok'), /^Adresse bestätigt\.?$/);
+  assert.equal(seoTitelFuerStand(t, 'ungueltig'), 'Link gilt nicht mehr | Healio');
+  assert.match(ueberschriftFuerStand(t, 'ungueltig'), /Link gilt nicht mehr/);
+  assert.doesNotMatch(seoTitelFuerStand(t, 'ungueltig'), /bestätigt/);
+});
+
+test('A: Startzustand im vorgerenderten HTML zeigt weder „bestätigt“ noch „gilt nicht mehr“, der zweite Schritt bleibt', async () => {
+  const { html, titel } = await seite(schluesselSeite.default, { art: 'bestaetigen' });
+  assert.match(titel, /Adresse bestätigen \| Healio/);
+  const h1 = /<h1[^>]*>(.*?)<\/h1>/s.exec(html)[1];
+  assert.match(h1, /^Adresse bestätigen\.?$/);
+  assert.doesNotMatch(html, /Adresse bestätigt/);
+  assert.doesNotMatch(html, /gilt nicht mehr/);
+  assert.match(html, /data-check-bonus="schluessel-knopf"/, 'zweiter Schritt (Knopf) bleibt');
+});
+
+test('A: Abmeldeseite bleibt unverändert', async () => {
+  const { titel } = await seite(schluesselSeite.default, { art: 'abmelden' });
+  assert.match(titel, /Abgemeldet \| Healio/);
+});
+
+test('A: vorgerenderter Seitentitel in seo-routes passt zum Startzustand', () => {
+  assert.match(lies('scripts/seo-routes.mjs'), /path: '\/check\/bonus\/bestaetigt',\s*title: 'Adresse bestätigen \| Healio'/);
+});

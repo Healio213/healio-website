@@ -59,6 +59,7 @@
     "ratgeber:register": "node scripts/build-ratgeber-registry.mjs",
     "test:whatsapp": "node scripts/check-whatsapp-contact-rendered.mjs",
     "test:contact-ui": "node scripts/check-contact-ui-contract.mjs",
+    "test:kundenbegleitung": "node --test scripts/check-kundenbegleitung-paket1.mjs",
     "test:rueckruf": "node --test scripts/check-rueckruf-hinweis-contract.mjs",
     "test:rueckruf-rendered": "node scripts/check-rueckruf-hinweis-rendered.mjs",
     "test:whatsapp-haekchen-rendered": "node scripts/check-whatsapp-haekchen-rendered.mjs",

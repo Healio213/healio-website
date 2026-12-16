@@ -995,7 +995,7 @@ export const seoRoutes = [
   },
   {
     path: '/check/bonus/bestaetigt',
-    title: 'Adresse bestätigt | Healio',
+    title: 'Adresse bestätigen | Healio',
     description: 'Bestätigung deiner Adresse für die Auswertung aus dem Healio Bonus-Check.',
     canonical: 'https://healio.de/check/bonus/bestaetigt',
     lang: 'de',
