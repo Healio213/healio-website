@@ -88,3 +88,23 @@ test('B: Bestätigungsmail kündigt beide Schritte an, Gestaltung und Knopf blei
   assert.match(m.html, /Der Link gilt 48 Stunden/);
   assert.doesNotMatch(m.vorschau, /Ein Klick/, 'Vorschauzeile verspricht nicht nur einen Klick');
 });
+
+// ---------------------------------------------------------------- C
+test('C: Mail 1 sagt „In diesem Beispiel“ mit Beispielbeitrag und „Bei dir“ mit angepasstem Beitrag', async () => {
+  const { BEISPIEL_GRUPPE } = await server.ssrLoadModule('/src/data/sdkAmbulantBeitraege.js');
+  assert.equal(mails.BEISPIEL_JAHRESBEITRAG, 379.68);
+  assert.equal(mails.BEISPIEL_JAHRESBEITRAG, Math.round(BEISPIEL_GRUPPE.AP1 * 1200) / 100, 'Quelle ist der Rechner-Beispielbeitrag');
+  const opt = { vorname: 'Test Person', abmeldeUrl: 'u' };
+  const beispiel = mails.baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 360, jahresbeitrag: 379.68, geldbonus: 120 } });
+  const beispielGanz = mails.baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 400, jahresbeitrag: 379.68, geldbonus: 133 } });
+  for (const f of [beispiel.html, beispiel.text, beispielGanz.html, beispielGanz.text]) {
+    assert.match(f, /In diesem Beispiel deckt der mögliche Zuschuss/);
+    assert.doesNotMatch(f, /Bei dir deckt/);
+  }
+  const angepasst = mails.baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 360, jahresbeitrag: 480, geldbonus: 120 } });
+  const angepasstGanz = mails.baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 400, jahresbeitrag: 372, geldbonus: 133 } });
+  for (const f of [angepasst.html, angepasst.text, angepasstGanz.html, angepasstGanz.text]) {
+    assert.match(f, /Bei dir deckt der mögliche Zuschuss/);
+    assert.doesNotMatch(f, /In diesem Beispiel deckt/);
+  }
+});

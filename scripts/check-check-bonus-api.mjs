@@ -354,8 +354,9 @@ test('Rechner: Werte ab 2027 und Deckel 500 in allen Darstellungen, auch auf der
 
 test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), kostenlos und unverbindlich', () => {
   const opt = { vorname: 'Anna', abmeldeUrl: 'u' };
-  const voll = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 400, jahresbeitrag: 379.68, geldbonus: 133 } });
-  const teil = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 360, jahresbeitrag: 379.68, geldbonus: 120 } });
+  // Beitrag angepasst (nicht der Beispielbeitrag 379,68 €), sonst hieße es „In diesem Beispiel“.
+  const voll = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 400, jahresbeitrag: 372, geldbonus: 133 } });
+  const teil = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 360, jahresbeitrag: 480, geldbonus: 120 } });
   const ohne = baueSerienmail(1, opt);
   for (const m of [voll, teil, ohne]) {
     for (const f of [m.html, m.text]) {
@@ -367,11 +368,11 @@ test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), kostenl
     }
   }
   for (const f of [voll.html, voll.text]) {
-    assert.match(f, /Bei dir deckt der mögliche Zuschuss von 400 € den Jahresbeitrag von 379,68 € ganz, wie du oben in deinem Ergebnis siehst\./);
+    assert.match(f, /Bei dir deckt der mögliche Zuschuss von 400 € den Jahresbeitrag von 372 € ganz, wie du oben in deinem Ergebnis siehst\./);
     assert.doesNotMatch(f, /übrig bleiben/);
   }
   for (const f of [teil.html, teil.text]) {
-    assert.match(f, /Zuschuss von 360 € den Jahresbeitrag von 379,68 € zum Teil, übrig bleiben 19,68 € im Jahr/);
+    assert.match(f, /Zuschuss von 360 € den Jahresbeitrag von 480 € zum Teil, übrig bleiben 120 € im Jahr/);
   }
   for (const f of [ohne.html, ohne.text]) {
     assert.doesNotMatch(f, /Bei dir deckt|übrig bleiben|oben in deinem Ergebnis siehst/);

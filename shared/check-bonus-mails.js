@@ -12,6 +12,7 @@
  */
 
 import { ikkText } from './check-bonus-ikk-stand.js';
+import { BEISPIEL_GRUPPE } from '../src/data/sdkAmbulantBeitraege.js';
 
 export const SERIE = 'healio-bonus-serie';
 export const BASIS_URL = 'https://healio.de';
@@ -41,6 +42,13 @@ const mitIkk = (teil, jetzt, ergebnis = null) => {
   return teil;
 };
 
+// Beispielbeitrag des Rechners (Ambulant 100, Altersgruppe 21 bis 30) als Jahresbeitrag.
+// Stimmt der gespeicherte Jahresbeitrag damit überein, hat der Kunde den Beitrag nicht
+// angepasst (der Rechner übergibt nur drei Zahlen, einen Merker gibt es nicht). Dann
+// heißt es „In diesem Beispiel“, sonst „Bei dir“. Die Zahl kommt aus derselben Quelle
+// wie der Rechner, damit beide nie auseinanderlaufen.
+export const BEISPIEL_JAHRESBEITRAG = Math.round(BEISPIEL_GRUPPE.AP1 * 1200) / 100;
+
 // Mail 1, Satz zum eigenen Ergebnis (Zuschuss gegen Jahresbeitrag aus dem Ergebniskasten).
 // Drei Fälle: Zuschuss deckt den Beitrag ganz, deckt ihn zum Teil (Rest in Euro im Jahr),
 // oder es gibt kein Ergebnis (dann nur der neutrale Satz).
@@ -49,10 +57,11 @@ export const ergebnisSatz = (ergebnis) => {
   const beitrag = Number(ergebnis?.jahresbeitrag);
   if (!Number.isFinite(zuschuss) || !Number.isFinite(beitrag) || beitrag <= 0) return '';
   const rest = Math.round((beitrag - zuschuss) * 100) / 100;
+  const bezug = Math.abs(beitrag - BEISPIEL_JAHRESBEITRAG) < 0.005 ? 'In diesem Beispiel' : 'Bei dir';
   if (rest <= 0) {
-    return ` Bei dir deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} ganz, wie du oben in deinem Ergebnis siehst.`;
+    return ` ${bezug} deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} ganz, wie du oben in deinem Ergebnis siehst.`;
   }
-  return ` Bei dir deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} zum Teil, übrig bleiben ${euro(rest)} im Jahr, wie du oben in deinem Ergebnis siehst.`;
+  return ` ${bezug} deckt der mögliche Zuschuss von ${euro(zuschuss)} den Jahresbeitrag von ${euro(beitrag)} zum Teil, übrig bleiben ${euro(rest)} im Jahr, wie du oben in deinem Ergebnis siehst.`;
 };
 
 // Mail 1, IKK-Absatz: nur Fassung A, bis 31.12.2026 mit „Ab 2027“ (siehe check-bonus-ikk-stand.js).
