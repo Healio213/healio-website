@@ -164,3 +164,46 @@ test('F: Schalter an zeigt genau eine Hauptaufgabe ohne Termin- und Abschlusskno
   }
   assert.doesNotMatch(an.html, /–|—/);
 });
+
+// ---------------------------------------------------------------- H
+const vorfrageInhalt = await server.ssrLoadModule('/src/content/ambulantVorfrage.js');
+const Vorfrage = (await server.ssrLoadModule('/src/components/sections/ambulant/AmbulantVorfrage.jsx')).default;
+
+test('H: Schalter der Vorfrage ist standardmäßig aus, Baustein fehlt dann auf der Seite', async () => {
+  assert.equal(vorfrageInhalt.AMBULANT_VORFRAGE_AKTIV, false);
+  assert.match(lies('src/content/ambulantVorfrage.js'), /wartet auf Franks Textfreigabe \(Kundenbegleitung Paket 1, Prüffall W07\)\s*\nexport const AMBULANT_VORFRAGE_AKTIV = false;/);
+  assert.equal((await seite(Vorfrage)).html, '', 'Baustein rendert bei ausgeschaltetem Schalter nichts');
+  assert.match(lies('src/pages/AmbulantPage.jsx'), /\{AMBULANT_VORFRAGE_AKTIV && pathname === '\/ambulant' && \(/, 'Seite bindet den Baustein nur bei eingeschaltetem Schalter ein');
+});
+
+test('H: Schalter an zeigt Frage und drei Antworten, ohne Antwort keine Hinweise', async () => {
+  const { html } = await seite(Vorfrage, { aktiv: true });
+  assert.ok(html.includes('Worum geht es bei dir?'));
+  assert.equal((html.match(/type="radio"/g) || []).length, 3);
+  for (const label of ['Ich habe schon eine Rechnung', 'Meine Behandlung läuft schon', 'Ich suche Schutz für künftige Behandlungen']) assert.ok(html.includes(label), label);
+  assert.doesNotMatch(html, /data-ambulant-vorfrage-antwort/);
+  assert.doesNotMatch(html, /<svg/, 'keine Symbole');
+});
+
+test('H: Jede Antwort zeigt Grenze und Schritt, verbotene Formulierungen und Erstattungsversprechen fehlen', async () => {
+  const VERBOTEN = /ohne Gesundheitsfragen|keine Gesundheitsfragen|oder angeraten ist|rückwirkend|nachträglich|erstattet|Erstattung|übernimmt|zahlt rückwirkend|auch für (diese|bereits)/i;
+  for (const a of vorfrageInhalt.AMBULANT_VORFRAGE.antworten) {
+    const { html } = await seite(Vorfrage, { aktiv: true, startAntwort: a.id });
+    assert.ok(html.includes(`data-ambulant-vorfrage-antwort="${a.id}"`));
+    assert.ok(html.includes(a.grenze) && html.includes(a.schritt));
+    assert.doesNotMatch(a.label + a.grenze + a.schritt, VERBOTEN, a.id);
+    assert.doesNotMatch(a.label + a.grenze + a.schritt, /–|—/);
+  }
+  const rechnung = vorfrageInhalt.AMBULANT_VORFRAGE.antworten.find((a) => a.id === 'rechnung');
+  assert.match(rechnung.grenze, /zahlt der Tarif nicht/);
+  assert.doesNotMatch(rechnung.grenze + rechnung.schritt, /bekommst du|wird (dir )?(erstattet|bezahlt)|Geld zurück/i);
+});
+
+test('H: Hinweise stammen aus freigegebenen Texten', () => {
+  const blick = lies('src/components/sections/ambulant/AmbulantAufEinenBlick.jsx');
+  assert.ok(blick.includes('Was vor Beginn schon läuft, zahlt der Tarif nicht.'));
+  assert.ok(blick.includes('Abgelehnt wirst du deswegen nicht.'));
+  const mail4 = lies('shared/check-bonus-mails.js');
+  assert.ok(mail4.includes('Jede neue Behandlung danach ist dabei, ohne Wartezeit.'));
+  assert.ok(mail4.includes('lohnt es sich also, den Schutz vorher abzuschließen'));
+});

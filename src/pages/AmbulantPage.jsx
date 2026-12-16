@@ -9,6 +9,8 @@ import DesktopLead from '@/components/desktop/DesktopLead';
 import AmbulantConversionFlow, { AmbulantExplainerVideo, getAmbulantCompactFaqs } from '@/components/sections/ambulant/AmbulantConversionFlow';
 import HealioAwardsRow from '@/components/sections/shared/HealioAwardsRow';
 import AmbulantAufEinenBlick from '@/components/sections/ambulant/AmbulantAufEinenBlick';
+import AmbulantVorfrage from '@/components/sections/ambulant/AmbulantVorfrage';
+import { AMBULANT_VORFRAGE_AKTIV } from '@/content/ambulantVorfrage';
 import AmbulantDreiSchritte from '@/components/sections/ambulant/AmbulantDreiSchritte';
 import AmbulantVergleichTeaser from '@/components/sections/ambulant/AmbulantVergleichTeaser';
 import KernfeldAnlassKarte from '@/components/sections/shared/KernfeldAnlassKarte';
@@ -83,6 +85,12 @@ const AmbulantPage = () => {
         <div className="order-1 md:contents">
           <AmbulantAufEinenBlick fromBonusTopic={fromBonusTopic} />
         </div>
+        {/* Prüffall W07: Vorfrage, Schalter in content/ambulantVorfrage.js (standardmäßig aus). */}
+        {AMBULANT_VORFRAGE_AKTIV && pathname === '/ambulant' && (
+          <div className="order-1 md:contents">
+            <AmbulantVorfrage />
+          </div>
+        )}
         {/* Einstieg auf die Anlassseite Osteopathie, nur auf der deutschen Hauptseite. */}
         {pathname === '/ambulant' && (
           <div className="order-2 md:contents">
