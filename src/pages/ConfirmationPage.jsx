@@ -89,7 +89,7 @@ const ConfirmationPage = () => {
             </div>
             <p className="mt-7 text-sm text-slate-500">
               {t('confirmation.recoveryContact')}{' '}
-              <a className="font-semibold text-healio-primary underline underline-offset-4" href="mailto:info@healio.de">info@healio.de</a>
+              <a className="font-semibold text-healio-primary underline underline-offset-4" href="mailto:kundenservice@healio.de">kundenservice@healio.de</a>
             </p>
           </motion.div>
         ) : (

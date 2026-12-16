@@ -134,7 +134,7 @@ const PraxisLeitfadenForm = () => {
       });
 
       if (!response.ok) {
-        setErrorMessage('Das hat gerade nicht geklappt. Bitte versuch es noch einmal oder schreib uns an info@healio.de.');
+        setErrorMessage('Das hat gerade nicht geklappt. Bitte versuch es noch einmal oder schreib uns an partner@healio.de.');
         setIsSubmitting(false);
         return;
       }
@@ -151,7 +151,7 @@ const PraxisLeitfadenForm = () => {
         ? `${LEITFADEN_THANK_YOU_PATH}${readCampaignSearch(location.search)}`
         : LEITFADEN_THANK_YOU_PATH);
     } catch {
-      setErrorMessage('Das hat gerade nicht geklappt. Bitte versuch es noch einmal oder schreib uns an info@healio.de.');
+      setErrorMessage('Das hat gerade nicht geklappt. Bitte versuch es noch einmal oder schreib uns an partner@healio.de.');
       setIsSubmitting(false);
     }
   };

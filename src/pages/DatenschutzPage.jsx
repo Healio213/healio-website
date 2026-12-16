@@ -290,7 +290,7 @@ const DatenschutzPage = () => {
               <p>
                 {t('datenschutz.section5Text')}
                 <br /><br />
-                <strong>{t('datenschutz.emailLabel')}</strong> <a href="mailto:info@healio.de" className="text-healio-primary hover:underline">info@healio.de</a>
+                <strong>{t('datenschutz.emailLabel')}</strong> <a href="mailto:datenschutz@healio.de" className="text-healio-primary hover:underline">datenschutz@healio.de</a>
               </p>
 
               <p className="mt-12 text-sm text-gray-500 pt-8 border-t border-gray-100">{t('datenschutz.lastUpdated')}</p>

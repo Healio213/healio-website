@@ -169,8 +169,8 @@ const KontaktPage = () => {
                     <FriendlyIcon emoji="✉️" label={t('page.email')} tone="sky" size="sm" />
                     <div>
                       <h3 className="text-sm font-semibold text-slate-500 mb-1">{t('page.email')}</h3>
-                      <a href="mailto:info@healio.de" className="text-lg text-slate-900 font-medium hover:text-healio-primary-dark transition-colors">
-                        info@healio.de
+                      <a href="mailto:kundenservice@healio.de" className="text-lg text-slate-900 font-medium hover:text-healio-primary-dark transition-colors">
+                        kundenservice@healio.de
                       </a>
                     </div>
                   </div>

@@ -569,8 +569,8 @@ const LebenshilfePage = () => {
                 <a href="tel:+494089755705" className="inline-flex items-center gap-2 hover:text-white">
                   <Phone className="w-4 h-4" /> 040 89755705
                 </a>
-                <a href="mailto:info@healio.de" className="inline-flex items-center gap-2 hover:text-white">
-                  <Mail className="w-4 h-4" /> info@healio.de
+                <a href="mailto:kundenservice@healio.de" className="inline-flex items-center gap-2 hover:text-white">
+                  <Mail className="w-4 h-4" /> kundenservice@healio.de
                 </a>
               </div>
               <div className="flex items-center justify-center gap-2 mt-8 text-xs text-white/50">

@@ -65,7 +65,7 @@ export const CHECK_BONUS_TEXT = {
     knopf: 'Auswertung anfordern',
     fehlerVorname: 'Bitte gib deinen Vornamen ein.',
     fehlerEmail: 'Bitte prüfe deine E-Mail-Adresse.',
-    fehlerSenden: 'Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an info@healio.de.',
+    fehlerSenden: 'Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an kundenservice@healio.de.',
   },
   fussnoten: [
     ikkText(
@@ -113,7 +113,7 @@ export const CHECK_BONUS_BESTAETIGT = {
   ungueltigText: 'Der Link ist abgelaufen oder wurde schon benutzt. Trag dich einfach noch einmal ein, dann schicken wir dir einen neuen.',
   ungueltigKnopf: 'Zum Bonus-Check',
   fehlerTitel: 'Das hat gerade nicht geklappt.',
-  fehlerText: 'Bitte versuch es in ein paar Minuten noch einmal oder schreib uns an info@healio.de.',
+  fehlerText: 'Bitte versuch es in ein paar Minuten noch einmal oder schreib uns an kundenservice@healio.de.',
 };
 
 export const CHECK_BONUS_ABGEMELDET = {
@@ -127,7 +127,7 @@ export const CHECK_BONUS_ABGEMELDET = {
   rueckmeldungTitel: 'Magst du uns sagen, warum?',
   rueckmeldungText: 'Wir sind überzeugt, dass ein Zusatzschutz mit Kassenbonus vielen hilft. Wenn etwas nicht gepasst hat, lernen wir gern daraus. Schreib uns einfach eine Zeile. Keine Rückmeldung ist auch völlig in Ordnung.',
   rueckmeldungKnopf: 'Rückmeldung schreiben',
-  rueckmeldungMail: 'mailto:info@healio.de?subject=R%C3%BCckmeldung%20zum%20Bonus-Check',
+  rueckmeldungMail: 'mailto:kundenservice@healio.de?subject=R%C3%BCckmeldung%20zum%20Bonus-Check',
   fehlerTitel: 'Das hat gerade nicht geklappt.',
-  fehlerText: 'Schreib uns kurz an info@healio.de, dann tragen wir dich von Hand aus.',
+  fehlerText: 'Schreib uns kurz an kundenservice@healio.de, dann tragen wir dich von Hand aus.',
 };

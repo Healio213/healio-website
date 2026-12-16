@@ -126,7 +126,7 @@ const PressePage = () => {
                   <p>{t('contact.person')}</p>
                   <p className="pt-2">
                     {t('contact.emailLabel')}{' '}
-                    <a href="mailto:info@healio.de" className="text-healio-primary hover:underline font-medium">info@healio.de</a>
+                    <a href="mailto:presse@healio.de" className="text-healio-primary hover:underline font-medium">presse@healio.de</a>
                   </p>
                   <p>
                     {t('contact.phoneLabel')}{' '}

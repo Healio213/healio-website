@@ -66,7 +66,7 @@ const LeadMagnetLanding = ({ config }) => {
       setStatus('done');
     } catch (submitError) {
       setStatus('idle');
-      setError('Das hat gerade nicht geklappt. Schreiben Sie uns bitte kurz an info@healio.de.');
+      setError('Das hat gerade nicht geklappt. Schreiben Sie uns bitte kurz an partner@healio.de.');
     }
   };
 

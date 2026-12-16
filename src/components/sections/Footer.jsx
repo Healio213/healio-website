@@ -269,7 +269,7 @@ const Footer = ({ hideCta = false, hideAppPromotion = false, formalApp = false }
               {t('footer.disclaimer')}
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-6 text-base text-slate-400 md:mt-5 md:block md:space-y-3 md:text-sm">
-              <li><a href="mailto:info@healio.de" className="inline-flex min-h-11 items-center hover:text-healio-primary transition-colors md:inline md:min-h-0">info@healio.de</a></li>
+              <li><a href="mailto:kundenservice@healio.de" className="inline-flex min-h-11 items-center hover:text-healio-primary transition-colors md:inline md:min-h-0">kundenservice@healio.de</a></li>
               <li><a href="tel:+494089755705" className="inline-flex min-h-11 items-center hover:text-healio-primary transition-colors md:inline md:min-h-0">+49 40 89755705</a></li>
               <li><a href={HEALIO_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-healio-whatsapp="footer" className="inline-flex min-h-11 items-center hover:text-healio-primary transition-colors md:inline md:min-h-0">WhatsApp · {lang === 'en' ? 'external service' : 'externer Dienst'}</a></li>
             </ul>

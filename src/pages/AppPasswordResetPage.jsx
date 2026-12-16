@@ -135,8 +135,8 @@ const AppPasswordResetPage = () => {
               </p>
               <p>
                 Wenn etwas nicht klappt, fordere bitte in der App erneut eine Passwort-E-Mail an oder schreibe an{' '}
-                <a href="mailto:info@healio.de" className="font-semibold text-healio-primary hover:underline">
-                  info@healio.de
+                <a href="mailto:kundenservice@healio.de" className="font-semibold text-healio-primary hover:underline">
+                  kundenservice@healio.de
                 </a>
                 .
               </p>
