@@ -110,5 +110,11 @@ assert.doesNotMatch(stand2027['/schwangerschaft'].text, /Ab 2027 sind laut Satzu
 assert.match(stand2027['/schwangerschaft'].text, /Alle Vorsorgen der Schwangerschaft/, 'Stand 2027 zählt die Mutterschaftsvorsorge pauschal');
 assert.equal(stand2027['/kassenbonus'].kassenbonusFilm, false, 'Stand 2027 blendet den Film mit den alten Werten aus');
 assert.deepEqual(alteWerte(stand2027, () => true), [], 'Stand 2027 zeigt noch alte Werte');
+// Werbe- und Produktseiten tragen im Stand 2027 keinen Zeitbezug mehr (Ratgeber ausgenommen).
+const zeitbezug = Object.entries(stand2027)
+  .filter(([seite]) => !istRatgeber(seite))
+  .filter(([, { text }]) => /ab 2027|from 2027/i.test(text))
+  .map(([seite]) => seite);
+assert.deepEqual(zeitbezug, [], 'Stand 2027 trägt auf Werbe- und Produktseiten noch „ab 2027“ oder „from 2027“');
 
 console.log(`IKK-Bonus 2027 gerendert: ${SEITEN.length} Seiten je Stand geprüft.`);

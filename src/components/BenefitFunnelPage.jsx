@@ -461,7 +461,10 @@ export default function BenefitFunnelPage() {
                     'Für das Bonusjahr 2027 den vollständigen Antrag bis zum 31.03.2028',
                   )}</li>
                 </ul>
-                <p>Die bis zu 500 EUR sind der Höchstbetrag, den die IKK classic laut Satzung ab 2027 im Jahr als Zuschuss zahlt. Er gilt, wenn genug anerkannte Maßnahmen zusammenkommen, und ist keine Zusage.</p>
+                <p>{ikkText(
+                  'Die bis zu 500 EUR sind der Höchstbetrag, den die IKK classic laut Satzung ab 2027 im Jahr als Zuschuss zahlt. Er gilt, wenn genug anerkannte Maßnahmen zusammenkommen, und ist keine Zusage.',
+                  'Die bis zu 500 EUR sind der Höchstbetrag, den die IKK classic laut Satzung im Jahr als Zuschuss zahlt. Er gilt, wenn genug anerkannte Maßnahmen zusammenkommen, und ist keine Zusage.',
+                )}</p>
                 <p>{ikkText(
                   'Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten und ab 2027 höchstens bis 500 EUR im Jahr ausgezahlt. Aus rechnerisch 405 EUR Zuschuss werden bei 240 EUR Jahresbeitrag also 240 EUR, nie mehr.',
                   'Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten und höchstens bis 500 EUR im Jahr ausgezahlt. Aus rechnerisch 405 EUR Zuschuss werden bei 240 EUR Jahresbeitrag also 240 EUR, nie mehr.',

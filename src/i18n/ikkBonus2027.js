@@ -14,6 +14,15 @@ export const IKK_BONUS_2027_NEUE_SCHLUESSEL = [];
 
 export const IKK_BONUS_2027_TEXTE = {
   de: {
+    kassenbonus: {
+      explanationVideo: {
+        disclosure: 'Bonus und Zuschuss hängen von deiner Krankenkasse, nachgewiesenen Maßnahmen und anerkannten eigenen Kosten ab. Bei der IKK classic gibt es laut Satzung höchstens 500 EUR Zuschuss im Jahr.',
+      },
+      paths: {
+        triggerScenario: 'Höchstbetrag laut Satzung',
+        triggerNote: 'Dreifacher Geldbonus, höchstens 500 EUR Zuschuss im Jahr. Die vollständige Mutterschaftsvorsorge allein bringt 300 EUR. Geldbonus oder Zuschuss, nicht beides. Zuschuss höchstens bis zu den anerkannten eigenen Kosten.',
+      },
+    },
     about: {
       impact: {
         disclaimer: 'Die genannten Leistungen entstehen nicht automatisch. Sie hängen unter anderem vom gewählten Tarif, der Versicherbarkeit und den jeweiligen Versicherungsbedingungen ab. Ein möglicher IKK-Zuschuss von laut Satzung bis zu 500 EUR im Jahr setzt eine Mitgliedschaft bei der IKK classic und tatsächlich erfüllte Bonusmaßnahmen voraus.',
@@ -39,6 +48,12 @@ export const IKK_BONUS_2027_TEXTE = {
     },
   },
   en: {
+    kassenbonus: {
+      paths: {
+        triggerScenario: 'Maximum under the statutes',
+        triggerNote: 'Three times the cash bonus, capped at EUR 500 per year. Complete maternity care alone brings EUR 300. Choose cash or subsidy, not both. Subsidy is capped at eligible costs actually incurred.',
+      },
+    },
     about: {
       impact: {
         disclaimer: 'The benefits shown are not automatic. They depend, among other things, on the selected plan, insurability and the applicable insurance terms. A potential IKK subsidy of up to EUR 500 a year under the statutes requires IKK classic membership and completion of the relevant bonus activities.',

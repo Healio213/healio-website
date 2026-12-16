@@ -325,7 +325,10 @@ const de = {
     // bis 31.12.2026 mit „Ab 2027“, danach ohne Zeitbezug.
     amount: '500 EUR',
     question: 'Wie viel davon holst du raus?',
-    stampLabel: 'Höchstbetrag laut Satzung ab 2027 · passende Nachweise · anerkannte Eigenkosten',
+    stampLabel: ikkText(
+      'Höchstbetrag laut Satzung ab 2027 · passende Nachweise · anerkannte Eigenkosten',
+      'Höchstbetrag laut Satzung · passende Nachweise · anerkannte Eigenkosten',
+    ),
     condition: ikkText(
       'Ab 2027 höchstens 500 EUR Zuschuss im Jahr, auch in der Schwangerschaft. In der Regel sind es 400 bis 500 EUR; der tatsächlich erreichbare Zuschuss hängt von den aktuellen Bonusbedingungen ab.',
       'Höchstens 500 EUR Zuschuss im Jahr, auch in der Schwangerschaft. In der Regel sind es 400 bis 500 EUR; der tatsächlich erreichbare Zuschuss hängt von den aktuellen Bonusbedingungen ab.',
@@ -686,7 +689,10 @@ const en = {
     stamp: 'Up to, under the statutes',
     amount: '€500',
     question: 'How much of it can you unlock?',
-    stampLabel: 'Maximum under the statutes from 2027 · suitable evidence · recognised out-of-pocket costs',
+    stampLabel: ikkText(
+      'Maximum under the statutes from 2027 · suitable evidence · recognised out-of-pocket costs',
+      'Maximum under the statutes · suitable evidence · recognised out-of-pocket costs',
+    ),
     condition: ikkText(
       'From 2027 a subsidy of at most €500 per year, also during pregnancy. Most people reach 400 to 500 EUR; the subsidy actually available depends on the current bonus terms.',
       'A subsidy of at most €500 per year, also during pregnancy. Most people reach 400 to 500 EUR; the subsidy actually available depends on the current bonus terms.',
