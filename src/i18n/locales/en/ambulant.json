@@ -178,9 +178,9 @@
     },
     "schwangerschaft": {
       "title": "Pregnancy & Birth",
-      "desc": "Over €1,000 total benefits with IKK classic, midwife, prenatal care, baby bonus",
-      "budget": "€250 midwife | €100 prenatal care | €180 baby bonus (IKK classic)",
-      "hint": "IKK classic offers additional pregnancy benefits, more details in the IKK classic section below.",
+      "desc": "From the tariff: €500 prevention budget. From IKK classic: its own benefits of up to €555.",
+      "budget": "Tariff: €500 prevention | IKK classic: €250 midwife, €100 minerals, €100 prevention",
+      "hint": "These are two separate pots: a €500 prevention budget from the AP1 tariff and up to €555 in IKK classic benefits. The health fund benefits are only available to IKK classic members and do not count towards the tariff budget.",
       "details": {
         "hebamme": {
           "name": "Midwife on-call service",

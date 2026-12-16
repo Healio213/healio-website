@@ -47,3 +47,28 @@ assert.match(lies('shared/check-bonus-mails.js'), /SDK_AMBULANT_BUDGETS\.naturhe
 assert.doesNotMatch(lies('src/data/sdkAmbulantBudgets.js'), /bonus\s*:/i);
 
 console.log('Tarifbudgets SDK Ambulant 100: Summe 3.000 aus vier Teilbeträgen, FAQ, Funnel-Seite und Mail 1 stimmen mit dem Modul überein.');
+
+// Schwangerschafts-Kachel (Franks Entscheidung 16.12.2026): Tarifbudget (500 EUR Vorsorge)
+// und Kassenleistungen der IKK classic (555 EUR) werden getrennt genannt, nie addiert.
+// Die 555 EUR sind Kassenleistungen, kein Kassenbonus.
+const findeSchwangerschaft = (o) => {
+  for (const [k, v] of Object.entries(o)) {
+    if (k === 'schwangerschaft' && v && typeof v === 'object' && 'hint' in v) return v;
+    if (v && typeof v === 'object') { const r = findeSchwangerschaft(v); if (r) return r; }
+  }
+  return null;
+};
+for (const sprache of ['de', 'en']) {
+  const block = findeSchwangerschaft(JSON.parse(lies(`src/i18n/locales/${sprache}/ambulant.json`)));
+  assert.ok(block, `${sprache}: Block schwangerschaft vorhanden`);
+  const alles = [block.desc, block.budget, block.hint].join(' ');
+  assert.doesNotMatch(alles, /über 1\.000|Gesamtleistung|Gesamtrechnung|Schwangerschafts-Budget|over €\s?1,000|total benefits|total budget/i, `${sprache}: keine Summe aus Tarif und Kasse`);
+  assert.doesNotMatch(alles, /Bonus|bonus/, `${sprache}: die 555 EUR sind Kassenleistungen, kein Bonus`);
+  assert.match(alles, /500/);
+  assert.match(alles, /555/);
+  assert.match(alles, /IKK classic/);
+}
+const sDe = findeSchwangerschaft(JSON.parse(lies('src/i18n/locales/de/ambulant.json')));
+assert.equal(sDe.desc, 'Aus dem Tarif: 500 € Vorsorge-Budget. Von der IKK classic: eigene Leistungen bis zu 555 €.');
+assert.equal(sDe.budget, 'Tarif: 500 € Vorsorge | IKK classic: 250 € Hebamme, 100 € Mineralstoffe, 100 € Vorsorge');
+console.log('Schwangerschafts-Kachel: Tarif und Kasse getrennt.');
