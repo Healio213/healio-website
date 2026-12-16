@@ -84,7 +84,7 @@ const PraxisLeitfadenDankePage = () => {
           <p className="mt-3 leading-7 text-slate-600">
             {campaign
               ? '45 Minuten per Videocall, unverbindlich. Such dir direkt hier einen Termin aus.'
-              : '30 Minuten, per Telefon oder Videocall, unverbindlich.'}
+              : '45 Minuten, per Telefon oder Videocall, unverbindlich.'}
           </p>
 
           <ul className="mt-8 space-y-6">

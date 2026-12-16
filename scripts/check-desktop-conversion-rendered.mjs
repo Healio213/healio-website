@@ -218,8 +218,8 @@ try {
     // Partner has separate desktop and mobile heroes. Select the booking
     // action inside the visible hero, rather than the hidden desktop button
     // that appears first in the document on a phone.
-    // Knopftext am Handy „30 Minuten kennenlernen“, am Desktop „30-minütiges Kennenlernen buchen“.
-    const bookingLabel = viewport.width >= 1024 ? '30-minütiges Kennenlernen buchen' : '30 Minuten kennenlernen';
+    // Knopftext am Handy „45 Minuten kennenlernen“, am Desktop „45-minütiges Kennenlernen buchen“.
+    const bookingLabel = viewport.width >= 1024 ? '45-minütiges Kennenlernen buchen' : '45 Minuten kennenlernen';
     const primaryHandle = await page.evaluateHandle((label) => {
       const heading = [...document.querySelectorAll('main h1')].find((node) => node.getClientRects().length);
       return [...(heading?.closest('section')?.querySelectorAll('button') || [])].find((node) => (

@@ -3,7 +3,7 @@
     "badge": "For practices, therapists and opticians",
     "title": "How many high-quality treatment plans do you lose to <highlight>fear of out-of-pocket costs?</highlight>",
     "subtitle": "Give your patients financial clarity: suitable supplementary cover may provide up to <highlight>EUR 3,000 in health benefits over 2 years</highlight>, divided into four benefit categories. A health fund bonus may offset all or part of the premium. Your practice provides neutral information; Healio checks eligibility, advises and supports the application.",
-    "cta": "Book a 30-minute introduction",
+    "cta": "Book a 45-minute introduction",
     "secondaryCta": "Request the practice guide (PDF in German)",
     "roleNote": "No insurance advice by the practice. Policy terms and health declarations determine cover; treatment already underway is not insured.",
     "imageAlt": "Therapist talking with a patient in a bright practice",
@@ -38,9 +38,9 @@
     "points": [
       "Clear responsibilities for practices, patients and Healio",
       "Eligibility explained without blanket promises",
-      "Next step: a 30-minute introduction"
+      "Next step: a 45-minute introduction"
     ],
-    "bookingCta": "Book a 30-minute intro call",
+    "bookingCta": "Book a 45-minute intro call",
     "hint": "The benefits come from a suitable plan. Important for your patients: check the application timing and eligibility requirements before treatment.",
     "aiNote": "Note: The digital presenter Nita and her voice were created with AI.",
     "cta": "Clarify the concept with Nita",
@@ -53,7 +53,7 @@
     "budget": "Up to EUR 3,000 over two years may be available",
     "information": "Neutral patient information",
     "advice": "Healio advises and brokers",
-    "meeting": "30-minute introduction"
+    "meeting": "45-minute introduction"
   },
   "quality": {
     "label": "Awards and tests for selected providers in the Healio concept"
@@ -110,7 +110,7 @@
     "freeParticipationDesc": "You make no commitment. You receive information materials and displays from Healio."
   },
   "steps": {
-    "step1Title": "30-minute introduction",
+    "step1Title": "45-minute introduction",
     "step1Desc": "We explain the concept, responsibilities and process. You then decide at your leisure whether Healio fits your practice.",
     "step2Title": "Provide information",
     "step2Desc": "You receive neutral cards, flyers or a QR code and decide for yourself where you want to refer to them.",
@@ -170,13 +170,13 @@
   },
   "cta": {
     "title": "Is Healio right for <highlight>your practice</highlight>?",
-    "subtitle": "In 30 minutes, we clarify the concept, responsibilities and process. You then decide whether you want to offer this information path to your patients.",
+    "subtitle": "In 45 minutes, we clarify the concept, responsibilities and process. You then decide whether you want to offer this information path to your patients.",
     "calendarError": "Calendar could not be loaded",
     "calendarErrorDesc": "Please check your internet connection or disable any active content blocker."
   },
   "footer": {
     "title": "Good care needs <highlight>clear paths</highlight>.",
-    "subtitle": "30 minutes. Clear roles. An honest decision.",
+    "subtitle": "45 minutes. Clear roles. An honest decision.",
     "cta": "Book an introduction"
   },
   "ticker": {
@@ -199,7 +199,7 @@
     "hero": {
       "title": "More options for <highlight>your patients.</highlight>",
       "subtitle": "A health budget can help patients plan treatment costs. Healio advises and supports your patients.",
-      "cta": "Book a 30-minute introduction",
+      "cta": "Book a 45-minute introduction",
       "secondaryCta": "Practice guide (PDF)"
     },
     "explanationVideo": {
@@ -240,7 +240,7 @@
     },
     "cta": {
       "title": "Let’s get to know each other.",
-      "subtitle": "In 30 minutes, we explore whether Healio fits your practice."
+      "subtitle": "In 45 minutes, we explore whether Healio fits your practice."
     }
   }
 }

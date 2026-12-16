@@ -3,7 +3,7 @@
     "badge": "Für Praxen, Therapeuten und Optiker",
     "title": "Wie viele hochwertige Behandlungspläne verlierst du an die <highlight>Angst vor dem Eigenanteil?</highlight>",
     "subtitle": "Schaffe finanzielle Klarheit für deine Patienten: Mit passendem Zusatzschutz sind bis zu <highlight>3.000 EUR Gesundheitsbudget in 2 Jahren</highlight> möglich, verteilt auf vier Leistungstöpfe. Ein Kassenbonus kann den Beitrag ganz oder teilweise ausgleichen. Deine Praxis informiert neutral; Prüfung, Beratung und Antragsbegleitung übernimmt Healio.",
-    "cta": "30-minütiges Kennenlernen buchen",
+    "cta": "45-minütiges Kennenlernen buchen",
     "secondaryCta": "Praxis-Leitfaden als PDF anfordern",
     "roleNote": "Keine Versicherungsberatung durch die Praxis. Tarifbedingungen und Gesundheitsangaben entscheiden; Behandlungen, die schon laufen, sind nicht versichert.",
     "imageAlt": "Therapeutin im Gespräch mit einer Patientin in einer hellen Praxis",
@@ -38,9 +38,9 @@
     "points": [
       "Klare Rollen für Praxis, Patienten und Healio",
       "Voraussetzungen ohne Pauschalversprechen",
-      "Nächster Schritt: 30-minütiges Kennenlernen"
+      "Nächster Schritt: 45-minütiges Kennenlernen"
     ],
-    "bookingCta": "30-minütiges Kennenlernen buchen",
+    "bookingCta": "45-minütiges Kennenlernen buchen",
     "hint": "Das Budget entsteht durch einen passenden Tarif. Wichtig für deine Patienten: Abschluss und Leistungsvoraussetzungen rechtzeitig vor der Behandlung prüfen.",
     "aiNote": "Hinweis: Die digitale Sprecherin Nita und ihre Stimme wurden mit KI erstellt.",
     "cta": "Konzept mit Nita klären",
@@ -53,7 +53,7 @@
     "budget": "Bis zu 3.000 EUR in zwei Jahren möglich",
     "information": "Neutrale Informationen für Patienten",
     "advice": "Healio berät und vermittelt",
-    "meeting": "30 Minuten Kennenlernen"
+    "meeting": "45 Minuten Kennenlernen"
   },
   "quality": {
     "label": "Auszeichnungen und Tests ausgewählter Anbieter im Healio-Konzept"
@@ -110,7 +110,7 @@
     "freeParticipationDesc": "Du gehst keine Verpflichtung ein. Informationsmaterial und Aufsteller bekommst du von Healio."
   },
   "steps": {
-    "step1Title": "30-Minuten-Kennenlernen",
+    "step1Title": "45-Minuten-Kennenlernen",
     "step1Desc": "Wir erklären Konzept, Rollen und Ablauf. Danach entscheidest du in Ruhe, ob Healio zu deiner Praxis passt.",
     "step2Title": "Information bereitstellen",
     "step2Desc": "Du bekommst neutrale Karten, Flyer oder einen QR-Code und entscheidest selbst, wo du darauf hinweisen möchtest.",
@@ -170,13 +170,13 @@
   },
   "cta": {
     "title": "Passt Healio zu <highlight>deiner Praxis</highlight>?",
-    "subtitle": "In 30 Minuten klären wir Konzept, Rollen und Ablauf. Danach entscheidest du, ob du deinen Patienten den Informationsweg anbieten möchtest.",
+    "subtitle": "In 45 Minuten klären wir Konzept, Rollen und Ablauf. Danach entscheidest du, ob du deinen Patienten den Informationsweg anbieten möchtest.",
     "calendarError": "Kalender konnte nicht geladen werden",
     "calendarErrorDesc": "Bitte überprüfe deine Internetverbindung oder deaktiviere einen möglicherweise aktiven Inhaltsblocker."
   },
   "footer": {
     "title": "Gute Versorgung braucht <highlight>klare Wege</highlight>.",
-    "subtitle": "30 Minuten. Klare Rollen. Eine ehrliche Entscheidung.",
+    "subtitle": "45 Minuten. Klare Rollen. Eine ehrliche Entscheidung.",
     "cta": "Kennenlernen buchen"
   },
   "ticker": {
@@ -199,7 +199,7 @@
     "hero": {
       "title": "Mehr Spielraum für <highlight>deine Patienten.</highlight>",
       "subtitle": "Ein Gesundheitsbudget kann Behandlungskosten planbarer machen. Healio berät und begleitet deine Patienten.",
-      "cta": "30 Minuten kennenlernen",
+      "cta": "45 Minuten kennenlernen",
       "secondaryCta": "Praxis-Leitfaden (PDF)"
     },
     "explanationVideo": {
@@ -240,7 +240,7 @@
     },
     "cta": {
       "title": "Lernen wir uns kennen.",
-      "subtitle": "In 30 Minuten klären wir, ob Healio zu deiner Praxis passt."
+      "subtitle": "In 45 Minuten klären wir, ob Healio zu deiner Praxis passt."
     }
   }
 }
