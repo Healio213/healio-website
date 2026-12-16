@@ -18,6 +18,7 @@
 
 import { SDK_AMBULANT_BEITRAEGE } from '../../../data/sdkAmbulantBeitraege.js';
 import { antragTelefonAktiv, antragsmaskeAktiv, antragswahlAktiv } from '../../../config/contactChannels.js';
+import { SDK_AMBULANT_BUDGETS as B, SDK_AMBULANT_BUDGET_SUMME, betragDe } from '../../../data/sdkAmbulantBudgets.js';
 
 // Nachbesserung 22.11.2026: Die Antwort zum Klick auf den Rechner hängt am Schalter (wie direkteMaske im
 // LeadCaptureProvider): Mit eigener Maske und Wahl für Ambulant und ohne Telefonweg führt der Knopf direkt in
@@ -37,7 +38,7 @@ export const AMBULANT_FAQS = {
   de: [
     {
       q: 'Was steckt hinter den 3.000 EUR?',
-      a: 'Die 3.000 EUR sind die Summe aus vier getrennten Erstattungsbudgets im leistungsstärksten SDK-Tarif AP1 über zwei Kalenderjahre: 1.000 EUR für Naturheilverfahren, 500 EUR für Sehhilfen, 500 EUR für Vorsorge, Impfungen und anerkannte Präventionskurse sowie 1.000 EUR für Hilfsmittel und gesetzliche Zuzahlungen. Es ist kein frei verfügbares Guthaben. Wie viel erstattet wird, hängt von den versicherten Rechnungen und Tarifbedingungen ab. Ein Kassenbonus kann beim Beitrag helfen.',
+      a: `Die ${betragDe(SDK_AMBULANT_BUDGET_SUMME)} EUR sind die Summe aus vier getrennten Erstattungsbudgets im leistungsstärksten SDK-Tarif AP1 über zwei Kalenderjahre: ${betragDe(B.naturheilverfahren)} EUR für Naturheilverfahren, ${betragDe(B.sehhilfen)} EUR für Sehhilfen, ${betragDe(B.vorsorge)} EUR für Vorsorge, Impfungen und anerkannte Präventionskurse sowie ${betragDe(B.hilfsmittelZuzahlungen)} EUR für Hilfsmittel und gesetzliche Zuzahlungen. Es ist kein frei verfügbares Guthaben. Wie viel erstattet wird, hängt von den versicherten Rechnungen und Tarifbedingungen ab. Ein Kassenbonus kann beim Beitrag helfen.`,
     },
     {
       q: 'Was kostet der ambulante Schutz im Monat?',
