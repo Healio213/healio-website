@@ -987,7 +987,7 @@ export const seoRoutes = [
   },
   {
     path: '/check/bonus/danke',
-    title: 'Deine Auswertung ist unterwegs | Healio',
+    title: 'Bitte bestätige deine E-Mail-Adresse | Healio',
     description: 'Bestätigung deiner Anfrage aus dem Healio Bonus-Check.',
     canonical: 'https://healio.de/check/bonus/danke',
     lang: 'de',

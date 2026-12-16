@@ -92,9 +92,9 @@ export const CHECK_BONUS_DANKE = {
 };
 
 // Zweite Fassung der Danke-Seite nach der Anforderung: vor der Bestätigung nur eine Aufgabe,
-// keine Knöpfe zu Termin und Abschluss. Schalter AUS: Seite bleibt exakt wie freigegeben (Bauplan 6.1).
-// wartet auf Franks Entscheidung, Funnel-Bauplan 6.1
-export const CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST = false;
+// keine Knöpfe zu Termin und Abschluss. Schalter AUS: bisherige Seite (Bauplan 6.1).
+// Franks Entscheidung 16.12.2026: eingeschaltet.
+export const CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST = true;
 
 export const CHECK_BONUS_DANKE_BESTAETIGEN = {
   titel: 'Bitte bestätige deine E-Mail-Adresse',
