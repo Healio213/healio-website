@@ -3,7 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import CampaignShell from '@/components/campaign/CampaignShell';
-import { CHECK_BONUS, CHECK_BONUS_DANKE, CHECK_BONUS_TERMIN_PFAD } from '@/content/check-bonus';
+import {
+  CHECK_BONUS, CHECK_BONUS_DANKE, CHECK_BONUS_DANKE_BESTAETIGEN, CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST, CHECK_BONUS_TERMIN_PFAD,
+} from '@/content/check-bonus';
 import { antragsmaskeAktiv } from '@/config/contactChannels';
 import { consumeCheckLeadPending } from '@/lib/campaign-landing';
 import { trackEvent } from '@/lib/analytics';
@@ -19,7 +21,8 @@ const zaehleKlick = (ereignis) => {
   try { trackEvent(ereignis, { component: 'check_bonus', placement: 'danke' }); } catch { /* Messung ist optional. */ }
 };
 
-const CheckBonusDankePage = () => {
+// bestaetigenZuerst: zweite Fassung (nur eine Aufgabe, keine Knöpfe zu Termin und Abschluss), standardmäßig aus.
+const CheckBonusDankePage = ({ bestaetigenZuerst = CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST }) => {
   const location = useLocation();
   const counted = useRef(false);
   const rawName = typeof location.state?.firstName === 'string' ? location.state.firstName.trim() : '';
@@ -39,7 +42,7 @@ const CheckBonusDankePage = () => {
   return (
     <CampaignShell trustNote={null}>
       <SEOHead
-        title="Deine Auswertung ist unterwegs | Healio"
+        title={bestaetigenZuerst ? CHECK_BONUS_DANKE_BESTAETIGEN.seoTitel : 'Deine Auswertung ist unterwegs | Healio'}
         description="Bestätigung deiner Anfrage aus dem Healio Bonus-Check."
         canonicalUrl={`https://healio.de${CHECK_BONUS.thankYouPath}`}
         robots="noindex, nofollow"
@@ -55,12 +58,15 @@ const CheckBonusDankePage = () => {
             className="mx-auto h-20 w-20 sm:h-[88px] sm:w-[88px]"
           />
           <h1 className="mt-5 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-home-midnight [text-wrap:balance] sm:text-5xl">
-            {firstName ? t.titelMitName(firstName) : t.titelOhneName}
+            {bestaetigenZuerst ? CHECK_BONUS_DANKE_BESTAETIGEN.titel : (firstName ? t.titelMitName(firstName) : t.titelOhneName)}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-slate-600">{t.text}</p>
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-slate-600" data-check-bonus={bestaetigenZuerst ? 'hauptaufgabe' : undefined}>
+            {bestaetigenZuerst ? CHECK_BONUS_DANKE_BESTAETIGEN.aufgabe : t.text}
+          </p>
         </div>
       </section>
 
+      {bestaetigenZuerst ? null : (
       <div className="bg-home-ice px-4 py-8 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-2xl space-y-5">
           <section className="rounded-3xl border border-slate-100 bg-white p-6 shadow-[0_24px_60px_rgba(7,17,31,0.08)] sm:p-8">
@@ -119,6 +125,7 @@ const CheckBonusDankePage = () => {
           </section>
         </div>
       </div>
+      )}
     </CampaignShell>
   );
 };

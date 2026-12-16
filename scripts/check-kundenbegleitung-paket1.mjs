@@ -130,3 +130,37 @@ test('E: Laufband auf /kontakt enthält den alten Wortlaut nicht mehr', () => {
   }
   assert.doesNotMatch(lies('src/i18n/locales/de/contact.json'), /Geschäftskunden und Privatpatienten/);
 });
+
+// ---------------------------------------------------------------- F
+test('F: Schalter der zweiten Danke-Seite ist standardmäßig aus und nennt die Entscheidung', () => {
+  assert.equal(inhalt.CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST, false);
+  assert.match(lies('src/content/check-bonus.js'), /wartet auf Franks Entscheidung, Funnel-Bauplan 6\.1\s*\nexport const CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST = false;/);
+});
+
+test('F: Schalter aus ergibt den bisherigen Inhalt mit Termin, Aufgabe und Abschluss', async () => {
+  const Danke = (await server.ssrLoadModule('/src/pages/CheckBonusDankePage.jsx')).default;
+  const standard = await seite(Danke);
+  const aus = await seite(Danke, { bestaetigenZuerst: false });
+  assert.equal(standard.html, aus.html, 'ohne Angabe gilt der Schalter aus');
+  const t = inhalt.CHECK_BONUS_DANKE;
+  assert.match(aus.titel, /Deine Auswertung ist unterwegs \| Healio/);
+  assert.ok(aus.html.includes(t.titelOhneName.replace(/&/g, '&amp;')));
+  assert.match(aus.html, /data-check-bonus="termin"/);
+  assert.match(aus.html, /data-check-bonus="abschliessen"/);
+  assert.ok(aus.html.includes(t.aufgabeTitel));
+  assert.ok(aus.html.includes(t.text));
+});
+
+test('F: Schalter an zeigt genau eine Hauptaufgabe ohne Termin- und Abschlussknopf', async () => {
+  const Danke = (await server.ssrLoadModule('/src/pages/CheckBonusDankePage.jsx')).default;
+  const an = await seite(Danke, { bestaetigenZuerst: true });
+  assert.match(an.titel, /Bitte bestätige deine E-Mail-Adresse \| Healio/);
+  assert.match(/<h1[^>]*>(.*?)<\/h1>/s.exec(an.html)[1], /^Bitte bestätige deine E-Mail-Adresse$/);
+  assert.ok(an.html.includes('Öffne die Mail von Frank Steinfurt. Klicke auf den Link und bestätige deine Adresse anschließend auf der Seite.'));
+  assert.equal((an.html.match(/data-check-bonus="hauptaufgabe"/g) || []).length, 1);
+  assert.doesNotMatch(an.html, /data-check-bonus="termin"|data-check-bonus="abschliessen"/);
+  for (const wort of ['Termin wählen', 'Jetzt abschließen', 'Kleine Aufgabe', 'Lieber gleich selbst', '45 Minuten']) {
+    assert.ok(!an.html.includes(wort), `„${wort}“ entfällt`);
+  }
+  assert.doesNotMatch(an.html, /–|—/);
+});

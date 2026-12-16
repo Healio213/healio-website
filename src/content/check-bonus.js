@@ -91,6 +91,17 @@ export const CHECK_BONUS_DANKE = {
   abschliessenKnopf: 'Jetzt abschließen',
 };
 
+// Zweite Fassung der Danke-Seite nach der Anforderung: vor der Bestätigung nur eine Aufgabe,
+// keine Knöpfe zu Termin und Abschluss. Schalter AUS: Seite bleibt exakt wie freigegeben (Bauplan 6.1).
+// wartet auf Franks Entscheidung, Funnel-Bauplan 6.1
+export const CHECK_BONUS_DANKE_BESTAETIGEN_ZUERST = false;
+
+export const CHECK_BONUS_DANKE_BESTAETIGEN = {
+  titel: 'Bitte bestätige deine E-Mail-Adresse',
+  seoTitel: 'Bitte bestätige deine E-Mail-Adresse | Healio',
+  aufgabe: 'Öffne die Mail von Frank Steinfurt. Klicke auf den Link und bestätige deine Adresse anschließend auf der Seite.',
+};
+
 // Endkunden-Terminseite (Gedächtnis feedback_terminlink_immer.md, Ergänzung 04.11.2026).
 // utm_source=healio kennzeichnet den Weg innerhalb von healio.de (src/lib/campaign-landing.js).
 export const CHECK_BONUS_TERMIN_PFAD = '/terminvereinbarung?utm_source=healio&utm_medium=dankeseite&utm_campaign=check-bonus&utm_content=danke_termin';
