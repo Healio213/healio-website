@@ -118,3 +118,15 @@ test('D: abgelaufener Link nennt 48 Stunden, neue Eingabe und führt zurück auf
   assert.match(lies('src/pages/CheckBonusSchluesselPage.jsx'), /href=\{CHECK_BONUS\.path\}[^>]*>\{text\.ungueltigKnopf\}/);
   assert.doesNotMatch(t.ungueltigText + t.ungueltigTitel, /–|—/);
 });
+
+// ---------------------------------------------------------------- E
+test('E: Laufband auf /kontakt enthält den alten Wortlaut nicht mehr', () => {
+  const de = JSON.parse(lies('src/i18n/locales/de/contact.json'));
+  const en = JSON.parse(lies('src/i18n/locales/en/contact.json'));
+  assert.equal(de.contactTicker.personal, 'Für Privatkunden und Praxen persönlich da');
+  assert.equal(en.contactTicker.personal, 'Personally available for private customers and practices');
+  for (const wert of [de.contactTicker.personal, en.contactTicker.personal]) {
+    assert.doesNotMatch(wert, /Geschäftskunden|Privatpatienten|business clients|private patients/);
+  }
+  assert.doesNotMatch(lies('src/i18n/locales/de/contact.json'), /Geschäftskunden und Privatpatienten/);
+});
