@@ -36,11 +36,11 @@ export const article = {
     "text": "Der zusätzliche vorbeugende Nutzen einer professionellen Zahnreinigung ist bei Menschen mit guter Mundgesundheit bislang nicht ausreichend belegt.",
     "path": {
       "to": "/zahn",
-      "text": "Beitrag, Leistungsgrenzen und deine Situation prüfen",
+      "text": "Zahnreinigung selbst zahlen? Zahnweg in einer Minute",
       "label": "Zahn-Check bei Healio öffnen"
     }
   },
-  "lead": "Der zusätzliche vorbeugende Nutzen einer professionellen Zahnreinigung ist bei Menschen mit guter Mundgesundheit bislang nicht ausreichend belegt. Ob eine PZR zu deiner Situation passt, sollte die Zahnarztpraxis anhand ihres Befunds erläutern; eine private PZR und eine geregelte Nachsorge nach Parodontitis sind unterschiedliche Leistungen.",
+  "lead": "Du fragst dich, ob sich die Zahnreinigung wirklich lohnt? Ob eine PZR zu deiner Situation passt, sollte die Zahnarztpraxis anhand ihres Befunds erläutern; eine private PZR und eine geregelte Nachsorge nach Parodontitis sind unterschiedliche Leistungen.",
   "sections": [
     {
       "id": "nutzen",

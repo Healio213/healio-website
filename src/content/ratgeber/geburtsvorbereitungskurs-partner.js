@@ -44,7 +44,7 @@ export const article = {
     "text": "Prüfe, wer bei welcher Kasse versichert ist und welche Kursgebühr anerkannt wird. Die TK-Erstattung beantragst du über die schwangere Versicherte.",
     "path": {
       "to": "/ambulant",
-      "text": "Private Zusatzleistungen und Vertragsgrenzen prüfen",
+      "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulanten Zusatzschutz ansehen"
     }
   },
@@ -260,7 +260,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Private Zusatzleistungen und Vertragsgrenzen prüfen",
+          "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
           "label": "Ambulanten Zusatzschutz ansehen"
         }
       ]

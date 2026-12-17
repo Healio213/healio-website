@@ -39,11 +39,11 @@ export const article = {
     "text": "Die AOK-Erstattung für Osteopathie hängt von deiner regionalen AOK und ihren konkreten Satzungsbedingungen ab. Kläre vor dem Termin Betrag, ärztlichen Nachweis, Behandlerqualifikation und ein möglicherweise bereits genutztes gemeinsames Budget.",
     "path": {
       "to": "/ambulant",
-      "text": "Kassenanteil und privaten Ergänzungsweg getrennt prüfen.",
+      "text": "AOK zahlt nicht alles? So bleibt weniger an dir hängen",
       "label": "Ambulante Ergänzung prüfen"
     }
   },
-  "lead": "Die AOK-Erstattung für Osteopathie hängt von deiner regionalen AOK und ihren konkreten Satzungsbedingungen ab. Kläre vor dem Termin Betrag, ärztlichen Nachweis, Behandlerqualifikation und ein möglicherweise bereits genutztes gemeinsames Budget.",
+  "lead": "Du hast einen Termin beim Osteopathen und bist bei der AOK? Ob und wie viel du zurückbekommst, regelt deine regionale AOK selbst. Hier siehst du, worauf es vor dem Termin ankommt.",
   "sections": [
     {
       "id": "region",
@@ -204,7 +204,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Verbleibende Kosten und private Bedingungen prüfen.",
+          "text": "Nach dem AOK-Zuschuss bleibt etwas übrig? Sieh, was der ambulante Tarif für deine nächste Behandlung erstattet.",
           "label": "Ambulante Ergänzung prüfen"
         },
         {

@@ -187,7 +187,7 @@ export const article = {
             { lead: 'Die Kassenleistung ist eng umrissen.', text: 'Die Leistung gilt für chronische Schmerzen der Lendenwirbelsäule und des Knies durch Gonarthrose, seit mindestens sechs Monaten, beim qualifizierten Vertragsarzt. Wer eine andere Beschwerde hat, zahlt Akupunktur meist selbst.' },
             { lead: 'Ob dein Fall dazugehört, entscheidet die Praxis.', text: 'Dieser Ratgeber stellt keine Diagnose und gibt keine Behandlungsempfehlung. Zur Wirkung der Akupunktur macht er keine Aussage.' },
             { lead: 'Einen Durchschnittspreis nennen wir nicht.', text: 'Es gibt keine neutrale Quelle dafür. Die GOÄ-Werte sind der einfache Satz, die Beihilfe-Höchstbeträge sind keine Preise.' },
-            { lead: 'Der Tarif prüft die Methode.', text: 'Er kann bei bewährten Methoden auf den schulmedizinischen Betrag kürzen. Außerdem leistet er nicht für Versicherungsfälle, die vor dem Versicherungsbeginn eingetreten sind. Gesundheitsfragen im Antrag beantwortest du vollständig und wahrheitsgemäß.' },
+            { lead: 'Der Tarif prüft die Methode.', text: 'Er kann bei bewährten Methoden auf den schulmedizinischen Betrag kürzen. Außerdem leistet er nicht für Versicherungsfälle, die vor dem Versicherungsbeginn eingetreten sind. Eine Wartezeit gibt es nicht: Die nächste neue Behandlung nach dem Versicherungsbeginn ist dabei. Gesundheitsfragen im Antrag beantwortest du vollständig und wahrheitsgemäß.' },
           ],
         },
         {
@@ -265,7 +265,7 @@ export const article = {
     {
       question: 'Ist eine schon laufende Akupunktur-Behandlung versichert?',
       answer:
-        'Nein, nicht für Versicherungsfälle, die vor dem Versicherungsbeginn eingetreten sind. Schließe einen Tarif deshalb vor der Behandlung ab und frag vorher nach, wie dein Fall eingeordnet wird.',
+        'Nein, nicht für Versicherungsfälle, die vor dem Versicherungsbeginn eingetreten sind. Eine Wartezeit gibt es bei den ambulanten SDK-Tarifen aber nicht: Die nächste neue Behandlung nach dem Versicherungsbeginn ist dabei. Frag vorher nach, wie dein Fall eingeordnet wird.',
     },
   ],
 

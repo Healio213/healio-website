@@ -38,11 +38,11 @@ export const article = {
     "text": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab.",
     "path": {
       "to": "/zahn",
-      "text": "Kassenleistung und private Bedingungen getrennt prüfen.",
+      "text": "Mehr als der AOK-Zuschuss? Zahnweg in einer Minute",
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 7. Oktober 2026.",
+  "lead": "Deine nächste Zahnreinigung steht an und du willst wissen, was deine AOK dazugibt? Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 7. Oktober 2026.",
   "sections": [
     {
       "id": "regional",

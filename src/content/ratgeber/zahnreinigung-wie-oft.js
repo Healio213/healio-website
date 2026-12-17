@@ -32,11 +32,11 @@ export const article = {
     "text": "Für eine private professionelle Zahnreinigung gibt es keinen einheitlichen Pflichtabstand für alle Erwachsenen.",
     "path": {
       "to": "/zahn",
-      "text": "Beitrag, Leistungsgrenzen und deine Situation prüfen",
+      "text": "Zahnreinigung selbst zahlen? Zahnweg in einer Minute",
       "label": "Zahn-Check bei Healio öffnen"
     }
   },
-  "lead": "Für eine private professionelle Zahnreinigung gibt es keinen einheitlichen Pflichtabstand für alle Erwachsenen. Lass die Praxis den Abstand anhand ihres Befunds begründen und unterscheide PZR, reguläre Zahnsteinentfernung und die geregelte Nachsorge nach einer Parodontitisbehandlung.",
+  "lead": "Deine Praxis lädt dich zur nächsten Zahnreinigung ein und du fragst dich, ob das schon wieder nötig ist? Lass die Praxis den Abstand anhand ihres Befunds begründen und unterscheide PZR, reguläre Zahnsteinentfernung und die geregelte Nachsorge nach einer Parodontitisbehandlung.",
   "sections": [
     {
       "id": "abstand",

@@ -384,7 +384,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "document",
-          "text": "Gesetzlichen Kassenanteil verstehen und danach deinen Zahnweg vergleichen.",
+          "text": "Behandlung angeraten oder noch alles gesund? Der Zahn-Check zeigt dir den passenden Weg.",
           "label": "Zahnweg bei Healio prüfen"
         }
       ]

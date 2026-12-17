@@ -40,11 +40,11 @@ export const article = {
     "text": "Ab 35 Jahren übernimmt die gesetzliche Krankenkasse den allgemeinen Gesundheits-Check-up alle drei Jahre. Er umfasst Gespräch, körperliche Untersuchung, festgelegte Laborwerte, Impfstatus und Beratung.",
     "path": {
       "to": "/ambulant",
-      "text": "Zusätzliche Vorsorge und Leistungsgrenzen prüfen",
+      "text": "Mehr Vorsorge als der Check-up? Topf ansehen",
       "label": "Ambulante Leistungen bei Healio"
     }
   },
-  "lead": "Ab 35 Jahren übernimmt die gesetzliche Krankenkasse den allgemeinen Gesundheits-Check-up alle drei Jahre. Er umfasst Gespräch, körperliche Untersuchung, festgelegte Laborwerte, Impfstatus und Beratung; ein großes Blutbild oder jedes private Untersuchungspaket gehört dadurch nicht automatisch dazu.",
+  "lead": "Du bist 35 oder älter und überlegst, den Check-up beim Hausarzt zu machen? Er umfasst Gespräch, körperliche Untersuchung, festgelegte Laborwerte, Impfstatus und Beratung; ein großes Blutbild oder jedes private Untersuchungspaket gehört dadurch nicht automatisch dazu.",
   "sections": [
     {
       "id": "anspruch",
@@ -172,7 +172,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Zusätzliche Vorsorge und den konkreten Leistungsumfang prüfen.",
+          "text": "Du willst mehr untersuchen lassen, als der Check-up enthält? Sieh, was der Vorsorge-Topf im ambulanten Tarif erstattet.",
           "label": "Ambulante Leistungen bei Healio"
         },
         {

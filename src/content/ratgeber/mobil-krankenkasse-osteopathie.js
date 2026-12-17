@@ -23,9 +23,9 @@ export const article = {
       { value: '200 EUR gemeinsam', label: 'Jahrestopf mit Zahnreinigung und festsitzenden Retainern' }
     ],
     text: 'Die Mobil Krankenkasse erstattet nach Satzung höchstens drei Osteopathie-Sitzungen je Kalenderjahr mit bis zu 60 EUR je Sitzung. Ärztliche Verordnung und qualifizierter Behandler sind erforderlich; die Leistung teilt sich einen 200-EUR-Jahrestopf mit Zahnreinigung und festsitzenden Retainern.',
-    path: { to: '/ambulant', text: 'Private Ergänzung für Naturheilverfahren prüfen', label: 'Zum ambulanten Vergleich' }
+    path: { to: '/ambulant', text: 'Mehr als drei Sitzungen? So zahlst du nicht alles selbst', label: 'Zum ambulanten Vergleich' }
   },
-  lead: 'Die Mobil Krankenkasse erstattet nach Satzung höchstens drei Osteopathie-Sitzungen je Kalenderjahr mit bis zu 60 EUR je Sitzung. Ärztliche Verordnung und qualifizierter Behandler sind erforderlich; die Leistung teilt sich einen 200-EUR-Jahrestopf mit Zahnreinigung und festsitzenden Retainern.',
+  lead: 'Du willst zum Osteopathen und bist bei der Mobil Krankenkasse? Dann bekommst du einen Teil zurück, wenn Verordnung und Behandler passen. Hier steht, wie viel es ist und wo die Grenzen liegen.',
   sections: [
     { id: 'erstattung', heading: 'Wie hoch ist der Osteopathie-Zuschuss bei Mobil?', blocks: [
       { type: 'paragraph', text: 'Die aktuelle Satzung regelt Osteopathie in § 10b Absatz 8 Nummer 1. Die Kasse berücksichtigt 100 Prozent des anerkannten Rechnungsbetrags, jedoch höchstens 60 EUR pro Sitzung und höchstens drei Sitzungen im Kalenderjahr. Wenn die Rechnung unter dem Sitzungsdeckel liegt, steigt die Erstattung dadurch nicht auf 60 EUR. Maßgeblich bleiben die tatsächlichen Kosten und die erfüllten Voraussetzungen.' },
@@ -70,7 +70,7 @@ export const article = {
     { id: 'vorgehen', heading: 'Was klärst du vor deinem nächsten Termin?', blocks: [
       { type: 'paragraph', text: 'Prüfe zuerst die ärztliche Verordnung und den Behandlernachweis. Frage dann nach der geplanten Behandlung und ihren voraussichtlichen Kosten. § 630c BGB sieht bei Kenntnis oder hinreichenden Anhaltspunkten für unvollständige Kostenübernahme grundsätzlich eine vorherige Kosteninformation in Textform vor; gesetzliche Ausnahmen bleiben bestehen. Diese Information ist keine Erstattungsbewilligung.' },
       { type: 'paragraph', text: 'Kläre anschließend die bereits verbrauchten Sitzungen und den verbleibenden gemeinsamen Jahrestopf. Nach der Behandlung legst du Verordnung und Rechnung zusammen und beachtest die Einreichungsfrist. Falls ein privater Vertrag bestehen soll, prüfst du dessen Beitrag, Beginn und konkrete Leistung separat. So behältst du die unterschiedlichen Kostenwege im Blick.' },
-      { type: 'path', to: '/ambulant', icon: 'naturopathy', text: 'Den privaten Naturheilverfahren-Topf passend zu deinem Bedarf prüfen.', label: 'Zum ambulanten Vergleich' },
+      { type: 'path', to: '/ambulant', icon: 'naturopathy', text: 'Brauchst du mehr Sitzungen, als die Mobil zahlt? Sieh, was der Naturheilverfahren-Topf im ambulanten Tarif erstattet.', label: 'Zum ambulanten Vergleich' },
       { type: 'cards', heading: 'Weitere Ratgeber für deine Kostenentscheidung', items: [
         { title: 'Heilpraktiker und Kosten', text: 'Private Kosten und unterschiedliche Kostenträger verstehen.', to: '/ratgeber/heilpraktiker-kosten', icon: 'money', linkLabel: 'Zur Übersicht' },
         { title: 'Osteopathie bei der Krankenkasse', text: 'Satzungsleistungen verschiedener Kassen vergleichen.', to: '/ratgeber/osteopathie-krankenkasse', icon: 'comparison', linkLabel: 'Ratgeber lesen' },

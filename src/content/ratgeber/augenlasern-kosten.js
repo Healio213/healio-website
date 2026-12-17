@@ -38,7 +38,7 @@ export const article = {
     ],
     "path": {
       "to": "/ambulant",
-      "text": "Sehhilfenbedarf und konkrete Vertragsleistungen prüfen.",
+      "text": "Augenlasern geplant? Sieh, was der Tarif dazugibt",
       "label": "Ambulante Leistungen bei Healio"
     }
   },
@@ -209,7 +209,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "glasses",
-          "text": "Sehhilfen und persönlichen Bedarf einordnen.",
+          "text": "Augenlasern oder Brille geplant? Sieh dir an, was der ambulante Tarif erstattet.",
           "label": "Ambulante Tarife bei Healio prüfen"
         }
       ]

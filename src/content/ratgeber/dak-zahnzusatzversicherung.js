@@ -32,11 +32,11 @@ export const article = {
     "text": "Eine DAK Zahnzusatzversicherung ist ein privater Vertrag, der deine gesetzliche Mitgliedschaft ergänzen kann. Die DAK zahlt bei notwendigem Zahnersatz den gesetzlichen Festzuschuss; ob eine Zusatzversicherung weitere Kosten übernimmt, hängt von ihrem eigenen Leistungsumfang ab.",
     "path": {
       "to": "/zahn",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
+      "text": "Behandlung angeraten oder alles gesund? Zahnweg finden",
       "label": "Zahnweg bei Healio prüfen"
     }
   },
-  "lead": "Eine DAK Zahnzusatzversicherung ist ein privater Vertrag, der deine gesetzliche Mitgliedschaft ergänzen kann. Die DAK zahlt bei notwendigem Zahnersatz den gesetzlichen Festzuschuss; ob eine Zusatzversicherung weitere Kosten übernimmt, hängt von ihrem eigenen Leistungsumfang ab.",
+  "lead": "Du bist bei der DAK und denkst über eine Zahnzusatzversicherung nach? Dann hilft es, zwei Dinge auseinanderzuhalten: was die Kasse zahlt und was ein privater Vertrag dazugibt. Hier siehst du beides.",
   "sections": [
     {
       "id": "mitgliedschaft",
@@ -202,7 +202,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "document",
-          "text": "Deinen Kassenanteil klären und den passenden Zahnweg anschließend prüfen.",
+          "text": "Behandlung schon angeraten oder noch alles gesund? Der Zahn-Check zeigt dir den passenden Weg.",
           "label": "Zahnweg bei Healio prüfen"
         }
       ]

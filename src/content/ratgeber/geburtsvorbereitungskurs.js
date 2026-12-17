@@ -50,7 +50,7 @@ export const article = {
     "text": "Prüfe die Kassenabrechnung vor der Anmeldung. Live-Kurs, eingebettetes Selbstlernen und ein separat gekauftes Videoangebot haben unterschiedliche Voraussetzungen.",
     "path": {
       "to": "/ambulant",
-      "text": "Weitere ambulante Leistungen individuell prüfen",
+      "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulante Leistungen bei Healio"
     }
   },
@@ -220,7 +220,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Weitere ambulante Leistungen individuell prüfen",
+          "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
           "label": "Ambulante Leistungen bei Healio"
         }
       ]

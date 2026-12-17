@@ -40,11 +40,11 @@ export const article = {
     "text": "Was deine Brille kostet, ergibt sich aus dem konkreten Angebot für Gläser, Fassung und gewählte Ausführung; einen pauschalen Marktpreis kannst du daraus nicht ableiten. Deinen Eigenanteil kennst du erst, wenn eine mögliche Kassenbeteiligung und eine bestehende private Erstattung für dieses Angebot geklärt sind.",
     "path": {
       "to": "/ambulant",
-      "text": "Persönlichen Beitrag und Sehhilfen-Bedingungen prüfen.",
+      "text": "Neue Brille geplant? Sieh, was der Sehhilfen-Topf zahlt",
       "label": "Ambulante Ergänzung ansehen"
     }
   },
-  "lead": "Was deine Brille kostet, ergibt sich aus dem konkreten Angebot für Gläser, Fassung und gewählte Ausführung; einen pauschalen Marktpreis kannst du daraus nicht ableiten. Deinen Eigenanteil kennst du erst, wenn eine mögliche Kassenbeteiligung und eine bestehende private Erstattung für dieses Angebot geklärt sind.",
+  "lead": "Du brauchst eine neue Brille und willst wissen, was am Ende an dir hängen bleibt? Hier siehst du, wie sich der Preis zusammensetzt, was die Kasse dazugeben kann und wie du deinen Eigenanteil ausrechnest.",
   "sections": [
     {
       "id": "angebot",
@@ -216,7 +216,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "glasses",
-          "text": "Sehhilfenbudget und persönlichen Beitrag prüfen.",
+          "text": "Sieh dir an, was der Sehhilfen-Topf für deine nächste Brille erstattet und was der Tarif im Monat kostet.",
           "label": "Ambulante Ergänzung ansehen"
         },
         {

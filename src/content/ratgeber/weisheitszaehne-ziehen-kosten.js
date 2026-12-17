@@ -32,11 +32,11 @@ export const article = {
     "text": "Bei gesetzlicher Versicherung gehört das medizinisch notwendige Entfernen von Weisheitszähnen einschließlich der vorgesehenen örtlichen Betäubung grundsätzlich zur vertragszahnärztlichen Versorgung.",
     "path": {
       "to": "/zahn",
-      "text": "Beitrag, Leistungsgrenzen und deine Situation prüfen",
+      "text": "Für künftige Zahnkosten vorsorgen? Zahnweg finden",
       "label": "Zahn-Check bei Healio öffnen"
     }
   },
-  "lead": "Bei gesetzlicher Versicherung gehört das medizinisch notwendige Entfernen von Weisheitszähnen einschließlich der vorgesehenen örtlichen Betäubung grundsätzlich zur vertragszahnärztlichen Versorgung. Eine gewünschte Vollnarkose ist eine getrennte Kostenfrage: Die GKV trägt sie, wenn eine andere Art der Schmerzausschaltung nicht möglich ist; sonst musst du das private Angebot vorab prüfen.",
+  "lead": "Dein Weisheitszahn muss raus und du fragst dich, was auf dich zukommt? Eine gewünschte Vollnarkose ist eine getrennte Kostenfrage: Die GKV trägt sie, wenn eine andere Art der Schmerzausschaltung nicht möglich ist; sonst musst du das private Angebot vorab prüfen.",
   "sections": [
     {
       "id": "kassenleistung",

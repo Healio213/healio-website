@@ -46,7 +46,7 @@ export const article = {
     "text": "Für die Wahl zählen dein Leistungswunsch, die Annahmebedingungen und der persönliche Beitrag. Eine Altersangabe ersetzt diese Prüfung nicht.",
     "path": {
       "to": "/zahn",
-      "text": "Deinen Zahnweg und persönlichen Beitrag prüfen",
+      "text": "Zähne im Alter versichern? Deinen Zahnweg finden",
       "label": "Zahn-Check bei Healio öffnen"
     }
   },
@@ -241,7 +241,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "dental",
-          "text": "Deinen Zahnweg und persönlichen Beitrag prüfen",
+          "text": "Zähne im Alter versichern? Deinen Zahnweg finden",
           "label": "Zahn-Check bei Healio öffnen"
         }
       ]

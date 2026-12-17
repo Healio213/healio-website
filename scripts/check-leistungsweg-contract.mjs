@@ -45,13 +45,16 @@ import {
   RATGEBER_ZIEL_JE_SLUG,
   ZWEITER_HINWEIS_AB_WOERTERN,
   basisPfad,
+  brauchtFruehenHinweis,
   getLeistungsziel,
   gleichwertigePositionen,
   planBlogLeistungsweg,
   planRatgeberLeistungsweg,
   resolveBlogLeistungsziel,
   resolveRatgeberLeistungsziel,
+  planeBlogText,
   teileBlogHtml,
+  zielZurTarifwahl,
 } from '../src/content/leistungsweg.js';
 import { LEISTUNGSWEG_KLASSEN, leistungsHinweisEndeHtml, leistungsHinweisMitteHtml } from '../src/lib/leistungswegMarkup.js';
 
@@ -174,6 +177,42 @@ for (const [slug, erwartet] of Object.entries(EINE_KARTE_ERWARTET)) {
 for (const slug of [...ratgeberSlugs].filter((entry) => /zuzahlung/.test(entry) && entry !== 'reha-zuzahlung')) {
   expect(resolveRatgeberLeistungsziel(slug, RATGEBER_GROUP_OF.get(slug) || null).variante === 'zuzahlung', `Ratgeber ${slug}: Hinweis auf den Zuzahlungs-Topf (Variante zuzahlung).`);
 }
+// Ratgeber-Analyse 17.12.2026: Physiotherapie führt zum Zuzahlungs-Topf.
+expect(resolveRatgeberLeistungsziel('physiotherapie-kosten', RATGEBER_GROUP_OF.get('physiotherapie-kosten') || null).variante === 'zuzahlung', 'Ratgeber physiotherapie-kosten: Hinweis auf den Zuzahlungs-Topf (Variante zuzahlung).');
+
+/* --- 1b. Stufe 1 der Ratgeber-Analyse (17.12.2026) ------------------------ */
+
+// Ambulant springt direkt in die Tarifwahl, Praxen lesen den Seitenanfang.
+expect(getLeistungsziel('ambulant').link === '/ambulant#tarifwahl', 'Ambulant: Hinweis und Abschluss führen direkt zu /ambulant#tarifwahl.');
+for (const variante of Object.keys(LEISTUNGSZIELE.ambulant.varianten)) {
+  const erwartet = variante === 'praxis' ? '/ambulant' : '/ambulant#tarifwahl';
+  expect(getLeistungsziel('ambulant', variante).link === erwartet, `Ambulant/${variante}: Ziel ${erwartet}.`);
+}
+expect(zielZurTarifwahl('/ambulant') === '/ambulant#tarifwahl' && zielZurTarifwahl('/ambulant?utm_source=x') === '/ambulant?utm_source=x#tarifwahl', 'Weg-Karten auf /ambulant springen in die Tarifwahl, die Anfrage bleibt vor dem Anker.');
+expect(zielZurTarifwahl('/ambulant#bonus-rechner') === '/ambulant#bonus-rechner' && zielZurTarifwahl('/ambulant/osteopathie') === '/ambulant/osteopathie' && zielZurTarifwahl('/zahn') === '/zahn', 'Vorhandene Anker und andere Seiten bleiben unverändert.');
+// Kopfknopf am Rechner: je Ziel ein kurzer Text und ein Link auf die Zielseite.
+for (const id of Object.keys(LEISTUNGSZIELE)) {
+  const kopf = getLeistungsziel(id).kopf;
+  expect(Boolean(kopf?.label) && kopf.label.length <= 28 && basisPfad(kopf.link) === LEISTUNGSZIELE[id].to, `Ziel ${id}: Kopfknopf fehlt, ist länger als 28 Zeichen oder zeigt nicht auf ${LEISTUNGSZIELE[id].to}.`);
+  expect(!/[–—]|\s-\s/.test(kopf?.label || '') && !/Termin|Beratung/i.test(kopf?.label || ''), `Ziel ${id}: Kopfknopf ohne Gedankenstrich, führt zum Angebot, nicht zum Termin.`);
+}
+// Rückfall des Kopfknopfs (Übersichten, Ladezeit) liegt klein in seitenLeistungsziel.js, damit die Zuordnung nicht im Hauptbaustein steckt.
+const { KOPF_RUECKFALL } = await import('../src/lib/seitenLeistungsziel.js');
+for (const id of ['leistungen', 'altersvorsorge']) {
+  const soll = getLeistungsziel(id).kopf;
+  expect(KOPF_RUECKFALL[id]?.label === soll.label && KOPF_RUECKFALL[id]?.link === soll.link, `Kopf-Rückfall ${id} weicht von leistungsweg.js ab.`);
+}
+const header = read('src/components/Header.jsx');
+expect(!/import[^\n]*content\/leistungsweg/.test(header), 'Kopfleiste lädt leistungsweg.js nicht mit (Größe des Hauptbausteins).');
+expect(/useSeitenLeistungsziel\(\)/.test(header) && /artikelKopf\s*\?\s*artikelKopf\.label/.test(header) && /artikelKopf\s*\?\s*artikelKopf\.link/.test(header), 'Kopfleiste: Auf Ratgeber und Blog folgt der Knopf dem Leistungsziel des Artikels.');
+// Früher Weg: Die Bonus-Ratgeber der älteren Vorlage zeigen den Hinweis unter dem Einstieg.
+const FRUEH_ERWARTET = ['barmer-bonusprogramm-2026', 'aok-bonusprogramm-2026', 'ikk-classic-bonusprogramm-2026', 'mkk-bonusprogramm-2026', 'tk-bonusprogramm-2026'];
+for (const slug of FRUEH_ERWARTET) {
+  const article = ratgeberArticles.find((entry) => entry.slug === slug);
+  expect(Boolean(article) && planRatgeberLeistungsweg(article, RATGEBER_GROUP_OF.get(slug) || null).frueh, `Ratgeber ${slug}: früher Hinweis unter dem Einstieg fehlt.`);
+}
+expect(resolveBlogLeistungsziel('krankenkasse-wechseln-laufende-behandlung').ziel === 'leistungen', 'Blog krankenkasse-wechseln-laufende-behandlung führt zur Übersicht /leistungen.');
+
 const BLOG_ERWARTET = {
   'zahnersatz-beitrag-vom-bonus': 'zahn',
   'krankenhauszusatzversicherung-sportverein-best-ager': 'stationaer',
@@ -204,6 +243,10 @@ for (const article of ratgeberArticles) {
   const label = `Ratgeber ${article.slug}`;
   zaehler[plan.ziel.id] = (zaehler[plan.ziel.id] || 0) + 1;
   expect(LEISTUNGSSEITEN.has(plan.ziel.to), `${label}: kein Weg zu einer Leistungsseite.`);
+
+  // Früher Hinweis genau dann, wenn im ersten Bildschirm sonst kein Weg steht.
+  expect(plan.frueh === brauchtFruehenHinweis(article, plan.ziel), `${label}: früher Hinweis falsch geplant.`);
+  if (plan.frueh) expect(!plan.mitteNach.some((index) => index === 0), `${label}: früher Hinweis und Hinweis nach dem ersten Abschnitt doppeln sich.`);
 
   // Zwischendurch: neu eingefügt oder schon gleichwertig vorhanden.
   expect(plan.mitteNach.length > 0 || plan.mitteVorhanden, `${label}: weder Zwischendurch-Hinweis noch gleichwertiger Hinweis im Text.`);
@@ -269,13 +312,16 @@ for (const article of blogCache) {
   blogZaehler[plan.ziel.id] = (blogZaehler[plan.ziel.id] || 0) + 1;
   expect(Object.prototype.hasOwnProperty.call(BLOG_ZIEL_JE_SLUG, article.slug), `${label}: keine eigene Zuordnung in BLOG_ZIEL_JE_SLUG (Rückfall /leistungen griffe).`);
   expect(LEISTUNGSSEITEN.has(plan.ziel.to) && !plan.ziel.eigenerWeg, `${label}: kein Weg zu einer Leistungsseite.`);
-  const teile = teileBlogHtml(article.content_html);
-  expect(teile.length >= 2, `${label}: keine passende H2-Grenze für den Zwischendurch-Hinweis.`);
+  const { teile, plaetze } = planeBlogText(article.content_html);
+  expect(teile.length >= 2 && plaetze[0] === 'frueh', `${label}: kein früher Hinweis unter dem ersten Absatz.`);
+  expect(plaetze.length === teile.length - 1 && plaetze.slice(1).every((platz) => platz === 'mitte'), `${label}: Plätze der Hinweise passen nicht zu den Teilen.`);
   expect(teile.join('').replace(/<\/?(?:article|div|section|main)\b[^>]*>/g, '').length >= article.content_html.replace(/<\/?(?:article|div|section|main)\b[^>]*>/g, '').length, `${label}: Beim Teilen ging Text verloren.`);
   for (const teil of teile.slice(1)) expect(!/^(?:<[^>]+>)*\s*<h2[^>]*>\s*Häufige Fragen/i.test(teil), `${label}: Hinweis direkt vor den häufigen Fragen.`);
   if (plan.ende === 'zielkasten') expect(basisPfad(cta.href) === plan.ziel.to, `${label}: Ziel-Kasten zeigt nicht auf ${plan.ziel.to}.`);
 }
 // Teilen hält die Hülle (<article>) gültig.
+const fruehProbe = planeBlogText(`<article><p>${'Einleitung '.repeat(20)}</p><p>${'Text '.repeat(200)}</p><h2>Zwei</h2><p>${'Mehr '.repeat(80)}</p></article>`);
+expect(fruehProbe.teile.length === 2 && fruehProbe.plaetze[0] === 'frueh' && fruehProbe.teile[0].endsWith('</p></article>') && fruehProbe.teile[1].startsWith('<article><p>'), 'planeBlogText teilt nach dem ersten Absatz und hält die Hülle gültig.');
 const probe = teileBlogHtml(`<article><p>${'Einleitung '.repeat(40)}</p><h2 id="a">Eins</h2><p>${'Text '.repeat(60)}</p><h2>Zwei</h2><p>${'Mehr '.repeat(80)}</p></article>`);
 expect(probe.length === 2 && probe[0].endsWith('</article>') && probe[1].startsWith('<article>'), 'teileBlogHtml schließt und öffnet die Hülle an der Teilungsstelle nicht sauber.');
 expect(teileBlogHtml('<p>Kurz ohne Zwischenüberschrift.</p>').length === 1, 'Ohne H2-Grenze bleibt der Text ungeteilt.');
@@ -319,6 +365,7 @@ for (const { id, ziel, felder } of texteJeZiel) {
 const layout = read('src/components/ratgeber/RatgeberArticleLayout.jsx');
 expect(/planRatgeberLeistungsweg\(article, groupId\)/.test(layout), 'Vorlage: Leistungsweg über planRatgeberLeistungsweg(article, groupId) planen.');
 expect(/leistungsweg\.mitteNach\.includes\(sectionIndex\) && <LeistungsHinweisMitte/.test(layout), 'Vorlage: Zwischendurch-Hinweis nach den geplanten Abschnitten.');
+expect(/leistungsweg\.frueh && <LeistungsHinweisMitte ziel=\{leistungsweg\.ziel\} platz="frueh" \/>/.test(layout) && layout.indexOf('platz="frueh"') > layout.indexOf('{article.lead}') && layout.indexOf('platz="frueh"') < layout.indexOf('<TableOfContents'), 'Vorlage: früher Hinweis direkt unter dem Einstieg, vor dem Inhaltsverzeichnis.');
 expect(/leistungsweg\.ende === 'block' && \(\s*<LeistungsHinweisEnde/.test(layout), 'Vorlage: Abschluss-Block, wenn kein gleichwertiger Abschluss da ist.');
 expect(/alleBausteine=\{leistungsweg\.ende === 'rechner' && leistungsweg\.alleBausteine\}/.test(layout), 'Vorlage: Rechner-Karte bekommt den Textlink auf alle Bausteine.');
 expect(/leistungsweg\.ende === 'internalCta' && leistungsweg\.alleBausteine/.test(layout), 'Vorlage: Schlussknopf bekommt den Textlink auf alle Bausteine.');
@@ -327,10 +374,10 @@ expect(endePos > layout.indexOf('article.faqs?.length > 0') && endePos < layout.
 const bausteine = read('src/components/ratgeber/RatgeberBausteine.jsx');
 expect(/\{alleBausteine && <AlleBausteineLink ton="dunkel" \/>\}/.test(bausteine), 'Rechner-Karte: Textlink „Alle Bausteine ansehen“ auf dunklem Grund.');
 const blogPage = read('src/pages/BlogArticlePage.jsx');
-expect(/teileBlogHtml\(articleBodyHtml\)/.test(blogPage) && /planBlogLeistungsweg\(/.test(blogPage), 'Blogseite: Text teilen und Leistungsweg planen.');
-expect(/<LeistungsHinweisMitte ziel=\{leistungsweg\.ziel\} \/>/.test(blogPage) && /<LeistungsHinweisEnde/.test(blogPage) && /<AlleBausteineLink ton="gruen" \/>/.test(blogPage), 'Blogseite: Hinweis, Abschluss und Textlink im Ziel-Kasten.');
+expect(/planeBlogText\(articleBodyHtml\)/.test(blogPage) && /planBlogLeistungsweg\(/.test(blogPage), 'Blogseite: Text teilen und Leistungsweg planen.');
+expect(/<LeistungsHinweisMitte ziel=\{leistungsweg\.ziel\} platz=\{hinweisPlaetze\[index - 1\]\} \/>/.test(blogPage) && /<LeistungsHinweisEnde/.test(blogPage) && /<AlleBausteineLink ton="gruen" \/>/.test(blogPage), 'Blogseite: Hinweis, Abschluss und Textlink im Ziel-Kasten.');
 const seoPages = read('scripts/generate-seo-pages.mjs');
-expect(/leistungsHinweisMitteHtml\(leistungsweg\.ziel\)/.test(seoPages) && /leistungsHinweisEndeHtml\(leistungsweg\.ziel\)/.test(seoPages), 'Statisches Blog-HTML: Hinweis und Abschluss fehlen.');
+expect(/leistungsHinweisMitteHtml\(leistungsweg\.ziel, \{ platz: plaetze\[index - 1\] \}\)/.test(seoPages) && /leistungsHinweisEndeHtml\(leistungsweg\.ziel\)/.test(seoPages), 'Statisches Blog-HTML: Hinweis und Abschluss fehlen.');
 const komponente = read('src/components/leistungsweg/LeistungsHinweis.jsx');
 const markup = read('src/lib/leistungswegMarkup.js');
 for (const [name, quelle] of [['LeistungsHinweis.jsx', komponente], ['leistungswegMarkup.js', markup], ['leistungsweg.js', read('src/content/leistungsweg.js')]]) {
@@ -343,7 +390,8 @@ expect(/min-h-11/.test(LEISTUNGSWEG_KLASSEN.mitteKnopf) &&/min-h-\[3\.25rem\]/.t
 for (const [id] of Object.entries(LEISTUNGSZIELE).filter(([, ziel]) => !ziel.eigenerWeg)) {
   const ziel = getLeistungsziel(id);
   const html = leistungsHinweisMitteHtml(ziel) + leistungsHinweisEndeHtml(ziel);
-  expect(html.includes(`href="${ziel.to}"`) && html.includes(`data-leistungsziel="${id}"`), `Statisches HTML ${id}: Ziel oder Kennung fehlt.`);
+  expect(html.includes(`href="${ziel.link}"`) && html.includes(`data-leistungsziel="${id}"`), `Statisches HTML ${id}: Ziel oder Kennung fehlt.`);
+  expect(leistungsHinweisMitteHtml(ziel, { platz: 'frueh' }).includes('data-leistungsweg="frueh"'), `Statisches HTML ${id}: früher Hinweis ohne eigene Messmarke.`);
   expect(ziel.alleBausteine === html.includes(`href="${LEISTUNGEN_PFAD}" data-leistungsweg="alle"`), `Statisches HTML ${id}: Textlink auf alle Bausteine stimmt nicht.`);
 }
 
@@ -366,6 +414,8 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
     expect(hrefsZu(html, plan.ziel.to).length > 0, `${label}: kein Link auf ${plan.ziel.to}.`);
     const mitte = (html.match(/data-leistungsweg="mitte"/g) || []).length;
     expect(mitte === plan.mitteNach.length, `${label}: ${mitte} statt ${plan.mitteNach.length} Zwischendurch-Hinweise.`);
+    const frueh = (html.match(/data-leistungsweg="frueh"/g) || []).length;
+    expect(frueh === (plan.frueh ? 1 : 0), `${label}: früher Hinweis ${frueh}-mal (erwartet ${plan.frueh ? 1 : 0}).`);
     const ende = (html.match(/data-leistungsweg="ende"/g) || []).length;
     expect(ende === (plan.ende === 'block' ? 1 : 0), `${label}: Abschluss-Block ${ende}-mal (erwartet ${plan.ende === 'block' ? 1 : 0}).`);
     const interneRechnerKarten = (html.match(/data-ratgeber-rechner="\//g) || []).length;
@@ -379,7 +429,7 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
     const fremdeZiele = [...new Set([...html.matchAll(/data-leistungsziel="([^"]+)"/g)].map((match) => match[1]))].filter((id) => id !== plan.ziel.id);
     expect(fremdeZiele.length === 0, `${label}: Leistungsweg zeigt zusätzlich auf ${fremdeZiele.join(', ')}.`);
     if (article.slug === SDK_SCHWANGER.slug) {
-      const mitteLinks = [...html.matchAll(/<aside\b[^>]*data-leistungsweg="mitte"[^>]*>\s*<a\b[^>]*href="([^"]*)"/g)].map((match) => match[1].replace(/&amp;/g, '&'));
+      const mitteLinks = [...html.matchAll(/<aside\b[^>]*data-leistungsweg="(?:mitte|frueh)"[^>]*>\s*<a\b[^>]*href="([^"]*)"/g)].map((match) => match[1].replace(/&amp;/g, '&'));
       expect(mitteLinks.length === plan.mitteNach.length && mitteLinks.every((href) => href === SDK_SCHWANGER.link), `${label}: Hinweis im Text führt nicht auf ${SDK_SCHWANGER.link} (${mitteLinks.join(', ') || 'keiner'}).`);
       expect(!hrefsZu(html, '/schwangerschaft').length, `${label}: Am Ende nur der SDK-Weg, kein Link auf /schwangerschaft.`);
       expect(html.includes(`>${SDK_SCHWANGER.label}<`), `${label}: Schlussknopf „${SDK_SCHWANGER.label}“ fehlt.`);
@@ -396,7 +446,7 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
     const article = blogCache.find((entry) => entry.slug === slug);
     const { ziel } = planBlogLeistungsweg({ slug, targetGroup: article?.target_group });
     const label = `Gebaut /blog/${slug}`;
-    expect(/data-leistungsweg="mitte"/.test(html) && /data-leistungsweg="ende"/.test(html), `${label}: Hinweis oder Abschluss fehlt im statischen HTML.`);
+    expect(/data-leistungsweg="frueh"/.test(html) && /data-leistungsweg="ende"/.test(html), `${label}: früher Hinweis oder Abschluss fehlt im statischen HTML.`);
     expect(hrefsZu(html, ziel.to).length >= 2, `${label}: Hinweis und Abschluss zeigen nicht auf ${ziel.to}.`);
     if (ziel.alleBausteine) expect(hatAlleLink(html), `${label}: Textlink „Alle Bausteine ansehen“ fehlt.`);
   }

@@ -40,11 +40,11 @@ export const article = {
     "text": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2026 endet die Nachreichfrist am 31. März 2027.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Beitrag, Bonus und Leistungsbedingungen zusammen prüfen.",
+      "text": "Bonus gesammelt? Sieh, wofür du ihn nutzen kannst",
       "label": "Kassenbonus prüfen"
     }
   },
-  "lead": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2026 endet die Nachreichfrist am 31. März 2027.",
+  "lead": "Du bist bei der Mobil Krankenkasse und willst aus deinem Bonus mehr machen? Hier steht, wie das Aktiv-Konto funktioniert, welche Nachweise du brauchst und bis wann du sie einreichst.",
   "sections": [
     {
       "id": "konto",
@@ -221,7 +221,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Prüfe deinen realistisch erreichbaren Bonus neben dem Beitrag und den Leistungen, die du wirklich nutzen möchtest.",
+          "text": "Sieh nach, welchen Bonus du realistisch erreichst und wofür du ihn nutzen kannst.",
           "label": "Kassenbonus prüfen"
         }
       ]

@@ -180,7 +180,7 @@ export const article = {
           "type": "path",
           "to": "/zahn#zahn-check",
           "icon": "dental",
-          "text": "Kassenanteil und private Extras mit deinem Behandlungsplan klären",
+          "text": "Zahnspange im Gespräch? Der Zahn-Check zeigt dir, was noch geht.",
           "label": "Zahn-Check starten"
         }
       ]

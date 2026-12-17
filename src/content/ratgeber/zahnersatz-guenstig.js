@@ -40,11 +40,11 @@ export const article = {
     "text": "Günstiger Zahnersatz beginnt mit einer nachvollziehbaren Planung der Regelversorgung und der vollständigen Prüfung deines Kassenzuschusses. Bonusheft und Härtefallregelung können deinen Eigenanteil senken; den tatsächlichen Praxispreis erfährst du aus dem Heil- und Kostenplan.",
     "path": {
       "to": "/zahn",
-      "text": "Nach der Kassenprüfung den privaten Ergänzungsweg prüfen.",
+      "text": "Eigenanteil zu hoch? Sieh, welcher Zahnweg passt",
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Günstiger Zahnersatz beginnt mit einer nachvollziehbaren Planung der Regelversorgung und der vollständigen Prüfung deines Kassenzuschusses. Bonusheft und Härtefallregelung können deinen Eigenanteil senken; den tatsächlichen Praxispreis erfährst du aus dem Heil- und Kostenplan.",
+  "lead": "Dein Zahnarzt hat Zahnersatz geplant und der Eigenanteil erschreckt dich? Hier steht, wo du ansetzen kannst, damit am Ende weniger an dir hängen bleibt.",
   "sections": [
     {
       "id": "planung",
@@ -237,7 +237,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "dental",
-          "text": "Kassenplanung klären und privaten Ergänzungsweg prüfen.",
+          "text": "Steht Zahnersatz an oder ist alles gesund? Der Zahn-Check zeigt dir den passenden Weg.",
           "label": "Zahn-Check ansehen"
         }
       ]

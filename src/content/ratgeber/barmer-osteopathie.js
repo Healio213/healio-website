@@ -39,11 +39,11 @@ export const article = {
     "text": "Die Barmer-Satzung sieht besondere Osteopathiewege für Säuglinge und während der Schwangerschaft vor; einen pauschalen Zuschuss für sämtliche Erwachsenen belegen diese Regeln nicht. Daneben kannst du einen zweckgebundenen Bonuszuschuss prüfen, für den eigene Teilnahme-, Nachweis- und Kostenbedingungen gelten.",
     "path": {
       "to": "/ambulant",
-      "text": "Kassenanteil und private Erstattung getrennt prüfen.",
+      "text": "Barmer zahlt nicht? So bleibt weniger an dir hängen",
       "label": "Ambulante Ergänzung prüfen"
     }
   },
-  "lead": "Die Barmer-Satzung sieht besondere Osteopathiewege für Säuglinge und während der Schwangerschaft vor; einen pauschalen Zuschuss für sämtliche Erwachsenen belegen diese Regeln nicht. Daneben kannst du einen zweckgebundenen Bonuszuschuss prüfen, für den eigene Teilnahme-, Nachweis- und Kostenbedingungen gelten.",
+  "lead": "Du willst zum Osteopathen und bist bei der Barmer? Die Barmer-Satzung kennt dafür nur bestimmte Fälle, daneben gibt es den Bonus. Hier siehst du, welcher Weg für dich in Frage kommt und was du dafür brauchst.",
   "sections": [
     {
       "id": "wege",
@@ -202,7 +202,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Verbleibende Kosten und private Bedingungen prüfen.",
+          "text": "Die Barmer zahlt deine Osteopathie nicht oder nur zum Teil? Sieh, was der ambulante Tarif für deine nächste Behandlung erstattet.",
           "label": "Ambulante Ergänzung prüfen"
         },
         {

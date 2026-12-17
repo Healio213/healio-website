@@ -38,11 +38,11 @@ export const article = {
     "text": "Die gesetzliche Krankenkasse übernimmt Körperakupunktur bei chronischen Schmerzen der Lendenwirbelsäule oder bei chronischen Kniegelenkschmerzen durch Gonarthrose, wenn die Beschwerden seit mindestens sechs Monaten bestehen. Dafür muss ein entsprechend qualifizierter Vertragsarzt behandeln; außerdem gelten Grenzen für Sitzungen und Behandlungszeiträume. Bei anderen Beschwerden oder einer Heilpraktikerrechnung brauchst du einen gesondert bestätigten Zuschuss oder eine passende private Vertragsleistung. Hier erfährst du, welche Voraussetzungen du vor dem Termin prüfen solltest.",
     "path": {
       "to": "/ambulant",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
+      "text": "Akupunktur selbst bezahlt? Für die nächste Serie vorsorgen",
       "label": "Ambulante Tarife prüfen"
     }
   },
-  "lead": "Die gesetzliche Krankenkasse übernimmt Körperakupunktur bei chronischen Schmerzen der Lendenwirbelsäule oder bei chronischen Kniegelenkschmerzen durch Gonarthrose, wenn die Beschwerden seit mindestens sechs Monaten bestehen. Dafür muss ein entsprechend qualifizierter Vertragsarzt behandeln; außerdem gelten Grenzen für Sitzungen und Behandlungszeiträume. Bei anderen Beschwerden oder einer Heilpraktikerrechnung brauchst du einen gesondert bestätigten Zuschuss oder eine passende private Vertragsleistung. Hier erfährst du, welche Voraussetzungen du vor dem Termin prüfen solltest.",
+  "lead": "Du hast seit Monaten Schmerzen im Rücken oder im Knie und überlegst, es mit Akupunktur zu versuchen? Dann lohnt sich vor dem ersten Termin ein Blick auf die Regeln der Kasse. Hier steht, wann sie zahlt, wer behandeln darf und was du sonst selbst trägst.",
   "sections": [
     {
       "id": "indikation",
@@ -180,7 +180,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "document",
-          "text": "Vergleiche den Bereich Naturheilverfahren und lass deine geplante Akupunkturleistung anhand der Tarifbedingungen einordnen.",
+          "text": "Akupunktur geplant? Im ambulanten Tarif zählt sie zu den Naturheilverfahren. Sieh dir an, was die Stufen erstatten und was sie kosten.",
           "label": "Ambulante Tarife prüfen"
         }
       ]

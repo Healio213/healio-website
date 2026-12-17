@@ -42,7 +42,7 @@ export const article = {
     "text": "Eine Kassenzulassung allein macht ein TCM-Angebot noch nicht zur Kassenleistung. Prüfe die konkrete Behandlung und den Abrechnungsweg.",
     "path": {
       "to": "/ambulant",
-      "text": "Versicherte Behandlungen und Teilbudget prüfen",
+      "text": "TCM selbst zahlen? Ambulante Tarife im Überblick",
       "label": "Ambulante Tarife bei Healio öffnen"
     }
   },
@@ -198,7 +198,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "TCM-Leistung und Tarifgrenzen prüfen",
+          "text": "TCM selbst zahlen? Sieh dir an, was der ambulante Tarif für Naturheilverfahren abdeckt.",
           "label": "Ambulante Tarife bei Healio öffnen"
         }
       ]

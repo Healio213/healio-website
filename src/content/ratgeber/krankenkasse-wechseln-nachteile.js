@@ -39,11 +39,11 @@ export const article = {
     "text": "Beim Wechsel der gesetzlichen Krankenkasse bleiben die gesetzlichen Ansprüche bestehen, doch Bonusbedingungen, freiwillige Extras und Versorgungsabläufe können sich unterscheiden. Nachteile entstehen vor allem, wenn du nur den Beitrag vergleichst und offene Leistungen, Nachweise oder Wahltarifbindungen übersiehst.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Vor dem Wechsel: Was ist dein Bonus wert?",
       "label": "Kassenbonus ansehen"
     }
   },
-  "lead": "Beim Wechsel der gesetzlichen Krankenkasse bleiben die gesetzlichen Ansprüche bestehen, doch Bonusbedingungen, freiwillige Extras und Versorgungsabläufe können sich unterscheiden. Nachteile entstehen vor allem, wenn du nur den Beitrag vergleichst und offene Leistungen, Nachweise oder Wahltarifbindungen übersiehst.",
+  "lead": "Du willst die Krankenkasse wechseln und fragst dich, was du dabei verlieren kannst? Meist ist es weniger, als du denkst, aber ein paar Dinge solltest du vorher klären. Hier steht, welche.",
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",
@@ -278,7 +278,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "document",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         },
         {

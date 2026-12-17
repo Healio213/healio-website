@@ -20,6 +20,7 @@ import { scrollToTarget } from '@/components/guided/SelfServiceEntryActions';
 import { GUIDED_CALLBACK_ENABLED, getGuidedProduct } from '@/lib/guided-callback';
 import { UKV_URL } from '@/components/sections/dental/dentalLinks';
 import { trackGoogleAdsAntrag } from '@/lib/google-ads';
+import { KOPF_RUECKFALL, useSeitenLeistungsziel } from '@/lib/seitenLeistungsziel';
 
 const AnimatedLeadCaptureLink = motion(LeadCaptureLink);
 
@@ -237,7 +238,21 @@ const Header = () => {
     { to: getPath('kontakt'), label: t('nav.kontakt'), type: 'link' },
   ];
 
-  const ctaLabel = isPregnancy
+  // Ratgeber und Blog (17.12.2026): Der Knopf führt zum Angebot des offenen
+  // Artikels, gleiche Zuordnung wie der Leistungshinweis im Text
+  // (src/content/leistungsweg.js), auf den Übersichten und solange der Artikel
+  // lädt zur Übersicht /leistungen (Altersvorsorge-Übersicht: /altersvorsorgedepot).
+  // Online-Abschluss vor Termin.
+  const seitenLeistungsziel = useSeitenLeistungsziel();
+  const isArtikelBereich = lang === 'de' && /^\/(?:ratgeber|blog)(?:\/|$)/.test(location.pathname);
+  const artikelKopf = isArtikelBereich
+    ? (seitenLeistungsziel?.kopf
+      || KOPF_RUECKFALL[location.pathname.startsWith('/ratgeber/altersvorsorgedepot') ? 'altersvorsorge' : 'leistungen'])
+    : null;
+
+  const ctaLabel = artikelKopf
+    ? artikelKopf.label
+    : isPregnancy
     ? 'Zusatzschutz ansehen'
     : isDental
       ? (lang === 'de' ? 'Zahn-Check starten' : 'Start dental check')
@@ -253,7 +268,9 @@ const Header = () => {
             ? t('nav.kennenlernen')
             : t('nav.beratung');
 
-  const ctaPath = isPregnancy
+  const ctaPath = artikelKopf
+    ? artikelKopf.link
+    : isPregnancy
     ? { pathname: '/schwangerschaft', search: location.search, hash: '#zusatzschutz' }
     : isDental
       ? { pathname: getPath('zahn'), search: location.search, hash: '#zahn-check' }

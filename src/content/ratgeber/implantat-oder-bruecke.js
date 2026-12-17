@@ -44,11 +44,11 @@ export const article = {
     "text": "Eine Brücke wird meist an den Nachbarzähnen befestigt, ein Implantat als künstliche Zahnwurzel im Kiefer. Welche Lösung passt, entscheidet die Untersuchung; die Kasse zahlt üblicherweise einen befundbezogenen Festzuschuss und keinen festen Anteil der Implantatrechnung.",
     "path": {
       "to": "/zahn",
-      "text": "Eigenanteil und passenden Zahnweg prüfen",
+      "text": "Lücke versorgen? Sieh, welcher Zahnweg passt",
       "label": "Zum Zahn-Check bei Healio"
     }
   },
-  "lead": "Eine Brücke wird meist an den Nachbarzähnen befestigt, ein Implantat als künstliche Zahnwurzel im Kiefer. Welche Lösung zu deiner Zahnlücke passt, entscheidet die Untersuchung; die Kasse zahlt üblicherweise einen befundbezogenen Festzuschuss und keinen festen Anteil der Implantatrechnung.",
+  "lead": "Dir fehlt ein Zahn und du stehst vor der Wahl zwischen Implantat und Brücke? Welche Lösung zu deiner Zahnlücke passt, entscheidet die Untersuchung; die Kasse zahlt üblicherweise einen befundbezogenen Festzuschuss und keinen festen Anteil der Implantatrechnung.",
   "sections": [
     {
       "id": "unterschied",

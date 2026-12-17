@@ -180,7 +180,7 @@ export const article = {
             { lead: 'Der Name sagt nicht, wer zahlt.', text: 'Entscheidend ist, ob ein Vertragsarzt mit Zusatzbezeichnung oder ein Heilpraktiker behandelt. Frag vorher, bei Heilpraktikern zahlt die Kasse in der Regel nicht.' },
             { lead: 'Satzungen sind Ausnahmen.', text: 'Die Beispiele oben zeigen zwei Kassen. Andere sehen in ihrer Satzung gar nichts dafür vor, und in beiden Beispielen hängt der Zuschuss an Verordnung, Jahresdeckel und geteiltem Topf.' },
             { lead: 'Einen Durchschnittspreis nennen wir nicht.', text: 'Es gibt keine neutrale Quelle dafür. Die Beihilfe-Höchstbeträge sind keine Preise.' },
-            { lead: 'Eine laufende Behandlung ist nicht neu versicherbar.', text: 'Was vor dem Versicherungsbeginn eingetreten ist, bleibt außerhalb. Abschließen gehört vor die Behandlung.' },
+            { lead: 'Eine laufende Behandlung ist nicht neu versicherbar.', text: 'Was vor dem Versicherungsbeginn eingetreten ist, bleibt außerhalb. Eine Wartezeit haben die ambulanten SDK-Tarife nicht: Beginnt deine nächste neue Behandlung nach dem Versicherungsbeginn, ist sie dabei.' },
             { lead: 'Zur Wirkung sagen wir nichts.', text: 'Wer geeignet ist, entscheidet eine Ärztin oder ein Arzt. Dieser Ratgeber gibt keine Behandlungsempfehlung.' },
           ],
         },
@@ -283,7 +283,7 @@ export const article = {
     {
       question: 'Ist eine schon laufende Chiropraktik-Behandlung versichert?',
       answer:
-        'Nein, nicht für Versicherungsfälle, die vor dem Versicherungsbeginn eingetreten sind. Schließe einen Tarif deshalb vor der Behandlung ab und frag vorher nach, wie dein Fall eingeordnet wird.',
+        'Nein, nicht für Versicherungsfälle, die vor dem Versicherungsbeginn eingetreten sind. Eine Wartezeit gibt es bei den ambulanten SDK-Tarifen aber nicht: Die nächste neue Behandlung nach dem Versicherungsbeginn ist dabei. Frag vorher nach, wie dein Fall eingeordnet wird.',
     },
   ],
 

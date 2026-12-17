@@ -201,7 +201,7 @@ export const article = {
           type: 'path',
           to: '/ambulant',
           icon: 'prevention',
-          text: 'Du willst Vorsorge über das Kassenangebot hinaus prüfen? Der Tarifrechner zeigt dir den Beitrag, bevor du etwas beantragst.',
+          text: 'Du willst mehr Vorsorge, als die Kasse zahlt? Der Tarifrechner zeigt dir den Beitrag, bevor du etwas beantragst.',
           label: 'Ambulanten Tarif ansehen',
         },
         {

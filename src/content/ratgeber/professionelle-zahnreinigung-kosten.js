@@ -264,7 +264,7 @@ export const article = {
           type: 'path',
           to: '/zahn#zahn-check',
           icon: 'dental',
-          text: 'Vier kurze Fragen, dann siehst du den Tarifweg, den du als Nächstes prüfen kannst.',
+          text: 'Vier kurze Fragen, dann siehst du deinen Zahnweg.',
           label: 'Zahn-Check starten',
         },
         {

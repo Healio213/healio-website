@@ -38,11 +38,11 @@ export const article = {
     "text": "Die AOK übernimmt medizinisch notwendige Brillengläser im gesetzlichen Leistungsumfang, wenn du die Voraussetzungen für Sehhilfen erfüllst. Zusätzliche Zuschüsse richten sich nach der Satzung deiner regionalen AOK und können besondere Bedingungen haben. Entscheidend sind dein Alter, der ärztlich bestimmte Bedarf und der vorgesehene Kostenweg. Hier erfährst du, welche Kosten du vor der Bestellung getrennt prüfen solltest.",
     "path": {
       "to": "/ambulant",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
+      "text": "Neue Brille geplant? Sieh, was der Sehhilfen-Topf zahlt",
       "label": "Ambulante Tarife prüfen"
     }
   },
-  "lead": "Die AOK übernimmt medizinisch notwendige Brillengläser im gesetzlichen Leistungsumfang, wenn du die Voraussetzungen für Sehhilfen erfüllst. Zusätzliche Zuschüsse richten sich nach der Satzung deiner regionalen AOK und können besondere Bedingungen haben. Entscheidend sind dein Alter, der ärztlich bestimmte Bedarf und der vorgesehene Kostenweg. Hier erfährst du, welche Kosten du vor der Bestellung getrennt prüfen solltest.",
+  "lead": "Deine Brille muss neu und du bist bei der AOK? Dann kommt es darauf an, ob du Anspruch auf Gläser hast und was deine regionale AOK zusätzlich zahlt. Hier steht, was du vor der Bestellung klären solltest.",
   "sections": [
     {
       "id": "grundanspruch",
@@ -224,7 +224,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "document",
-          "text": "Vergleiche den Sehhilfenbereich, deinen persönlichen Beitrag und die Bedingungen zur geplanten Brillenrechnung.",
+          "text": "Sieh dir an, was der Sehhilfen-Topf für deine nächste Brille erstattet und was der Tarif im Monat kostet.",
           "label": "Ambulante Tarife prüfen"
         },
         {

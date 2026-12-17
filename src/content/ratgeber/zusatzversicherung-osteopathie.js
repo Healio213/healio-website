@@ -36,7 +36,7 @@ export const article = {
     "text": "Eine Zusatzversicherung für Osteopathie kann versicherte Behandlungskosten nach den Bedingungen des gewählten Tarifs ergänzen. Prüfe zuerst den Zuschuss deiner gesetzlichen Kasse und vergleiche danach Behandleranforderungen, Erstattungsumfang und verfügbares Teilbudget des privaten Vertrags.",
     "path": {
       "to": "/ambulant",
-      "text": "Naturheilverfahren-Topf und persönlichen Beitrag prüfen.",
+      "text": "Osteopathie geplant? Ab Versicherungsbeginn dabei",
       "label": "Ambulanten Tarif bei Healio prüfen"
     }
   },
@@ -215,7 +215,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "naturopathy",
-          "text": "Naturheilverfahren-Topf und persönlichen Beitrag prüfen.",
+          "text": "Osteopathie geplant? Ab Versicherungsbeginn dabei",
           "label": "Ambulanten Tarif bei Healio prüfen"
         }
       ]

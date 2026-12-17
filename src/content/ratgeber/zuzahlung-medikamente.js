@@ -268,7 +268,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "document",
-          "text": "Vergleiche auf der Produktseite den gemeinsamen Rahmen für Hilfsmittel und Zuzahlungen mit den übrigen ambulanten Leistungen.",
+          "text": "Zuzahlungen für Medikamente? Sieh, was der Topf für Hilfsmittel und Zuzahlungen im ambulanten Tarif erstattet.",
           "label": "Ambulante Leistungen vergleichen"
         },
         {

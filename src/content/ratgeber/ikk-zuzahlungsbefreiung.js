@@ -43,7 +43,7 @@ export const article = {
       "label": "Ambulante Leistungen ansehen"
     }
   },
-  "lead": "Die IKK classic befreit dich auf Antrag von weiteren gesetzlichen Zuzahlungen, wenn deine persönliche Jahresgrenze erreicht ist. Den aktuellen Antrag findest du auf ihrer offiziellen Leistungs- und Formularseite; für chronisch Kranke können zusätzliche medizinische Nachweise nötig sein.",
+  "lead": "Deine Zuzahlungen summieren sich und du bist bei der IKK classic? Dann kannst du dich befreien lassen. Hier steht, wo du das Formular findest und welche Unterlagen du brauchst.",
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",
@@ -277,7 +277,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "document",
-          "text": "Prüfe zusätzliche ambulante Leistungen getrennt vom gesetzlichen Befreiungsantrag bei der IKK classic.",
+          "text": "Erst die Befreiung bei der IKK classic beantragen. Was du bis zur Grenze zuzahlst, kann der Zuzahlungs-Topf im ambulanten Tarif erstatten.",
           "label": "Ambulante Leistungen ansehen"
         },
         {

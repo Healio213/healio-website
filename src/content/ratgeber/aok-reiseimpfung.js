@@ -44,7 +44,7 @@ export const article = {
     "text": "Prüfe zuerst deine regionale AOK und den gesetzlichen Anspruch. Für private Reisen können eigene Satzungs- und Vertragsregeln gelten.",
     "path": {
       "to": "/ambulant",
-      "text": "Ambulante Leistungen und Tarifgrenzen prüfen",
+      "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulante Tarife bei Healio öffnen"
     }
   },
@@ -233,7 +233,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Ambulante Leistungen und Tarifgrenzen prüfen",
+          "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
           "label": "Ambulante Tarife bei Healio öffnen"
         }
       ]

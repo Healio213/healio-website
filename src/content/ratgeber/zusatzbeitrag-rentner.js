@@ -36,11 +36,11 @@ export const article = {
     "text": "Den Zusatzbeitrag aus einer gesetzlichen Rente tragen pflichtversicherte Rentner und die Rentenversicherung jeweils zur Hälfte.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Als Rentner mehr vom Kassenbonus haben",
       "label": "Kassenbonus ansehen"
     }
   },
-  "lead": "Den Zusatzbeitrag aus einer gesetzlichen Rente tragen pflichtversicherte Rentner und die Rentenversicherung jeweils zur Hälfte. Änderungen des Zusatzbeitragssatzes wirken für diese Rentenbeiträge gesetzlich erst vom ersten Tag des zweiten folgenden Kalendermonats an.",
+  "lead": "Deine Kasse erhöht den Zusatzbeitrag und du fragst dich, was das für deine Rente heißt? Änderungen des Zusatzbeitragssatzes wirken für Beiträge aus der gesetzlichen Rente gesetzlich erst vom ersten Tag des zweiten folgenden Kalendermonats an.",
   "sections": [
     {
       "id": "regel",
@@ -208,7 +208,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         }
       ]

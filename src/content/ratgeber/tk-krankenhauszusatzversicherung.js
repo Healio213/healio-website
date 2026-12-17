@@ -39,11 +39,11 @@ export const article = {
     "text": "Als TK-Mitglied erhältst du die gesetzlich vorgesehene Krankenhausversorgung; eine Krankenhauszusatzversicherung kann privat vereinbarte Wahlleistungen ergänzen. Welcher Vertrag passt, hängt von deinem Wunsch nach Zimmer und Wahlarzt, den versicherten Anlässen, deinem Beitrag und den Annahmebedingungen ab.",
     "path": {
       "to": "/stationaer",
-      "text": "Gewünschte Wahlleistungen und persönlichen Beitrag prüfen.",
+      "text": "Einzelzimmer oder Chefarzt gewünscht? Beitrag ansehen",
       "label": "Klinikschutz vergleichen"
     }
   },
-  "lead": "Als TK-Mitglied erhältst du die gesetzlich vorgesehene Krankenhausversorgung; eine Krankenhauszusatzversicherung kann privat vereinbarte Wahlleistungen ergänzen. Welcher Vertrag passt, hängt von deinem Wunsch nach Zimmer und Wahlarzt, den versicherten Anlässen, deinem Beitrag und den Annahmebedingungen ab.",
+  "lead": "Du bist bei der TK und willst im Krankenhaus mehr als die gesetzliche Versorgung? Hier siehst du, was die Kasse trägt und wofür ein Zusatztarif da ist.",
   "sections": [
     {
       "id": "kassenleistung",
@@ -159,7 +159,7 @@ export const article = {
           "type": "path",
           "to": "/stationaer",
           "icon": "hospital",
-          "text": "Krankheit, Unfall und gewünschte Wahlleistungen vergleichen.",
+          "text": "Sieh dir an, welcher Klinik-Tarif bei Krankheit und Unfall zahlt und was er kostet.",
           "label": "Klinikschutz vergleichen"
         }
       ]

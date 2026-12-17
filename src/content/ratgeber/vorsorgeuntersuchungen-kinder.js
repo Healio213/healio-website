@@ -40,11 +40,11 @@ export const article = {
     ],
     "path": {
       "to": "/ambulant",
-      "text": "Zusätzliche Vorsorge und Tarifgrenzen vergleichen.",
+      "text": "Mehr Vorsorge fürs Kind? Sieh, was der Tarif gibt",
       "label": "Ambulante Vorsorge prüfen"
     }
   },
-  "lead": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen am 7. Oktober 2026 von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
+  "lead": "Dein Kind hat bald die nächste U-Untersuchung und du fragst dich, welche die Kasse bezahlt? Hier steht, welche fest dazugehören und wo es auf deine Kasse ankommt.",
   "sections": [
     {
       "id": "grundlage",
@@ -274,7 +274,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Zusätzliche Vorsorge und Tarifgrenzen vergleichen.",
+          "text": "Mehr Vorsorge fürs Kind? Sieh, was der Tarif gibt",
           "label": "Ambulante Vorsorge prüfen"
         },
         {

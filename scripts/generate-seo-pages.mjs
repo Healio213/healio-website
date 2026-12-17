@@ -23,7 +23,8 @@ import {
   getBlogFaqSchema,
 } from '../src/lib/blogSeo.js';
 import { createEditorialTransparencyHtml } from '../src/content/editorialTransparency.js';
-import { planBlogLeistungsweg, teileBlogHtml } from '../src/content/leistungsweg.js';
+import { planBlogLeistungsweg, planeBlogText } from '../src/content/leistungsweg.js';
+import { blogTabellenRahmen } from '../src/lib/blogTabellen.js';
 import { leistungsHinweisEndeHtml, leistungsHinweisMitteHtml } from '../src/lib/leistungswegMarkup.js';
 import {
   describeSnapshotAge,
@@ -192,24 +193,29 @@ function formatDate(dateStr) {
 }
 
 function createStaticBlogArticleHtml(article, lang = 'de') {
-  const safeContent = sanitizeStaticBlogHtml(
+  const safeContent = blogTabellenRahmen(sanitizeStaticBlogHtml(
     stripLeadingArticleHeading(article.content_html || ''),
-  );
-  const published = formatDate(article.published_at);
+  ));
+  // Stand wie in BlogArticlePage.jsx: das Änderungsdatum, wenn es nach der
+  // Erstveröffentlichung liegt.
+  const geaendert = article.updated_at && article.published_at && new Date(article.updated_at) > new Date(article.published_at);
+  const published = geaendert ? `Stand ${formatDate(article.updated_at)}` : formatDate(article.published_at);
   const meta = [
     getBlogAuthor(article).name,
     published,
     article.reading_time_minutes ? `${article.reading_time_minutes} Min. Lesezeit` : '',
   ].filter(Boolean).join(' · ');
   const relatedLinks = getBlogRelatedLinks(article.slug);
-  // Leistungsweg (27.10.2026): wie BlogArticlePage.jsx ein Hinweis an einer
-  // H2-Grenze und am Ende der Abschluss-Block. Der Ziel-Kasten der geladenen
-  // Seite fehlt hier, deshalb steht der Block im statischen HTML immer.
+  // Leistungsweg (27.10.2026): wie BlogArticlePage.jsx der erste Hinweis
+  // unter dem ersten Absatz (seit 17.12.2026), bei langen Texten ein zweiter
+  // an einer H2-Grenze, und am Ende der Abschluss-Block. Der Ziel-Kasten der
+  // geladenen Seite fehlt hier, deshalb steht der Block im statischen HTML immer.
   const leistungsweg = planBlogLeistungsweg({ slug: article.slug, targetGroup: article.target_group });
-  const contentMarkup = teileBlogHtml(safeContent)
+  const { teile, plaetze } = planeBlogText(safeContent);
+  const contentMarkup = teile
     .map((part, index) => (index === 0
       ? `<div class="prose prose-lg max-w-none">${part}</div>`
-      : `${leistungsHinweisMitteHtml(leistungsweg.ziel)}\n        <div class="prose prose-lg max-w-none mt-10">${part}</div>`))
+      : `${leistungsHinweisMitteHtml(leistungsweg.ziel, { platz: plaetze[index - 1] })}\n        <div class="prose prose-lg max-w-none mt-10">${part}</div>`))
     .join('\n        ');
   const leistungswegEnde = leistungsHinweisEndeHtml(leistungsweg.ziel);
   const relatedMarkup = relatedLinks.length > 0

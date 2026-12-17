@@ -79,13 +79,22 @@ export const MIN_ABSTAND_WOERTER = 300;
 // mitte: frage (fett), text (ein Satz), label (Knopf)
 // ende:  titel, text (ein Satz Nutzen), label (Hauptknopf)
 // alleBausteine: Textlink „Alle Bausteine ansehen“ auf /leistungen zeigen.
-// anker (nur Varianten): Hinweis und Abschluss springen auf diesen Abschnitt
-//   der Zielseite. Die Zuordnung prüft weiter nur den Pfad (to).
+// anker: Hinweis und Abschluss springen auf diesen Abschnitt der Zielseite.
+//   Steht er am Ziel, gilt er für alle Varianten; eine Variante setzt ihn
+//   mit eigenem anker (oder anker: null) neu. Die Zuordnung prüft weiter nur
+//   den Pfad (to).
+// kopf: Knopf oben rechts in der Kopfleiste am Rechner, solange ein Ratgeber
+//   oder Blogartikel mit diesem Ziel offen ist (Header.jsx, Stufe 1 der
+//   Ratgeber-Analyse 17.12.2026: Online-Abschluss vor Termin).
 export const LEISTUNGSZIELE = Object.freeze({
   ambulant: {
     to: '/ambulant',
+    // Direkt in die Tarifwahl (17.12.2026): Oben auf /ambulant lagen bis zum
+    // Knopf „Abschließen“ am Handy noch gut fünf Bildschirme.
+    anker: 'tarifwahl',
     icon: 'ambulant',
     alleBausteine: true,
+    kopf: { label: 'Ambulante Tarife ansehen' },
     mitte: {
       frage: 'Heilpraktiker oder Osteopathie selbst bezahlen?',
       text: 'Der Baustein ambulant erstattet je nach Tarif 50 bis 100 Prozent.',
@@ -128,7 +137,10 @@ export const LEISTUNGSZIELE = Object.freeze({
           text: 'Der Baustein ambulant erstattet je nach Tarif 50 bis 100 Prozent. Den Beitrag kann dein Kassenbonus mittragen.',
         },
       },
+      // Praxen lesen erst, was der Baustein ihren Patienten bringt: Anfang
+      // der Seite statt Tarifwahl.
       praxis: {
+        anker: null,
         mitte: {
           frage: 'Deine Patienten zahlen die Behandlung selbst?',
           text: 'Der Baustein ambulant erstattet ihnen Heilpraktiker und Osteopathie je nach Tarif zu 50 bis 100 Prozent.',
@@ -155,6 +167,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     to: '/zahn',
     icon: 'dental',
     alleBausteine: true,
+    kopf: { label: 'Zahn-Check starten', anker: 'zahn-check' },
     mitte: {
       frage: 'Hoher Eigenanteil beim Zahnarzt?',
       text: 'Der Baustein Zahn kann Eigenanteile für Zahnersatz, Behandlung und Prophylaxe planbarer machen.',
@@ -170,6 +183,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     to: '/stationaer',
     icon: 'hospital',
     alleBausteine: true,
+    kopf: { label: 'Klinikschutz auswählen', anker: 'tarife' },
     mitte: {
       frage: 'Lieber Chefarzt und Zweibettzimmer?',
       text: 'Im Baustein stationär ist beides je nach Tarif versichert, dazu eine erweiterte Krankenhauswahl.',
@@ -198,6 +212,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     to: '/schwangerschaft',
     icon: 'pregnancy',
     alleBausteine: true,
+    kopf: { label: 'Zusatzschutz ansehen', anker: 'zusatzschutz' },
     mitte: {
       frage: 'Schon schwanger?',
       text: 'Der Vorsorgetopf zahlt Selbstzahlerleistungen wie den Feinultraschall ab Versicherungsbeginn, ohne Wartezeit.',
@@ -225,6 +240,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     to: '/tierkrankenversicherung',
     icon: 'pet',
     alleBausteine: true,
+    kopf: { label: 'Tierversicherung ansehen' },
     mitte: {
       frage: 'Dein Tier muss zum Tierarzt?',
       text: 'Eine Tierkranken- oder OP-Versicherung zahlt je nach Tarif bei Krankheit oder Unfall.',
@@ -240,6 +256,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     to: LEISTUNGEN_PFAD,
     icon: 'protection',
     alleBausteine: false,
+    kopf: { label: 'Bausteine ansehen' },
     mitte: {
       frage: 'Welche Kosten willst du selbst tragen?',
       text: 'Die Bausteine ambulant, Zahn, stationär und Tier schließen je eine andere Lücke.',
@@ -258,6 +275,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     to: '/unternehmen',
     icon: 'protection',
     alleBausteine: false,
+    kopf: { label: 'Für Firmen ansehen' },
     mitte: {
       frage: 'Gesundheit als Vorteil fürs Team?',
       text: 'Die Seite für Unternehmen zeigt, wie betriebliche Krankenversicherung und Kassenbonus zusammenspielen.',
@@ -278,6 +296,7 @@ export const LEISTUNGSZIELE = Object.freeze({
     icon: 'pension-growth',
     alleBausteine: false,
     eigenerWeg: true,
+    kopf: { label: 'Altersvorsorge ansehen' },
   },
 });
 
@@ -357,6 +376,9 @@ const ZUZAHLUNG = [
   'ikk-zuzahlungsbefreiung',
   'tk-zuzahlungsbefreiung',
   'physiotherapie-zuzahlung',
+  // Physiotherapie kommt auf Verordnung, der Leser denkt an die Zuzahlung,
+  // nicht an Heilpraktiker oder Osteopathie (Ratgeber-Analyse 17.12.2026).
+  'physiotherapie-kosten',
 ];
 
 // Abweichungen je Slug vom Standard der Gruppe.
@@ -391,7 +413,9 @@ export const BLOG_ZIEL_JE_SLUG = Object.freeze({
   'naturheilkunde-krankenkasse-2026': { ziel: 'ambulant' },
   'kassenbonus-was-ist-drin': { ziel: 'ambulant', variante: 'kasse' },
   'ikk-classic-bonus-schritt-fuer-schritt': { ziel: 'ambulant', variante: 'kasse' },
-  'krankenkasse-wechseln-laufende-behandlung': { ziel: 'ambulant', variante: 'kasse' },
+  // Kassenwechsel mitten in der Therapie: Die Frage hängt an keinem Baustein,
+  // die Übersicht zeigt die Auswahl (wie die Kassenwechsel-Ratgeber).
+  'krankenkasse-wechseln-laufende-behandlung': { ziel: 'leistungen' },
   'krankenhauszusatzversicherung-sportverein-best-ager': { ziel: 'stationaer' },
   'zahnersatz-beitrag-vom-bonus': { ziel: 'zahn' },
   'kassenbonus-schwangerschaft-vorsorge': { ziel: 'schwangerschaft' },
@@ -432,15 +456,19 @@ export const resolveBlogLeistungsziel = (slug, targetGroup = '') => {
 export const getLeistungsziel = (zielId, variante = null) => {
   const basis = LEISTUNGSZIELE[zielId] || LEISTUNGSZIELE.leistungen;
   const abweichung = (variante && basis.varianten?.[variante]) || {};
+  const anker = Object.prototype.hasOwnProperty.call(abweichung, 'anker') ? abweichung.anker : basis.anker;
   return {
     id: LEISTUNGSZIELE[zielId] ? zielId : 'leistungen',
     variante: abweichung === basis.varianten?.[variante] ? variante : null,
     to: basis.to,
     // Klickziel von Hinweis und Abschluss, mit Anker der Variante.
-    link: abweichung.anker ? `${basis.to}#${abweichung.anker}` : basis.to,
+    link: anker ? `${basis.to}#${anker}` : basis.to,
     icon: abweichung.icon || basis.icon,
     alleBausteine: basis.alleBausteine,
     eigenerWeg: Boolean(basis.eigenerWeg),
+    kopf: basis.kopf
+      ? { label: basis.kopf.label, link: basis.kopf.anker ? `${basis.to}#${basis.kopf.anker}` : (anker ? `${basis.to}#${anker}` : basis.to) }
+      : null,
     mitte: basis.mitte ? { ...basis.mitte, ...(abweichung.mitte || {}) } : null,
     ende: basis.ende ? { ...basis.ende, ...(abweichung.ende || {}) } : null,
   };
@@ -451,6 +479,29 @@ export const getLeistungsziel = (zielId, variante = null) => {
  * ---------------------------------------------------------------------- */
 
 export const basisPfad = (to = '') => String(to).split('#')[0].split('?')[0];
+
+// Weg-Karten der Artikel (Kurzantwort, Weg-Karte, Karten, früher Knopf), die
+// auf den Anfang von /ambulant zeigen, springen direkt in die Tarifwahl wie
+// der Hinweis im Text. Ein vorhandener Anker oder eine andere Seite bleibt.
+// Die Anfrage (?…) bleibt vor dem Anker stehen.
+export const AMBULANT_TARIFWAHL_ANKER = LEISTUNGSZIELE.ambulant.anker;
+export const zielZurTarifwahl = (to) => {
+  if (typeof to !== 'string' || to.includes('#')) return to;
+  return basisPfad(to) === LEISTUNGSZIELE.ambulant.to ? `${to}#${AMBULANT_TARIFWAHL_ANKER}` : to;
+};
+
+// Früher Weg (17.12.2026): Ratgeber ohne Weg im ersten Bildschirm (ältere
+// Vorlage ohne Kurzantwort-Weg und ohne frühen Knopf, etwa die Bonus-Ratgeber
+// der Kassen) bekommen den Hinweis direkt unter dem Einstieg. Er ersetzt den
+// Hinweis beim ersten Drittel; lange Texte behalten den bei zwei Dritteln.
+export const brauchtFruehenHinweis = (article, ziel) => Boolean(
+  article
+  && article.kind !== 'advertorial'
+  && !ziel?.eigenerWeg
+  && ziel?.mitte
+  && !article.quickAnswer?.path?.to
+  && !article.earlyCta,
+);
 
 const woerter = (parts) => parts
   .filter((part) => typeof part === 'string')
@@ -526,8 +577,9 @@ export const planRatgeberLeistungsweg = (article, groupId = null) => {
   const sections = article?.sections || [];
 
   if (ziel.eigenerWeg) {
-    return { ziel, mitteNach: [], mitteVorhanden: true, ende: 'eigen', alleBausteine: false };
+    return { ziel, frueh: false, mitteNach: [], mitteVorhanden: true, ende: 'eigen', alleBausteine: false };
   }
+  const frueh = brauchtFruehenHinweis(article, ziel);
 
   const zielPfad = ziel.to;
   const enthaeltZiel = sections.map((section) => (section.blocks || []).some((block) => zeigtAufZiel(block, zielPfad)));
@@ -565,7 +617,8 @@ export const planRatgeberLeistungsweg = (article, groupId = null) => {
 
   // Plätze: ein Drittel, bei langen Artikeln auch zwei Drittel. Jeder
   // gleichwertige Hinweis in der Mitte belegt den Platz, dem er am nächsten ist.
-  const plaetze = gesamt >= ZWEITER_HINWEIS_AB_WOERTERN ? [1 / 3, 2 / 3] : [1 / 3];
+  // Der frühe Hinweis belegt den Platz beim ersten Drittel.
+  const plaetze = (gesamt >= ZWEITER_HINWEIS_AB_WOERTERN ? [1 / 3, 2 / 3] : [1 / 3]).slice(frueh ? 1 : 0);
   for (const anteil of vorhandenMitte) {
     if (plaetze.length === 0) break;
     plaetze.sort((a, b) => Math.abs(a - anteil) - Math.abs(b - anteil));
@@ -594,7 +647,7 @@ export const planRatgeberLeistungsweg = (article, groupId = null) => {
   if (rechner?.to && basisPfad(rechner.to) === zielPfad) ende = 'rechner';
   else if (article?.internalCta && article.topic !== 'altersvorsorge' && basisPfad(article.internalCta.to) === zielPfad) ende = 'internalCta';
 
-  return { ziel, mitteNach, mitteVorhanden, ende, alleBausteine: ziel.alleBausteine };
+  return { ziel, frueh, mitteNach, mitteVorhanden: mitteVorhanden || frueh, ende, alleBausteine: ziel.alleBausteine };
 };
 
 /* -------------------------------------------------------------------------
@@ -685,6 +738,66 @@ export const teileBlogHtml = (html = '') => {
   }
   teile.push(`${wiederOeffnen}${html.slice(start)}`);
   return teile;
+};
+
+// Ende des ersten Absatzes auf oberster Ebene (oder direkt in einer einzigen
+// Hülle wie <article>), wenn er im ersten Viertel des Texts liegt.
+const findeErstenAbsatz = (html) => {
+  const tags = /<!--[\s\S]*?-->|<\/?([a-zA-Z][\w:-]*)\b[^>]*>/g;
+  const offen = [];
+  let treffer;
+  while ((treffer = tags.exec(html))) {
+    const tag = treffer[0];
+    if (tag.startsWith('<!--')) continue;
+    const name = treffer[1].toLowerCase();
+    if (tag[1] === '/') {
+      const index = offen.map((entry) => entry.name).lastIndexOf(name);
+      if (index >= 0) offen.length = index;
+      if (name === 'p' && (offen.length === 0 || (offen.length === 1 && HUELLEN.has(offen[0].name)))) {
+        return { position: treffer.index + tag.length, offen: offen.map((entry) => ({ ...entry })) };
+      }
+      continue;
+    }
+    if (!VOID_ELEMENTS.has(name) && !tag.endsWith('/>')) offen.push({ name, roh: tag });
+  }
+  return null;
+};
+
+/**
+ * Blogtext mit frühem Hinweis (17.12.2026): Die erste Teilung steht nach dem
+ * ersten Absatz, damit der Weg zum Angebot nach rund einem Handy-Bildschirm
+ * kommt. Der Hinweis beim ersten Drittel entfällt dafür (nichts doppelt);
+ * lange Texte behalten den Hinweis bei zwei Dritteln. Liefert die Teile und
+ * je Lücke den Platz ('frueh' oder 'mitte').
+ */
+export const planeBlogText = (html = '') => {
+  const ohneFrueh = () => {
+    const teile = teileBlogHtml(html);
+    return { teile, plaetze: teile.slice(1).map(() => 'mitte') };
+  };
+  if (typeof html !== 'string' || !html.trim()) return ohneFrueh();
+  const absatz = findeErstenAbsatz(html);
+  const gesamt = textLaenge(html);
+  if (!absatz || !gesamt || textLaenge(html.slice(0, absatz.position)) / gesamt > 0.25) return ohneFrueh();
+
+  const schliessen = [...absatz.offen].reverse().map((entry) => `</${entry.name}>`).join('');
+  const wiederOeffnen = absatz.offen.map((entry) => entry.roh.replace(/\s+id=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '')).join('');
+  const erster = `${html.slice(0, absatz.position)}${schliessen}`;
+  const rest = `${wiederOeffnen}${html.slice(absatz.position)}`;
+  const teile = [erster];
+  const plaetze = ['frueh'];
+  if (textWoerter(html) >= ZWEITER_HINWEIS_AB_WOERTERN) {
+    // Zweiter Hinweis wie bisher bei zwei Dritteln, im Rest geteilt.
+    const restTeile = teileBlogHtml(rest);
+    teile.push(restTeile[0]);
+    if (restTeile.length > 1) {
+      teile.push(restTeile.slice(1).join(''));
+      plaetze.push('mitte');
+    }
+  } else {
+    teile.push(rest);
+  }
+  return { teile, plaetze };
 };
 
 /**

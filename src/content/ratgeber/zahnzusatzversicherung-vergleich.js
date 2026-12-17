@@ -32,11 +32,11 @@ export const article = {
     "text": "Eine Zahnzusatzversicherung vergleichst du vor allem nach Erstattungsbasis, Leistungsgrenzen und Annahmebedingungen.",
     "path": {
       "to": "/zahn",
-      "text": "Kassenleistung und private Bedingungen getrennt prüfen.",
+      "text": "Behandlung angeraten oder alles gesund? Zahnweg finden",
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Eine Zahnzusatzversicherung vergleichst du vor allem nach Erstattungsbasis, Leistungsgrenzen und Annahmebedingungen. Der Monatsbeitrag wird erst aussagekräftig, wenn du weißt, welche Rechnungen der Tarif unter welchen Bedingungen übernimmt.",
+  "lead": "Du willst Zahnzusatzversicherungen vergleichen und siehst vor lauter Tarifen nichts mehr? Der Monatsbeitrag wird erst aussagekräftig, wenn du weißt, welche Rechnungen der Tarif unter welchen Bedingungen übernimmt.",
   "sections": [
     {
       "id": "ausgangspunkt",
@@ -215,7 +215,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "dental",
-          "text": "Deine Situation einordnen und danach den konkreten Beitrag samt Bedingungen prüfen.",
+          "text": "Steht eine Behandlung an oder ist alles gesund? Der Zahn-Check zeigt dir den passenden Weg und deinen Beitrag.",
           "label": "Zahn-Check ansehen"
         }
       ]

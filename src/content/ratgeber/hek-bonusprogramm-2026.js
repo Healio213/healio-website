@@ -41,7 +41,7 @@ export const article = {
     "text": "Die Zuschüsse setzen jeweils passende Aktivitäten, Nachweise und anerkannte Ausgaben voraus. Innerhalb eines Programms gelten alternative Stufen.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Bonusregeln, Beitrag und Leistungen gemeinsam prüfen.",
+      "text": "Bonus gesammelt? Sieh, wofür du ihn nutzen kannst",
       "label": "Kassenbonus ansehen"
     }
   },
@@ -190,8 +190,8 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "bonus",
-          "text": "Kassenbonus, Beiträge und nutzbare Leistungen gemeinsam prüfen.",
-          "label": "Kassenbonus einordnen"
+          "text": "Sieh nach, wofür du deinen Bonus nutzen kannst und wie Beitrag und Leistungen der Kassen im Vergleich aussehen.",
+          "label": "Kassenbonus ansehen"
         }
       ]
     },

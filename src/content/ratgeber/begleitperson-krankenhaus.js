@@ -34,11 +34,11 @@ export const article = {
     "text": "Die gesetzliche Kasse übernimmt eine Begleitperson im Krankenhaus, wenn die Mitaufnahme medizinisch notwendig ist; bei versicherten Kindern unter neun Jahren vermutet das Gesetz diese Notwendigkeit. Unterkunft und Verpflegung sind dabei von einem möglichen Anspruch auf Kinderkrankengeld oder Krankengeld wegen Verdienstausfalls zu unterscheiden.",
     "path": {
       "to": "/stationaer",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
-      "label": "Klinikweg bei Healio prüfen"
+      "text": "Fürs nächste Mal: Rooming-in fürs Kind versichern",
+      "label": "Klinik-Tarife ansehen"
     }
   },
-  "lead": "Die gesetzliche Kasse übernimmt eine Begleitperson im Krankenhaus, wenn die Mitaufnahme medizinisch notwendig ist; bei versicherten Kindern unter neun Jahren vermutet das Gesetz diese Notwendigkeit. Unterkunft und Verpflegung sind dabei von einem möglichen Anspruch auf Kinderkrankengeld oder Krankengeld wegen Verdienstausfalls zu unterscheiden.",
+  "lead": "Dein Kind muss ins Krankenhaus und du willst bei ihm bleiben? Dann stellt sich schnell die Frage, wer Unterkunft und Verpflegung zahlt und was mit deinem Verdienst passiert. Hier steht, was die Kasse übernimmt und was du beantragen musst.",
   "sections": [
     {
       "id": "grundlage",
@@ -200,8 +200,8 @@ export const article = {
           "type": "path",
           "to": "/stationaer",
           "icon": "document",
-          "text": "Den gesetzlichen Anspruch klären und Kinder-Klinikleistungen getrennt prüfen.",
-          "label": "Klinikweg bei Healio prüfen"
+          "text": "Für den jetzigen Aufenthalt ist es zu spät, für den nächsten nicht. Sieh dir an, welche Klinik-Tarife für dein Kind auch Rooming-in einschließen.",
+          "label": "Klinik-Tarife ansehen"
         }
       ]
     },

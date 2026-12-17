@@ -164,7 +164,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Entscheidend ist der Zeitpunkt. Gab es in den letzten 2 Jahren einen Heil- und Kostenplan oder wurde die Behandlung angeraten, ist genau diese Behandlung nicht versichert. Liegt das länger als 2 Jahre zurück, ist sie wieder versichert. Läuft die Behandlung schon, zählt das immer. Wurde dir eine Wurzelbehandlung in den letzten 2 Jahren schon empfohlen, zahlt ein normaler Zahntarif sie also nicht.',
+          text: 'Entscheidend ist der Zeitpunkt. Gab es in den letzten 2 Jahren einen Heil- und Kostenplan oder wurde die Behandlung angeraten, ist genau diese Behandlung nicht versichert. Eine ältere Empfehlung macht eine aktuell beabsichtigte oder laufende Behandlung nicht automatisch versichert. Die UKV prüft die Angaben im Antrag. Wurde dir eine Wurzelbehandlung in den letzten 2 Jahren schon empfohlen, zahlt ein normaler Zahntarif sie also nicht.',
         },
       ],
     },

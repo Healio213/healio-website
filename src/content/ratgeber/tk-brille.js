@@ -41,7 +41,7 @@ export const article = {
     "text": "Die TK beteiligt sich bei gesetzlichem Anspruch an den Gläsern. Kläre vor der Bestellung deinen Befund und die vertragliche Versorgung.",
     "path": {
       "to": "/ambulant",
-      "text": "Sehhilfen-Topf und persönlichen Beitrag prüfen.",
+      "text": "Neue Brille geplant? Sieh, was der Sehhilfen-Topf zahlt",
       "label": "Ambulante Tarife ansehen"
     }
   },
@@ -193,7 +193,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "glasses",
-          "text": "Sehhilfen-Topf und persönlichen Beitrag gemeinsam prüfen.",
+          "text": "Sieh dir an, was der Sehhilfen-Topf für deine nächste Brille erstattet und was der Tarif im Monat kostet.",
           "label": "Ambulante Tarife ansehen"
         }
       ]

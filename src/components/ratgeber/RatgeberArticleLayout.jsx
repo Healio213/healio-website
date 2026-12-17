@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import EditorialTransparency from '@/components/EditorialTransparency';
 import useIsDesktop from '@/components/ratgeber/useIsDesktop';
+import { AlleZeilenKnopf, WischHinweis, useGekuerzteZeilen } from '@/components/ratgeber/TabellenHandy';
 import { RATGEBER_INTERNAL_UTM_DEFAULTS, buildInternalRatgeberUrl, buildKassenboostUrl } from '@/lib/ratgeber-cta';
 import { createArticleSchema, createFAQSchema } from '@/lib/createSchemaMarkup';
 import { authorSchemaFor, getAuthor } from '@/content/ratgeber/authors';
@@ -28,7 +29,8 @@ import { getRatgeberPath } from '@/content/ratgeber/paths';
 import { getAltersvorsorgeRelatedTitle } from '@/content/ratgeber/altersvorsorge/related';
 import LazyZahnkostenRechner from '@/components/ratgeber/LazyZahnkostenRechner';
 import RatgeberKurzcheckEinstieg from '@/components/ratgeber/RatgeberKurzcheckEinstieg';
-import { planRatgeberLeistungsweg } from '@/content/leistungsweg';
+import { planRatgeberLeistungsweg, zielZurTarifwahl } from '@/content/leistungsweg';
+import { useMeldeSeitenLeistungsziel } from '@/lib/seitenLeistungsziel';
 import { AlleBausteineLink, LeistungsHinweisEnde, LeistungsHinweisMitte } from '@/components/leistungsweg/LeistungsHinweis';
 import { getRatgeberEinstiege } from '@/content/altersvorsorgeZielgruppen/ratgeberZuordnung';
 import { getSchwangerschaftRatgeberEinstiege } from '@/content/schwangerschaftAnlaesse/ratgeberZuordnung';
@@ -188,10 +190,17 @@ const RatgeberTable = ({ block }) => {
   // Handy: Der Rahmen ist ein fokussierbarer Bildlaufbereich, die erste
   // Spalte bleibt beim Wischen stehen, Randschatten zeigen weiteren Inhalt.
   const stickyFirst = 'sticky left-0 z-[1] shadow-[1px_0_0_#e2e8f0] md:static md:z-auto md:shadow-none';
+  // Handy (17.12.2026): sichtbarer Wisch-Hinweis über breiten Tabellen und
+  // lange Tabellen zuerst gekürzt (TabellenHandy.jsx).
+  const rahmenRef = useRef(null);
+  const { sichtbareZeilen, gekuerzt, alleZeigen, anzahl } = useGekuerzteZeilen(block.rows);
 
   return (
+    <>
+    <WischHinweis rahmenRef={rahmenRef} />
     <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 sm:mt-8 md:-mx-10 lg:-mx-20">
       <div
+        ref={rahmenRef}
         className="overflow-x-auto overscroll-x-contain focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#25c990]"
         style={isDesktop ? undefined : TABLE_SCROLL_SHADOWS}
         {...(block.caption ? { role: 'region', 'aria-label': block.caption, tabIndex: 0 } : {})}
@@ -212,7 +221,7 @@ const RatgeberTable = ({ block }) => {
             </tr>
           </thead>
           <tbody>
-            {block.rows.map((row) => (
+            {sichtbareZeilen.map((row) => (
               <tr key={row.join('|')} className="border-b border-slate-100 last:border-b-0">
                 {row.map((cell, cellIndex) => (
                   cellIndex === 0
@@ -232,6 +241,8 @@ const RatgeberTable = ({ block }) => {
       </div>
       {block.note && <p className="border-t border-slate-100 px-3 py-3 text-sm leading-6 text-slate-500 sm:px-4">{block.note}</p>}
     </div>
+    {gekuerzt && <AlleZeilenKnopf anzahl={anzahl} onClick={alleZeigen} />}
+    </>
   );
 };
 
@@ -342,7 +353,8 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
 
   const internalCtaUrl = useMemo(
     () => (article.internalCta
-      ? buildInternalRatgeberUrl(article.internalCta.to, search, {
+      // Ein Knopf auf den Anfang von /ambulant springt direkt in die Tarifwahl.
+      ? buildInternalRatgeberUrl(zielZurTarifwahl(article.internalCta.to), search, {
         ...RATGEBER_INTERNAL_UTM_DEFAULTS,
         ...(article.internalCta.utmCampaign ? { utm_campaign: article.internalCta.utmCampaign } : {}),
       })
@@ -357,6 +369,8 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
   // Leistungsweg (27.10.2026): Zwischendurch-Hinweis und Abschluss zur
   // passenden Leistungsseite, zentral geplant in src/content/leistungsweg.js.
   const leistungsweg = useMemo(() => planRatgeberLeistungsweg(article, groupId), [article, groupId]);
+  // Kopfknopf am Rechner zeigt das Angebot dieses Ratgebers (Header.jsx).
+  useMeldeSeitenLeistungsziel(leistungsweg.ziel);
   const canonicalUrl = `https://healio.de/ratgeber/${article.slug}`;
 
   const schemaMarkup = useMemo(() => {
@@ -449,6 +463,10 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
           <p className="mt-4 text-lg leading-[1.7] text-slate-600 sm:mt-6 sm:text-[1.3rem] sm:leading-10">
             {article.lead}
           </p>
+
+          {/* Früher Weg (17.12.2026): Ratgeber ohne Weg im ersten Bildschirm
+              zeigen den Hinweis direkt unter dem Einstieg. */}
+          {leistungsweg.frueh && <LeistungsHinweisMitte ziel={leistungsweg.ziel} platz="frueh" />}
 
           {showToc && (
             <TableOfContents

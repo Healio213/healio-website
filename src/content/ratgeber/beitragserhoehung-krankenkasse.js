@@ -44,7 +44,7 @@ export const article = {
     "text": "Prüfe bisherigen und neuen Zusatzbeitrag sowie das Datum der Erhöhung. Wähle fristgerecht die neue Kasse und lass den konkreten Mitgliedsbeginn bestätigen.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Beitrag steigt? Hol mehr aus deinem Kassenbonus",
       "label": "Kassenbonus ansehen"
     }
   },
@@ -238,7 +238,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         }
       ]

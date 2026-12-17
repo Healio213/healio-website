@@ -38,11 +38,11 @@ export const article = {
     "text": "Beim Vergleich einer Krankenhauszusatzversicherung zählen Versicherungsanlass, Zimmer, Arztwahl und Erstattungsgrenzen vor dem Beitrag.",
     "path": {
       "to": "/stationaer",
-      "text": "Zimmer, Arztwahl und Versicherungsanlass vergleichen.",
+      "text": "Einzelzimmer oder Chefarzt? Tarife nebeneinander",
       "label": "Klinik-Tarife ansehen"
     }
   },
-  "lead": "Beim Vergleich einer Krankenhauszusatzversicherung zählen Versicherungsanlass, Zimmer, Arztwahl und Erstattungsgrenzen vor dem Beitrag. Ein Unfalltarif ist keine Ergänzung für krankheitsbedingte Aufenthalte; ein gewünschtes Einzelzimmer oder eine Wahlarztbehandlung sagt allein nichts über die medizinische Qualität aus.",
+  "lead": "Du willst Krankenhauszusatzversicherungen vergleichen und weißt nicht, worauf du zuerst schauen sollst? Ein Unfalltarif ist keine Ergänzung für krankheitsbedingte Aufenthalte; ein gewünschtes Einzelzimmer oder eine Wahlarztbehandlung sagt allein nichts über die medizinische Qualität aus.",
   "sections": [
     {
       "id": "grundlage",
@@ -218,7 +218,7 @@ export const article = {
           "type": "path",
           "to": "/stationaer",
           "icon": "hospital",
-          "text": "Die drei Tarifwege nach Anlass und Zimmerwunsch prüfen, anschließend den eigenen Beitrag berechnen.",
+          "text": "Leg die drei Tarifwege nebeneinander und rechne deinen Beitrag aus.",
           "label": "Klinik-Tarife ansehen"
         }
       ]

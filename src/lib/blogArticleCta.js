@@ -50,6 +50,9 @@ const ARTICLE_CTA_KEYS = {
   'zahnersatz-beitrag-vom-bonus': 'dental',
   'gesundheitsbudget-3000-euro': 'healthBudget',
   'naturheilkunde-krankenkasse-2026': 'healthFund',
+  // Kassenwechsel mitten in der Therapie: Übersicht aller Bausteine, wie der
+  // Leistungsweg (src/content/leistungsweg.js, 17.12.2026).
+  'krankenkasse-wechseln-laufende-behandlung': 'services',
   'healio-konzept-fuer-heilpraktiker': 'partner',
   'heilpraktiker-patienten-finanzierung-gesundheitsbudget': 'partner',
   'digitale-erstattung-heilpraktiker-rechnungen-zusatzversicherung': 'partner',

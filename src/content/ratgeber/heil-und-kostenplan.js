@@ -40,11 +40,11 @@ export const article = {
     "text": "Der Heil- und Kostenplan zeigt deinen Zahnbefund, die gesetzliche Regelversorgung, die tatsächlich geplante Behandlung und die voraussichtlichen Kosten. Die Krankenkasse prüft ihn vor der Versorgung und bewilligt den Festzuschuss; deinen eigenen Anteil und private Leistungen solltest du davor mit der Praxis klären.",
     "path": {
       "to": "/zahn",
-      "text": "Mit deiner Kostenplanung den privaten Ergänzungsweg prüfen.",
+      "text": "Plan liegt vor? Sieh, welcher Weg noch offen ist",
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Der Heil- und Kostenplan zeigt deinen Zahnbefund, die gesetzliche Regelversorgung, die tatsächlich geplante Behandlung und die voraussichtlichen Kosten. Die Krankenkasse prüft ihn vor der Versorgung und bewilligt den Festzuschuss; deinen eigenen Anteil und private Leistungen solltest du davor mit der Praxis klären.",
+  "lead": "Dein Zahnarzt hat dir einen Heil- und Kostenplan mitgegeben und du verstehst nur die Hälfte? Das geht vielen so. Hier gehst du Zeile für Zeile durch, was drinsteht, und erfährst, was du vor der Behandlung klären solltest.",
   "sections": [
     {
       "id": "grundlage",
@@ -213,6 +213,23 @@ export const article = {
           "text": "Ein HKP ist zunächst eine Kostenschätzung. Vergleiche später die Rechnung mit dem Plan und den Erläuterungen zu Änderungen. Sind Positionen für dich unklar, bitte um die Begründung und die zugehörige Laboraufstellung. Ein späterer Neuabschluss einer Zusatzversicherung übernimmt eine bereits bestehende Behandlung nicht automatisch. Der Healio-Zahn-Check dient der ersten Einordnung; die verbindliche Annahme und Leistung bleiben der Antragsprüfung vorbehalten."
         },
         {
+          "type": "paragraph",
+          "text": "Liegt dein Heil- und Kostenplan schon vor, ist die Behandlung angeraten. Genau diese Behandlung zahlt ein normaler Zahntarif dann nicht mehr. Für diesen Fall gibt es den Baustein ZAHN Sofort der Bayerischen. Möglich sind bis zu 750 EUR je Kalenderjahr, insgesamt bis zu 1.500 EUR. Dafür gelten feste Bedingungen."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Der Baustein ist nur zusammen mit einem neuen Zahntarif der Bayerischen wählbar und lässt sich später nicht nachholen.",
+            "Er kostet 29,90 EUR im Monat zusätzlich zum Zahntarif und endet nach 24 Monaten. Der Zahntarif läuft danach weiter.",
+            "Der Versicherungsbeginn laut Versicherungsschein muss vor der Rechnung liegen. Die Behandlung darf noch nicht abgeschlossen oder abgerechnet sein.",
+            "Es fehlen keine Zähne, es soll kein Zahn gezogen werden und es gibt keine Zahn-Vorgeschichte, zum Beispiel keine Parodontitis in den letzten 3 Jahren und keine herausnehmbare Prothese."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ob die Bayerische dich annimmt und was sie genau erstattet, prüft sie verbindlich im Antrag."
+        },
+        {
           "type": "honest",
           "heading": "Ehrlich gesagt",
           "items": [
@@ -230,7 +247,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "dental",
-          "text": "Mit deiner Kostenplanung private Bedingungen prüfen.",
+          "text": "Dein Heil- und Kostenplan liegt schon vor? Der Zahn-Check zeigt dir, welcher Weg heute noch offen ist.",
           "label": "Zahn-Check ansehen"
         }
       ]

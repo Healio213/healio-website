@@ -43,7 +43,7 @@ export const article = {
     "text": "Familienversicherung hängt von Angehörigenstatus, Einkommen und weiteren gesetzlichen Voraussetzungen ab. Lass den konkreten Fall prüfen.",
     "path": {
       "to": "/ambulant",
-      "text": "Ergänzende ambulante Leistungen individuell prüfen.",
+      "text": "Brille, Heilpraktiker, Vorsorge für die Familie planen",
       "label": "Ambulante Tarife bei Healio"
     }
   },
@@ -256,7 +256,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "family",
-          "text": "Ergänzende ambulante Leistungen individuell prüfen.",
+          "text": "Brille, Heilpraktiker, Vorsorge für die Familie planen",
           "label": "Ambulante Tarife bei Healio"
         }
       ]

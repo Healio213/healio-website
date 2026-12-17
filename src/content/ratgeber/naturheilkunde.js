@@ -42,7 +42,7 @@ export const article = {
     "text": "Naturheilkunde umfasst verschiedene Verfahren. Prüfe Behandlung, Behandler und Kostenweg einzeln.",
     "path": {
       "to": "/ambulant",
-      "text": "Teilbudget und Tarifbedingungen prüfen",
+      "text": "Naturheilkunde selbst zahlen? Sieh, was der Tarif gibt",
       "label": "Ambulante Tarife bei Healio öffnen"
     }
   },
@@ -182,7 +182,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Teilbudget und versicherte Behandlungen prüfen",
+          "text": "Sieh dir an, welche Behandlungen der Naturheilverfahren-Topf erstattet und wie viel.",
           "label": "Ambulante Tarife bei Healio öffnen"
         }
       ]

@@ -32,11 +32,11 @@ export const article = {
     "text": "Die Barmer hat keinen allgemeinen PZR-Satzungszuschuss für Erwachsene außerhalb der Schwangerschaft.",
     "path": {
       "to": "/zahn",
-      "text": "Kassenleistung und private Bedingungen getrennt prüfen.",
+      "text": "Zahnreinigung selbst zahlen? Zahnweg in einer Minute",
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Die Barmer hat keinen allgemeinen PZR-Satzungszuschuss für Erwachsene außerhalb der Schwangerschaft. Du kannst einen Zuschuss über das Bonusprogramm nutzen; für Schwangere gibt es eine eigene zusätzliche Leistung mit besonderen Voraussetzungen.",
+  "lead": "Du willst wissen, ob die Barmer deine Zahnreinigung bezahlt? Einen Zuschuss kannst du über das Bonusprogramm nutzen; für Schwangere gibt es eine eigene zusätzliche Leistung mit besonderen Voraussetzungen.",
   "sections": [
     {
       "id": "regelleistung",

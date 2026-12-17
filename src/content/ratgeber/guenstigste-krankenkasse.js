@@ -34,11 +34,11 @@ export const article = {
     "text": "Die günstigste Krankenkasse 2026 findest du über den niedrigsten aktuellen Zusatzbeitrag unter den Kassen, die du wählen kannst.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Günstig ist mehr als der Beitrag: Bonus nachsehen",
       "label": "Kassenbonus ansehen"
     }
   },
-  "lead": "Die günstigste Krankenkasse 2026 findest du über den niedrigsten aktuellen Zusatzbeitrag unter den Kassen, die du wählen kannst. Welche Kasse für dich insgesamt am besten passt, hängt außerdem von nutzbaren Zusatzleistungen, Bonusbedingungen und Service ab.",
+  "lead": "Du willst weniger für deine Krankenkasse zahlen? Der Zusatzbeitrag ist der erste Blick. Welche Kasse für dich insgesamt am besten passt, hängt außerdem von nutzbaren Zusatzleistungen, Bonusbedingungen und Service ab.",
   "sections": [
     {
       "id": "preis",
@@ -152,7 +152,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         }
       ]

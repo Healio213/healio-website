@@ -48,11 +48,11 @@ export const article = {
     "text": "Viele Krankenkassen bezuschussen Osteopathie nach ihrer Satzung: Die TK nennt bis 40 EUR für höchstens drei Sitzungen im Kalenderjahr, die KKH bis 60 EUR für höchstens vier Sitzungen.",
     "path": {
       "to": "/ambulant",
-      "text": "Leistungsbudget und persönlichen Beitrag prüfen.",
+      "text": "Kasse zahlt nur einen Teil? Den Rest mitversichern",
       "label": "Ambulante Tarife ansehen"
     }
   },
-  "lead": "Viele Krankenkassen bezuschussen Osteopathie nach ihrer Satzung: Die TK nennt bis 40 EUR für höchstens drei Sitzungen im Kalenderjahr, die KKH bis 60 EUR für höchstens vier Sitzungen. Ob du einen Zuschuss erhältst, hängt außerdem von ärztlichem Nachweis, Behandlerqualifikation, möglichen Altersgrenzen und einem noch verfügbaren gemeinsamen Budget ab.",
+  "lead": "Du willst zum Osteopathen und fragst dich, ob deine Kasse etwas dazugibt? Ob du einen Zuschuss erhältst, hängt von deiner Kasse, ärztlichem Nachweis, Behandlerqualifikation, möglichen Altersgrenzen und einem noch verfügbaren gemeinsamen Budget ab.",
   "sections": [
     {
       "id": "kurzuebersicht",
@@ -680,7 +680,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Wie das in Zahlen aussieht, zeigt die Karte. Die Preise sind angenommen, deine Praxis nennt dir ihre eigenen. Der Antrag enthält Gesundheitsfragen, die du vollständig beantwortest. Laut den Angaben auf der Seite Ambulant wirst du nicht abgelehnt. Vorerkrankungen versichert die SDK über einen Risikozuschlag mit, ohne Leistungsausschluss."
+          "text": "Wie das in Zahlen aussieht, zeigt die Karte. Die Preise sind angenommen, deine Praxis nennt dir ihre eigenen. Der Antrag enthält Gesundheitsfragen, die du vollständig beantwortest. Laut den Angaben auf der Seite Ambulant wirst du nicht abgelehnt. Vorerkrankungen versichert die SDK über einen Risikozuschlag mit, ohne Leistungsausschluss. Eine Wartezeit gibt es nicht: Eine Serie, die schon läuft, bleibt draußen, die nächste neue Behandlung nach dem Versicherungsbeginn ist dabei."
         },
         {
           "type": "costCard",
@@ -727,7 +727,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Kassenzuschuss, Naturheilverfahren-Topf und persönlichen Tarifbeitrag gemeinsam prüfen.",
+          "text": "Nach dem Kassenzuschuss bleibt ein Rest? Sieh, was der Naturheilverfahren-Topf für deine nächste Behandlung erstattet.",
           "label": "Ambulante Tarife ansehen"
         }
       ]

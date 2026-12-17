@@ -369,7 +369,7 @@ export const article = {
           "type": "path",
           "to": "/stationaer",
           "icon": "hospital",
-          "text": "Anlass, Zimmer, Annahme und persönlichen Beitrag prüfen.",
+          "text": "Sieh dir an, was die Klinik-Tarife in deinem Alter kosten und was sie bei Krankheit oder Unfall zahlen.",
           "label": "Klinikschutz vergleichen"
         }
       ]

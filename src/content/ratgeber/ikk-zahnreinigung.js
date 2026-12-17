@@ -32,11 +32,11 @@ export const article = {
     "text": "Die IKK classic erstattet für professionelle Zahnreinigung nach ihrer aktuellen Satzung die tatsächlichen Kosten bis zu 40 EUR je Versicherten und Kalenderjahr. Voraussetzung sind eine berechtigte Zahnarztpraxis und die eingereichte Rechnung; ein DentNet-Angebot ist ein gesonderter Leistungsweg.",
     "path": {
       "to": "/zahn",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
+      "text": "Mehr als 40 EUR Zuschuss? Zahnweg finden",
       "label": "Zahnweg bei Healio prüfen"
     }
   },
-  "lead": "Die IKK classic erstattet für professionelle Zahnreinigung nach ihrer aktuellen Satzung die tatsächlichen Kosten bis zu 40 EUR je Versicherten und Kalenderjahr. Voraussetzung sind eine berechtigte Zahnarztpraxis und die eingereichte Rechnung; ein DentNet-Angebot ist ein gesonderter Leistungsweg.",
+  "lead": "Deine Zahnreinigung steht an und du bist bei der IKK classic? Dann bekommst du einen Teil zurück, wenn ein paar Dinge passen. Hier steht, wie viel es ist und was du einreichen musst.",
   "sections": [
     {
       "id": "satzung",
@@ -212,7 +212,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "document",
-          "text": "PZR-Zuschuss gegenrechnen und deinen langfristigen Zahnweg prüfen.",
+          "text": "Der IKK-Zuschuss deckt nicht alles? Der Zahn-Check zeigt dir in einer Minute deinen Weg.",
           "label": "Zahnweg bei Healio prüfen"
         }
       ]

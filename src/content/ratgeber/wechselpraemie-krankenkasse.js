@@ -45,7 +45,7 @@ export const article = {
     "text": "Frage zuerst, welche Leistung beworben wird und für wen sie bestimmt ist. Vergleiche dann den laufenden Zusatzbeitrag und die tatsächlich nutzbaren Kassenextras.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Statt Prämie: Was bringt dir der Kassenbonus?",
       "label": "Kassenbonus ansehen"
     }
   },
@@ -201,7 +201,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         }
       ]

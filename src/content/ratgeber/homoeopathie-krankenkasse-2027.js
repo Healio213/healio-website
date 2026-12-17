@@ -33,7 +33,7 @@ export const article = {
     text: 'Wer weiter homöopathisch behandelt werden möchte, zahlt künftig selbst oder sorgt mit einem Tarif für Naturheilverfahren vor.',
     path: {
       to: '/ambulant',
-      text: 'Passende Tarifstufe prüfen',
+      text: 'Homöopathie selbst zahlen? Passende Stufe finden',
       label: 'Ambulante Tarife bei Healio öffnen',
     },
   },
@@ -96,7 +96,7 @@ export const article = {
           type: 'path',
           to: '/ambulant',
           icon: 'comparison',
-          text: 'Tarifstufe und Naturheilverfahren prüfen',
+          text: 'Homöopathie selbst zahlen? Sieh, welche Tarifstufe wie viel für Naturheilverfahren erstattet.',
           label: 'Ambulante Tarife bei Healio öffnen',
         },
       ],

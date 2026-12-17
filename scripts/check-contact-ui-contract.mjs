@@ -54,9 +54,10 @@ assert.match(whatsapp, /HEALIO_WHATSAPP_URL/, 'Der globale WhatsApp-Kreis muss d
 assert.match(whatsapp, /rounded-full/, 'Der globale WhatsApp-Kontakt muss ein Kreis bleiben.');
 assert.match(whatsapp, /data-healio-whatsapp="floating"/, 'Der globale WhatsApp-Kreis braucht einen stabilen Selektor.');
 
-// Frank 04.11.2026 (Commit e4c59d9): Auf Nitas Knopf steht „Nita anrufen“, darunter „KI-Assistentin, erklärt dir alles“ (am Handy
-// „KI-Assistentin“). Nur dieser Wortlaut ist von der älteren Regel (02.09.2026) ausgenommen; überall sonst gilt sie weiter.
-const NITA_KNOPF_DE = "dock: 'Nita anrufen', dockSub: 'KI-Assistentin, erklärt dir alles', dockSubShort: 'KI-Assistentin'";
+// Frank 04.11.2026 (Commit e4c59d9): Auf Nitas Knopf steht „Nita anrufen“ mit einer Unterzeile. Seit Franks Regel vom
+// 14.12.2026 („wir sind die digitale Assistentin“) heißt sie „digitale Assistentin, erklärt dir alles“ (am Handy
+// „digitale Assistentin“), umgesetzt am 17.12.2026. Die englische Fassung bleibt vorerst.
+const NITA_KNOPF_DE = "dock: 'Nita anrufen', dockSub: 'digitale Assistentin, erklärt dir alles', dockSubShort: 'digitale Assistentin'";
 const NITA_KNOPF_EN = "dock: 'Call Nita', dockSub: 'AI assistant, explains everything', dockSubShort: 'AI assistant'";
 assert(nitaWidget.includes(NITA_KNOPF_DE) && nitaWidget.includes(NITA_KNOPF_EN), 'Nitas Knopf muss Franks Wortlaut vom 04.11.2026 tragen.');
 const nitaWidgetOhneKnopf = nitaWidget.replace(NITA_KNOPF_DE, '').replace(NITA_KNOPF_EN, '');

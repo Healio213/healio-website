@@ -43,7 +43,7 @@ export const article = {
     "text": "Die Kasse bezahlt Kontaktlinsen bei erfülltem Sehhilfenanspruch und medizinischer Ausnahmeindikation. Für eine freiwillige Linsenwahl gibt es einen gesonderten Zuschussweg.",
     "path": {
       "to": "/ambulant",
-      "text": "Kontaktlinsen und Sehhilfenbudget prüfen",
+      "text": "Kontaktlinsen selbst zahlen? Sehhilfen-Tarif ansehen",
       "label": "Ambulante Tarife bei Healio öffnen"
     }
   },
@@ -222,7 +222,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Kontaktlinsenrechnung und Tarifgrenzen prüfen",
+          "text": "Kontaktlinsen selbst zahlen? Sieh dir an, was der Sehhilfen-Topf im ambulanten Tarif abdeckt.",
           "label": "Ambulante Tarife bei Healio öffnen"
         },
         {

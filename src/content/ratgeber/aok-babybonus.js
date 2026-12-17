@@ -43,11 +43,11 @@ export const article = {
     ],
     "path": {
       "to": "/ambulant",
-      "text": "Private Zusatzleistungen und Vertragsgrenzen prüfen",
+      "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulanten Zusatzschutz ansehen"
     }
   },
-  "lead": "Einen einheitlichen AOK-Babybonus gibt es nicht: Die regionalen AOKs regeln Programme und zusätzliche Leistungen in ihren eigenen Satzungen. Die AOK Hessen erstattet beispielsweise ausgewählte Baby-Kurse bis 150 EUR, während Rheinland/Hamburg einen gemeinsamen Kostenrahmen von 250 EUR für bestimmte Schwangerschafts- und Babyleistungen vorsieht.",
+  "lead": "Du erwartest ein Baby und willst wissen, was deine AOK dazugibt? Das hängt davon ab, in welcher Region du versichert bist. Hier siehst du, welche Programme und Zuschüsse es gibt und wo du die Bedingungen findest.",
   "sections": [
     {
       "id": "region",
@@ -221,7 +221,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Private Zusatzleistungen und Vertragsgrenzen prüfen",
+          "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
           "label": "Ambulanten Zusatzschutz ansehen"
         },
         {

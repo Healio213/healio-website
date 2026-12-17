@@ -44,7 +44,7 @@ export const article = {
     "text": "Die AOK übernimmt Heilpraktikerkosten nicht pauschal. Regionale Kassenleistungen und ein privater Zusatzvertrag haben eigene Voraussetzungen.",
     "path": {
       "to": "/ambulant",
-      "text": "Heilpraktikerleistung und Tarifumfang prüfen",
+      "text": "Zum Heilpraktiker? So zahlst du nicht alles selbst",
       "label": "Ambulante Tarife bei Healio öffnen"
     }
   },
@@ -204,7 +204,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Heilpraktikerrechnung und Tarifgrenzen prüfen",
+          "text": "Heilpraktiker geplant? Sieh, was der ambulante Tarif davon erstattet.",
           "label": "Ambulante Tarife bei Healio öffnen"
         }
       ]

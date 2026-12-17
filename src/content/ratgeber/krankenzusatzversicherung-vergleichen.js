@@ -77,7 +77,7 @@ export const article = {
       blocks: [
         { type: 'paragraph', text: 'Weil der beste Tarif nichts nützt, wenn du nicht aufgenommen wirst. Private Zusatzversicherungen fragen fast immer nach der Gesundheit. Manche lehnen bei Vorerkrankungen ab, andere nehmen mit Risikozuschlag oder einem Ausschluss an. Für Menschen mit Vorgeschichte ist das oft das wichtigste Kriterium überhaupt.' },
         { type: 'paragraph', text: 'Im ambulanten SDK-Tarif beantwortest du Gesundheitsfragen, wirst deshalb aber nicht abgelehnt. Vorerkrankungen versichert die SDK über einen Zuschlag mit, ohne Leistungsausschluss. Bei den Klinik-Tarifen SP1 und SP2 entscheidet der Versicherer die Annahme im Antrag. Bei der UKV ZahnPRIVAT haben die Fragen jeweils eigene Zeiträume.' },
-        { type: 'paragraph', text: 'In jedem Baustein gilt: Was vor Versicherungsbeginn schon läuft, zahlt der neue Vertrag nicht. Bei den Zähnen gilt das auch für schon angeratene Behandlungen. Wer vergleicht, während die Behandlung schon geplant ist, vergleicht deshalb oft zu spät.' },
+        { type: 'paragraph', text: 'In jedem Baustein gilt: Was vor Versicherungsbeginn schon läuft, zahlt der neue Vertrag nicht. Bei den Zähnen gilt das auch für schon angeratene Behandlungen. Ambulant ist eine geplante Behandlung kein Hindernis: Jede neue Behandlung ab Versicherungsbeginn ist dabei. Bei den Zähnen ist es dagegen zu spät, sobald die Behandlung angeraten ist.' },
         { type: 'segments', segments: [
           { text: 'Wo du trotz Vorerkrankung angenommen wirst, erklärt der Ratgeber ' },
           { text: 'Zusatzversicherung trotz Vorerkrankung', to: '/ratgeber/krankenzusatzversicherung-ohne-gesundheitsfragen-2026' },

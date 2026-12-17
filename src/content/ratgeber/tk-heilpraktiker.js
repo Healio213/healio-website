@@ -38,11 +38,11 @@ export const article = {
     "text": "Die TK übernimmt Heilpraktikerkosten nicht pauschal; du musst die konkrete Behandlung mit einer Satzungsleistung oder dem zweckgebundenen Bonuskatalog abgleichen. Für weitere versicherte Naturheilverfahren kommt ein eigenständiger privater Zusatzvertrag infrage, dessen Leistungen und Behandleranforderungen du gesondert prüfst.",
     "path": {
       "to": "/ambulant",
-      "text": "Naturheilverfahren und persönlichen Tarifumfang prüfen.",
+      "text": "Heilpraktiker selbst zahlen? Sieh, was der Tarif gibt",
       "label": "Ambulanten Tarif bei Healio prüfen"
     }
   },
-  "lead": "Die TK übernimmt Heilpraktikerkosten nicht pauschal; du musst die konkrete Behandlung mit einer Satzungsleistung oder dem zweckgebundenen Bonuskatalog abgleichen. Für weitere versicherte Naturheilverfahren kommt ein eigenständiger privater Zusatzvertrag infrage, dessen Leistungen und Behandleranforderungen du gesondert prüfst.",
+  "lead": "Du gehst zum Heilpraktiker oder hast es vor und bist bei der TK? Dann lohnt sich ein genauer Blick, denn pauschal zahlt die TK nicht. Hier siehst du, welche Wege es trotzdem gibt.",
   "sections": [
     {
       "id": "grundsatz",
@@ -195,7 +195,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "naturopathy",
-          "text": "Naturheilverfahren und persönlichen Tarifumfang prüfen.",
+          "text": "Heilpraktiker selbst zahlen? Sieh, was der Tarif gibt",
           "label": "Ambulanten Tarif bei Healio prüfen"
         }
       ]

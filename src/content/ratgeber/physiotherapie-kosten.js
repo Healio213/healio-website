@@ -21,7 +21,7 @@ export const article = {
       { value: 'Privatpreis erfragen', label: 'Kassenpreise sind keine verbindlichen Selbstzahlerpreise' }
     ],
     text: 'Entscheidend sind die verordnete Leistung, die Zahl der tatsächlich erbrachten Einheiten und der Abrechnungsweg.',
-    path: { to: '/ambulant', text: 'Gesetzliche Eigenanteile und Tarifbedingungen prüfen.', label: 'Ambulante Leistungen bei Healio' }
+    path: { to: '/ambulant', text: 'Zuzahlung für Physio? Sieh, was der Topf erstattet', label: 'Ambulante Leistungen bei Healio' }
   },
   sections: [
     {
@@ -81,13 +81,13 @@ export const article = {
       blocks: [
         { type: 'paragraph', text: 'Prüfe zuerst die gesetzliche Zuzahlungsbefreiung. Die Belastungsgrenze liegt grundsätzlich bei 2 Prozent der jährlichen Bruttoeinnahmen zum Lebensunterhalt. Bei einer schwerwiegenden chronischen Erkrankung mit den gesetzlichen Voraussetzungen beträgt sie 1 Prozent. Die Kasse berücksichtigt die maßgeblichen Haushaltsregeln und Freibeträge. Private Zusatzleistungen zählen nicht allein deshalb zu dieser Grenze, weil du sie selbst bezahlt hast.' },
         { type: 'paragraph', text: 'Ein ambulanter Zusatzvertrag ist ein gesonderter Weg. Auf der Healio-Produktseite ist bei SDK Ambulant 100, AP1, ein eigener Topf für gesetzliche Zuzahlungen bis zu 1.000 EUR je zwei Kalenderjahre ab Versicherungsbeginn beschrieben. Er ist Teil der vier getrennten Bereiche, die zusammen ein Gesundheitsbudget bis zu 3.000 EUR in zwei Jahren ergeben. Beginnt der Vertrag im laufenden Kalenderjahr, ist der erste Zeitraum kürzer. Das Gesamtbudget steht nicht vollständig für Physiotherapie zur Verfügung.' },
-        { type: 'paragraph', text: 'Prüfe für deine konkrete Zuzahlung die erstattungsfähige Leistung, den Beginn und die nötigen Nachweise. Für gesetzliche Heilmittelzuzahlungen verlangen die Bedingungen eine ärztliche Verordnung und den Zuzahlungsbeleg. Weitere Erstattungen aus demselben Tarifbereich können den verbleibenden Höchstbetrag verringern. Eine privat vereinbarte Behandlung ist nicht automatisch eine gesetzliche Zuzahlung. Stelle dem möglichen Erstattungsbedarf den laufenden persönlichen Beitrag gegenüber und beziehe eine bestehende Zuzahlungsbefreiung ein. Allein ein kleiner Eigenanteil ist kein ausreichender Grund, den gesamten Vertrag zu wählen.' },
+        { type: 'paragraph', text: 'Prüfe für deine konkrete Zuzahlung die erstattungsfähige Leistung, den Beginn und die nötigen Nachweise. Für gesetzliche Heilmittelzuzahlungen verlangen die Bedingungen eine ärztliche Verordnung und den Zuzahlungsbeleg. Eine Wartezeit gibt es nicht: Für eine Behandlung, die nach dem Versicherungsbeginn neu beginnt, kann der Topf die Zuzahlung erstatten, eine Behandlung, die schon läuft, bleibt draußen. Weitere Erstattungen aus demselben Tarifbereich können den verbleibenden Höchstbetrag verringern. Eine privat vereinbarte Behandlung ist nicht automatisch eine gesetzliche Zuzahlung. Stelle dem möglichen Erstattungsbedarf den laufenden persönlichen Beitrag gegenüber und beziehe eine bestehende Zuzahlungsbefreiung ein. Allein ein kleiner Eigenanteil ist kein ausreichender Grund, den gesamten Vertrag zu wählen.' },
         { type: 'honest', heading: 'Ehrlich gesagt', items: [
           { lead: 'Kassenpreise sind keine Privatpreise.', text: 'Die Tabelle zeigt die vereinbarte Kassenvergütung 2026. Für eine Privatbehandlung brauchst du das Angebot deiner Praxis.' },
           { lead: 'Nicht jede Rechnung ist eine gesetzliche Zuzahlung.', text: 'Private Extras und vollständige Selbstzahlerkosten haben einen anderen Abrechnungsweg.' },
           { lead: 'Eine Zusatzleistung braucht einen passenden Vertrag.', text: 'Leistungsbeginn, Umfang und Nachweise zählen. Die vier Teilbudgets sind getrennt und haben jeweils eigene Grenzen.' }
         ] },
-        { type: 'path', to: '/ambulant', icon: 'document', text: 'Gesetzliche Eigenanteile und deinen Bedarf einordnen.', label: 'Ambulante Tarife bei Healio prüfen' }
+        { type: 'path', to: '/ambulant', icon: 'document', text: 'Rezept für Physio? Die gesetzliche Zuzahlung kann der Zuzahlungs-Topf im ambulanten Tarif erstatten.', label: 'Ambulante Tarife bei Healio prüfen' }
       ]
     },
     {

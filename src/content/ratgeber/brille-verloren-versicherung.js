@@ -34,11 +34,11 @@ export const article = {
     "text": "Bei einer verlorenen oder kaputten Brille hängt die Erstattung vom Schadenhergang und den bestehenden Ansprüchen ab. Prüfe einen möglichen Haftpflichtschaden, ein versichertes Hausratereignis, deinen besonderen Brillenvertrag und die gesetzlichen Sehhilfenvoraussetzungen getrennt.",
     "path": {
       "to": "/ambulant",
-      "text": "Sehhilfenumfang prüfen, Verlustbedingungen gesondert klären.",
-      "label": "Allgemeinen Sehhilfentarif vergleichen"
+      "text": "Neue Brille fällig? Sieh, was der Sehhilfen-Topf zahlt",
+      "label": "Ambulante Tarife ansehen"
     }
   },
-  "lead": "Bei einer verlorenen oder kaputten Brille hängt die Erstattung vom Schadenhergang und den bestehenden Ansprüchen ab. Prüfe einen möglichen Haftpflichtschaden, ein versichertes Hausratereignis, deinen besonderen Brillenvertrag und die gesetzlichen Sehhilfenvoraussetzungen getrennt.",
+  "lead": "Deine Brille ist weg oder kaputt? Ärgerlich, aber oft zahlt jemand mit. Wer das ist, hängt davon ab, wie es passiert ist. Hier gehst du die möglichen Wege der Reihe nach durch.",
   "sections": [
     {
       "id": "schadenhergang",
@@ -213,8 +213,8 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "glasses",
-          "text": "Sehhilfenumfang prüfen, Verlustbedingungen gesondert klären.",
-          "label": "Allgemeinen Sehhilfentarif vergleichen"
+          "text": "Neue Brille fällig? Sieh, was der Sehhilfen-Topf zahlt",
+          "label": "Ambulante Tarife ansehen"
         },
         {
           "type": "paragraph",

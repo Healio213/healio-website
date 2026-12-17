@@ -38,11 +38,11 @@ export const article = {
     "text": "Die Krankenkasse kann zertifizierte Präventionskurse nach § 20 SGB V bezuschussen, die Höhe und Bedingungen regelt ihre Satzung.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Beiträge, Leistungen und Bedingungen zusammen prüfen.",
+      "text": "Kurs geplant? Sieh, was dein Kassenbonus beisteuert",
       "label": "Leistungen ansehen"
     }
   },
-  "lead": "Die Krankenkasse kann zertifizierte Präventionskurse nach § 20 SGB V bezuschussen, die Höhe und Bedingungen regelt ihre Satzung. Die IKK classic erstattet im üblichen Kursangebot laut aktueller Satzung höchstens zwei Maßnahmen im Kalenderjahr mit jeweils bis zu 90 EUR.",
+  "lead": "Du hast einen Kurs im Blick und hoffst auf einen Zuschuss deiner Kasse? Ein Beispiel: Die IKK classic erstattet im üblichen Kursangebot laut aktueller Satzung höchstens zwei Maßnahmen im Kalenderjahr mit jeweils bis zu 90 EUR.",
   "sections": [
     {
       "id": "begriff",
@@ -239,8 +239,8 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne die Kursförderung und dein Bonusprogramm getrennt ein, damit deine Rechnung nachvollziehbar bleibt.",
-          "label": "Kassenbonus verstehen"
+          "text": "Neben dem Kurszuschuss kann dein Bonusprogramm etwas beisteuern. Sieh nach, wie du beides nutzt.",
+          "label": "Kassenbonus ansehen"
         }
       ]
     },

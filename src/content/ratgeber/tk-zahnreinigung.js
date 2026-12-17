@@ -36,11 +36,11 @@ export const article = {
     "text": "Die TK bezuschusst eine professionelle Zahnreinigung ab 18 Jahren mit bis zu 40 EUR im Kalenderjahr.",
     "path": {
       "to": "/zahn",
-      "text": "Kassenleistung und private Bedingungen getrennt prüfen.",
+      "text": "Mehr als 40 EUR TK-Zuschuss? Zahnweg finden",
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Die TK bezuschusst eine professionelle Zahnreinigung ab 18 Jahren mit bis zu 40 EUR im Kalenderjahr. Du reichst die Rechnung ein; maßgeblich sind die nachgewiesenen Kosten und § 27o der TK-Satzung.",
+  "lead": "Deine Zahnreinigung steht an und du bist bei der TK? Du reichst die Rechnung ein; maßgeblich sind die nachgewiesenen Kosten und § 27o der TK-Satzung.",
   "sections": [
     {
       "id": "anspruch",
@@ -227,7 +227,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "dental",
-          "text": "Nach dem TK-Zuschuss die Bedingungen einer privaten Ergänzung prüfen.",
+          "text": "Der TK-Zuschuss deckt nicht alles? Der Zahn-Check zeigt dir in einer Minute deinen Weg.",
           "label": "Zahn-Check ansehen"
         }
       ]

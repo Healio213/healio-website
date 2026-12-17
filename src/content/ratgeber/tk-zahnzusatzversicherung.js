@@ -37,7 +37,7 @@ export const article = {
     ],
     "path": {
       "to": "/zahn",
-      "text": "Zahnsituation und passenden Tarifweg zuerst prüfen",
+      "text": "Behandlung angeraten oder alles gesund? Zahnweg finden",
       "label": "Zahnweg bei Healio ansehen"
     }
   },
@@ -266,8 +266,8 @@ export const article = {
           "type": "path",
           "icon": "dental",
           "to": "/zahn",
-          "text": "Kläre zuerst, ob eine Behandlung ansteht. Danach kannst du den passenden Zahnweg und deinen persönlichen Beitrag prüfen.",
-          "label": "Zahnsituation bei Healio einordnen"
+          "text": "Steht eine Behandlung an oder ist alles gesund? Der Zahn-Check zeigt dir den passenden Weg und deinen Beitrag.",
+          "label": "Zahn-Check ansehen"
         },
         {
           "type": "segments",

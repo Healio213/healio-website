@@ -36,11 +36,11 @@ export const article = {
     "text": "Du kannst Zahnkosten und Brillenkosten gemeinsam planen, solltest dafür aber zwei getrennte Leistungswege vergleichen. Healio zeigt Zahntarife auf der Zahnseite und Sehhilfen im ambulanten Tarif; daraus entsteht keine einheitliche Kombipolice mit gemeinsamer Annahmezusage.",
     "path": {
       "to": "/ambulant",
-      "text": "Sehhilfen und persönlichen Beitrag vergleichen",
+      "text": "Neue Brille geplant? Sieh, was der Sehhilfen-Topf zahlt",
       "label": "Zum ambulanten Vergleich"
     }
   },
-  "lead": "Du kannst Zahnkosten und Brillenkosten gemeinsam planen, solltest dafür aber zwei getrennte Leistungswege vergleichen. Healio zeigt Zahntarife auf der Zahnseite und Sehhilfen im ambulanten Tarif; daraus entsteht keine einheitliche Kombipolice mit gemeinsamer Annahmezusage.",
+  "lead": "Beim Zahnarzt steht etwas an und die Brille ist auch bald fällig? Hier siehst du, wie du beides planst und warum es dafür zwei getrennte Wege gibt.",
   "sections": [
     {
       "id": "zwei-wege",
@@ -210,7 +210,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "glasses",
-          "text": "Sehhilfenbudget und persönlichen Beitrag vergleichen.",
+          "text": "Sieh dir an, was der Sehhilfen-Topf für deine nächste Brille erstattet und was der Tarif im Monat kostet.",
           "label": "Ambulante Tarife prüfen"
         },
         {

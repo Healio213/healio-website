@@ -13,7 +13,7 @@
  * 44 px, auf dem Handy volle Breite ohne waagerechten Bildlauf.
  *
  * Keine Messung: kein Ereignis, kein Pixel. Für spätere Auswertungen tragen
- * die Bausteine nur data-leistungsweg (mitte, ende, alle) und
+ * die Bausteine nur data-leistungsweg (frueh, mitte, ende, alle) und
  * data-leistungsziel (ambulant, zahn, ...), nie personenbezogene Daten.
  */
 
@@ -28,6 +28,9 @@ export const LEISTUNGSWEG_KLASSEN = Object.freeze({
   // Handy nutzen Satz und Knopf die volle Breite, ab sm stehen sie neben der
   // Figur. Ein Knopf für alle Breiten, keine doppelte Beschriftung im HTML.
   mitteRahmen: 'mt-10 sm:mt-12',
+  // Früher Hinweis direkt unter dem Einstieg (17.12.2026): gleiche Karte,
+  // weniger Abstand, damit sie am Handy nach rund einem Bildschirm steht.
+  fruehRahmen: 'mt-6 sm:mt-8',
   mitteKarte: `group relative isolate grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 overflow-clip rounded-[1.5rem] border border-[#07111f]/[0.08] bg-white p-4 shadow-[0_14px_36px_rgba(7,17,31,0.08)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[#25c990]/70 hover:shadow-[0_20px_44px_rgba(7,17,31,0.12)] motion-reduce:transform-none sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1 sm:p-6 ${FOCUS}`,
   mitteSchein: 'pointer-events-none absolute -right-14 -top-16 -z-10 h-40 w-40 rounded-full bg-[#25c990]/[0.16] blur-2xl',
   mitteIcon: 'sm:row-span-3 sm:h-14 sm:w-14 sm:self-start',
@@ -108,10 +111,11 @@ export const alleBausteineHtml = (ton = 'hell') => `<a href="${LEISTUNGEN_PFAD}"
 /**
  * Zwischendurch-Hinweis als HTML. ziel kommt aus getLeistungsziel().
  */
-export const leistungsHinweisMitteHtml = (ziel) => {
+export const leistungsHinweisMitteHtml = (ziel, { platz = 'mitte' } = {}) => {
   const k = LEISTUNGSWEG_KLASSEN;
   const { frage, text, label } = ziel.mitte;
-  return `<aside aria-label="Passender Baustein" data-leistungsweg="mitte" data-leistungsziel="${escapeHtml(ziel.id)}" class="${k.mitteRahmen}"><a href="${escapeHtml(ziel.link || ziel.to)}" class="${k.mitteKarte}"><span class="${k.mitteSchein}" aria-hidden="true"></span>${figurHtml(ziel.icon, 'sm', k.mitteIcon)}<span class="${k.mitteFrage}">${escapeHtml(frage)}</span><span class="${k.mitteSatz}">${escapeHtml(text)}</span><span class="${k.mitteKnopf}">${escapeHtml(label)}<span class="${k.pfeilKreisKlein}">${PFEIL_SVG}</span></span></a></aside>`;
+  const rahmen = platz === 'frueh' ? k.fruehRahmen : k.mitteRahmen;
+  return `<aside aria-label="Passender Baustein" data-leistungsweg="${platz === 'frueh' ? 'frueh' : 'mitte'}" data-leistungsziel="${escapeHtml(ziel.id)}" class="${rahmen}"><a href="${escapeHtml(ziel.link || ziel.to)}" class="${k.mitteKarte}"><span class="${k.mitteSchein}" aria-hidden="true"></span>${figurHtml(ziel.icon, 'sm', k.mitteIcon)}<span class="${k.mitteFrage}">${escapeHtml(frage)}</span><span class="${k.mitteSatz}">${escapeHtml(text)}</span><span class="${k.mitteKnopf}">${escapeHtml(label)}<span class="${k.pfeilKreisKlein}">${PFEIL_SVG}</span></span></a></aside>`;
 };
 
 /**

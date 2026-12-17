@@ -38,11 +38,11 @@ export const article = {
     "text": "Die Kosten deiner Osteopathie-Behandlung hängen von der vereinbarten Leistung und der Vergütung deiner Praxis ab.",
     "path": {
       "to": "/ambulant",
-      "text": "Leistungsbudget und persönlichen Beitrag prüfen.",
+      "text": "Osteopathie geplant? Ab Versicherungsbeginn dabei",
       "label": "Ambulante Tarife ansehen"
     }
   },
-  "lead": "Die Kosten deiner Osteopathie-Behandlung hängen von der vereinbarten Leistung und der Vergütung deiner Praxis ab. Dein Eigenanteil ergibt sich aus der tatsächlichen Rechnung abzüglich der Erstattung, die deine Krankenkasse oder dein privater Tarif unter den jeweiligen Voraussetzungen anerkennt.",
+  "lead": "Du hast Rückenschmerzen oder Verspannungen und überlegst, zum Osteopathen zu gehen? Dein Eigenanteil ergibt sich aus der tatsächlichen Rechnung abzüglich der Erstattung, die deine Krankenkasse oder dein privater Tarif unter den jeweiligen Voraussetzungen anerkennt.",
   "sections": [
     {
       "id": "preis",
@@ -172,13 +172,13 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ob deine Behandlung und Rechnung erstattungsfähig sind, hängt von Tarifstufe, versicherter Leistung und Bedingungen ab. Vergleiche diese Vorgaben mit der tatsächlichen Abrechnung und dem laufenden Beitrag. Teile bereits erhaltene andere Erstattungen mit und kläre deren Anrechnung. Addiere Kassenzuschuss und privaten Höchstbetrag nicht pauschal zu einem verfügbaren Auszahlungsbetrag."
+          "text": "Ob deine Behandlung und Rechnung erstattungsfähig sind, hängt von Tarifstufe, versicherter Leistung und Bedingungen ab. Vergleiche diese Vorgaben mit der tatsächlichen Abrechnung und dem laufenden Beitrag. Teile bereits erhaltene andere Erstattungen mit und kläre deren Anrechnung. Addiere Kassenzuschuss und privaten Höchstbetrag nicht pauschal zu einem verfügbaren Auszahlungsbetrag. Eine Wartezeit haben die ambulanten SDK-Tarife nicht: Was schon läuft, bleibt draußen, die nächste neue Behandlung nach dem Versicherungsbeginn ist dabei."
         },
         {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Naturheilverfahren-Topf, Tarifbedingungen und persönlichen Beitrag gemeinsam prüfen.",
+          "text": "Deine nächste Osteopathie-Behandlung ist dabei, wenn sie nach dem Versicherungsbeginn neu beginnt. Sieh dir Topf und Beitrag an.",
           "label": "Ambulante Tarife ansehen"
         }
       ]

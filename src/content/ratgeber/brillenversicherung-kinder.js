@@ -44,7 +44,7 @@ export const article = {
     "text": "Prüfe zuerst die medizinische Kassenversorgung. Vergleiche danach private Mehrkosten mit Beitrag und Bedingungen eines Zusatzvertrags.",
     "path": {
       "to": "/ambulant",
-      "text": "Sehhilfenbudget prüfen",
+      "text": "Braucht dein Kind eine Brille? Topf ansehen",
       "label": "Ambulante Tarife prüfen"
     }
   },
@@ -207,7 +207,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Sehhilfenbudget und Beitrag für dein Kind prüfen",
+          "text": "Braucht dein Kind eine neue Brille? Sieh, was der Sehhilfen-Topf erstattet und was der Tarif für Kinder kostet.",
           "label": "Ambulante Tarife bei Healio öffnen"
         }
       ]

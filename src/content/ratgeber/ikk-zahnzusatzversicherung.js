@@ -40,11 +40,11 @@ export const article = {
     "text": "Die IKK classic übernimmt gesetzliche Zahnleistungen und kann nach ihrer Satzung einen zweckgebundenen Bonuszuschuss zu Beiträgen einer privaten Zahnzusatzversicherung gewähren. Der private Zahnvertrag bleibt eigenständig: Sein Leistungsumfang folgt dem Tarif, nicht der IKK-Mitgliedschaft oder deinem Bonus.",
     "path": {
       "to": "/zahn",
-      "text": "Kassenleistung, Bonus und privaten Vertrag getrennt prüfen.",
+      "text": "IKK-Bonus für den Zahntarif nutzen? Weg finden",
       "label": "Zahnweg bei Healio prüfen"
     }
   },
-  "lead": "Die IKK classic übernimmt gesetzliche Zahnleistungen und kann nach ihrer Satzung einen zweckgebundenen Bonuszuschuss zu Beiträgen einer privaten Zahnzusatzversicherung gewähren. Der private Zahnvertrag bleibt eigenständig: Sein Leistungsumfang folgt dem Tarif, nicht der IKK-Mitgliedschaft oder deinem Bonus.",
+  "lead": "Du bist bei der IKK classic und willst deine Zähne besser versichern? Dann spielen Kasse, Bonus und privater Vertrag zusammen, jeder mit eigenen Regeln. Hier siehst du, wer was übernimmt.",
   "sections": [
     {
       "id": "zustandigkeit",
@@ -238,7 +238,7 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "dental",
-          "text": "Zahnsituation, Tarifbedingungen und Bonuszweck zusammen prüfen.",
+          "text": "Behandlung angeraten oder alles gesund? Der Zahn-Check zeigt dir den passenden Weg, dein IKK-Bonus kann den Beitrag mittragen.",
           "label": "Zahnweg bei Healio prüfen"
         }
       ]

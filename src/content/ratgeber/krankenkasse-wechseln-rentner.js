@@ -34,7 +34,7 @@ export const article = {
       "label": "Kassenbonus und Beitrag prüfen"
     }
   },
-  "lead": "Als gesetzlich versicherter Rentner kannst du zu einer für dich wählbaren Krankenkasse wechseln. Regulär gelten zwölf Monate Bindung und ein Wechsel zum Ende des übernächsten Kalendermonats. Die neue Kasse meldet den Wechsel, deine bereits bestehende Pflichtversicherung in der Krankenversicherung der Rentner hängt weiterhin an den gesetzlichen Voraussetzungen. Für deinen Beitrag zählt außerdem, aus welchen Einnahmen er berechnet wird.",
+  "lead": "Du bist in Rente und überlegst, die Krankenkasse zu wechseln? Das geht auch als Rentner. Regulär gelten zwölf Monate Bindung und ein Wechsel zum Ende des übernächsten Kalendermonats. Die neue Kasse meldet den Wechsel, deine bereits bestehende Pflichtversicherung in der Krankenversicherung der Rentner hängt weiterhin an den gesetzlichen Voraussetzungen. Für deinen Beitrag zählt außerdem, aus welchen Einnahmen er berechnet wird.",
   "sections": [
     {
       "id": "darf",

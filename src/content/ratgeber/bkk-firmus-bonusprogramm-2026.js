@@ -251,7 +251,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "bonus",
-          "text": "Beitrag, erreichbaren Bonus und Leistungen der Kassen getrennt ansehen, bevor du entscheidest.",
+          "text": "Bevor du entscheidest: Sieh Beitrag, Bonus und Leistungen der Kassen nebeneinander.",
           "label": "Zum Kassenbonus-Vergleich"
         }
       ]

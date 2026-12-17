@@ -36,11 +36,11 @@ export const article = {
     "text": "Die Kosten einer Zahnzusatzversicherung hängen unter anderem von Alter, Tarif und Leistungsstufe ab.",
     "path": {
       "to": "/zahn",
-      "text": "Beitrag, Leistungsgrenzen und deine Situation prüfen",
+      "text": "Was kostet es für dich? Zahnweg und Beitrag finden",
       "label": "Zahn-Check bei Healio öffnen"
     }
   },
-  "lead": "Die Kosten einer Zahnzusatzversicherung hängen unter anderem von Alter, Tarif und Leistungsstufe ab. Deinen konkreten Beitrag findest du im individuellen Tarifangebot; für eine sinnvolle Entscheidung zählen außerdem Leistungsgrenzen und die Kosten, die trotz Versicherung bei dir bleiben.",
+  "lead": "Du willst wissen, was dich eine Zahnzusatzversicherung im Monat kostet? Deinen konkreten Beitrag findest du im individuellen Tarifangebot; für eine sinnvolle Entscheidung zählen außerdem Leistungsgrenzen und die Kosten, die trotz Versicherung bei dir bleiben.",
   "sections": [
     {
       "id": "beitrag",

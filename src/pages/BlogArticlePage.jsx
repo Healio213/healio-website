@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -18,7 +18,9 @@ import {
 } from '@/lib/blogSeo';
 import DOMPurify from 'dompurify';
 import { sanitizeRichHtml } from '@/lib/contentSecurity';
-import { planBlogLeistungsweg, teileBlogHtml } from '@/content/leistungsweg';
+import { planBlogLeistungsweg, planeBlogText } from '@/content/leistungsweg';
+import { blogTabellenRahmen } from '@/lib/blogTabellen';
+import { useMeldeSeitenLeistungsziel } from '@/lib/seitenLeistungsziel';
 import { AlleBausteineLink, LeistungsHinweisEnde, LeistungsHinweisMitte } from '@/components/leistungsweg/LeistungsHinweis';
 
 // Leer = same-origin. Der Abruf laeuft ueber healio.de und wird von
@@ -71,6 +73,12 @@ const BlogArticlePage = () => {
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  // Kopfknopf am Rechner zeigt das Angebot dieses Artikels (Header.jsx).
+  const kopfZiel = useMemo(
+    () => (article ? planBlogLeistungsweg({ slug: article.slug, targetGroup: article.target_group }).ziel : null),
+    [article],
+  );
+  useMeldeSeitenLeistungsziel(kopfZiel);
   const prerenderedArticleHtml = getPrerenderedBlogArticleHtml();
 
   useEffect(() => {
@@ -182,10 +190,12 @@ const BlogArticlePage = () => {
     );
   }
 
-  const articleBodyHtml = sanitizeRichHtml(
+  // Tabellen bekommen nach dem Bereinigen einen Wischrahmen mit Hinweis
+  // (src/lib/blogTabellen.js), damit sie am Handy nicht zerquetscht werden.
+  const articleBodyHtml = blogTabellenRahmen(sanitizeRichHtml(
     stripLeadingArticleHeading(article.content_html),
     DOMPurify,
-  );
+  ));
   const canonicalUrl = lang === 'en'
     ? `https://healio.de/en/blog/${article.slug}`
     : `https://healio.de/blog/${article.slug}`;
@@ -203,9 +213,15 @@ const BlogArticlePage = () => {
     lang,
   });
   const articleCtaCopyKey = `articleCta.${articleCta.copyKey}`;
-  // Leistungsweg (27.10.2026): Hinweis im Textverlauf an einer H2-Grenze und
-  // Abschluss zur passenden Leistungsseite (src/content/leistungsweg.js).
-  const articleBodyParts = teileBlogHtml(articleBodyHtml);
+  // Leistungsweg (27.10.2026): Hinweis im Textverlauf und Abschluss zur
+  // passenden Leistungsseite (src/content/leistungsweg.js). Seit 17.12.2026
+  // steht der erste Hinweis unter dem ersten Absatz (planeBlogText), lange
+  // Texte behalten den zweiten an einer H2-Grenze.
+  const { teile: articleBodyParts, plaetze: hinweisPlaetze } = planeBlogText(articleBodyHtml);
+  // Stand: das Änderungsdatum, wenn es nach der Erstveröffentlichung liegt.
+  const standIso = article.updated_at && article.published_at && new Date(article.updated_at) > new Date(article.published_at)
+    ? article.updated_at
+    : article.published_at;
   const leistungsweg = planBlogLeistungsweg({
     slug: article.slug,
     targetGroup: article.target_group,
@@ -248,17 +264,18 @@ const BlogArticlePage = () => {
             {article.title}
           </h1>
 
-          <div className="flex items-center gap-4 text-sm text-gray-500">
-            <span className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
+            <span className="flex items-center gap-1 whitespace-nowrap">
               <User className="w-4 h-4" />
               <a href="#redaktion" className="underline underline-offset-4">{articleAuthor.name}</a>
             </span>
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1 whitespace-nowrap">
               <Calendar className="w-4 h-4" />
-              {formatDate(article.published_at)}
+              {standIso !== article.published_at ? 'Stand ' : ''}
+              <time dateTime={standIso}>{formatDate(standIso)}</time>
             </span>
             {article.reading_time_minutes && (
-              <span className="flex items-center gap-1">
+              <span className="flex items-center gap-1 whitespace-nowrap">
                 <Clock className="w-4 h-4" />
                 {article.reading_time_minutes} {t('readTime')}
               </span>
@@ -270,7 +287,7 @@ const BlogArticlePage = () => {
         <div className="max-w-3xl mx-auto px-4">
           {articleBodyParts.map((partHtml, index) => (
             <React.Fragment key={`teil-${index}`}>
-              {index > 0 && <LeistungsHinweisMitte ziel={leistungsweg.ziel} />}
+              {index > 0 && <LeistungsHinweisMitte ziel={leistungsweg.ziel} platz={hinweisPlaetze[index - 1]} />}
               <div
                 className={blogProseClass(index, articleBodyParts.length)}
                 dangerouslySetInnerHTML={{ __html: partHtml }}

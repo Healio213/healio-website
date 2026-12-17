@@ -34,11 +34,11 @@ export const article = {
     "text": "Die DAK Zuzahlungsbefreiung beantragst du über den offiziellen DAK-Antragsweg oder mit dem DAK-Formular.",
     "path": {
       "to": "/ambulant",
-      "text": "Beitrag und passende Leistungen gemeinsam prüfen",
+      "text": "Zuzahlungen bis zur Grenze? Sieh, was der Topf erstattet",
       "label": "Leistungen bei Healio ansehen"
     }
   },
-  "lead": "Die DAK Zuzahlungsbefreiung beantragst du über den offiziellen DAK-Antragsweg oder mit dem DAK-Formular. Die jährliche Belastungsgrenze liegt grundsätzlich bei zwei Prozent der maßgeblichen Bruttoeinnahmen zum Lebensunterhalt, bei erfüllten Voraussetzungen für schwerwiegend chronisch Kranke bei einem Prozent.",
+  "lead": "Deine Zuzahlungen werden dieses Jahr zu viel? Bei der DAK kannst du dich befreien lassen. Die jährliche Belastungsgrenze liegt grundsätzlich bei zwei Prozent der maßgeblichen Bruttoeinnahmen zum Lebensunterhalt, bei erfüllten Voraussetzungen für schwerwiegend chronisch Kranke bei einem Prozent.",
   "sections": [
     {
       "id": "antrag",
@@ -207,7 +207,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Zusätzliche Leistungen getrennt von der Befreiung prüfen.",
+          "text": "Erst die Befreiung beantragen. Was du bis zur Grenze zuzahlst, kann der Zuzahlungs-Topf im ambulanten Tarif erstatten.",
           "label": "Ambulante Ergänzung bei Healio ansehen"
         },
         {

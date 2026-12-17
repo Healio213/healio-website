@@ -41,7 +41,7 @@ export const article = {
     "text": "Die gesetzliche Krankenhauszuzahlung und ein privater Einzelzimmerpreis sind unterschiedliche Kostenpositionen.",
     "path": {
       "to": "/stationaer",
-      "text": "Zimmerwunsch und Tarifbedingungen gemeinsam prüfen",
+      "text": "Einzelzimmer oder Chefarzt gewünscht? Tarife ansehen",
       "label": "Klinikschutz bei Healio öffnen"
     }
   },

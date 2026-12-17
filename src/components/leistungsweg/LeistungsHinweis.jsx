@@ -14,7 +14,8 @@ import {
  * Leistungsweg in Ratgeber und Blog (Auftrag Frank, 27.10.2026).
  *
  * - LeistungsHinweisMitte: schmale, ganz klickbare Karte im Textverlauf mit
- *   Baustein-Figur, Frage, einem Satz und dem Knopf „Baustein ansehen“.
+ *   Baustein-Figur, Frage, einem Satz und dem Knopf „Baustein ansehen“. Mit
+ *   platz="frueh" steht sie direkt unter dem Einstieg.
  * - LeistungsHinweisEnde: Abschluss-Block „Welcher Baustein passt zu dir?“
  *   mit Hauptknopf zur Leistungsseite und Textlink auf alle Bausteine.
  * - AlleBausteineLink: der Textlink allein, für Rechner-Karte, Schlussknopf
@@ -56,12 +57,15 @@ export const AlleBausteineLink = ({ ton = 'hell', className = '' }) => {
   );
 };
 
-export const LeistungsHinweisMitte = ({ ziel }) => {
+// platz 'frueh': derselbe Hinweis direkt unter dem Einstieg (17.12.2026),
+// eigene Messmarke data-leistungsweg="frueh".
+export const LeistungsHinweisMitte = ({ ziel, platz = 'mitte' }) => {
   const { search } = useLocation();
   if (!ziel?.mitte) return null;
   const { frage, text, label } = ziel.mitte;
+  const frueh = platz === 'frueh';
   return (
-    <aside aria-label="Passender Baustein" data-leistungsweg="mitte" data-leistungsziel={ziel.id} className={K.mitteRahmen}>
+    <aside aria-label="Passender Baustein" data-leistungsweg={frueh ? 'frueh' : 'mitte'} data-leistungsziel={ziel.id} className={frueh ? K.fruehRahmen : K.mitteRahmen}>
       <Link to={withAdClickIds(ziel.link || ziel.to, search)} className={K.mitteKarte}>
         <span className={K.mitteSchein} aria-hidden="true" />
         <FriendlyIcon kind={ziel.icon} tone="mint" size="sm" className={K.mitteIcon} />

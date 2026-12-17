@@ -34,11 +34,11 @@ export const article = {
     "text": "Der Beitrag einer Krankenhauszusatzversicherung hängt vom gewählten Leistungsumfang und insbesondere vom Eintrittsalter ab.",
     "path": {
       "to": "/stationaer",
-      "text": "Beitrag, Leistungsgrenzen und deine Situation prüfen",
+      "text": "Was kostet es für dich? Beitrag ausrechnen",
       "label": "Klinikschutz bei Healio öffnen"
     }
   },
-  "lead": "Der Beitrag einer Krankenhauszusatzversicherung hängt vom gewählten Leistungsumfang und insbesondere vom Eintrittsalter ab. Healio nennt für 30-Jährige als SDK-Beispiele monatlich 33,41 EUR für SP2, 50,72 EUR für SP1 und 7,00 EUR für SPU; der niedrigere SPU-Beitrag gilt ausschließlich für Klinikleistungen nach einem Unfall.",
+  "lead": "Du überlegst, ob sich eine Krankenhauszusatzversicherung für dich rechnet? Healio nennt für 30-Jährige als SDK-Beispiele monatlich 33,41 EUR für SP2, 50,72 EUR für SP1 und 7,00 EUR für SPU; der niedrigere SPU-Beitrag gilt ausschließlich für Klinikleistungen nach einem Unfall.",
   "sections": [
     {
       "id": "beispiele",

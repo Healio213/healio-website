@@ -41,11 +41,11 @@ export const article = {
     "text": "Krankenkassen können zertifizierte Präventionskurse zum Umgang mit Ernährung und Übergewicht bezuschussen. Eine Ernährungstherapie wegen einer Erkrankung hat eigene Voraussetzungen und ist vor Beginn konkret zu klären.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Bonusbedingungen und passende Kassenleistungen vergleichen",
+      "text": "Kurs geplant? Sieh, was dein Kassenbonus beisteuert",
       "label": "Kassenbonus bei Healio prüfen"
     }
   },
-  "lead": "Krankenkassen können zertifizierte Präventionskurse zum Umgang mit Ernährung und Übergewicht bezuschussen. Eine Ernährungstherapie wegen einer Erkrankung ist ein eigener Leistungsweg; ob und wie viel die Kasse dafür übernimmt, solltest du vor Beginn anhand des konkreten Angebots klären.",
+  "lead": "Du willst abnehmen und fragst dich, ob deine Krankenkasse dabei hilft? Ein Präventionskurs und eine Ernährungstherapie wegen einer Erkrankung sind zwei verschiedene Wege; ob und wie viel die Kasse für die Therapie übernimmt, klärst du vor Beginn anhand des konkreten Angebots.",
   "sections": [
     {
       "id": "angebote",
@@ -173,7 +173,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Passende Kassenleistungen und erreichbaren Bonus gemeinsam prüfen.",
+          "text": "Du willst abnehmen und planst einen Kurs? Sieh nach, was dein Kassenbonus dazu beisteuern kann.",
           "label": "Kassenbonus bei Healio vergleichen"
         },
         {

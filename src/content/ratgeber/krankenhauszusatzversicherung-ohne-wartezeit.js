@@ -34,11 +34,11 @@ export const article = {
     "text": "Die auf Healio beschriebenen SDK-Kliniktarife verzichten auf tarifliche Wartezeiten für neue Versicherungsfälle ab Versicherungsbeginn.",
     "path": {
       "to": "/stationaer",
-      "text": "Beitrag, Leistungsgrenzen und deine Situation prüfen",
+      "text": "OP steht bald an? Sieh, was ab Beginn gilt",
       "label": "Klinikschutz bei Healio öffnen"
     }
   },
-  "lead": "Die auf Healio beschriebenen SDK-Kliniktarife verzichten auf tarifliche Wartezeiten für neue Versicherungsfälle ab Versicherungsbeginn. Ein Versicherungsfall, der bereits davor eingetreten ist, bleibt ausgeschlossen; eine geplante OP ist deshalb vor einer privaten Kostenentscheidung konkret zu prüfen.",
+  "lead": "Vielleicht steht bald ein Eingriff an und du fragst dich, ob ein neuer Klinik-Tarif noch hilft? Ein Versicherungsfall, der bereits vor dem Versicherungsbeginn eingetreten ist, bleibt ausgeschlossen; eine geplante OP ist deshalb vor einer privaten Kostenentscheidung konkret zu prüfen.",
   "sections": [
     {
       "id": "bedeutung",

@@ -34,11 +34,11 @@ export const article = {
     "text": "Der Mindestbeitrag zur Krankenkasse wird bei freiwilliger Mitgliedschaft 2026 in der Regel aus mindestens 1.318,33 EUR monatlichen Einnahmen berechnet, auch wenn du weniger oder keine eigenen Einnahmen hast.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Wenig Einkommen? Hol mehr aus deinem Kassenbonus",
       "label": "Kassenbonus ansehen"
     }
   },
-  "lead": "Der Mindestbeitrag zur Krankenkasse wird bei freiwilliger Mitgliedschaft 2026 in der Regel aus mindestens 1.318,33 EUR monatlichen Einnahmen berechnet, auch wenn du weniger oder keine eigenen Einnahmen hast. Die tatsächliche Zahlung hängt vom Zusatzbeitrag, dem Krankengeldanspruch und der zusätzlichen Pflegeversicherung ab.",
+  "lead": "Du hast wenig oder gar kein Einkommen und bist freiwillig versichert? Dann zahlst du trotzdem einen Mindestbeitrag. Die tatsächliche Zahlung hängt vom Zusatzbeitrag, dem Krankengeldanspruch und der zusätzlichen Pflegeversicherung ab.",
   "sections": [
     {
       "id": "grundlage",
@@ -194,7 +194,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         },
         {

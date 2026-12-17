@@ -32,11 +32,11 @@ export const article = {
     "text": "Die Kosten einer Vollnarkose beim Zahnarzt übernimmt die gesetzliche Kasse bei medizinischer Notwendigkeit, wenn eine einfachere Schmerzausschaltung nicht möglich ist. Für eine gewünschte Privatnarkose brauchst du einen individuellen Kostenvoranschlag; einen allgemein gültigen Europreis gibt es hier nicht.",
     "path": {
       "to": "/zahn",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
-      "label": "Zahnweg bei Healio prüfen"
+      "text": "Behandlung mit Narkose geplant? Zahnweg finden",
+      "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Die Kosten einer Vollnarkose beim Zahnarzt übernimmt die gesetzliche Kasse bei medizinischer Notwendigkeit, wenn eine einfachere Schmerzausschaltung nicht möglich ist. Für eine gewünschte Privatnarkose brauchst du einen individuellen Kostenvoranschlag; einen allgemein gültigen Europreis gibt es hier nicht.",
+  "lead": "Du hast große Angst vor dem Zahnarzt oder ein größerer Eingriff steht an, und du denkst an eine Vollnarkose? Hier steht, wann die Kasse sie zahlt und was du bei einem privaten Angebot fragen solltest.",
   "sections": [
     {
       "id": "preis",
@@ -183,6 +183,23 @@ export const article = {
           "text": "Healios Zahnseite hilft dir, deinen Tarifweg einzuordnen. Die verbindliche Prüfung von Beitrag, Gesundheitsangaben und Annahme erfolgt im Antrag. Dieser Ratgeber leitet daraus keine pauschale Zusage für Vollnarkose, Dämmerschlaf oder Lachgas ab. Besteht bereits ein Vertrag, prüfst du zuerst dessen Bedingungen und reichst den konkreten Kostenplan beim Versicherer ein. Ein neu abgeschlossener Vertrag macht eine schon bekannte Ausgabe nicht automatisch erstattungsfähig."
         },
         {
+          "type": "paragraph",
+          "text": "Ist die Behandlung, für die du die Narkose brauchst, schon angeraten, zahlt ein normaler Zahntarif genau diese Behandlung nicht. Für eine angeratene Zahnbehandlung oder einen angeratenen Zahnersatz gibt es den Baustein ZAHN Sofort der Bayerischen. Möglich sind bis zu 750 EUR je Kalenderjahr, insgesamt bis zu 1.500 EUR. ZAHN Sofort erstattet so viel wie der gewählte Zahntarif. Ob die Narkose dazugehört, hängt deshalb an den Bedingungen dieses Tarifs. Für den Baustein gelten feste Bedingungen."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Der Baustein ist nur zusammen mit einem neuen Zahntarif der Bayerischen wählbar und lässt sich später nicht nachholen.",
+            "Er kostet 29,90 EUR im Monat zusätzlich zum Zahntarif und endet nach 24 Monaten. Der Zahntarif läuft danach weiter.",
+            "Der Versicherungsbeginn laut Versicherungsschein muss vor der Rechnung liegen. Die Behandlung darf noch nicht abgeschlossen oder abgerechnet sein.",
+            "Es fehlen keine Zähne, es soll kein Zahn gezogen werden und es gibt keine Zahn-Vorgeschichte, zum Beispiel keine Parodontitis in den letzten 3 Jahren und keine herausnehmbare Prothese."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ob die Bayerische dich annimmt und was sie genau erstattet, prüft sie verbindlich im Antrag."
+        },
+        {
           "type": "honest",
           "heading": "Ehrlich gesagt",
           "items": [
@@ -204,8 +221,8 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "document",
-          "text": "Erst den Kassen- und Kostenweg klären, dann mögliche Tarifleistungen prüfen.",
-          "label": "Zahnweg bei Healio prüfen"
+          "text": "Ist die Behandlung schon angeraten? Der Zahn-Check zeigt dir, welcher Weg heute noch offen ist.",
+          "label": "Zahn-Check ansehen"
         }
       ]
     },

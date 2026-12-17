@@ -46,11 +46,11 @@ export const article = {
     "text": "Du kannst deiner Krankenkasse die Schwangerschaft früh mitteilen, um den passenden Antragsweg und mögliche zusätzliche Leistungen zu klären. Für Mutterschaftsgeld brauchst du eine eigene Prüfung und einen Antrag bei der zuständigen Stelle; eine bloße Mitteilung ersetzt das nicht.",
     "path": {
       "to": "/ambulant",
-      "text": "Zusatzleistungen und Tarifgrenzen prüfen",
+      "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulante Tarife prüfen"
     }
   },
-  "lead": "Du kannst deiner Krankenkasse die Schwangerschaft früh mitteilen, um den passenden Antragsweg und mögliche zusätzliche Leistungen zu klären. Für Mutterschaftsgeld brauchst du eine eigene Prüfung und einen Antrag bei der zuständigen Stelle; eine bloße Mitteilung ersetzt das nicht.",
+  "lead": "Du bist schwanger und fragst dich, wann du es deiner Krankenkasse sagen sollst? Hier steht, warum es sich lohnt, früh Bescheid zu geben, und welche Anträge du trotzdem selbst stellen musst.",
   "sections": [
     {
       "id": "zeitpunkt",
@@ -219,7 +219,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Zusatzleistungen und Tarifgrenzen prüfen",
+          "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
           "label": "Ambulante Tarife prüfen"
         },
         {

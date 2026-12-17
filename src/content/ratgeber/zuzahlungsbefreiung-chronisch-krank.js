@@ -39,7 +39,7 @@ export const article = {
       "label": "Ambulante Leistungen ansehen"
     }
   },
-  "lead": "Bei einer anerkannten schwerwiegenden chronischen Erkrankung beträgt die jährliche Zuzahlungsgrenze in der Regel ein Prozent der anrechenbaren Bruttoeinnahmen zum Lebensunterhalt. Für die Barmer-Zuzahlungsbefreiung brauchst du den Kassenantrag und gegebenenfalls die ärztliche Chroniker-Bescheinigung, nicht nur eine Diagnose.",
+  "lead": "Du bist chronisch krank, bei der Barmer versichert und zahlst bei jedem Rezept dazu? Dann kannst du dich ab einer niedrigeren Grenze befreien lassen. Hier steht, welches Formular du brauchst und wie du vorgehst.",
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",
@@ -259,7 +259,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "document",
-          "text": "Zusätzliche ambulante Leistungen haben eigene Vertragsregeln. Prüfe sie getrennt von der gesetzlichen Jahresbefreiung.",
+          "text": "Erst die Befreiung beantragen. Was du bis zur Grenze zuzahlst, kann der Zuzahlungs-Topf im ambulanten Tarif erstatten.",
           "label": "Ambulante Leistungen ansehen"
         },
         {

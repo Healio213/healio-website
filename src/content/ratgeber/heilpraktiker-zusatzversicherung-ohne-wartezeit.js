@@ -23,9 +23,9 @@ export const article = {
       { value: '3 Monate', label: 'Gesetzliche Grenze allgemeiner Wartezeit, wenn vereinbart' }
     ],
     text: 'Die auf Healio dargestellten ambulanten Tarife haben laut aktueller Produktseite keine allgemeine Wartezeit. Das gilt für neue Versicherungsfälle ab dem vereinbarten Beginn im Rahmen der Bedingungen und bedeutet keine automatische Erstattung früherer Behandlungen.',
-    path: { to: '/ambulant', text: 'Versicherungsbeginn, Naturheilverfahren und Beitrag prüfen', label: 'Zum ambulanten Vergleich' }
+    path: { to: '/ambulant', text: 'Termin bald? Neue Behandlungen sind ab Beginn dabei', label: 'Zum ambulanten Vergleich' }
   },
-  lead: 'Die auf Healio dargestellten ambulanten Tarife haben laut aktueller Produktseite keine allgemeine Wartezeit. Das gilt für neue Versicherungsfälle ab dem vereinbarten Beginn im Rahmen der Bedingungen und bedeutet keine automatische Erstattung früherer Behandlungen.',
+  lead: 'Du brauchst bald einen Termin beim Heilpraktiker und fragst dich, ob ein neuer Vertrag noch rechtzeitig greift? Hier steht, was ab dem Versicherungsbeginn gilt und was nicht.',
   sections: [
     { id: 'wartezeit', heading: 'Was bedeutet eine Heilpraktiker-Zusatzversicherung ohne Wartezeit?', blocks: [
       { type: 'paragraph', text: 'Eine Wartezeit ist von der vereinbarten Vertragslaufzeit und vom Leistungsbeginn zu unterscheiden. Wird eine allgemeine Wartezeit verlangt, kann die betreffende Leistung zu Beginn zeitlich eingeschränkt sein. § 197 VVG begrenzt eine vereinbarte allgemeine Wartezeit in den dort genannten Krankenversicherungen auf höchstens drei Monate. Die Norm schreibt nicht vor, dass jeder ambulante Vertrag diese Frist haben muss.' },
@@ -67,7 +67,7 @@ export const article = {
     ] },
     { id: 'naechster-schritt', heading: 'Wie findest du den passenden nächsten Schritt?', blocks: [
       { type: 'paragraph', text: 'Beginne mit dem gewünschten Umfang und dem persönlichen Beitrag. Lies anschließend die Gesundheitsfragen, kläre den bestätigten Beginn und prüfe eine bereits bestehende Behandlung gesondert. Für einen neuen geplanten Termin legst du die konkrete Kosteninformation neben die Bedingungen. So wird aus dem Suchbegriff eine nachvollziehbare Entscheidung über deinen tatsächlichen Vertrag.' },
-      { type: 'path', to: '/ambulant', icon: 'naturopathy', text: 'Naturheilverfahren, Beitrag und vereinbarten Beginn vergleichen.', label: 'Zum ambulanten Vergleich' },
+      { type: 'path', to: '/ambulant', icon: 'naturopathy', text: 'Dein nächster Termin steht bald an? Neue Behandlungen ab Versicherungsbeginn sind dabei. Sieh dir Stufen und Beitrag an.', label: 'Zum ambulanten Vergleich' },
       { type: 'cards', heading: 'Ratgeber für die weitere Prüfung', items: [
         { title: 'Heilpraktiker und Kosten', text: 'Private Rechnung und mögliche Kostenträger verstehen.', to: '/ratgeber/heilpraktiker-kosten', icon: 'money', linkLabel: 'Zur Übersicht' },
         { title: 'Osteopathie und Kosten', text: 'Geplante Leistung und eigene Kosten getrennt prüfen.', to: '/ratgeber/osteopathie-kosten', icon: 'document', linkLabel: 'Ratgeber lesen' },

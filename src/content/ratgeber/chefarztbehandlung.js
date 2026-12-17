@@ -38,11 +38,11 @@ export const article = {
     "text": "Chefarztbehandlung als zusätzliche Wahlarztleistung kannst du auch als Kassenpatient vereinbaren; die Kosten werden nach ärztlichen Einzelleistungen abgerechnet.",
     "path": {
       "to": "/stationaer",
-      "text": "Zimmer, Arztwahl und Versicherungsanlass vergleichen.",
+      "text": "Chefarzt fürs nächste Mal? So geht es als Kassenpatient",
       "label": "Klinik-Tarife ansehen"
     }
   },
-  "lead": "Chefarztbehandlung als zusätzliche Wahlarztleistung kannst du auch als Kassenpatient vereinbaren; die Kosten werden nach ärztlichen Einzelleistungen abgerechnet. Deine Krankenkasse übernimmt die medizinisch notwendige Versorgung, während eine private Zusatzversicherung die gewünschte Wahlleistung nur nach ihren vereinbarten Bedingungen erstattet.",
+  "lead": "Du kommst ins Krankenhaus und möchtest vom Chefarzt behandelt werden? Das kannst du auch als Kassenpatient vereinbaren. Deine Krankenkasse übernimmt die medizinisch notwendige Versorgung, während eine private Zusatzversicherung die gewünschte Wahlleistung nur nach ihren vereinbarten Bedingungen erstattet.",
   "sections": [
     {
       "id": "bedeutung",
@@ -165,7 +165,7 @@ export const article = {
           "type": "path",
           "to": "/stationaer",
           "icon": "hospital",
-          "text": "Privatärztliche Leistungen, Versicherungsanlass und persönliche Bedingungen vor einer Entscheidung prüfen.",
+          "text": "Chefarzt und Einzelzimmer fürs nächste Mal? Sieh dir an, was die Klinik-Tarife abdecken und was sie kosten.",
           "label": "Klinik-Tarife ansehen"
         }
       ]

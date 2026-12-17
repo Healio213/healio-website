@@ -46,11 +46,11 @@ export const article = {
     "text": "Im DAK Bonusprogramm 2026 sammelst du mit anerkannten Aktivitäten Punkte und kannst sie als zweckgebundenen Zuschuss zu Gesundheitsleistungen nutzen.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Beitrag und passende Leistungen gemeinsam prüfen",
+      "text": "Punkte gesammelt? Sieh, wofür du den Bonus nutzen kannst",
       "label": "Leistungen bei Healio ansehen"
     }
   },
-  "lead": "Im DAK Bonusprogramm 2026 sammelst du mit anerkannten Aktivitäten Punkte und kannst sie als zweckgebundenen Zuschuss zu Gesundheitsleistungen nutzen. In diesem Zuschussweg zählt ein Punkt grundsätzlich 1,20 EUR, für geeignete Fitnesstracker 2 EUR; der Zuschuss ist insgesamt auf 500 EUR pro Jahr begrenzt.",
+  "lead": "Du sammelst Punkte im DAK Bonusprogramm und willst wissen, was sie wert sind? Nutzt du sie als zweckgebundenen Zuschuss zu Gesundheitsleistungen, zählt ein Punkt grundsätzlich 1,20 EUR, für geeignete Fitnesstracker 2 EUR; der Zuschuss ist insgesamt auf 500 EUR pro Jahr begrenzt.",
   "sections": [
     {
       "id": "start",

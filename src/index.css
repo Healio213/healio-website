@@ -233,3 +233,60 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* Breite Blog-Tabellen (ab drei Spalten, src/lib/blogTabellen.js): Der Rahmen
+   trägt den seitlichen Bildlauf, die Spalten behalten eine lesbare Breite
+   statt in Silben zu zerfallen, darüber ein kurzer Hinweis nur am Handy. */
+.blog-tabelle-hinweis {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .prose .blog-tabelle-hinweis {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .prose .blog-tabelle-hinweis::after {
+    content: ' \2192';
+    color: #25c990;
+  }
+
+  .prose .blog-tabelle {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+  }
+
+  .prose .blog-tabelle:focus-visible {
+    outline: 2px solid #25c990;
+    outline-offset: 2px;
+  }
+
+  .prose .blog-tabelle table {
+    display: table;
+    width: auto;
+    min-width: 100%;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .prose .blog-tabelle th,
+  .prose .blog-tabelle td {
+    min-width: 9.5rem;
+    hyphens: manual;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .prose .blog-tabelle th:first-child,
+  .prose .blog-tabelle td:first-child {
+    min-width: 7rem;
+  }
+}

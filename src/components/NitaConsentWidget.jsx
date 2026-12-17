@@ -52,7 +52,7 @@ const isAudioSdp = (value) => typeof value === 'string'
 
 const COPY = {
   de: {
-    launcher: 'Sprachpanel mit Nita öffnen', dock: 'Nita anrufen', dockSub: 'KI-Assistentin, erklärt dir alles', dockSubShort: 'KI-Assistentin', teaser: 'Soll ich dir das Konzept kurz erklären?', teaserCta: 'Ja, Nita anrufen', teaserClose: 'Hinweis schließen', expand: 'Kontaktleiste von Nita ausklappen', collapse: 'Kontaktleiste einklappen', whatsapp: 'WhatsApp-Chat mit Healio öffnen (neuer Tab)', panel: 'Sprachpanel von Nita', title: 'Nita, die digitale Assistenz von Healio',
+    launcher: 'Sprachpanel mit Nita öffnen', dock: 'Nita anrufen', dockSub: 'digitale Assistentin, erklärt dir alles', dockSubShort: 'digitale Assistentin', teaser: 'Soll ich dir das Konzept kurz erklären?', teaserCta: 'Ja, Nita anrufen', teaserClose: 'Hinweis schließen', expand: 'Kontaktleiste von Nita ausklappen', collapse: 'Kontaktleiste einklappen', whatsapp: 'WhatsApp-Chat mit Healio öffnen (neuer Tab)', panel: 'Sprachpanel von Nita', title: 'Nita, die digitale Assistenz von Healio',
     text: 'Du entscheidest selbst, ob du die Sprachverbindung starten möchtest. Bitte teile keine sensiblen Gesundheitsdaten mit.',
     consentText: 'Für die Sprachverbindung werden Audiodaten an OpenAI übertragen. Die Verbindung startet erst nach deiner ausdrücklichen Freigabe.',
     allow: 'Sprachverbindung erlauben', start: 'Sprachverbindung starten', end: 'Gespräch beenden', close: 'Sprachpanel schließen',
@@ -448,8 +448,10 @@ const ActiveNitaConsentWidget = ({
 // Der Ratgeber ist bezahlter Einstieg und fuehrt ausschliesslich zum
 // KassenBoost-Check. Eine schwebende Chat-Blase wuerde dort vom einzigen
 // gewollten Weg ablenken, deshalb bleibt Nita auf /ratgeber und allen
-// Unterseiten komplett ungerendert.
-const NITA_HIDDEN_ROUTE_PREFIXES = Object.freeze(['/ratgeber']);
+// Unterseiten komplett ungerendert. Seit 17.12.2026 ebenso im Blog: Ihr
+// Hinweis „Soll ich dir das Konzept kurz erklären?“ lag am Handy mitten über
+// Text und Tabellen (Ratgeber-Analyse 17.12.2026).
+const NITA_HIDDEN_ROUTE_PREFIXES = Object.freeze(['/ratgeber', '/blog', '/en/blog']);
 
 export const isNitaHiddenRoute = (pathname = '/') => {
   const normalized = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';

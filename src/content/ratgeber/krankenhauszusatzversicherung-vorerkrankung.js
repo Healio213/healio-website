@@ -42,11 +42,11 @@ export const article = {
     "text": "Ob du eine Krankenhauszusatzversicherung mit Vorerkrankung abschließen kannst, entscheidet die individuelle Antragsprüfung. Entscheidend sind die tatsächlich gestellten Gesundheitsfragen, die angebotenen Bedingungen und der Zeitpunkt des Versicherungsfalls.",
     "path": {
       "to": "/stationaer",
-      "text": "Leistungsumfang und persönlichen Antrag prüfen",
+      "text": "Mit Vorerkrankung: Klinik-Tarife und Fragen ansehen",
       "label": "Zum Krankenhausvergleich"
     }
   },
-  "lead": "Ob du eine Krankenhauszusatzversicherung mit Vorerkrankung abschließen kannst, entscheidet die individuelle Antragsprüfung. Entscheidend sind die tatsächlich gestellten Gesundheitsfragen, die angebotenen Bedingungen und der Zeitpunkt des Versicherungsfalls.",
+  "lead": "Du hast eine Vorerkrankung und fragst dich, ob dich ein Klinik-Tarif überhaupt noch nimmt? Hier steht, worauf es im Antrag ankommt und wo die Grenzen liegen.",
   "sections": [
     {
       "id": "annahme",

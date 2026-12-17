@@ -36,11 +36,11 @@ export const article = {
     "text": "Zum Wechsel zwischen gesetzlichen Krankenkassen wählst du die neue Kasse, die die Abmeldung bei der bisherigen übernimmt.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Wechsel geplant? Sieh, was dein Bonus wert ist",
       "label": "Kassenbonus ansehen"
     }
   },
-  "lead": "Zum Wechsel zwischen gesetzlichen Krankenkassen wählst du die neue Kasse, die die Abmeldung bei der bisherigen übernimmt. Regulär gelten zwölf Monate Bindung und ein Ende der Mitgliedschaft nach den zwei folgenden vollen Kalendermonaten.",
+  "lead": "Du willst die Krankenkasse wechseln und fragst dich, wann das geht? Regulär gelten zwölf Monate Bindung und ein Ende der Mitgliedschaft nach den zwei folgenden vollen Kalendermonaten.",
   "sections": [
     {
       "id": "voraussetzungen",
@@ -213,7 +213,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         }
       ]

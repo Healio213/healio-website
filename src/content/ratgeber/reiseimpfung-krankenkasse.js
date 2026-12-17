@@ -33,7 +33,7 @@ export const article = {
     "text": "Für private Reisen entscheidet die konkrete Satzungsregel. Kläre medizinischen Bedarf, Abrechnung und eigene Kosten vor dem Termin.",
     "path": {
       "to": "/ambulant",
-      "text": "Versicherte Leistungen und Beitrag prüfen.",
+      "text": "Mehr als die Kasse zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulante Tarife ansehen"
     }
   },
@@ -204,7 +204,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "prevention",
-          "text": "Versicherte Leistungen und persönlichen Beitrag prüfen.",
+          "text": "Du willst wissen, was ein ambulanter Tarif abdeckt? Sieh dir die Leistungen und deinen Beitrag an.",
           "label": "Ambulante Tarife ansehen"
         }
       ]

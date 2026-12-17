@@ -32,11 +32,11 @@ export const article = {
     "text": "Ist deine Zahnkrone rausgefallen oder deine Brücke locker, muss die Zahnarztpraxis den Befund und die weitere Versorgung klären. Wer die Kosten trägt, hängt unter anderem von Gewährleistung, notwendiger Wiederherstellung und einem vorhandenen Zusatzvertrag ab.",
     "path": {
       "to": "/zahn",
-      "text": "Kostenweg und Tarifbedingungen getrennt prüfen.",
-      "label": "Zahnweg bei Healio prüfen"
+      "text": "Neue Krone nötig? Sieh, welcher Weg noch offen ist",
+      "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Ist deine Zahnkrone rausgefallen oder deine Brücke locker, muss die Zahnarztpraxis den Befund und die weitere Versorgung klären. Wer die Kosten trägt, hängt unter anderem von Gewährleistung, notwendiger Wiederherstellung und einem vorhandenen Zusatzvertrag ab.",
+  "lead": "Deine Krone ist rausgefallen oder deine Brücke wackelt? Melde dich zuerst bei deiner Zahnarztpraxis. Danach geht es um die Frage, wer die Reparatur bezahlt, und genau die klärt dieser Ratgeber.",
   "sections": [
     {
       "id": "anfang",
@@ -181,6 +181,23 @@ export const article = {
           "text": "Ein neuer Vertrag ist keine automatische Finanzierung des jetzt bekannten Problems. Die Verbraucherzentrale weist darauf hin, dass bestehende Schäden und angekündigte Behandlungen in der Regel nicht durch normale Neuverträge erfasst sind. Die Healio-Zahnseite trennt deshalb die erste Orientierung von der verbindlichen Antragsprüfung. Kläre zunächst den aktuellen Befund und die gesetzlichen Rechte. Für einen künftigen Tarifvergleich bleiben Beginn, Leistungsausschlüsse und Kostenbegrenzungen ebenso wichtig wie der Erstattungssatz."
         },
         {
+          "type": "paragraph",
+          "text": "Braucht dein Zahn nach dem Befund eine neue Krone, ist diese Behandlung angeraten. Ein normaler Zahntarif zahlt sie dann nicht mehr. Prüfe zuerst die zweijährige Gewähr der Praxis, sie geht vor. Greift sie nicht, gibt es für eine angeratene Krone den Baustein ZAHN Sofort der Bayerischen. Möglich sind bis zu 750 EUR je Kalenderjahr, insgesamt bis zu 1.500 EUR. Dafür gelten feste Bedingungen."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Der Baustein ist nur zusammen mit einem neuen Zahntarif der Bayerischen wählbar und lässt sich später nicht nachholen.",
+            "Er kostet 29,90 EUR im Monat zusätzlich zum Zahntarif und endet nach 24 Monaten. Der Zahntarif läuft danach weiter.",
+            "Der Versicherungsbeginn laut Versicherungsschein muss vor der Rechnung liegen. Die Behandlung darf noch nicht abgeschlossen oder abgerechnet sein.",
+            "Es fehlen keine Zähne, es soll kein Zahn gezogen werden und es gibt keine Zahn-Vorgeschichte, zum Beispiel keine Parodontitis in den letzten 3 Jahren und keine herausnehmbare Prothese."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ob die Bayerische dich annimmt und was sie genau erstattet, prüft sie verbindlich im Antrag."
+        },
+        {
           "type": "honest",
           "heading": "Ehrlich gesagt",
           "items": [
@@ -202,8 +219,8 @@ export const article = {
           "type": "path",
           "to": "/zahn",
           "icon": "document",
-          "text": "Den aktuellen Schaden klären und künftige Tarifleistungen getrennt betrachten.",
-          "label": "Zahnweg bei Healio prüfen"
+          "text": "Krone raus und eine neue angeraten? Der Zahn-Check zeigt dir, welcher Weg heute noch offen ist.",
+          "label": "Zahn-Check ansehen"
         }
       ]
     },

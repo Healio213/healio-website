@@ -46,7 +46,7 @@ export const article = {
     "text": "Prüfe Dauerbehandlung und weiteres Merkmal getrennt. Auch bei erfüllten medizinischen Voraussetzungen braucht die Kasse Einkommens- und Zuzahlungsnachweise.",
     "path": {
       "to": "/ambulant",
-      "text": "Ambulante Kosten und Tarifgrenzen prüfen",
+      "text": "Zuzahlungen bis zur Grenze? Sieh, was der Topf erstattet",
       "label": "Ambulante Leistungen prüfen"
     }
   },
@@ -201,7 +201,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Weitere ambulante Kosten und Vertragsgrenzen prüfen",
+          "text": "Erst die Befreiung beantragen. Was du bis zur Grenze zuzahlst, kann der Zuzahlungs-Topf im ambulanten Tarif erstatten.",
           "label": "Ambulante Leistungen bei Healio öffnen"
         }
       ]

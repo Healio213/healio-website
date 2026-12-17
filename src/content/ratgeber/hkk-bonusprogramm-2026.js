@@ -41,7 +41,7 @@ export const article = {
     "text": "Der Gesundheitszuschuss hängt von bestätigten Aktivitäten und anerkannten eigenen Ausgaben ab. Prüfe Rechnungsdatum und Fristen vor der Verwendung.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Bonusregeln und persönliche Kassenleistungen prüfen.",
+      "text": "Bonus gesammelt? Sieh, wofür du ihn nutzen kannst",
       "label": "Kassenbonus ansehen"
     }
   },
@@ -204,8 +204,8 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "bonus",
-          "text": "Beiträge, Bonusregeln und nutzbare Leistungen gemeinsam prüfen.",
-          "label": "Kassenbonus einordnen"
+          "text": "Sieh nach, wofür du deinen Bonus nutzen kannst und wie Beitrag und Leistungen der Kassen im Vergleich aussehen.",
+          "label": "Kassenbonus ansehen"
         }
       ]
     },

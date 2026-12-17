@@ -34,11 +34,11 @@ export const article = {
     "text": "Eine Krankenhauszusatzversicherung für Kinder kann vereinbarte Klinik-Wahlleistungen und Rooming-in ergänzen, wenn das Kind selbst im passenden Tarif versichert ist. Die gesetzliche Kasse trägt bereits die notwendige Krankenhausversorgung und unter bestimmten Voraussetzungen die Mitaufnahme einer Begleitperson; diese Ansprüche solltest du zuerst klären.",
     "path": {
       "to": "/stationaer",
-      "text": "Kinder-Klinikleistungen und Familienvoraussetzungen prüfen.",
+      "text": "Klinik mit Kind? Rooming-in und Zimmer versichern",
       "label": "Klinikweg bei Healio prüfen"
     }
   },
-  "lead": "Eine Krankenhauszusatzversicherung für Kinder kann vereinbarte Klinik-Wahlleistungen und Rooming-in ergänzen, wenn das Kind selbst im passenden Tarif versichert ist. Die gesetzliche Kasse trägt bereits die notwendige Krankenhausversorgung und unter bestimmten Voraussetzungen die Mitaufnahme einer Begleitperson; diese Ansprüche solltest du zuerst klären.",
+  "lead": "Du willst, dass dein Kind im Krankenhaus gut versorgt ist und du bei ihm bleiben kannst? Hier steht, was die Kasse schon trägt und was ein eigener Tarif für dein Kind dazugeben kann.",
   "sections": [
     {
       "id": "grundversorgung",
@@ -215,7 +215,7 @@ export const article = {
           "type": "path",
           "to": "/stationaer",
           "icon": "family",
-          "text": "Kinder-Klinikleistungen und Familienvoraussetzungen prüfen.",
+          "text": "Klinik mit Kind? Rooming-in und Zimmer versichern",
           "label": "Klinikweg bei Healio prüfen"
         }
       ]

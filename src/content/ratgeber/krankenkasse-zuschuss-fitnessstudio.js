@@ -35,11 +35,11 @@ export const article = {
     "text": "Ein Zuschuss der Krankenkasse zum Fitnessstudio kann über ein Bonusprogramm möglich sein, ist aber keine allgemeine Übernahme des Mitgliedsbeitrags. Ein zertifizierter Präventionskurs im Studio folgt eigenen Regeln und muss davon getrennt geprüft werden.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Prüfe den passenden nächsten Schritt.",
+      "text": "Fitnessstudio über den Bonus? So geht es",
       "label": "Kassenbonus prüfen"
     }
   },
-  "lead": "Ein Zuschuss der Krankenkasse zum Fitnessstudio kann über ein Bonusprogramm möglich sein, ist aber keine allgemeine Übernahme des Mitgliedsbeitrags. Ein zertifizierter Präventionskurs im Studio folgt eigenen Regeln und muss davon getrennt geprüft werden.",
+  "lead": "Du trainierst im Studio und fragst dich, ob deine Krankenkasse etwas dazugibt? Hier steht, welche Wege es gibt und warum der Mitgliedsbeitrag selbst meist nicht dazugehört.",
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",

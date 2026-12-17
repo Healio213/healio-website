@@ -4,6 +4,10 @@ import { ArrowRight, ChevronDown, Plus } from 'lucide-react';
 import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import { withAdClickIds } from '@/lib/ratgeber-cta';
 import { AlleBausteineLink } from '@/components/leistungsweg/LeistungsHinweis';
+// Weg-Karten auf den Anfang von /ambulant springen direkt in die Tarifwahl
+// (17.12.2026), wie der Hinweis im Text.
+import { zielZurTarifwahl } from '@/content/leistungsweg';
+import { AlleZeilenKnopf, useGekuerzteZeilen } from '@/components/ratgeber/TabellenHandy';
 
 /**
  * Optionale Bausteine der Ratgeber-Vorlage (Zahn-Ratgeber, 06.10.2026).
@@ -105,7 +109,7 @@ export const QuickAnswerCard = ({ quick }) => {
 
       {quick.path && (
         <Link
-          to={withAdClickIds(quick.path.to, search)}
+          to={withAdClickIds(zielZurTarifwahl(quick.path.to), search)}
           data-ratgeber-path="kurzantwort"
           className={`group mt-4 flex min-h-[3.25rem] items-center gap-3 rounded-2xl border border-[#25c990]/50 bg-white px-4 py-3 transition hover:border-[#25c990] hover:bg-[#effdf4] sm:mt-5 ${FOCUS_RING}`}
         >
@@ -170,9 +174,13 @@ export const TableOfContents = ({ sections, extraItems = [] }) => {
 // Wert. So wird die Seite auch bei 320 px nie breiter als der Bildschirm.
 export const ResponsiveTable = ({ block, highlightLast = false, dataAttr }) => {
   const lastIndex = block.head.length - 1;
+  // Lange Tabellen am Handy zuerst gekürzt (TabellenHandy.jsx, 17.12.2026).
+  const { sichtbareZeilen, gekuerzt, alleZeigen, anzahl } = useGekuerzteZeilen(block.rows);
   return (
+    <>
     <div
       className={`mt-8 sm:overflow-x-auto sm:rounded-2xl sm:border sm:border-slate-200 ${highlightLast ? '' : 'md:-mx-10 lg:-mx-20'}`}
+      data-ratgeber-wischtabelle=""
       {...(dataAttr ? { [dataAttr]: '' } : {})}
     >
       <table className="block w-full border-collapse text-left text-base leading-7 text-slate-700 sm:table sm:table-fixed sm:text-[0.95rem] sm:leading-7">
@@ -191,7 +199,7 @@ export const ResponsiveTable = ({ block, highlightLast = false, dataAttr }) => {
           </tr>
         </thead>
         <tbody className="block space-y-3 sm:table-row-group sm:space-y-0">
-          {block.rows.map((row) => (
+          {sichtbareZeilen.map((row) => (
             <tr
               key={row.join('|')}
               className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_18px_rgba(7,17,31,0.04)] sm:table-row sm:rounded-none sm:border-0 sm:border-b sm:border-slate-100 sm:p-0 sm:shadow-none sm:last:border-b-0"
@@ -223,6 +231,8 @@ export const ResponsiveTable = ({ block, highlightLast = false, dataAttr }) => {
       </table>
       {block.note && <p className="mt-3 px-1 text-sm leading-6 text-slate-500 sm:mt-0 sm:border-t sm:border-slate-100 sm:px-4 sm:py-3">{block.note}</p>}
     </div>
+    {gekuerzt && <AlleZeilenKnopf anzahl={anzahl} onClick={alleZeigen} />}
+    </>
   );
 };
 
@@ -335,7 +345,7 @@ export const SwipeCards = ({ block }) => (
         return (
           <li key={card.title} className="w-[82%] shrink-0 snap-start sm:w-auto">
             {card.to ? (
-              <Link to={card.to} className={cardClass}>
+              <Link to={zielZurTarifwahl(card.to)} className={cardClass}>
                 <SwipeCardBody card={card} />
               </Link>
             ) : (
@@ -358,7 +368,7 @@ export const PathLink = ({ block }) => {
   const { search } = useLocation();
   return (
   <Link
-    to={withAdClickIds(block.to, search)}
+    to={withAdClickIds(zielZurTarifwahl(block.to), search)}
     data-ratgeber-path={block.placement || 'abschnitt'}
     className={`group mt-8 flex min-h-[3.25rem] items-center gap-4 rounded-[1.5rem] border border-[#25c990]/40 bg-[#f4faf7] p-4 transition hover:border-[#25c990] hover:bg-[#effdf4] sm:p-5 ${FOCUS_RING}`}
   >
@@ -420,7 +430,7 @@ export const RechnerKarte = ({ rechner, alleBausteine = false }) => {
       )}
       <div className={`relative mt-5 sm:mt-6 ${alleBausteine ? 'flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3' : ''}`}>
         {rechner.to ? (
-          <Link to={withAdClickIds(rechner.to, search)} data-ratgeber-path="rechner" className={`${buttonClass} ${alleBausteine ? 'sm:shrink-0 sm:whitespace-nowrap' : ''}`}>
+          <Link to={withAdClickIds(zielZurTarifwahl(rechner.to), search)} data-ratgeber-path="rechner" className={`${buttonClass} ${alleBausteine ? 'sm:shrink-0 sm:whitespace-nowrap' : ''}`}>
             {buttonBody}
           </Link>
         ) : (

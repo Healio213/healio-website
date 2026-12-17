@@ -37,11 +37,11 @@ export const article = {
     "text": "Die AOK befreit dich auf Antrag von weiteren gesetzlichen Zuzahlungen, sobald deine jährliche Belastungsgrenze erreicht ist.",
     "path": {
       "to": "/ambulant",
-      "text": "Beiträge, Leistungen und Bedingungen zusammen prüfen.",
+      "text": "Zuzahlungen bis zur Grenze? Sieh, was der Topf erstattet",
       "label": "Leistungen ansehen"
     }
   },
-  "lead": "Die AOK befreit dich auf Antrag von weiteren gesetzlichen Zuzahlungen, sobald deine jährliche Belastungsgrenze erreicht ist. Diese liegt grundsätzlich bei zwei Prozent der Bruttoeinnahmen zum Lebensunterhalt, bei anerkannter schwerwiegender chronischer Erkrankung unter den gesetzlichen Voraussetzungen bei einem Prozent.",
+  "lead": "Die Zuzahlungen für Rezepte und Therapien summieren sich bei dir? Dann kannst du dich bei der AOK befreien lassen, sobald deine Belastungsgrenze erreicht ist. Diese liegt grundsätzlich bei zwei Prozent der Bruttoeinnahmen zum Lebensunterhalt, bei anerkannter schwerwiegender chronischer Erkrankung unter den gesetzlichen Voraussetzungen bei einem Prozent.",
   "sections": [
     {
       "id": "antrag",
@@ -266,7 +266,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Erst die AOK-Befreiung klären, danach bei Bedarf die Zuzahlungsleistung eines Zusatzvertrags prüfen.",
+          "text": "Erst die AOK-Befreiung beantragen. Was du bis zur Grenze zuzahlst, kann der Zuzahlungs-Topf im ambulanten Tarif erstatten.",
           "label": "Ambulante Leistungen ansehen"
         }
       ]

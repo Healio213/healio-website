@@ -45,7 +45,7 @@ export const article = {
     "text": "Unterscheide gesetzliches Screening, frühere Vertragsangebote und Rechnungserstattung. Die Praxis muss den passenden Leistungsweg vorab klären.",
     "path": {
       "to": "/ambulant",
-      "text": "Zusätzliche Vorsorge und Tarifgrenzen prüfen",
+      "text": "Mehr Vorsorge als die TK zahlt? Topf ansehen",
       "label": "Ambulante Tarife bei Healio öffnen"
     }
   },
@@ -198,7 +198,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "comparison",
-          "text": "Zusätzliche Vorsorge und Tarifgrenzen prüfen",
+          "text": "Mehr Vorsorge als die TK zahlt? Topf ansehen",
           "label": "Ambulante Tarife bei Healio öffnen"
         }
       ]

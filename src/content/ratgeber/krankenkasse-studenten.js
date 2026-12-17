@@ -34,11 +34,11 @@ export const article = {
     "text": "Für Studenten entscheidet zuerst der Versicherungsstatus: Familienversicherung, studentische Pflichtversicherung oder eine andere Mitgliedschaft.",
     "path": {
       "to": "/kassenbonus",
-      "text": "Kassenleistungen und Bonusbedingungen einordnen.",
+      "text": "Studierst du? Hol dir den Bonus deiner Kasse",
       "label": "Kassenbonus ansehen"
     }
   },
-  "lead": "Für Studenten entscheidet zuerst der Versicherungsstatus: Familienversicherung, studentische Pflichtversicherung oder eine andere Mitgliedschaft. Im Studierendenbeitrag sind der gesetzliche Grundbeitrag und die Pflegeversicherung gleich geregelt, der Zusatzbeitrag unterscheidet sich je nach Krankenkasse.",
+  "lead": "Du fängst an zu studieren und musst dich um deine Krankenkasse kümmern? Im Studierendenbeitrag sind der gesetzliche Grundbeitrag und die Pflegeversicherung gleich geregelt, der Zusatzbeitrag unterscheidet sich je nach Krankenkasse.",
   "sections": [
     {
       "id": "status",
@@ -148,7 +148,7 @@ export const article = {
           "type": "path",
           "to": "/kassenbonus",
           "icon": "comparison",
-          "text": "Ordne Kassenleistungen und Bonusbedingungen getrennt vom Beitragsvergleich ein.",
+          "text": "Neben dem Beitrag zählt, was deine Kasse dir als Bonus zahlt. Sieh nach, wie du ihn nutzen kannst.",
           "label": "Kassenbonus ansehen"
         }
       ]

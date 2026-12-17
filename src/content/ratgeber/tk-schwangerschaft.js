@@ -43,11 +43,11 @@ export const article = {
     "text": "Bei der TK bekommst du die gesetzliche Schwangerschaftsvorsorge und Hebammenhilfe sowie bestimmte Extras nach ihrer Satzung. Dazu zählen unter Voraussetzungen Rufbereitschaft bis 250 EUR je Schwangerschaft, bestimmte verordnete Arzneimittel und ein Zuschuss zum Partnerkurs.",
     "path": {
       "to": "/ambulant",
-      "text": "Private Zusatzleistungen und Vertragsgrenzen prüfen",
+      "text": "Mehr als die TK zahlt? Ambulante Tarife im Überblick",
       "label": "Ambulanten Zusatzschutz ansehen"
     }
   },
-  "lead": "Bei der TK bekommst du die gesetzliche Schwangerschaftsvorsorge und Hebammenhilfe sowie bestimmte Extras nach ihrer Satzung. Dazu zählen unter Voraussetzungen Rufbereitschaft bis 250 EUR je Schwangerschaft, bestimmte verordnete Arzneimittel und ein Zuschuss zum Partnerkurs.",
+  "lead": "Du bist schwanger und bei der TK versichert? Dann bekommst du einiges, das über die gesetzliche Vorsorge hinausgeht. Hier steht, was es ist und welche Voraussetzungen gelten.",
   "sections": [
     {
       "id": "grundversorgung",
@@ -228,7 +228,7 @@ export const article = {
           "type": "path",
           "to": "/ambulant",
           "icon": "ambulant",
-          "text": "Private Zusatzleistungen und Vertragsgrenzen prüfen",
+          "text": "Mehr als die TK zahlt? Ambulante Tarife im Überblick",
           "label": "Ambulanten Zusatzschutz ansehen"
         }
       ]

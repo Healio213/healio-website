@@ -666,8 +666,8 @@ for (const [label, source] of [['Vorlage', layout], ['Uebersicht', overview]]) {
 // darf dort kein zweiter, schwebender Gespraechsweg auftauchen.
 const nitaWidget = read('src/components/NitaConsentWidget.jsx');
 expect(
-  /const NITA_HIDDEN_ROUTE_PREFIXES = Object\.freeze\(\['\/ratgeber'\]\)/.test(nitaWidget),
-  'Der Ratgeber muss in der Sperrliste des Nita-Widgets stehen.',
+  /const NITA_HIDDEN_ROUTE_PREFIXES = Object\.freeze\(\['\/ratgeber', '\/blog', '\/en\/blog'\]\)/.test(nitaWidget),
+  'Ratgeber und Blog (seit 17.12.2026) müssen in der Sperrliste des Nita-Widgets stehen.',
 );
 expect(
   /if \(!HEALIO_VOICE_CONTACT_ENABLED \|\| isNitaHiddenRoute\(pathname\)\) return null;/.test(nitaWidget),
@@ -1530,7 +1530,8 @@ for (const article of ratgeberArticles) {
 const bausteine = read('src/components/ratgeber/RatgeberBausteine.jsx');
 const rechnerKarteQuelle = bausteine.slice(bausteine.indexOf('export const RechnerKarte'), bausteine.indexOf('export const FaqAccordion'));
 expect(rechnerKarteQuelle.length > 200, 'RatgeberBausteine.jsx: RechnerKarte fehlt.');
-expect(/withAdClickIds\(rechner\.to, search\)/.test(rechnerKarteQuelle), 'RechnerKarte: interne Ziele reichen die Klick-Kennung über withAdClickIds weiter.');
+// Seit 17.12.2026 springt ein Ziel auf den Anfang von /ambulant über zielZurTarifwahl direkt in die Tarifwahl.
+expect(/withAdClickIds\((?:zielZurTarifwahl\()?rechner\.to\)?, search\)/.test(rechnerKarteQuelle), 'RechnerKarte: interne Ziele reichen die Klick-Kennung über withAdClickIds weiter.');
 expect(/min-h-\[3\.25rem\]/.test(rechnerKarteQuelle), 'RechnerKarte: Tippfläche des Knopfs mindestens 44 px (min-h-[3.25rem]).');
 expect(/data-ratgeber-rechner=/.test(rechnerKarteQuelle), 'RechnerKarte: Markierung data-ratgeber-rechner fehlt.');
 expect(!/fetch\(|sendBeacon|dataLayer|gtag|fbq|track[A-Z]\w*\(|onClick|localStorage|sessionStorage/.test(rechnerKarteQuelle), 'RechnerKarte: Die Karte darf nichts messen oder speichern.');
