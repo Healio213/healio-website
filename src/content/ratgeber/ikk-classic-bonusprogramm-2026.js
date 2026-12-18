@@ -18,9 +18,10 @@
  *   - Der "Geheimtipp fuer Schwangere" ist ein eigener H2-Abschnitt, weil
  *     die Artikelvorlage nur H2 kennt.
  *
- * Zahlenregel (Frank, 21.09.2026): "bis zu 1.155 EUR laut Satzung" ist ein
- * theoretischer Hoechstwert, "400 bis 700 EUR in der breiten Masse" eine
- * gekennzeichnete Einschaetzung. Keine persoenliche Bonuszahl.
+ * Zahlenregel (Franks Entscheidung 18.12.2026, 81. Satzungsnachtrag): ab 2027
+ * laut Satzung bis zu 500 EUR Zuschuss im Jahr, in der Regel 400 bis 500 EUR
+ * als gekennzeichnete Einschaetzung. Die Werte 2026 stehen nicht mehr im Text.
+ * Keine persoenliche Bonuszahl.
  *
  * Ausbau 05.10.2026 (Marktanalyse, Semrush DE): Die meisten Suchen zur
  * IKK classic betreffen das Bonusheft (PDF, Formular, anfordern,
@@ -39,8 +40,9 @@
  *
  * Korrektur 05.10.2026: Die Saetze "Einen Maximalbetrag gibt es nicht" bzw.
  * "nennen die Teilnahmebedingungen ausdruecklich nicht" sind gestrichen. Sie
- * lasen sich wie "ohne Obergrenze" (Sperrliste) und hoben das "bis zu 810 /
- * 1.155 EUR" daneben wieder auf.
+ * lasen sich wie "ohne Obergrenze" (Sperrliste) und hoben den Satzungswert
+ * daneben wieder auf. Seit dem 81. Satzungsnachtrag gilt ab 2027 ohnehin der
+ * Höchstbetrag von 500 EUR.
  */
 
 export const article = {
@@ -66,10 +68,10 @@ export const article = {
   answerBlock: {
     question: 'Kann der IKK-classic-Bonus eine Zusatzversicherung bezahlen?',
     answer:
-      'Ja, wenn du beim Antrag statt des Geldbonus den zweckgebundenen Zuschuss wählst: Er beträgt das Dreifache des Bonusbetrags, höchstens aber deine nachgewiesenen Kosten. Weil der Jahresbeitrag einer privaten Krankenzusatzversicherung zu den zuschussfähigen Leistungen zählt (Nr. 63), kann der Bonus diesen Beitrag je nach Maßnahmen und Beitragshöhe ganz oder teilweise tragen.',
+      'Ja, wenn du beim Antrag statt des Geldbonus den zweckgebundenen Zuschuss wählst: Er beträgt das Dreifache des Bonusbetrags, höchstens aber deine nachgewiesenen Kosten und 500 EUR im Jahr. Weil der Jahresbeitrag einer privaten Krankenzusatzversicherung zu den zuschussfähigen Leistungen zählt (Nr. 63), kann der Bonus diesen Beitrag je nach Maßnahmen und Beitragshöhe ganz oder teilweise tragen.',
   },
   lead:
-    'Die IKK classic zahlt für Vorsorge, Impfungen und Sport einen Geldbonus schon ab der ersten anerkannten Maßnahme, und wer stattdessen den zweckgebundenen Zuschuss wählt, bekommt den dreifachen Betrag, höchstens aber die selbst nachgewiesenen Kosten. Weil der Jahresbeitrag einer privaten Krankenzusatzversicherung ausdrücklich zu den zuschussfähigen Leistungen gehört, kann der Bonus diesen Beitrag je nach nachgewiesenen Maßnahmen und eigenen Kosten ganz oder teilweise tragen. Ausgezahlt wird nie mehr, als du selbst bezahlt hast.',
+    'Ab dem Bonusjahr 2027 gilt laut 81. Satzungsnachtrag: höchstens 500 EUR Zuschuss im Jahr, Zahnvorsorge und Impfung bringen je 10 EUR Geldbonus, die vollständige Mutterschaftsvorsorge pauschal 100 EUR. Die Werte auf dieser Seite gelten ab dem Bonusjahr 2027; den Antrag für das Bonusjahr 2026 stellst du bis zum 31.03.2027. Die IKK classic zahlt für Vorsorge, Impfungen und Sport einen Geldbonus schon ab der ersten anerkannten Maßnahme, und wer stattdessen den zweckgebundenen Zuschuss wählt, bekommt den dreifachen Betrag, höchstens aber die selbst nachgewiesenen Kosten. Weil der Jahresbeitrag einer privaten Krankenzusatzversicherung ausdrücklich zu den zuschussfähigen Leistungen gehört, kann der Bonus diesen Beitrag je nach nachgewiesenen Maßnahmen und eigenen Kosten ganz oder teilweise tragen. Ausgezahlt wird nie mehr, als du selbst bezahlt hast.',
 
   sections: [
     {
@@ -81,22 +83,22 @@ export const article = {
           items: [
             {
               lead: 'Bonus ab der ersten Maßnahme.',
-              text: 'Vorsorge und Zahnkontrollen bringen 5 bis 10 EUR je Position, Kurse, Studio, Verein und Statuswerte je 25 EUR.',
+              text: 'Vorsorge, Zahnkontrollen und Impfungen bringen 10 EUR je Position, die vollständige Mutterschaftsvorsorge pauschal 100 EUR, Kurse, Studio, Verein und Statuswerte je 25 EUR.',
             },
             {
               lead: 'Zuschuss statt Geld bringt das Dreifache,',
               text: 'aber nur, wenn du im selben Kalenderjahr mindestens eine der Leistungen Nr. 60 bis 67 selbst bezahlt hast. Nr. 63 ist der Jahresbeitrag für Krankenzusatz-, Pflegezusatz- und Auslandsreisekrankenversicherung.',
             },
             {
-              lead: 'Gedeckelt auf deine echten Kosten.',
-              text: 'Ein rechnerischer Zuschuss von 405 EUR bei 240 EUR Jahresbeitrag ergibt 240 EUR. Ein Plus entsteht nie.',
+              lead: 'Gedeckelt auf deine echten Kosten und auf 500 EUR im Jahr.',
+              text: 'Ein rechnerischer Zuschuss von 450 EUR bei 240 EUR Jahresbeitrag ergibt 240 EUR. Ein Plus entsteht nie.',
             },
             {
-              lead: 'Laut Satzung sind bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Werte.',
-              text: 'Nach unserer Einschätzung aus der Beratung, ausdrücklich keine Belegzahl, kommen in der breiten Masse 400 bis 700 EUR zusammen; belegt durchgerechnet sind 105, 405 und 810 EUR. Wer als Modellfall wirklich jede für ihn geltende Vorsorge in einem Jahr mitnimmt und dazu vier Aktivitäten plus zwei Abzeichen nachweist, kommt auf 810 EUR.',
+              lead: 'Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR.',
+              text: 'Nach unserer Einschätzung aus der Beratung, ausdrücklich keine Belegzahl, kommen in der Regel 400 bis 500 EUR zusammen; durchgerechnet sind 150, 450 und 500 EUR. Wer als Modellfall wirklich jede für ihn geltende Vorsorge in einem Jahr mitnimmt und dazu vier Aktivitäten plus zwei Abzeichen nachweist, erreicht mit 500 EUR den Höchstbetrag.',
             },
             {
-              lead: 'Frist 31.03.2027,',
+              lead: 'Frist 31.03.2028,',
               text: 'und gegenzurechnen ist der Zusatzbeitrag von 3,85 Prozent.',
             },
           ],
@@ -105,11 +107,11 @@ export const article = {
     },
     {
       id: 'funktionsweise',
-      heading: 'Wie funktioniert das IKK classic Bonusprogramm 2026?',
+      heading: 'Wie funktioniert das IKK classic Bonusprogramm 2027?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Du sammelst im Kalenderjahr 2026 Vorsorgeuntersuchungen, Impfungen und sportliche Aktivitäten und weist sie der IKK classic nach. Jede anerkannte Maßnahme hat einen festen Geldbetrag, eine Mindestzahl gibt es nicht: Schon die erste zählt.',
+          text: 'Du sammelst im Kalenderjahr 2027 Vorsorgeuntersuchungen, Impfungen und sportliche Aktivitäten und weist sie der IKK classic nach. Jede anerkannte Maßnahme hat einen festen Geldbetrag, eine Mindestzahl gibt es nicht: Schon die erste zählt.',
         },
         {
           type: 'paragraph',
@@ -117,7 +119,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Beim Antrag entscheidest du dich für genau eine von zwei Auszahlungsarten, den Geldbonus aufs Konto oder den zweckgebundenen Zuschuss in dreifacher Höhe. Beides zusammen geht nicht. Jede Maßnahme muss zwischen dem 01.01.2026 und dem 31.12.2026 stattfinden, der vollständige Antrag muss bis zum 31.03.2027 vorliegen, per App, Onlinefiliale, Post oder persönlich.',
+          text: 'Beim Antrag entscheidest du dich für genau eine von zwei Auszahlungsarten, den Geldbonus aufs Konto oder den zweckgebundenen Zuschuss in dreifacher Höhe, höchstens 500 EUR im Jahr. Beides zusammen geht nicht. Jede Maßnahme muss zwischen dem 01.01.2027 und dem 31.12.2027 stattfinden, der vollständige Antrag muss bis zum 31.03.2028 vorliegen, per App, Onlinefiliale, Post oder persönlich.',
         },
       ],
     },
@@ -145,7 +147,7 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Das Infoblatt und die Teilnahmebedingungen zum Bonusjahr 2026 stellt die IKK classic als PDF auf ihrer ' },
+            { text: 'Das Infoblatt und die Teilnahmebedingungen stellt die IKK classic als PDF auf ihrer ' },
             { text: 'Bonusseite', href: 'https://www.ikk-classic.de/pk/rv/produkte/bonusprogramm' },
             { text: ' bereit, dazu ein Merkblatt zum Fotonachweis in der App.' },
           ],
@@ -176,27 +178,27 @@ export const article = {
     },
     {
       id: 'positionen',
-      heading: 'Welche Positionen sind 2026 bonusfähig?',
+      heading: 'Welche Positionen sind 2027 bonusfähig?',
       blocks: [
         {
           type: 'table',
-          caption: 'Bonusfähige Positionen der IKK classic 2026',
+          caption: 'Bonusfähige Positionen der IKK classic 2027',
           head: ['Bereich (Nummern)', 'Geldbonus', 'Zuschuss (3-fach)'],
           rows: [
-            ['Schutzimpfung, abgeschlossene Immunisierung (01)', 'je 5 EUR', 'je 15 EUR'],
+            ['Schutzimpfung, abgeschlossene Immunisierung (01)', 'je 10 EUR', 'je 30 EUR'],
             ['Gesetzliche Vorsorge: Check-up, Krebsfrüherkennung, Darm, Haut, Mammographie, Lungenkrebs (02 bis 08, 28)', 'je 10 EUR', 'je 30 EUR'],
-            ['Mutterschaftsvorsorge (09)', 'je 10 EUR', 'je 30 EUR'],
-            ['Zahnvorsorge, je Halbjahr eine Kontrolle ab 6 Jahren (10, 11)', 'je 5 EUR', 'je 15 EUR'],
+            ['Vollständige Mutterschaftsvorsorge (09), pauschal', '100 EUR', '300 EUR'],
+            ['Zahnvorsorge, je Halbjahr eine Kontrolle ab 6 Jahren (10, 11)', 'je 10 EUR', 'je 30 EUR'],
             ['Kindervorsorge U1 bis U11, J1, J2 (12 bis 25)', 'je 10 EUR', 'je 30 EUR'],
-            ['Zahnärztliche Früherkennung Z1 bis Z6 (26)', 'je 5 EUR', 'je 15 EUR'],
+            ['Zahnärztliche Früherkennung Z1 bis Z6 (26)', 'je 10 EUR', 'je 30 EUR'],
             ['Amblyopie-Screening, neu 2026 (27)', 'je 10 EUR', 'je 30 EUR'],
             ['Gesundheitskurs, Studio, Sportverein, angeleiteter Gemeinschaftssport, Rückbildung (40 bis 44)', 'je 25 EUR', 'je 75 EUR'],
-            ['Sportabzeichen, Leistungsabzeichen, BMI, Blutdruck (50 bis 53)', 'je 25 EUR', 'je 75 EUR'],
+            ['Sportabzeichen (mit regelmäßiger qualitätsgesicherter Vorbereitung), Leistungsabzeichen, BMI, Blutdruck (50 bis 53)', 'je 25 EUR', 'je 75 EUR'],
           ],
         },
         {
           type: 'paragraph',
-          text: 'Zwei Regeln entscheiden über die Summe. Nur die Nummern 01, 09, 26 und 27 sind mehrfach im selben Jahr nachweisbar, alle anderen zählen einmal je Teilnahmezeitraum. Und die Statuswerte sind gekoppelt: BMI, Blutdruck, Sportabzeichen und Leistungsabzeichen zählen nur, wenn du zusätzlich mindestens eine Maßnahme aus Nr. 40 bis 44 nachweist. Einen Nichtraucher-Status bonifiziert die IKK classic 2026 nicht, die Position steht weder im Infoblatt noch in § 34 der Satzung.',
+          text: 'Drei Regeln entscheiden über die Summe. Nur die Nummern 01, 26 und 27 sind mehrfach im selben Jahr nachweisbar, die vollständige Mutterschaftsvorsorge (09) zählt einmal pauschal, alle anderen zählen einmal je Teilnahmezeitraum. Der Zuschuss ist außerdem auf 500 EUR im Jahr begrenzt. Und die Statuswerte sind gekoppelt: BMI, Blutdruck, Sportabzeichen und Leistungsabzeichen zählen nur, wenn du zusätzlich mindestens eine Maßnahme aus Nr. 40 bis 44 nachweist. Einen Nichtraucher-Status bonifiziert die IKK classic nicht, die Position steht weder im Infoblatt noch in § 34 der Satzung.',
         },
       ],
     },
@@ -206,11 +208,11 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Der Satzungswortlaut ist klar: Der Zuschuss beträgt das Dreifache der berechneten Bonuszahlung, und bei Kosten unterhalb dieses Zuschusses werden maximal die tatsächlichen Aufwendungen erstattet.',
+          text: 'Der Satzungswortlaut ist klar: Der Zuschuss beträgt das Dreifache der berechneten Bonuszahlung, ausgezahlt wird er maximal bis zur Höhe der nachgewiesenen Kosten und höchstens bis zu 500 EUR je Teilnahmezeitraum, also je Kalenderjahr.',
         },
         {
           type: 'paragraph',
-          text: 'Bedingung ist, dass du im Jahr 2026 selbst mindestens eine von acht abschließend aufgezählten Zuschussleistungen bezahlt hast:',
+          text: 'Bedingung ist, dass du im Jahr 2027 selbst mindestens eine von acht abschließend aufgezählten Zuschussleistungen bezahlt hast:',
         },
         {
           type: 'table',
@@ -229,7 +231,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Nr. 63 ist der Hebel, um den es hier geht. Du kreuzt auf dem Antrag "Zuschuss" an, trägst Nummer und Gesamtkosten in das Zuschussfeld ein, nicht in die Stempelfelder, und legst die Rechnungsnachweise bei. Der Zuschuss kann nie höher sein als deine eigenen Ausgaben: Erreichst du rechnerisch 405 EUR, zahlst aber nur 240 EUR Jahresbeitrag, bekommst du 240 EUR.',
+          text: 'Nr. 63 ist der Hebel, um den es hier geht. Du kreuzt auf dem Antrag "Zuschuss" an, trägst Nummer und Gesamtkosten in das Zuschussfeld ein, nicht in die Stempelfelder, und legst die Rechnungsnachweise bei. Der Zuschuss kann nie höher sein als deine eigenen Ausgaben: Erreichst du rechnerisch 450 EUR, zahlst aber nur 240 EUR Jahresbeitrag, bekommst du 240 EUR.',
         },
         {
           // Kurzcheck-Einstieg (02.12.2026): Leser antwortet hier, weiter auf /check/naturheilkunde.
@@ -246,32 +248,32 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Belegbar sind drei durchgerechnete Stufen. Die vierte Zeile ist keine Erfahrung, sondern die rechnerische Obergrenze aus der Satzung:',
+          text: 'Durchgerechnet sind vier Stufen nach den Werten ab 2027. In den beiden letzten Zeilen greift der Höchstbetrag von 500 EUR aus dem 81. Satzungsnachtrag:',
         },
         {
           type: 'table',
           caption: 'Durchgerechnete Bonusszenarien',
           head: ['Szenario', 'Geldbonus', 'Zuschusswert'],
           rows: [
-            ['Vorsorge-Minimum: Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung', '35 EUR', '105 EUR'],
-            ['Sportlich: dazu Studio, Verein, BMI, Blutdruck', '135 EUR', '405 EUR'],
-            ['Modellfall, alle Positionen in einem Jahr, ohne Schwangerschaftsvorsorge (Frau, 50 Jahre, rauchend)', '270 EUR', '810 EUR'],
-            ['Satzungs-Top-Szenario mit Schwangerschaftsvorsorge (rechnerische Obergrenze, nicht belegt)', '385 EUR', '1.155 EUR'],
+            ['Vorsorge-Minimum: Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung', '50 EUR', '150 EUR'],
+            ['Sportlich: dazu Studio, Verein, BMI, Blutdruck', '150 EUR', '450 EUR'],
+            ['Modellfall, alle Positionen in einem Jahr, ohne Schwangerschaftsvorsorge (Frau, 50 Jahre, rauchend)', '280 EUR', '500 EUR (Höchstbetrag)'],
+            ['Schwangerschaft mit vollständiger Mutterschaftsvorsorge und allen übrigen Positionen', '385 EUR', '500 EUR (Höchstbetrag)'],
           ],
         },
         {
           type: 'paragraph',
-          text: 'Das Satzungs-Top-Szenario von bis zu 1.155 EUR setzt voraus, dass wirklich jede Position zusammenkommt, einschließlich der Schwangerschaftsvorsorgen. Das erreicht kaum jemand, deshalb ist es ein theoretischer Wert. Unsere Einschätzung aus der Beratung, ausdrücklich keine Belegzahl: In der breiten Masse landen aktive Versicherte beim Zuschusswert zwischen 400 und 700 EUR im Jahr, also zwischen dem sportlichen und dem voll ausgeschöpften Szenario.',
+          text: 'Den Höchstbetrag von 500 EUR erreichst du, wenn viele Positionen zusammenkommen, in der Schwangerschaft schon mit wenigen, weil die vollständige Mutterschaftsvorsorge allein 300 EUR Zuschuss bringt. Darüber hinaus zahlt die IKK classic nichts mehr, auch wenn rechnerisch mehr zusammenkäme. Unsere Einschätzung aus der Beratung, ausdrücklich keine Belegzahl: In der Regel landen aktive Versicherte beim Zuschuss zwischen 400 und 500 EUR im Jahr, also in der Nähe des sportlichen Szenarios und des Höchstbetrags.',
         },
       ],
     },
     {
       id: 'schwangerschaft',
-      heading: 'Warum in der Schwangerschaft besonders viele Positionen zusammenkommen',
+      heading: 'Warum in der Schwangerschaft der Höchstbetrag besonders schnell erreicht ist',
       blocks: [
         {
           type: 'paragraph',
-          text: 'In der Schwangerschaft kommen mehr bonusfähige Positionen zusammen als sonst, weil jede Mutterschaftsvorsorge bei der IKK classic einzeln zählt. Wie viele davon anerkannt werden, nennt die IKK classic in keinem öffentlichen Dokument; der Satzungswert von 1.155 EUR bleibt deshalb auch hier ein theoretischer Rechenwert. Wer schwanger ist, ohnehin zu jeder Vorsorge geht und Zahnarzt, Impfschutz, Sport und Statuswerte mitnimmt, kommt dem Wert näher als andere.',
+          text: 'In der Schwangerschaft kommt mehr zusammen als sonst, weil die vollständige Mutterschaftsvorsorge bei der IKK classic pauschal mit 100 EUR Geldbonus zählt, als Zuschuss 300 EUR. Wer schwanger ist, ohnehin zu jeder Vorsorge geht und Zahnarzt, Impfschutz, Sport und Statuswerte mitnimmt, erreicht damit den Höchstbetrag von 500 EUR im Jahr.',
         },
         {
           type: 'segments',
@@ -326,9 +328,9 @@ export const article = {
         {
           type: 'list',
           items: [
-            '105 EUR Zuschusswert: lohnt nicht.',
-            '405 EUR: lohnt, sofern du auch 405 EUR eigene Kosten nach Nr. 60 bis 67 nachweist.',
-            '810 EUR: lohnt deutlich, wieder nur bis zur Höhe der nachgewiesenen Kosten.',
+            '150 EUR Zuschusswert: lohnt nicht.',
+            '450 EUR: lohnt, sofern du auch 450 EUR eigene Kosten nach Nr. 60 bis 67 nachweist.',
+            '500 EUR, der Höchstbetrag: lohnt deutlich, wieder nur bis zur Höhe der nachgewiesenen Kosten.',
           ],
         },
         {
@@ -387,17 +389,17 @@ export const article = {
     {
       question: 'Kann der IKK-classic-Bonus eine Zusatzversicherung bezahlen?',
       answer:
-        'Ja, wenn du beim Antrag statt des Geldbonus den zweckgebundenen Zuschuss wählst: Er beträgt das Dreifache des Bonusbetrags, höchstens aber deine nachgewiesenen Kosten. Weil der Jahresbeitrag einer privaten Krankenzusatzversicherung zu den zuschussfähigen Leistungen zählt (Nr. 63), kann der Bonus diesen Beitrag je nach Maßnahmen und Beitragshöhe ganz oder teilweise tragen.',
+        'Ja, wenn du beim Antrag statt des Geldbonus den zweckgebundenen Zuschuss wählst: Er beträgt das Dreifache des Bonusbetrags, höchstens aber deine nachgewiesenen Kosten und 500 EUR im Jahr. Weil der Jahresbeitrag einer privaten Krankenzusatzversicherung zu den zuschussfähigen Leistungen zählt (Nr. 63), kann der Bonus diesen Beitrag je nach Maßnahmen und Beitragshöhe ganz oder teilweise tragen.',
     },
     {
-      question: 'Bis wann muss ich das Bonusheft 2026 abgeben?',
+      question: 'Bis wann muss ich das Bonusheft 2027 abgeben?',
       answer:
-        'Der vollständige Bonusantrag für 2026 muss bis zum 31.03.2027 bei der IKK classic sein. Jede Maßnahme und jede Ausgabe muss ins Kalenderjahr 2026 fallen.',
+        'Der vollständige Bonusantrag für 2027 muss bis zum 31.03.2028 bei der IKK classic sein, der für 2026 noch bis zum 31.03.2027. Jede Maßnahme und jede Ausgabe muss ins Kalenderjahr fallen, für das du den Antrag stellst.',
     },
     {
       question: 'Wie funktioniert das IKK Bonussystem?',
       answer:
-        'Du sammelst im Kalenderjahr Vorsorge, Impfungen, Aktivitäten und Statuswerte. Jede anerkannte Maßnahme hat einen festen Betrag, schon die erste zählt. Statuswerte wie BMI und Blutdruck zählen nur zusammen mit einer Aktivität. Beim Antrag wählst du Geldbonus oder den dreifachen Zuschuss, der höchstens deine nachgewiesenen Kosten erstattet.',
+        'Du sammelst im Kalenderjahr Vorsorge, Impfungen, Aktivitäten und Statuswerte. Jede anerkannte Maßnahme hat einen festen Betrag, schon die erste zählt. Statuswerte wie BMI und Blutdruck zählen nur zusammen mit einer Aktivität. Beim Antrag wählst du Geldbonus oder den dreifachen Zuschuss, der höchstens deine nachgewiesenen Kosten und höchstens 500 EUR im Jahr erstattet.',
     },
     {
       question: 'Kann ich das IKK Bonusheft ausdrucken?',
@@ -407,7 +409,7 @@ export const article = {
     {
       question: 'Gibt es das IKK classic Bonusheft als PDF?',
       answer:
-        'Ein gedrucktes Bonusheft nennt die IKK classic auf ihrer Bonusseite nicht. Als PDF stehen dort das Infoblatt und die Teilnahmebedingungen 2026. Den Antrag stellst du in der IKK classic-App oder auf dem Papierantrag, den du persönlich, per Post, per E-Mail oder in der Onlinefiliale einreichst.',
+        'Ein gedrucktes Bonusheft nennt die IKK classic auf ihrer Bonusseite nicht. Als PDF stehen dort das Infoblatt und die Teilnahmebedingungen. Den Antrag stellst du in der IKK classic-App oder auf dem Papierantrag, den du persönlich, per Post, per E-Mail oder in der Onlinefiliale einreichst.',
     },
     {
       question: 'Wie oft zahlt die IKK classic den Bonus aus?',
@@ -422,7 +424,7 @@ export const article = {
     {
       question: 'Zahlt der Bonus meine Zusatzversicherung?',
       answer:
-        'Der Jahresbeitrag einer Krankenzusatz-, Pflegezusatz- oder Auslandsreisekrankenversicherung ist als Zuschussleistung Nr. 63 anrechenbar. Ausgezahlt wird höchstens der nachgewiesene Betrag.',
+        'Der Jahresbeitrag einer Krankenzusatz-, Pflegezusatz- oder Auslandsreisekrankenversicherung ist als Zuschussleistung Nr. 63 anrechenbar. Ausgezahlt wird höchstens der nachgewiesene Betrag, im Jahr aber nicht mehr als 500 EUR.',
     },
     {
       question: 'Ist der Bonus steuerpflichtig?',
@@ -450,7 +452,7 @@ export const article = {
     blocks: [
       {
         type: 'paragraph',
-        text: 'Der Bonus wird erst dann zu echtem Schutz, wenn er auf einen Beitrag trifft. Genau dafür ist Zuschussleistung Nr. 63 gedacht: Der Jahresbeitrag einer Krankenzusatzversicherung ist anrechenbar, der Zuschuss läuft in dreifacher Höhe, gedeckelt auf das, was du wirklich gezahlt hast.',
+        text: 'Der Bonus wird erst dann zu echtem Schutz, wenn er auf einen Beitrag trifft. Genau dafür ist Zuschussleistung Nr. 63 gedacht: Der Jahresbeitrag einer Krankenzusatzversicherung ist anrechenbar, der Zuschuss läuft in dreifacher Höhe, gedeckelt auf das, was du wirklich gezahlt hast, und auf 500 EUR im Jahr.',
       },
       {
         type: 'paragraph',
@@ -479,7 +481,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach Satzung, Teilnahmebedingungen und Infoblatt der IKK classic zum Bonusjahr 2026, maßgeblich sind immer die Originaldokumente der Kasse.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach Satzung einschließlich 81. Nachtrag, Teilnahmebedingungen und Infoblatt der IKK classic, maßgeblich sind immer die Originaldokumente der Kasse.',
 };
 
 export default article;

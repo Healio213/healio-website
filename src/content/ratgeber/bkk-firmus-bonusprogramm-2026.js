@@ -309,7 +309,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden möchtest, lohnt eine persönliche Gegenrechnung mit der IKK classic. In einem passenden Maßnahmenmodell sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr ohne Schwangerschaft möglich. Healio nennt dafür realistisch 400 bis 700 EUR als Planungsorientierung. Das setzt ausreichend anerkannte eigene Kosten voraus und ist kein Anspruch jedes Versicherten. In § 34 der IKK-Satzung werden die einzelnen Maßnahmen und der dreifache Zuschuss geregelt; 810 EUR sind keine pauschale Satzungsobergrenze. Bei ungeeigneten oder nicht nachgewiesenen Maßnahmen fällt dein Zuschuss geringer aus. Hinzu kommt der Unterschied im Zusatzbeitrag: 3,85 Prozent bei der IKK classic gegenüber 2,18 Prozent bei der BKK firmus, also 1,67 Prozentpunkte, laut GKV-Liste am 7. Oktober 2026."
+          "text": "Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden möchtest, lohnt eine persönliche Gegenrechnung mit der IKK classic. In einem passenden Maßnahmenmodell sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. Healio nennt dafür in der Regel 400 bis 500 EUR als Planungsorientierung. Das setzt ausreichend anerkannte eigene Kosten voraus und ist kein Anspruch jedes Versicherten. In § 34 der IKK-Satzung werden die einzelnen Maßnahmen, der dreifache Zuschuss und ab 2027 die Obergrenze von 500 EUR je Kalenderjahr geregelt. Bei ungeeigneten oder nicht nachgewiesenen Maßnahmen fällt dein Zuschuss geringer aus. Hinzu kommt der Unterschied im Zusatzbeitrag: 3,85 Prozent bei der IKK classic gegenüber 2,18 Prozent bei der BKK firmus, also 1,67 Prozentpunkte, laut GKV-Liste am 7. Oktober 2026."
         },
         {
           "type": "paragraph",
@@ -334,18 +334,18 @@ export const article = {
             ],
             [
               "IKK classic: zwei Früherkennungen, eine Zahnkontrolle, zwei abgeschlossene Immunisierungen",
-              "105 EUR nutzbarer Zuschuss",
+              "150 EUR nutzbarer Zuschuss",
               "350,70 EUR",
-              "minus 295,70 EUR"
+              "minus 250,70 EUR"
             ],
             [
               "IKK classic: zusätzlich Sportverein, Präventionskurs, Sportabzeichen und gekoppelter Blutdrucknachweis",
-              "405 EUR nutzbarer Zuschuss",
+              "450 EUR nutzbarer Zuschuss",
               "350,70 EUR",
-              "plus 4,30 EUR"
+              "plus 49,30 EUR"
             ]
           ],
-          "note": "Eigene Modellrechnung nach IKK-§ 34 Abs. 2, 7 und 8: 2 × 10 EUR + 3 × 5 EUR ergeben 35 EUR Berechnungsbasis und dreifach 105 EUR Zuschuss. Vier weitere anerkannte Maßnahmen × 25 EUR ergeben insgesamt 135 EUR Basis und dreifach 405 EUR. Alle Maßnahmen müssen im Jahr möglich, qualitätsgesichert und belegt sein; Blutdruck ist an eine passende Aktivität gekoppelt. Der nutzbare Zuschuss setzt mindestens entsprechende anerkannte Eigenkosten voraus. Saldo = IKK-Zuschuss − 350,70 EUR Mehrbeitrag − 50 EUR firmus-Bonus. Die eigenen Kostenbeispiele sind keine Marktpreise."
+          "note": "Eigene Modellrechnung nach IKK-§ 34 Abs. 2, 7 und 8 in der Fassung des 81. Nachtrags: 2 × 10 EUR + 3 × 10 EUR ergeben 50 EUR Berechnungsbasis und dreifach 150 EUR Zuschuss. Vier weitere anerkannte Maßnahmen × 25 EUR ergeben insgesamt 150 EUR Basis und dreifach 450 EUR, unter dem Höchstbetrag von 500 EUR. Alle Maßnahmen müssen im Jahr möglich, qualitätsgesichert und belegt sein; Blutdruck ist an eine passende Aktivität gekoppelt. Der nutzbare Zuschuss setzt mindestens entsprechende anerkannte Eigenkosten voraus. Saldo = IKK-Zuschuss − 350,70 EUR Mehrbeitrag − 50 EUR firmus-Bonus. Die eigenen Kostenbeispiele sind keine Marktpreise."
         },
         {
           "type": "segments",

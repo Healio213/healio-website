@@ -72,9 +72,9 @@
  *     als schwanger an ("Wenn die Schwangerschaft schon besteht"). SDK
  *     ambulant ohne Wartezeit nach AVB AP-Tarife 1.753a Abschnitt II (am
  *     21.10.2026 neu geladen); "Gesundheitsfragen ja, keine Ablehnung".
- *   - Kassenbonus als Geheimtipp am Ende: IKK classic laut Satzung bis zu
- *     810 EUR, in der Schwangerschaft bis zu 1.155 EUR, breite Masse 400 bis
- *     700 EUR, Gegenrechnung mit dem Zusatzbeitrag 3,85 Prozent (Seite der
+ *   - Kassenbonus als Geheimtipp am Ende: IKK classic ab 2027 laut Satzung
+ *     bis zu 500 EUR, in der Regel 400 bis 500 EUR, Schwangere 300 EUR aus
+ *     der Mutterschaftsvorsorge, Gegenrechnung mit dem Zusatzbeitrag 3,85 Prozent (Seite der
  *     IKK classic zu den Beitragssätzen, wie im IKK-Ratgeber).
  *   - Elternzimmer als Wort in Text und FAQ, AOK-Frage mit der vorhandenen
  *     Satzungsstelle der AOK NordWest.
@@ -456,7 +456,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Erst der Schutz, dann der Bonus. Viele Krankenkassen zahlen ihren Bonus auf Wunsch als Zuschuss zu einer Zusatzversicherung. Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Höchstwerte. Realistisch liegen aktive Versicherte in der breiten Masse bei 400 bis 700 EUR im Jahr. Der Zuschuss trägt den Beitrag deiner Zusatzversicherung mit, höchstens bis zur Höhe der nachgewiesenen Kosten. Dagegen steht der Zusatzbeitrag der Kasse, bei der IKK classic 3,85 Prozent seit August 2026. Rechne also beides gegeneinander. Welche Kasse du wählst, entscheidest du.',
+          text: 'Erst der Schutz, dann der Bonus. Viele Krankenkassen zahlen ihren Bonus auf Wunsch als Zuschuss zu einer Zusatzversicherung. Bei der IKK classic gilt laut Satzung ab 2027 ein Höchstbetrag von 500 EUR Zuschuss im Jahr, aktive Versicherte liegen in der Regel bei 400 bis 500 EUR. Wer schwanger ist, kommt mit der vollständigen Mutterschaftsvorsorge allein auf 300 EUR Zuschuss. Der Zuschuss trägt den Beitrag deiner Zusatzversicherung mit, höchstens bis zur Höhe der nachgewiesenen Kosten. Dagegen steht der Zusatzbeitrag der Kasse, bei der IKK classic 3,85 Prozent seit August 2026. Rechne also beides gegeneinander. Welche Kasse du wählst, entscheidest du.',
         },
         {
           type: 'segments',

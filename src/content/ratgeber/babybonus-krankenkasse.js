@@ -25,9 +25,9 @@
  *   - Die Tabelle zeigt zwölf Kassen mit belegten Werten und Fundstelle. Sie ist
  *     kein Marktquerschnitt. Die sechs weiteren AOKs und andere Kassen stehen
  *     nicht darin, weil sie hier nicht geprüft wurden.
- *   - IKK classic: laut Satzung bis zu 810 EUR Zuschusswert im Jahr, in der
- *     Schwangerschaft bis zu 1.155 EUR, beides theoretisch; "realistisch 400 bis
- *     700 EUR" ist Einschätzung aus der Beratung und keine Belegzahl (wie im
+ *   - IKK classic (Franks Entscheidung 18.12.2026, 81. Satzungsnachtrag): ab
+ *     2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr; "in der Regel 400 bis
+ *     500 EUR" ist Einschätzung aus der Beratung und keine Belegzahl (wie im
  *     IKK-Ratgeber). Die Gegenrechnung mit dem Zusatzbeitrag steht im selben
  *     Absatz.
  *   - 10 Vorsorgeuntersuchungen im Rechenbeispiel sind Annahme; die Satzung
@@ -80,7 +80,7 @@ export const article = {
     facts: [
       { value: 'Je Kasse anders', label: 'Einen Babybonus zahlt nicht jede Kasse, die Satzung entscheidet' },
       { value: '190 EUR einmalig', label: 'Babybonus der mkk nach § 15 Abs. 3 ihrer Satzung' },
-      { value: '400 bis 700 EUR', label: 'IKK classic, realistischer Zuschusswert im Jahr, aus der Beratung' },
+      { value: '400 bis 500 EUR', label: 'IKK classic, realistischer Zuschusswert im Jahr, aus der Beratung' },
     ],
     text: 'Ein Babybonus ist eine freiwillige Leistung der Kasse und steht in ihrer Satzung. In der Tabelle reichen die Beträge von einmalig 50 EUR bis zu Budgets von 500 EUR je Schwangerschaft. Wie viel für dich zusammenkommt, hängt von Kasse und Bedingungen ab.',
     path: { to: '/stationaer', text: 'Wie der Bonus beim Zusatzschutz helfen kann', label: 'Klinik-Tarife ansehen' },
@@ -121,7 +121,7 @@ export const article = {
           caption: 'Babybonus und Zusatzleistungen rund um Schwangerschaft und Baby bei zwölf Krankenkassen mit Fundstelle in der Satzung',
           head: ['Krankenkasse', 'Was die Satzung vorsieht', 'Fundstelle laut KassenBoost'],
           rows: [
-            ['IKK classic', 'Bonus je gesetzlicher Mutterschaftsvorsorge 10 EUR, als Zuschuss zu einer Zusatzversicherung 30 EUR. Dazu Hebammen-Rufbereitschaft bis 250 EUR je Schwangerschaft und Zusatztests bis 100 EUR je Schwangerschaft.', 'Satzung Stand 01.08.2026, § 34 Abs. 2 Nr. 1 b, §§ 34c, 34g, 34h'],
+            ['IKK classic', 'Bonus für die vollständige Mutterschaftsvorsorge pauschal 100 EUR, als Zuschuss zu einer Zusatzversicherung 300 EUR, insgesamt höchstens 500 EUR Zuschuss im Jahr. Dazu Hebammen-Rufbereitschaft bis 250 EUR je Schwangerschaft und Zusatztests bis 100 EUR je Schwangerschaft.', 'Satzung Stand 01.08.2026, § 34 Abs. 2 Nr. 1 b, §§ 34c, 34g, 34h'],
             ['TK', 'Vollständige Vorsorge 5.000 Punkte, das sind 50 EUR, als Gesundheitsdividende 100 EUR bis zur Höhe nachgewiesener Kosten. Rufbereitschaft bis 250 EUR, Partnerkurs 80 Prozent bis 100 EUR.', 'Anlage 3 (Seite 34), Anlage 2 Ziffer 2 (Dividende), § 27g Abs. 2, § 27l'],
             ['Barmer', 'Vollständige Vorsorge 100 Punkte, das sind 10 EUR, als Zuschuss 20 EUR. Barmer Familie Plus bis 200 EUR je Schwangerschaft für alle Leistungen zusammen.', 'Anlage zu § 37 Teil 2, § 37 Abs. 3 Satz 2, § 28d Abs. 1 bis 3'],
             ['DAK', 'Vollständige Vorsorge 15 Punkte, ein Punkt entspricht 1 EUR. Rufbereitschaft bis 500 EUR je Schwangerschaft.', 'Anlage zu § 25, § 25 Abs. 3, § 19a Abs. 1 bis 10 (Betrag in Abs. 3)'],
@@ -144,11 +144,11 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, weil jede gesetzliche Vorsorge einzeln zählt, beides theoretische Werte. In der breiten Masse sind realistisch 400 bis 700 EUR zu erwarten, das ist unsere Einschätzung aus der Beratung und ausdrücklich keine Belegzahl. Dagegen steht der Zusatzbeitrag von 3,85 Prozent, den die IKK classic 2026 verlangt, und wer wechselt, rechnet beides gegeneinander.',
+          text: 'Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR Zuschuss, und mit wenigen weiteren Maßnahmen ist der Höchstbetrag erreicht. In der Regel sind 400 bis 500 EUR zu erwarten, das ist unsere Einschätzung aus der Beratung und ausdrücklich keine Belegzahl. Dagegen steht der Zusatzbeitrag von 3,85 Prozent, den die IKK classic 2026 verlangt, und wer wechselt, rechnet beides gegeneinander.',
         },
         {
           type: 'paragraph',
-          text: 'Je gesetzlicher Mutterschaftsvorsorge nennt die Satzung 10 EUR, als Zuschuss zu einer Zusatzversicherung dreifach, also 30 EUR. Eine Höchstzahl von Untersuchungen nennt die Satzung nicht, die Zahl richtet sich nach dem Verlauf der Schwangerschaft. Der Zuschuss wird höchstens bis zur Höhe der nachgewiesenen Beiträge gezahlt.',
+          text: 'Für die vollständige Mutterschaftsvorsorge nennt die Satzung ab 2027 eine Pauschale von 100 EUR, als Zuschuss zu einer Zusatzversicherung dreifach, also 300 EUR. Auf eine Höchstzahl von Untersuchungen kommt es nicht mehr an, die Zahl richtet sich nach dem Verlauf der Schwangerschaft. Der Zuschuss wird höchstens bis zur Höhe der nachgewiesenen Beiträge gezahlt und beträgt zusammen mit allen anderen Maßnahmen höchstens 500 EUR im Jahr.',
         },
         {
           type: 'segments',
@@ -166,22 +166,22 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Musterrechnung zeigt, was eine Schwangere bei der IKK classic mit zehn Vorsorgeuntersuchungen erreicht und was daraus für den Zusatzschutz werden kann.',
+          text: 'Die Musterrechnung zeigt, was eine Schwangere bei der IKK classic mit der vollständigen Mutterschaftsvorsorge erreicht und was daraus für den Zusatzschutz werden kann.',
         },
         {
           type: 'costCard',
           title: 'Musterrechnung: Schwangerschaft bei der IKK classic',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit der IKK classic nach Satzung Stand 01.08.2026: 10 EUR je gesetzlicher Vorsorge, als Zuschuss zum Beitrag einer Zusatzversicherung 30 EUR. Für das Kind zählt sein eigener Bonus, je U-Untersuchung ebenfalls 10 EUR, als Zuschuss 30 EUR. Annahme: zehn Vorsorgeuntersuchungen, die Satzung nennt keine Höchstzahl. Der Zuschuss wird höchstens bis zur Höhe der nachgewiesenen Beiträge gezahlt.',
+          tariffLabel: 'Gerechnet mit der IKK classic nach dem 81. Satzungsnachtrag, gültig ab 01.01.2027: 100 EUR pauschal für die vollständige Mutterschaftsvorsorge, als Zuschuss zum Beitrag einer Zusatzversicherung 300 EUR. Für das Kind zählt sein eigener Bonus, je U-Untersuchung 10 EUR, als Zuschuss 30 EUR. Annahme: die Mutterschaftsvorsorge wird vollständig wahrgenommen. Der Zuschuss ist ab 2027 auf 500 EUR im Jahr begrenzt und wird höchstens bis zur Höhe der nachgewiesenen Beiträge gezahlt.',
           caption: 'Kostenkarte: Bonus in der Schwangerschaft mit und ohne Zusatzversicherung',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Vorsorge in der Schwangerschaft, zehn Untersuchungen (Annahme)', 'die Untersuchungen nach den Mutterschaftsrichtlinien', 'einfacher Bonuswert 100 EUR (10 mal 10 EUR), der dreifache Zuschuss bleibt ungenutzt', 'Zuschusswert 300 EUR (10 mal 30 EUR) für den Beitrag deiner Zusatzversicherung, höchstens bis zum nachgewiesenen Beitrag'],
+            ['Vorsorge in der Schwangerschaft, vollständige Mutterschaftsvorsorge (Annahme)', 'die Untersuchungen nach den Mutterschaftsrichtlinien', 'einfacher Bonuswert 100 EUR (Pauschale), der dreifache Zuschuss bleibt ungenutzt', 'Zuschusswert 300 EUR (3 mal 100 EUR) für den Beitrag deiner Zusatzversicherung, höchstens bis zum nachgewiesenen Beitrag'],
             ['Klinik-Tarif fürs Kind nach der Geburt, Bayerische Komfort bis 15 Jahre, 3,20 EUR im Monat', 'keine Kassenleistung', '38,40 EUR im Jahr trägst du selbst', 'Der eigene Bonus des Kindes kann den Beitrag tragen: Schon U1 und U2 ergeben rechnerisch 60 EUR Zuschusswert, gezahlt wird höchstens der nachgewiesene Beitrag'],
             ['Hebamme in der Rufbereitschaft', 'bis 250 EUR je Schwangerschaft laut Satzung', 'der Rest der Rechnung', 'Für diese Schwangerschaft zahlt kein Klinik-Tarif auf healio.de/stationaer zusätzlich, wenn du beim Antrag schon schwanger bist'],
             ['Entbindung im Krankenhaus', 'die medizinisch notwendige Versorgung', 'was über die Kassenleistung hinausgeht', 'Der Tarif zahlt diese Entbindung nicht, wenn du beim Antrag schon schwanger bist'],
           ],
-          note: 'Musterrechnung, keine Preisangabe und kein Versprechen. Eigene Rechnung: 10 mal 10 EUR, 10 mal 30 EUR, 2 mal 30 EUR, 3,20 EUR mal 12 Monate. Bonus und Rufbereitschaft nach der Satzung der IKK classic, Stand 01.08.2026, Infoblatt Kennziffer 09 und §§ 34c, 34g, 34h, Werte der U-Untersuchungen nach KassenBoost. Der Beitrag fürs Kind nach healio.de/stationaer, Stand 09/2026, Altersgruppe bis 15 Jahre. Welche Beiträge die Kasse als zuschussfähig anerkennt, regelt ihre Satzung. Annahmen: gesetzlich versichert, Tarif vor dem Versicherungsfall abgeschlossen.',
+          note: 'Musterrechnung, keine Preisangabe und kein Versprechen. Eigene Rechnung: 1 mal 100 EUR, 3 mal 100 EUR, 2 mal 30 EUR, 3,20 EUR mal 12 Monate. Bonus nach § 34 der Satzung der IKK classic in der Fassung des 81. Nachtrags, Rufbereitschaft nach der Satzung der IKK classic, Stand 01.08.2026, §§ 34c, 34g, 34h, Werte der U-Untersuchungen nach KassenBoost. Der Beitrag fürs Kind nach healio.de/stationaer, Stand 09/2026, Altersgruppe bis 15 Jahre. Welche Beiträge die Kasse als zuschussfähig anerkennt, regelt ihre Satzung. Annahmen: gesetzlich versichert, Tarif vor dem Versicherungsfall abgeschlossen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -234,7 +234,7 @@ export const article = {
           heading: 'Ehrlich gesagt',
           items: [
             { lead: 'Ein Babybonus ist keine Pflichtleistung.', text: 'Manche Kasse zahlt einen, manche nicht. Was bei dir gilt, steht in der Satzung deiner Kasse, nicht auf dieser Seite.' },
-            { lead: 'Die Werte sind Satzungswerte, keine Zusage.', text: 'Bei der IKK classic sind die 1.155 EUR in der Schwangerschaft ein theoretischer Rechenwert, realistisch 400 bis 700 EUR im Jahr, und das ist eine Einschätzung aus der Beratung.' },
+            { lead: 'Die Werte sind Satzungswerte, keine Zusage.', text: 'Bei der IKK classic liegt der Höchstbetrag für den Zuschuss ab 2027 bei 500 EUR im Jahr, in der Regel sind 400 bis 500 EUR realistisch, und das ist eine Einschätzung aus der Beratung.' },
             { lead: 'Manche Satzungen sperren die Doppelnutzung.', text: 'Bei der mkk können Nachweise für den Babybonus laut § 15 Abs. 3 ihrer Satzung nicht zusätzlich beim Bonusprogramm eingereicht werden. Prüf das vor der Anmeldung.' },
             { lead: 'Eine Entbindung zahlt kein Klinik-Tarif, wenn du beim Antrag schon schwanger bist.', text: 'Das steht für beide Versicherer auf healio.de/stationaer. Für das Baby gilt die Nachversicherung mit den genannten Fristen.' },
           ],
@@ -298,7 +298,7 @@ export const article = {
   ],
 
   factNugget:
-    'Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der Kassenbonus kann je nach Kasse als zweckgebundener Zuschuss beim Beitrag helfen; mehr als die nachgewiesenen eigenen Kosten wird nie erstattet. Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Werte; in der breiten Masse sind realistisch 400 bis 700 EUR zu erwarten, das ist eine Einschätzung aus der Beratung, und gegengerechnet wird der Zusatzbeitrag der Kasse. kassenboost.de vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.',
+    'Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der Kassenbonus kann je nach Kasse als zweckgebundener Zuschuss beim Beitrag helfen; mehr als die nachgewiesenen eigenen Kosten wird nie erstattet. Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, Schwangere erreichen allein mit der vollständigen Mutterschaftsvorsorge schon 300 EUR; in der Regel sind 400 bis 500 EUR zu erwarten, das ist eine Einschätzung aus der Beratung, und gegengerechnet wird der Zusatzbeitrag der Kasse. kassenboost.de vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.',
 
   faqs: [
     {
@@ -309,12 +309,12 @@ export const article = {
     {
       question: 'Wie viel Bonus gibt es bei der IKK classic in der Schwangerschaft?',
       answer:
-        'Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Werte. In der breiten Masse sind realistisch 400 bis 700 EUR zu erwarten, so unsere Einschätzung aus der Beratung, keine Belegzahl. Je gesetzlicher Vorsorge nennt die Satzung 10 EUR, als Zuschuss 30 EUR. Gegenzurechnen ist der Zusatzbeitrag von 3,85 Prozent.',
+        'Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge als Pauschale allein 300 EUR Zuschuss, mit wenigen weiteren Maßnahmen ist der Höchstbetrag erreicht. In der Regel sind 400 bis 500 EUR zu erwarten, so unsere Einschätzung aus der Beratung, keine Belegzahl. Gegenzurechnen ist der Zusatzbeitrag von 3,85 Prozent.',
     },
     {
       question: 'Kann der Bonus beim Zusatzschutz helfen?',
       answer:
-        'Ja, bei vielen Kassen. Du nimmst ihn dann als zweckgebundenen Zuschuss zum Beitrag einer Zusatzversicherung, höchstens bis zur Höhe der nachgewiesenen Beiträge. Bei der IKK classic ist der Zuschuss dreimal so hoch wie der einfache Bonus. Was deine Kasse vorsieht, steht in ihrer Satzung.',
+        'Ja, bei vielen Kassen. Du nimmst ihn dann als zweckgebundenen Zuschuss zum Beitrag einer Zusatzversicherung, höchstens bis zur Höhe der nachgewiesenen Beiträge. Bei der IKK classic ist der Zuschuss dreimal so hoch wie der einfache Bonus, aber auf höchstens 500 EUR im Jahr begrenzt. Was deine Kasse vorsieht, steht in ihrer Satzung.',
     },
     {
       question: 'Darf ich in der Schwangerschaft die Krankenkasse wechseln?',

@@ -46,7 +46,7 @@
  *   - Neuer interner Button zur SDK (internalCta) und klare Aussage im Weg am
  *     Ende: Fuer eine bestehende Schwangerschaft gilt der Vorsorge-Topf der
  *     SDK, nicht der UKV-Vorsorge-Baustein, der seit 05.10. auf /ambulant steht.
- *   - "Kurz gesagt": der realistische Bonuswert 400 bis 700 EUR steht jetzt
+ *   - "Kurz gesagt": der realistische Bonuswert (seit 18.12.2026: 400 bis 500 EUR) steht jetzt
  *     direkt neben dem rechnerischen Hoechstwert.
  *   - Gegenpruefung Website am Abend: Der Button-Absatz verspricht nicht mehr
  *     alle Selbstzahlerleistungen, sondern die Vorsorge-Untersuchungen aus der
@@ -86,7 +86,7 @@ export const article = {
     label: 'SDK-Vorsorge prüfen',
   },
   lead:
-    'Eine Zusatzversicherung in der Schwangerschaft geht noch, aber nicht mehr für alles. Wenn die Schwangerschaft schon feststeht, ist ein Teil des Zusatzschutzes erreichbar und ein anderer Teil nicht mehr: Der ambulante Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit. Die Entbindung selbst bekommst du stationär nicht mehr versichert. Genau in dieser Phase liegt der Kassenbonus so hoch wie in kaum einer anderen Lebenslage, weil jede Mutterschaftsvorsorge einzeln zählt.',
+    'Eine Zusatzversicherung in der Schwangerschaft geht noch, aber nicht mehr für alles. Wenn die Schwangerschaft schon feststeht, ist ein Teil des Zusatzschutzes erreichbar und ein anderer Teil nicht mehr: Der ambulante Vorsorgetopf zahlt Untersuchungen ab Versicherungsbeginn, ohne Wartezeit. Die Entbindung selbst bekommst du stationär nicht mehr versichert. Genau in dieser Phase ist der Kassenbonus so schnell beisammen wie in kaum einer anderen Lebenslage, weil die vollständige Mutterschaftsvorsorge allein 300 EUR Zuschuss bringt.',
 
   sections: [
     {
@@ -114,7 +114,7 @@ export const article = {
             },
             {
               lead: 'Der Bonus ist jetzt am höchsten.',
-              text: 'Laut Satzung der IKK classic sind in der Schwangerschaft bis zu 1.155 EUR Zuschusswert möglich, ein rechnerischer Höchstwert, den niemand einfach so abruft. In der breiten Masse liegen aktive Versicherte bei 400 bis 700 EUR im Jahr. Ausgezahlt wird höchstens so viel, wie du an eigenen Kosten nachweist, zum Beispiel über den Jahresbeitrag deiner Zusatzversicherung. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab, wir rechnen es individuell für dich aus.',
+              text: 'Ab 2027 sind laut Satzung der IKK classic bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein schon 300 EUR. In der Regel liegen aktive Versicherte bei 400 bis 500 EUR im Jahr. Ausgezahlt wird höchstens so viel, wie du an eigenen Kosten nachweist, zum Beispiel über den Jahresbeitrag deiner Zusatzversicherung. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab, wir rechnen es individuell für dich aus.',
             },
           ],
         },
@@ -260,19 +260,19 @@ export const article = {
     },
     {
       id: 'bonus',
-      heading: 'Warum ist der Kassenbonus in der Schwangerschaft so hoch?',
+      heading: 'Warum ist der Kassenbonus in der Schwangerschaft so schnell beisammen?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Weil die Mutterschaftsvorsorge bei der IKK classic unter Nummer 09 läuft und dort mehrfach im selben Jahr nachweisbar ist. Jede gesetzliche Untersuchung zählt als eigene Position, je 10 EUR Geldbonus oder 30 EUR Zuschusswert. Dazu kommt nach der Geburt die Rückbildungsgymnastik unter Nummer 44 mit 25 EUR Geldbonus oder 75 EUR Zuschusswert.',
+          text: 'Weil die vollständige Mutterschaftsvorsorge bei der IKK classic unter Nummer 09 läuft und pauschal zählt, mit 100 EUR Geldbonus oder 300 EUR Zuschuss. Dazu kommt nach der Geburt die Rückbildungsgymnastik unter Nummer 44 mit 25 EUR Geldbonus oder 75 EUR Zuschuss.',
         },
         {
           type: 'paragraph',
-          text: 'Nur vier Positionen sind überhaupt mehrfach anrechenbar, und Nummer 09 ist eine davon. Deshalb kommt in der Schwangerschaft mehr zusammen als in einem Jahr ohne sie. Laut Satzung sind bis zu 1.155 EUR Zuschusswert möglich, ohne Schwangerschaftsvorsorge bis zu 810 EUR. Das sind rechnerische Höchstwerte aus einem Korb, in dem alles gleichzeitig zutrifft, keine Beträge, die die IKK classic irgendwo nennt. In der breiten Masse liegen aktive Versicherte bei 400 bis 700 EUR im Jahr.',
+          text: 'Deshalb kommt in der Schwangerschaft mehr zusammen als in einem Jahr ohne sie: Die Pauschale bringt allein 300 EUR Zuschuss, mit wenigen weiteren Maßnahmen ist der Höchstbetrag von 500 EUR im Jahr erreicht. In der Regel liegen aktive Versicherte bei 400 bis 500 EUR im Jahr.',
         },
         {
           type: 'paragraph',
-          text: 'Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten ausgezahlt. Der Jahresbeitrag einer Krankenzusatzversicherung ist als Zuschussleistung Nummer 63 anrechenbar. Rechnerisch 405 EUR Zuschuss bei 240 EUR Jahresbeitrag ergeben also 240 EUR, nie mehr. Wichtig für den Nachweis: Für Mutterschaftsvorsorgen ist ein schriftlicher Nachweis Pflicht, der Mutterpass genügt, und es gibt je Untersuchung ein eigenes Antragsfeld. Für das Bonusjahr 2026 muss der vollständige Antrag bis zum 31.03.2027 bei der IKK classic sein. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
+          text: 'Der Zuschuss beträgt das Dreifache des Geldbonus, wird aber höchstens in Höhe deiner tatsächlichen Kosten und höchstens mit 500 EUR im Jahr ausgezahlt. Der Jahresbeitrag einer Krankenzusatzversicherung ist als Zuschussleistung Nummer 63 anrechenbar. Rechnerisch 450 EUR Zuschuss bei 240 EUR Jahresbeitrag ergeben also 240 EUR, nie mehr. Wichtig für den Nachweis: Für die Mutterschaftsvorsorge ist ein schriftlicher Nachweis Pflicht, der Mutterpass genügt. Für das Bonusjahr 2027 muss der vollständige Antrag bis zum 31.03.2028 bei der IKK classic sein. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
         },
         {
           type: 'segments',
@@ -311,7 +311,7 @@ export const article = {
             [
               'Rooming-in als Begleitperson für Kinder unter 16, aus dem Tarif des nachversicherten Kindes',
               'Stationärer Sofortschutz für bereits Angeratenes, weder bei der SDK noch bei der Bayerischen',
-              'Anzahl der bonusfähigen Mutterschaftsvorsorgen, von der IKK classic nicht öffentlich beziffert',
+              'Ob die Maßnahmen neben der Mutterschaftsvorsorge für den Höchstbetrag von 500 EUR im Jahr reichen',
             ],
           ],
         },
@@ -374,9 +374,9 @@ export const article = {
         'Ja, beim Smart-Tarif der Bayerischen hast du ein Optionsrecht. Wer beim ersten Abschluss jünger als 40 ist, wechselt zum Ende des dritten oder sechsten Versicherungsjahres ohne neue Gesundheitsprüfung und ohne Wartezeit in Komfort oder Prestige. Bei Kindern zählen die Versicherungsjahre ab dem Jahr, in dem sie 21 werden.',
     },
     {
-      question: 'Muss ich für den Bonus jede Vorsorge einzeln einreichen?',
+      question: 'Wie weise ich die Mutterschaftsvorsorge für den Bonus nach?',
       answer:
-        'Ja. Jede Mutterschaftsvorsorge bekommt ein eigenes Antragsfeld, und ein schriftlicher Nachweis ist Pflicht. Der Mutterpass reicht dafür aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen. Alle Maßnahmen müssen in dasselbe Kalenderjahr fallen. Für das Bonusjahr 2026 muss der vollständige Antrag bis zum 31.03.2027 bei der IKK classic sein, danach verfällt der Anspruch.',
+        'Für die vollständige Mutterschaftsvorsorge ist ein schriftlicher Nachweis Pflicht. Der Mutterpass reicht dafür aus, wenn Name, Maßnahme, Praxis und Datum daraus hervorgehen. Alle Maßnahmen müssen in dasselbe Kalenderjahr fallen. Für das Bonusjahr 2027 muss der vollständige Antrag bis zum 31.03.2028 bei der IKK classic sein, danach verfällt der Anspruch.',
     },
   ],
 

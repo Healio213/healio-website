@@ -205,7 +205,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bevor du einen Beitrag zahlst, lohnt der Blick auf deine Krankenkasse. Viele Kassen zahlen einen Bonus für Vorsorge und gesundes Verhalten. Bei der IKK classic sind laut Satzung bis zu 810 EUR im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, das sind theoretische Höchstwerte. In der breiten Masse sind 400 bis 700 EUR realistisch. Rechne dagegen den Zusatzbeitrag deiner Kasse. Diesen Bonus kannst du nutzen, um deine Zusatzversicherung zu finanzieren. Ausgezahlt wird er höchstens bis zur Höhe deines Jahresbeitrags.',
+          text: 'Bevor du einen Beitrag zahlst, lohnt der Blick auf deine Krankenkasse. Viele Kassen zahlen einen Bonus für Vorsorge und gesundes Verhalten. Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel sind 400 bis 500 EUR realistisch, in der Schwangerschaft bringt allein die vollständige Mutterschaftsvorsorge 300 EUR. Rechne dagegen den Zusatzbeitrag deiner Kasse. Diesen Bonus kannst du nutzen, um deine Zusatzversicherung zu finanzieren. Ausgezahlt wird er höchstens bis zur Höhe deines Jahresbeitrags.',
         },
       ],
     },

@@ -32,9 +32,9 @@
  *     Abs. 2). Die SDK hat laut Produktseite keine tarifliche Wartezeit; für
  *     beide gilt auf der Produktseite: Wer beim Antrag schon schwanger ist,
  *     bekommt diese Entbindung nicht mitversichert.
- *   - IKK classic: laut Satzung bis zu 810 EUR Zuschusswert im Jahr, in der
- *     Schwangerschaft bis zu 1.155 EUR, beides theoretische Höchstwerte;
- *     "realistisch 400 bis 700 EUR" in der breiten Masse ohne Zuschreibung,
+ *   - IKK classic (Franks Entscheidung 18.12.2026, 81. Satzungsnachtrag): ab
+ *     2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr, in der Regel 400 bis
+ *     500 EUR, Schwangere 300 EUR allein aus der Mutterschaftsvorsorge,
  *     wie in den übrigen Ratgebern (Entscheidung Marktanalyse 07.10.2026). Die
  *     Gegenrechnung mit dem Zusatzbeitrag und die Wahlfreiheit stehen im selben
  *     Absatz. Bonus nie als Geld, immer als zweckgebundener Zuschuss zum Beitrag.
@@ -185,7 +185,7 @@ export const article = {
           items: [
             {
               title: 'Heute: Krankenkasse und Bonusprogramm prüfen',
-              text: 'Viele Kassen zahlen rund um Schwangerschaft und Baby Extras, manche nur, wenn Mutter und Kind bei ihnen versichert sind. Dazu kommt das Bonusprogramm. Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Höchstwerte. Realistisch liegen aktive Versicherte in der breiten Masse bei 400 bis 700 EUR im Jahr. Der Zuschuss kann den Beitrag deiner Zusatzversicherung mittragen, höchstens bis zur Höhe der nachgewiesenen Kosten. Dagegen steht der Zusatzbeitrag der Kasse, rechne beides gegeneinander. Welche Kasse du wählst, entscheidest du. Warst du mindestens zwölf Monate bei deiner Kasse, kannst du zum Ablauf des übernächsten Kalendermonats wechseln, an die neue Kasse bist du dann wieder mindestens zwölf Monate gebunden (§ 175 Abs. 4 SGB V). Den Klinikschutz musst du deshalb nicht aufschieben, denn die Tarife stehen gesetzlich Versicherten unabhängig von der Kasse offen.',
+              text: 'Viele Kassen zahlen rund um Schwangerschaft und Baby Extras, manche nur, wenn Mutter und Kind bei ihnen versichert sind. Dazu kommt das Bonusprogramm. Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR. In der Schwangerschaft bringt allein die vollständige Mutterschaftsvorsorge 300 EUR Zuschuss, mit wenigen weiteren Maßnahmen ist der Höchstbetrag erreicht. Der Zuschuss kann den Beitrag deiner Zusatzversicherung mittragen, höchstens bis zur Höhe der nachgewiesenen Kosten. Dagegen steht der Zusatzbeitrag der Kasse, rechne beides gegeneinander. Welche Kasse du wählst, entscheidest du. Warst du mindestens zwölf Monate bei deiner Kasse, kannst du zum Ablauf des übernächsten Kalendermonats wechseln, an die neue Kasse bist du dann wieder mindestens zwölf Monate gebunden (§ 175 Abs. 4 SGB V). Den Klinikschutz musst du deshalb nicht aufschieben, denn die Tarife stehen gesetzlich Versicherten unabhängig von der Kasse offen.',
             },
             {
               title: 'Heute: Klinikschutz abschließen, solange keine Schwangerschaft besteht oder bekannt ist',

@@ -72,6 +72,8 @@ const RATGEBER_SLUGS = [
 const IKK_LANDING_SLUG = 'ikk-classic-bonusprogramm-2026';
 const SCHWANGER_SLUG = 'schwanger-zusatzversicherung';
 const ZAHN_SLUG = 'zahnzusatzversicherung-fehlender-zahn';
+// IKK-Werte 2026, seit Franks Entscheidung 18.12.2026 überall gesperrt.
+const IKK_WERTE_2026 = /(?<![0-9A-Za-z])810(?![0-9A-Za-z])|(?<![0-9A-Za-z.,])1[.,]?155(?![0-9A-Za-z])|700[\s\u00a0]?(?:EUR|€|Euro)?\+|(?:EUR|€)[\s\u00a0]?700\+|400 bis 700|400 und 700|über 700[\s\u00a0]?(?:EUR|€|Euro)|ohne Höchstbetrag als Zuschuss/;
 // Eigener Fachbereich mit amtlichen Quellen und Artikelrechner, geprüft in
 // check-altersvorsorge-ratgeber.mjs. Die bisherigen Gesundheitsartikel
 // behalten ihre konkreten CTA-, Autoren- und Serienverträge.
@@ -312,8 +314,8 @@ if (schwanger) {
 
   // "Kurz gesagt": der rechnerische Hoechstwert steht nie ohne die breite Masse.
   const kurz = schwanger.sections[0].blocks.flatMap((block) => (block.items || []).map((item) => (typeof item === 'string' ? item : `${item.lead} ${item.text}`)));
-  const bonusPoint = kurz.find((item) => /1\.155 EUR/.test(item));
-  expect(Boolean(bonusPoint) && /In der breiten Masse liegen aktive Versicherte bei 400 bis 700 EUR im Jahr\./.test(bonusPoint), '"Kurz gesagt" nennt neben 1.155 EUR die breite Masse mit 400 bis 700 EUR im Jahr.');
+  const bonusPoint = kurz.find((item) => /bis zu 500 EUR Zuschuss im Jahr/.test(item));
+  expect(Boolean(bonusPoint) && /Ab 2027/.test(bonusPoint) && /In der Regel liegen aktive Versicherte bei 400 bis 500 EUR im Jahr\./.test(bonusPoint), '"Kurz gesagt" nennt ab 2027 bis zu 500 EUR und die Regel mit 400 bis 500 EUR im Jahr.');
   expect(schwanger.updatedAt === '2026-10-14', 'Der Schwangerschaftsartikel traegt das Aenderungsdatum 2026-10-14.');
 }
 
@@ -496,13 +498,14 @@ for (const article of ratgeberArticles) {
   }
 }
 
-// --- 6a0. 1.155 EUR nur mit Schwangerschaftsbezug --------------------------
+// --- 6a0. Keine IKK-Werte 2026 mehr -----------------------------------------
 
-// Frank (Satzungsregel): Bei der IKK classic gilt laut Satzung bis zu 810 EUR,
-// nur in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Werte. Die
-// Zahl 1.155 darf nie als allgemeine IKK-Zahl stehen. Geprueft wird je
-// Textstueck (Absatz, Listenpunkt, Faktenkasten, FAQ-Antwort, Tabellenzeile):
-// Wo 1.155 steht, muss im selben Stueck die Schwangerschaft stehen.
+// Franks Entscheidung 18.12.2026 (81. Satzungsnachtrag, Fassung A): Die Werte
+// 2026 (bis zu 810 EUR, Schwangere 1.155 EUR, breite Masse 400 bis 700 EUR,
+// „700 EUR+“) stehen in keinem Ratgeber mehr. Es gilt: ab 2027 laut Satzung
+// bis zu 500 EUR Zuschuss im Jahr, in der Regel 400 bis 500 EUR, Schwangere
+// 300 EUR allein aus der Mutterschaftsvorsorge. Geprueft wird je Textstueck
+// (Absatz, Listenpunkt, Faktenkasten, FAQ-Antwort, Tabellenzeile).
 const textUnits = (article) => {
   const units = [article.lead, article.factNugget, article.metaDescription, article.listTeaser];
   const collect = (blocks) => {
@@ -530,18 +533,15 @@ const textUnits = (article) => {
 
 for (const article of ratgeberArticles) {
   for (const unit of textUnits(article)) {
-    if (!/1\.155/.test(unit)) continue;
-    expect(
-      /Schwanger/i.test(unit),
-      `1.155 EUR darf nur mit Schwangerschaftsbezug stehen (allgemein gilt bis zu 810 EUR): ${article.slug}: ${unit.slice(0, 90)}`,
-    );
+    const alt = unit.match(IKK_WERTE_2026);
+    expect(!alt, `IKK-Wert 2026 „${alt?.[0]}“ ist seit 18.12.2026 gesperrt (Fassung 2027: bis zu 500 EUR): ${article.slug}: ${unit.slice(0, 90)}`);
   }
 }
 
 const zahnArtikel = getRatgeberArticle(ZAHN_SLUG);
 if (zahnArtikel) {
-  expect(/laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1\.155 EUR/.test(zahnArtikel.factNugget), 'Der Faktenkasten im Zahn-Ratgeber nennt 810 EUR allgemein und 1.155 EUR nur in der Schwangerschaft.');
-  expect(/400 bis 700 EUR/.test(zahnArtikel.factNugget), 'Der Faktenkasten im Zahn-Ratgeber nennt die breite Masse mit 400 bis 700 EUR.');
+  expect(/ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin/.test(zahnArtikel.factNugget), 'Der Faktenkasten im Zahn-Ratgeber nennt ab 2027 bis zu 500 EUR Zuschuss im Jahr (Fassung A).');
+  expect(/400 bis 500 EUR/.test(zahnArtikel.factNugget), 'Der Faktenkasten im Zahn-Ratgeber nennt die Regel mit 400 bis 500 EUR.');
 }
 
 // --- 6a1. Was steht mir in der Schwangerschaft zu (seit 06.10.2026) -------
@@ -1438,10 +1438,8 @@ for (const slug of SERIEN_SLUGS) {
   expect(!/Zahnärzt\w* (?:erhalten|bekommen) (?:eine )?(?:Vergütung|Prämie)/i.test(text), `${label}: keine Vergütung für Zahnärzte.`);
   expect(!/Versorgungswerk/i.test(text), `${label}: "Versorgungswerk" ist gesperrt.`);
   for (const unit of text.split('\n')) {
-    if (/810 EUR/.test(unit)) {
-      expect(/bis zu 810 EUR/.test(unit) && /laut Satzung/.test(unit) && /400 bis 700 EUR/.test(unit), `${label}: 810 EUR nur als "laut Satzung bis zu" und mit der breiten Masse 400 bis 700 EUR: ${unit.slice(0, 90)}`);
-      expect(/Zusatzbeitrag/.test(unit), `${label}: Der IKK-Tipp braucht die Gegenrechnung mit dem Zusatzbeitrag: ${unit.slice(0, 90)}`);
-    }
+    const alterWert = unit.match(IKK_WERTE_2026);
+    expect(!alterWert, `${label}: IKK-Wert 2026 „${alterWert?.[0]}“ ist seit 18.12.2026 gesperrt: ${unit.slice(0, 90)}`);
     if (/ZAHN Sofort/.test(unit) && /EUR/.test(unit) && /750|1\.500/.test(unit)) {
       expect(/750 EUR je Kalenderjahr/.test(unit) && /1\.500 EUR/.test(unit), `${label}: ZAHN Sofort nur wortgleich mit /zahn (750 EUR je Kalenderjahr, insgesamt 1.500 EUR): ${unit.slice(0, 90)}`);
     }
@@ -1818,5 +1816,5 @@ console.log(
   `Register: ${ratgeberArticles.length} Artikel, erzeugte Dateien aktuell, Übersicht mit ${RATGEBER_OVERVIEW.single.length} Einzelartikeln und ${RATGEBER_OVERVIEW.groups.length} Gruppe(n), Artikeltext nur über registry.loaders.js.`,
 );
 console.log(
-  `Ratgeber-Vertrag erfüllt: ${ratgeberArticles.length} Artikel (${ratgeberArticles.filter((article) => article.kind === 'ratgeber').length} indexiert), 3 Buttons auf ${ADVERTORIAL_PATH}, ${Object.keys(INTERNAL_BUTTONS).length} Gesundheitsartikel mit festgelegtem internem Button und ${ALTERSVORSORGE_SLUGS.size} Altersvorsorgeartikel mit eigenem Schlussweg, 1.155 EUR nur mit Schwangerschaftsbezug, Schwangerschafts-Hinweis im Vorsorge-Baustein, fachliche Fact-Nugget-Überschrift, FAQ-Schema, Pflichtlinks und Schreibregeln geprüft.`,
+  `Ratgeber-Vertrag erfüllt: ${ratgeberArticles.length} Artikel (${ratgeberArticles.filter((article) => article.kind === 'ratgeber').length} indexiert), 3 Buttons auf ${ADVERTORIAL_PATH}, ${Object.keys(INTERNAL_BUTTONS).length} Gesundheitsartikel mit festgelegtem internem Button und ${ALTERSVORSORGE_SLUGS.size} Altersvorsorgeartikel mit eigenem Schlussweg, IKK-Werte 2026 gesperrt, Schwangerschafts-Hinweis im Vorsorge-Baustein, fachliche Fact-Nugget-Überschrift, FAQ-Schema, Pflichtlinks und Schreibregeln geprüft.`,
 );

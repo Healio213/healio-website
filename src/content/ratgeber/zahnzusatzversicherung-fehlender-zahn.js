@@ -22,8 +22,7 @@
  *     einer heute beabsichtigten oder laufenden Behandlung. Der aktuelle
  *     Zustand und die Antragsfragen werden gesondert geprüft.
  *   - Stand 05.10.2026 (Gegenpruefung der Demand-Gen-Anzeigen): Der Faktenkasten
- *     nennt 1.155 EUR nur noch mit Schwangerschaftsbezug, allgemein gilt bis zu
- *     810 EUR. Neuer interner Button zum Zahn-Check auf /zahn.
+ *     nennt seit 18.12.2026 nur noch die Werte ab 2027 (bis zu 500 EUR). Neuer interner Button zum Zahn-Check auf /zahn.
  *   - Stand 05.10.2026 abends (Gegenpruefung Website): Der Button-Absatz
  *     beschreibt die Wege so, wie der Zahn-Check sie bei einer Luecke wirklich
  *     zeigt (UKV mit Zuschlag oder persoenliches Gespraech, nie die
@@ -227,7 +226,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Viele gesetzliche Krankenkassen zahlen einen Bonus für Vorsorge, Impfungen und Sport. Bei der IKK classic kannst du diesen Bonus statt als Geld auch als zweckgebundenen Zuschuss in dreifacher Höhe wählen, und der Jahresbeitrag einer privaten Krankenzusatzversicherung gehört dort zu den zuschussfähigen Leistungen. Ausgezahlt wird höchstens so viel, wie du an eigenen Kosten nachweist, ein Plus entsteht also nie. Beantragen musst du den Bonus für 2026 bis zum 31.03.2027, danach verfällt der Anspruch; jedes Familienmitglied stellt einen eigenen Antrag mit eigenem Kostendeckel.',
+          text: 'Viele gesetzliche Krankenkassen zahlen einen Bonus für Vorsorge, Impfungen und Sport. Bei der IKK classic kannst du diesen Bonus statt als Geld auch als zweckgebundenen Zuschuss in dreifacher Höhe wählen, und der Jahresbeitrag einer privaten Krankenzusatzversicherung gehört dort zu den zuschussfähigen Leistungen. Ausgezahlt wird höchstens so viel, wie du an eigenen Kosten nachweist, und im Jahr höchstens 500 EUR. Ein Plus entsteht also nie. Beantragen musst du den Bonus für 2027 bis zum 31.03.2028, danach verfällt der Anspruch; jedes Familienmitglied stellt einen eigenen Antrag mit eigenem Kostendeckel.',
         },
         {
           type: 'paragraph',
@@ -238,7 +237,7 @@ export const article = {
   ],
 
   factNugget:
-    'Healio verbindet Kassenbonusprogramme mit Zusatzversicherungen: Der ambulante Tarif leistet bis zu 3.000 EUR in zwei Jahren, der Kassenbonus finanziert den Beitrag ganz oder teilweise. Der Bonus wird jährlich beantragt und fließt als zweckgebundener Zuschuss in den Zusatzschutz. Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR; das sind theoretische Höchstwerte. In der breiten Masse kommen 400 bis 700 EUR zusammen, abhängig von Kasse, nachgewiesenen Maßnahmen und tatsächlichen eigenen Kosten. Ausgezahlt wird höchstens in Höhe der nachgewiesenen Kosten, gegenzurechnen ist der Zusatzbeitrag der Kasse. kassenboost.de vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.',
+    'Healio verbindet Kassenbonusprogramme mit Zusatzversicherungen: Der ambulante Tarif leistet bis zu 3.000 EUR in zwei Jahren, der Kassenbonus finanziert den Beitrag ganz oder teilweise. Der Bonus wird jährlich beantragt und fließt als zweckgebundener Zuschuss in den Zusatzschutz. Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. In der Regel kommen 400 bis 500 EUR zusammen, abhängig von Kasse, nachgewiesenen Maßnahmen und tatsächlichen eigenen Kosten. Ausgezahlt wird höchstens in Höhe der nachgewiesenen Kosten, gegenzurechnen ist der Zusatzbeitrag der Kasse. kassenboost.de vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.',
 
   faqs: [
     {

@@ -42,8 +42,8 @@
  *     Punkte: Zahnvorsorge 100 je Leistung (2x), PZR 100 (1x), Schutzimpfung
  *     100, Sportverein 150; 550 Punkte = 55 EUR Geld oder 110 EUR Zuschuss.
  *   - Zusatzbeitrag: GKV-Spitzenverband, Listenstand 13.10.2026 (BARMER 3,29 %,
- *     IKK classic 3,85 %). IKK-Hinweis nur mit Satzungswert 810 EUR, breiter
- *     Masse 400 bis 700 EUR, Zusatzbeitrag und Wahlfreiheit.
+ *     IKK classic 3,85 %). IKK-Hinweis nur mit Fassung A 2027 (bis zu
+ *     500 EUR, in der Regel 400 bis 500 EUR), Zusatzbeitrag und Wahlfreiheit.
  */
 
 export const article = {
@@ -417,7 +417,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Willst du Bonus und Zahnschutz gezielt verbinden, rechne die IKK classic dagegen. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, bis zu 810 EUR Zuschusswert im Jahr, in der Schwangerschaft bis zu 1.155 EUR. In der breiten Masse sind es 400 bis 700 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,29 Prozent bei der Barmer, Listenstand 13.10.2026."
+          "text": "Willst du Bonus und Zahnschutz gezielt verbinden, rechne die IKK classic dagegen. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, ab 2027 bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR, sonst sind es in der Regel 400 bis 500 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,29 Prozent bei der Barmer, Listenstand 13.10.2026."
         },
         {
           "type": "segments",

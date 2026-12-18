@@ -349,7 +349,7 @@ export const article = {
             },
             {
               lead: 'Den Kassenbonus mitnehmen.',
-              text: 'Bei der IKK classic zählt jede gesetzliche Mutterschaftsvorsorge einzeln (Nr. 09), je 10 EUR Geldbonus oder 30 EUR Zuschusswert. Die Rückbildungsgymnastik bringt 25 EUR Geldbonus oder 75 EUR Zuschusswert (Nr. 44). In der breiten Masse liegen aktive Versicherte bei 400 bis 700 EUR im Jahr. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab, wir rechnen es individuell für dich aus.',
+              text: 'Bei der IKK classic zählt ab 2027 die vollständige Mutterschaftsvorsorge (Nr. 09) pauschal mit 100 EUR Geldbonus oder 300 EUR Zuschuss. Die Rückbildungsgymnastik bringt 25 EUR Geldbonus oder 75 EUR Zuschuss (Nr. 44). Der Zuschuss ist ab 2027 auf 500 EUR im Jahr begrenzt, aktive Versicherte liegen in der Regel bei 400 bis 500 EUR. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab, wir rechnen es individuell für dich aus.',
             },
             {
               lead: 'Klinikschutz rechtzeitig abschließen.',

@@ -214,7 +214,8 @@ export function applyBlogEditorialFixes(article) {
   return applyBlogIkkBonus2027(applyArticleFixes(article));
 }
 
-function applyArticleFixes(article) {
+// Redaktionelle Korrekturen ohne die IKK-Ersetzung (für Prüfskripte).
+export function applyArticleFixes(article) {
   const fixes = ARTICLE_FIXES[article.slug];
   if (!fixes) return article;
 

@@ -89,7 +89,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wer regelmäßig Sport macht, zur Vorsorge geht und ordentliche Werte hat, kommt damit schnell auf einen ordentlichen Betrag. Laut Satzung sind bis zu 810 Euro im Jahr möglich, in der Schwangerschaft bis zu 1.155 Euro, beides theoretische Werte. In der breiten Masse kommen 400 bis 700 Euro zusammen.',
+          text: 'Wer regelmäßig Sport macht, zur Vorsorge geht und ordentliche Werte hat, kommt damit schnell auf einen ordentlichen Betrag. Ab 2027 sind laut Satzung bis zu 500 Euro Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Schwangerschaft bringt allein die vollständige Mutterschaftsvorsorge 300 Euro. In der Regel kommen 400 bis 500 Euro zusammen.',
         },
       ],
     },

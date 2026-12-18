@@ -5,7 +5,7 @@
  * (§ 55 Abs. 1 und 2 SGB V bis 31.12.2026, Neufassung ab 01.01.2027 nach
  * BGBl. 2026 I Nr. 228, § 22 Abs. 1 SGB V, KZBV zum verlorenen Heft), B4
  * (Festzuschüsse 2026 in Euro für Befund 1.1 und 2.1). IKK-Zahlen
- * (laut Satzung bis zu 810 EUR, breite Masse 400 bis 700 EUR) wie im
+ * (ab 2027 laut Satzung bis zu 500 EUR, in der Regel 400 bis 500 EUR) wie im
  * Faktenkasten des Ratgebers zum fehlenden Zahn. Tarifaussagen wortgleich mit
  * src/components/sections/dental/dentalContent.js.
  *
@@ -178,7 +178,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Ein Beispiel ist die IKK classic. Dort sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der breiten Masse sind es 400 bis 700 EUR, jeweils als Zuschuss zum Beitrag deiner Zusatzversicherung. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent. Du kannst jede Kasse frei wählen, entscheidend ist, was unterm Strich für dich bleibt.',
+          text: 'Ein Beispiel ist die IKK classic. Dort sind ab 2027 laut Satzung bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel sind es 400 bis 500 EUR, jeweils als Zuschuss zum Beitrag deiner Zusatzversicherung. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent. Du kannst jede Kasse frei wählen, entscheidend ist, was unterm Strich für dich bleibt.',
         },
         {
           type: 'segments',

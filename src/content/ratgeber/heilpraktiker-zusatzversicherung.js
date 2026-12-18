@@ -60,8 +60,8 @@
  *     (Glossar AVB 1.751) sind deshalb an Franks Regel vom 14.10.2026
  *     angeglichen.
  *   - Kassenbonus als Geheimtipp am Ende (eigener Abschnitt), IKK-Werte nach
- *     Satzung: bis zu 810 EUR, in der Schwangerschaft bis zu 1.155 EUR, breite
- *     Masse 400 bis 700 EUR nach Healio-Einschätzung aus der Beratung.
+ *     Satzung ab 2027: bis zu 500 EUR, in der Regel 400 bis 500 EUR nach
+ *     Healio-Einschätzung aus der Beratung.
  *   - Bewusst nicht aufgenommen: einzelne Verfahren als Suchthema (etwa
  *     Ausleitung), Testsieger-Abschnitt, Link auf die Meta-Zielseite
  *     /check/naturheilkunde (noindex, zählt Leads für den Meta-Test).
@@ -384,7 +384,7 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: `Der größte Hebel liegt oft beim Bonusprogramm deiner Kasse. Ein Beispiel mit den Satzungswerten der IKK classic: Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung, dazu Fitnessstudio, Sportverein, BMI und Blutdruck ergeben als Zuschuss 405 EUR im Jahr. Der Jahresbeitrag für Ambulant 100 liegt in der Altersgruppe 21 bis 30 bei ${eur(runden(BEISPIEL.AP1 * 12))} EUR. Der Zuschuss kann ihn in diesem Fall ganz tragen, erstattet wird aber höchstens der gezahlte Beitrag. Ausgezahlt wird erst nach dem Antrag im Folgejahr, bis dahin zahlst du den Beitrag selbst. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent. Alle Positionen und die Rechnung dazu stehen im Ratgeber ` },
+            { text: `Der größte Hebel liegt oft beim Bonusprogramm deiner Kasse. Ein Beispiel mit den Satzungswerten der IKK classic: Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung, dazu Fitnessstudio, Sportverein, BMI und Blutdruck ergeben als Zuschuss 450 EUR im Jahr. Der Jahresbeitrag für Ambulant 100 liegt in der Altersgruppe 21 bis 30 bei ${eur(runden(BEISPIEL.AP1 * 12))} EUR. Der Zuschuss, laut Satzung auf 500 EUR im Jahr begrenzt, kann ihn in diesem Fall ganz tragen, erstattet wird aber höchstens der gezahlte Beitrag. Ausgezahlt wird erst nach dem Antrag im Folgejahr, bis dahin zahlst du den Beitrag selbst. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent. Alle Positionen und die Rechnung dazu stehen im Ratgeber ` },
             { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '.' },
           ],
@@ -443,7 +443,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR. Das sind Höchstwerte. In der breiten Masse kommen nach unserer Erfahrung aus der Beratung 400 bis 700 EUR zusammen. Gegenzurechnen ist immer der Zusatzbeitrag der Kasse.',
+          text: 'Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, das ist der Höchstwert. In der Regel kommen nach unserer Erfahrung aus der Beratung 400 bis 500 EUR zusammen. Wer schwanger ist, erreicht mit der vollständigen Mutterschaftsvorsorge allein schon 300 EUR. Gegenzurechnen ist immer der Zusatzbeitrag der Kasse.',
         },
         {
           type: 'segments',

@@ -19,7 +19,6 @@ import { ambulantAnlassSeoRoute } from '../src/content/ambulantAnlaesse/seo.js';
 import { zahnAnlassSeiten } from '../src/content/zahnAnlaesse/index.js';
 import { zahnAnlassSeoRoute } from '../src/content/zahnAnlaesse/seo.js';
 import { applyBlogEditorialFixes } from '../src/lib/blogEditorialFixes.js';
-import { ratgeberMitIkkStand } from '../src/content/ikkBonus2027Ratgeber.js';
 import { AMBULANT_FAQS } from '../src/components/sections/ambulant/ambulantFaqs.js';
 import { ZAHN_DIREKT_FAQ } from '../src/components/sections/dental/dentalContent.js';
 import { antragTelefonAktiv, antragsmaskeAktiv, antragswahlAktiv } from '../src/config/contactChannels.js';
@@ -74,10 +73,8 @@ const ratgeberSchema = (article) => {
     }),
   ];
 
-  // Ab 01.01.2027 gelten in den FAQ dieselben IKK-Ersetzungen wie auf der Seite
-  // (src/content/ikkBonus2027Ratgeber.js), damit ein Bau nach dem Jahreswechsel
-  // keine Werte 2026 im statischen HTML hinterlässt.
-  const faqs = ratgeberMitIkkStand(article.slug, article.faqs || []);
+  // IKK-Werte stehen seit 18.12.2026 direkt in den Artikeln (Fassung 2027).
+  const faqs = article.faqs || [];
   if (faqs.length) graph.push(createFAQSchema(faqs));
 
   return graph;

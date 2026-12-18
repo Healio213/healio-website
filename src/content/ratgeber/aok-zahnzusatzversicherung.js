@@ -34,7 +34,7 @@
  *     Tabelle "Zahnvorsorge im Bonusprogramm" ist nach der Entscheidung der
  *     Marktanalyse-Sitzung vom 07.10.2026 durch zwei Sätze und den Link auf
  *     den Ratgeber aok-bonusprogramm-2026 ersetzt.
- *   - IKK-Hinweis nur mit Satzungswert 810 EUR, breiter Masse 400 bis 700 EUR,
+ *   - IKK-Hinweis nur mit Fassung A 2027 (bis zu 500 EUR, in der Regel 400 bis 500 EUR),
  *     Zusatzbeitrag, Wahlfreiheit und ohne Kooperationshinweis.
  *   - Zum Zahnersatz keine Aussage zu Beträgen ab 2027 (G-BA legt sie neu fest).
  *   - Ausschnitt weiterer Zahn-Mehrleistungen nur dort, wo am 07.10.2026 im
@@ -215,7 +215,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wenn du den Bonus gezielt für einen Zahntarif nutzen willst, lohnt auch der Blick über die AOK hinaus. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, bis zu 810 EUR Zuschusswert im Jahr, in der breiten Masse sind es 400 bis 700 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, bei den AOKs zwischen 2,47 Prozent (AOK Rheinland-Pfalz/Saarland) und 3,50 Prozent (AOK Nordost), Stand 7. Oktober 2026. Du kannst jede Kasse frei wählen, rechne Zuschuss und Zusatzbeitrag also gegeneinander.',
+          text: 'Wenn du den Bonus gezielt für einen Zahntarif nutzen willst, lohnt auch der Blick über die AOK hinaus. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, ab 2027 bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen, in der Regel 400 bis 500 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, bei den AOKs zwischen 2,47 Prozent (AOK Rheinland-Pfalz/Saarland) und 3,50 Prozent (AOK Nordost), Stand 7. Oktober 2026. Du kannst jede Kasse frei wählen, rechne Zuschuss und Zusatzbeitrag also gegeneinander.',
         },
         {
           type: 'segments',

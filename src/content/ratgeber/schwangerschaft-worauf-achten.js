@@ -81,8 +81,8 @@ export const article = {
               text: 'Feinultraschall, Toxoplasmose, Streptokokken, Cytomegalie und Nackenfaltenmessung werden dir meist als Selbstzahlerleistung angeboten.',
             },
             {
-              lead: 'Der Kassenbonus ist jetzt am höchsten.',
-              text: 'Bei der IKK classic zählt jede gesetzliche Mutterschaftsvorsorge einzeln als bonusfähige Maßnahme. Das ist in kaum einer anderen Lebensphase so.',
+              lead: 'Der Kassenbonus ist jetzt schnell beisammen.',
+              text: 'Bei der IKK classic zählt ab 2027 die vollständige Mutterschaftsvorsorge pauschal mit 300 EUR Zuschuss als bonusfähige Maßnahme. So schnell kommt in kaum einer anderen Lebensphase Bonus zusammen.',
             },
             {
               lead: 'Beim Zusatzschutz gibt es eine harte Trennlinie.',
@@ -188,19 +188,19 @@ export const article = {
               '1. Drittel (bis ca. 13. Woche)',
               'Mutterpass, erste Vorsorgen, Hebammensuche, Arbeitgeber informieren',
               'gesetzliche Vorsorge, Standard-Ultraschall, Basislabor',
-              'jede Mutterschaftsvorsorge zählt einzeln (IKK classic Nr. 09), je 10 EUR Geldbonus oder alternativ 30 EUR Zuschusswert',
+              'die vollständige Mutterschaftsvorsorge zählt pauschal (IKK classic Nr. 09), 100 EUR Geldbonus oder alternativ 300 EUR Zuschuss',
             ],
             [
               '2. Drittel (ca. 14. bis 27. Woche)',
               'weitere Vorsorgen, Geburtsort festlegen, Geburtsvorbereitung planen, Mutterschutz klären',
               'gesetzliche Vorsorge, Standard-Ultraschall, Geburtsvorbereitung im Kassenrahmen',
-              'Vorsorgen zählen weiter einzeln, Gesundheitskurs bonusfähig (Nr. 40)',
+              'Vorsorgen laufen weiter, Gesundheitskurs bonusfähig (Nr. 40)',
             ],
             [
               '3. Drittel (ab ca. 28. Woche)',
               'engere Intervalle, Klinikanmeldung, Mutterschutzfrist, Anträge vorbereiten',
               'gesetzliche Vorsorge, Standard-Ultraschall, Hebammenbetreuung',
-              'Vorsorgen zählen weiter, danach Rückbildungsgymnastik (Nr. 44), 25 EUR Geldbonus oder alternativ 75 EUR Zuschusswert',
+              'Mit der letzten Vorsorge ist die Pauschale komplett, danach Rückbildungsgymnastik (Nr. 44), 25 EUR Geldbonus oder alternativ 75 EUR Zuschuss',
             ],
           ],
         },
@@ -208,15 +208,15 @@ export const article = {
     },
     {
       id: 'bonus',
-      heading: 'Warum ist der Kassenbonus ausgerechnet jetzt am höchsten?',
+      heading: 'Warum ist der Kassenbonus ausgerechnet jetzt so schnell beisammen?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Weil die Mutterschaftsvorsorge bei der IKK classic unter Nummer 09 läuft und dort mehrfach im selben Jahr nachweisbar ist. Jede gesetzliche Untersuchung zählt als eigene Position, je 10 EUR Geldbonus oder 30 EUR Zuschusswert. Nur vier Positionen im gesamten Programm sind überhaupt mehrfach anrechenbar, Nummer 09 ist eine davon. Nach der Geburt kommt die Rückbildungsgymnastik unter Nummer 44 dazu, 25 EUR Geldbonus oder 75 EUR Zuschusswert.',
+          text: 'Weil die vollständige Mutterschaftsvorsorge bei der IKK classic unter Nummer 09 läuft und pauschal zählt: 100 EUR Geldbonus oder 300 EUR Zuschuss, bevor überhaupt eine weitere Maßnahme dazukommt. Nach der Geburt kommt die Rückbildungsgymnastik unter Nummer 44 dazu, 25 EUR Geldbonus oder 75 EUR Zuschuss.',
         },
         {
           type: 'paragraph',
-          text: 'Deshalb kommt in der Schwangerschaft eine Summe zusammen, die in anderen Lebensphasen selten erreicht wird. Laut Satzung sind bis zu 1.155 EUR Zuschusswert möglich, ein theoretischer Höchstwert, der voraussetzt, dass wirklich jede Position zusammenkommt. In der breiten Masse liegen aktive Versicherte bei 400 bis 700 EUR im Jahr. Drei Regeln gehören dazu, damit die Zahl nicht größer klingt, als sie ist:',
+          text: 'Deshalb ist in der Schwangerschaft der Höchstbetrag schneller erreicht als in anderen Lebensphasen. Ab 2027 zahlt die IKK classic laut Satzung den Zuschuss mit höchstens 500 EUR im Jahr, mit wenigen weiteren Maßnahmen neben der Mutterschaftsvorsorge ist das drin. In der Regel liegen aktive Versicherte bei 400 bis 500 EUR im Jahr. Drei Regeln gehören dazu, damit die Zahl nicht größer klingt, als sie ist:',
         },
         {
           type: 'list',
@@ -227,7 +227,7 @@ export const article = {
             },
             {
               lead: 'Der Zuschuss ist das Dreifache, aber gedeckelt',
-              text: 'auf deine tatsächlichen Kosten. Rechnerisch 405 EUR bei 240 EUR Jahresbeitrag ergeben 240 EUR, nie mehr.',
+              text: 'auf deine tatsächlichen Kosten und auf 500 EUR im Jahr. Rechnerisch 450 EUR bei 240 EUR Jahresbeitrag ergeben 240 EUR, nie mehr.',
             },
             {
               lead: 'Der Jahresbeitrag einer Krankenzusatzversicherung zählt als Zuschussleistung,',
@@ -237,7 +237,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Für Mutterschaftsvorsorgen ist ein schriftlicher Nachweis Pflicht, der Mutterpass genügt, und jede Untersuchung braucht ein eigenes Antragsfeld. Wer alle Termine in eine Zeile schreibt, verschenkt den Rest.',
+          text: 'Für die Mutterschaftsvorsorge ist ein schriftlicher Nachweis Pflicht, der Mutterpass genügt. Damit die Pauschale zählt, muss die Vorsorge vollständig sein, lass dir deshalb jeden Termin im Mutterpass eintragen.',
         },
         {
           type: 'segments',
@@ -382,9 +382,9 @@ export const article = {
         'In der Regel Feinultraschall, zusätzliche Ultraschalls, Toxoplasmose, Streptokokken, Cytomegalie und die Nackenfaltenmessung. Die gesetzlichen Vorsorgen, die Standard-Ultraschalls und das Basislabor übernimmt deine Kasse.',
     },
     {
-      question: 'Zählt jede Vorsorgeuntersuchung einzeln für den Kassenbonus?',
+      question: 'Wie zählt die Mutterschaftsvorsorge für den Kassenbonus?',
       answer:
-        'Bei der IKK classic ja. Die Mutterschaftsvorsorge läuft dort unter Nummer 09 und ist mehrfach im selben Jahr nachweisbar, je 10 EUR Geldbonus oder 30 EUR Zuschusswert. Der Mutterpass genügt als Nachweis. Bei anderen Kassen gilt deren Satzung.',
+        'Bei der IKK classic zählt ab 2027 die vollständige Mutterschaftsvorsorge pauschal unter Nummer 09 und bringt 100 EUR Geldbonus oder 300 EUR Zuschuss. Der Mutterpass genügt als Nachweis. Bei anderen Kassen gilt deren Satzung.',
     },
     {
       question: 'Kann ich in der Schwangerschaft noch eine Zusatzversicherung abschließen?',

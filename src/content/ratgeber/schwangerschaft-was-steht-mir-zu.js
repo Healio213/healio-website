@@ -345,7 +345,7 @@ export const article = {
               'IKK classic',
               'Ergänzende Vorsorge (B-Streptokokken, Ringelröteln, Windpocken, Toxoplasmose, Zytomegalie) bis 100 EUR je Schwangerschaft; Folsäure, Eisen, Magnesium bis 100 EUR je Kalenderjahr',
               'bis 250 EUR je Schwangerschaft',
-              '30 EUR Zuschuss je gesetzlich vorgesehener Vorsorge; Rückbildungskurs bis 75 EUR Zuschuss; Zuschuss nur bis zur Höhe nachgewiesener Kosten',
+              '300 EUR Zuschuss für die vollständige Mutterschaftsvorsorge; Rückbildungskurs bis 75 EUR Zuschuss; Zuschuss höchstens 500 EUR im Jahr und nur bis zur Höhe nachgewiesener Kosten',
             ],
             [
               'TK',
@@ -400,11 +400,11 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'So liest du die Tabelle: Meist zahlst du zuerst selbst und reichst danach die Rechnung ein. Viele Töpfe gelten je Schwangerschaft, manche je Kalenderjahr, etwa das Gesundheitsbudget der AOK NordWest und der Topf für Folsäure, Eisen und Magnesium bei der IKK classic. Getrennt davon läuft das Bonusprogramm deiner Kasse: Bei der IKK classic zählt jede gesetzlich vorgesehene Vorsorge einzeln, bei TK und Barmer gibt es einen Betrag einmal für die vollständige Vorsorge.',
+          text: 'So liest du die Tabelle: Meist zahlst du zuerst selbst und reichst danach die Rechnung ein. Viele Töpfe gelten je Schwangerschaft, manche je Kalenderjahr, etwa das Gesundheitsbudget der AOK NordWest und der Topf für Folsäure, Eisen und Magnesium bei der IKK classic. Getrennt davon läuft das Bonusprogramm deiner Kasse: Bei der IKK classic, der TK und der Barmer gibt es einen Betrag einmal für die vollständige Vorsorge.',
         },
         {
           type: 'paragraph',
-          text: 'Deinen Kassenbonus kannst du bei manchen Kassen als Zuschuss zur Zusatzversicherung nehmen. Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschuss im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, weil jede gesetzliche Vorsorge einzeln zählt. Nach unserer Einschätzung aus der Beratung landen viele zwischen 400 und 700 EUR. Erstattet wird höchstens so viel, wie du an Beitrag nachweist. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
+          text: 'Deinen Kassenbonus kannst du bei manchen Kassen als Zuschuss zur Zusatzversicherung nehmen. Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Schwangerschaft bringt die vollständige Vorsorge allein schon 300 EUR. Nach unserer Einschätzung aus der Beratung landen viele zwischen 400 und 500 EUR. Erstattet wird höchstens so viel, wie du an Beitrag nachweist. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
         },
         {
           type: 'segments',
@@ -519,7 +519,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Bevor du wegen des Bonus wechselst, rechne ehrlich. Bonus und Extras zählen erst ab dem ersten Tag bei der neuen Kasse. Erklärst du den Wechsel in der 10. Woche, bist du je nach Tag im Monat etwa ab der 19. bis 23. Woche Mitglied. Bei der IKK classic zählen dann nur die Vorsorgen ab diesem Tag, jede mit 30 EUR als Zuschuss zur Zusatzversicherung, höchstens bis zur Höhe deines Beitrags, dazu die Extras, die ab dann anfallen. Die Vorsorgen davor bringen dir dort nichts. Bist du schon bei der IKK classic, zählt jede Vorsorge. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
+          text: 'Bevor du wegen des Bonus wechselst, rechne ehrlich. Bonus und Extras zählen erst ab dem ersten Tag bei der neuen Kasse. Erklärst du den Wechsel in der 10. Woche, bist du je nach Tag im Monat etwa ab der 19. bis 23. Woche Mitglied. Bei der IKK classic zählt dann nur, was ab diesem Tag stattfindet, dazu kommen die Extras, die ab dann anfallen. Die Vorsorgen davor bringen dir dort nichts, und ob die Pauschale für die vollständige Mutterschaftsvorsorge, 300 EUR als Zuschuss zur Zusatzversicherung, höchstens bis zur Höhe deines Beitrags, bei einem Beitritt mitten in der Schwangerschaft greift, fragst du vor dem Wechsel bei der IKK classic nach. Bist du schon bei der IKK classic, läuft die Vorsorge von Anfang an mit. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
         },
         {
           type: 'paragraph',
@@ -599,7 +599,7 @@ export const article = {
             ['In den ersten 3 Lebensmonaten', 'Elterngeld beantragen, rückwirkend wird es nur für drei Lebensmonate gezahlt', '§ 7 BEEG'],
             ['In den ersten 6 Monaten', 'Kindergeld beantragen, rückwirkend wird es nur für sechs Monate gezahlt', '§ 70 EStG'],
             ['Bis 12 Wochen nach der Geburt', 'Hebammenhilfe im Wochenbett nutzen; danach bis zu acht Kontakte bei Still- oder Ernährungsproblemen, alles Weitere auf ärztliche Anordnung', '§ 24d SGB V, Hebammenhilfevertrag'],
-            ['Bis 31.03.2027', 'Nur IKK classic: Bonusantrag für 2026 einreichen, jede Mutterschaftsvorsorge einzeln mit Nachweis aus dem Mutterpass', 'Bonusprogramm der IKK classic'],
+            ['Bis 31.03.2027', 'Nur IKK classic: Bonusantrag für 2026 einreichen, die Mutterschaftsvorsorge mit Nachweis aus dem Mutterpass; für 2027 gilt die Frist 31.03.2028', 'Bonusprogramm der IKK classic'],
             ['Bis zum 14. Lebensmonat', 'Nur mkk: Babybonus beantragen', 'Satzung der mkk'],
           ],
         },
@@ -681,7 +681,7 @@ export const article = {
     {
       question: 'Welche Kasse zahlt in der Schwangerschaft am meisten?',
       answer:
-        'Pauschal lässt sich das nicht sagen. Die Pflichtleistungen sind überall gleich, die Extras reichen von einzelnen Zuschüssen bis zu Paketen von mehreren hundert Euro, und dazu kommen Bonusprogramm und Zusatzbeitrag. Bei der IKK classic zählt im Bonusprogramm jede gesetzlich vorgesehene Vorsorge einzeln. Vor einem Wechsel lohnt die ehrliche Rechnung, denn Extras und Bonus gibt es erst ab dem ersten Tag bei der neuen Kasse. Ob sich ein Wechsel für dich lohnt, hängt auch am Zusatzbeitrag der neuen Kasse.',
+        'Pauschal lässt sich das nicht sagen. Die Pflichtleistungen sind überall gleich, die Extras reichen von einzelnen Zuschüssen bis zu Paketen von mehreren hundert Euro, und dazu kommen Bonusprogramm und Zusatzbeitrag. Bei der IKK classic zählt im Bonusprogramm ab 2027 die vollständige Mutterschaftsvorsorge pauschal, als Zuschuss mit 300 EUR. Vor einem Wechsel lohnt die ehrliche Rechnung, denn Extras und Bonus gibt es erst ab dem ersten Tag bei der neuen Kasse. Ob sich ein Wechsel für dich lohnt, hängt auch am Zusatzbeitrag der neuen Kasse.',
     },
     {
       question: 'Muss ich die Extras meiner Kasse vorher beantragen?',

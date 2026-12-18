@@ -23,7 +23,7 @@
  *   - Kein Rest von null bei "mit Tarif": "Der Tarif erstattet den
  *     erstattungsfähigen Rest" beziehungsweise erstes Kalenderjahr mit Zahnstaffel.
  *   - Der Kassenbonus bleibt allgemein ("viele Kassen ... je nach Kasse"), keine
- *     Euro-Zahl, kein IKK-Satzungswert (damit entfällt die 810-EUR-Pflichtformel).
+ *     Euro-Zahl, kein IKK-Satzungswert (damit entfällt die IKK-Pflichtformel).
  *   - Prüfpunkt "Bezug des Prozentsatzes": Die Kassenleistung ist im Satz der
  *     UKV enthalten (Satz mal Rechnung minus Kassenleistung, wie im
  *     Zahnkosten-Rechner src/lib/zahnkostenRechner.js; die UKV schreibt das auf

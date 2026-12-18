@@ -22,7 +22,7 @@ export const article = {
     "facts": [
       {
         "value": "3-facher Wert",
-        "label": "IKK-Zuschuss aus anerkannter Basis, höchstens eigene Kosten"
+        "label": "IKK-Zuschuss, höchstens eigene Kosten, ab 2027 bis 500 EUR im Jahr"
       },
       {
         "value": "2-facher Wert",
@@ -112,7 +112,7 @@ export const article = {
           "rows": [
             [
               "IKK classic",
-              "Dreifacher Wert der nach § 34 anerkannten Berechnungsbasis; einzelne Maßnahmen haben eigene Bedingungen.",
+              "Dreifacher Wert der nach § 34 anerkannten Berechnungsbasis, ab 2027 höchstens 500 EUR im Jahr; einzelne Maßnahmen haben eigene Bedingungen.",
               "Unter anderem private Krankenzusatzversicherungen; anerkannte Kosten nachweisen. Gesetzliche Zuzahlungen sind ausgeschlossen.",
               "31.03.2027"
             ],
@@ -151,7 +151,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Bei der IKK classic sind im passenden Maßnahmenmodell laut Satzung bis zu 810 EUR Zuschusswert im Jahr ohne Schwangerschaft möglich, wenn die passenden Maßnahmen ausgeschöpft werden und anerkannte eigene Kosten vorliegen. Healio nennt realistisch 400 bis 700 EUR als Planungsorientierung, keinen Anspruch jedes Versicherten. § 34 enthält einzelne Maßnahmewerte und den dreifachen Zuschuss, keine pauschale 810-EUR-Grenze. Dem möglichen Zuschuss steht unter anderem der Zusatzbeitrag von 3,85 Prozent laut GKV-Liste vom 7. Oktober 2026 gegenüber. Rechne deine tatsächlichen Maßnahmen, anerkannten Kosten und Mehrbeiträge, statt einen Modellhöchstwert als Ergebnis einzuplanen."
+          "text": "Bei der IKK classic sind im passenden Maßnahmenmodell ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr möglich, wenn die passenden Maßnahmen zusammenkommen und anerkannte eigene Kosten vorliegen. Healio nennt in der Regel 400 bis 500 EUR als Planungsorientierung, keinen Anspruch jedes Versicherten. § 34 enthält einzelne Maßnahmewerte, den dreifachen Zuschuss und ab 2027 die Obergrenze von 500 EUR je Kalenderjahr. Dem möglichen Zuschuss steht unter anderem der Zusatzbeitrag von 3,85 Prozent laut GKV-Liste vom 7. Oktober 2026 gegenüber. Rechne deine tatsächlichen Maßnahmen, anerkannten Kosten und Mehrbeiträge, statt einen Modellhöchstwert als Ergebnis einzuplanen."
         },
         { "type": "bonustipp" }
       ]
@@ -162,7 +162,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Healio betrachtet den zweckgebundenen Zuschuss als möglichen Beitrag zu passendem Zusatzschutz. Bei der IKK classic ist er dreimal so hoch wie die anerkannte Berechnungsbasis, bei TK und Barmer doppelt. Bei mkk hat die beschriebene Variante ihren eigenen Höchstbetrag von 100 EUR. Alle diese Wege verlangen passende Kosten aus dem jeweiligen Katalog. Der Bonus bleibt eine Leistung der Krankenkasse; die Zusatzversicherung entscheidet über ihre versicherten Leistungen nach ihrem Vertrag."
+          "text": "Healio betrachtet den zweckgebundenen Zuschuss als möglichen Beitrag zu passendem Zusatzschutz. Bei der IKK classic ist er dreimal so hoch wie die anerkannte Berechnungsbasis, ab 2027 höchstens 500 EUR im Jahr, bei TK und Barmer doppelt. Bei mkk hat die beschriebene Variante ihren eigenen Höchstbetrag von 100 EUR. Alle diese Wege verlangen passende Kosten aus dem jeweiligen Katalog. Der Bonus bleibt eine Leistung der Krankenkasse; die Zusatzversicherung entscheidet über ihre versicherten Leistungen nach ihrem Vertrag."
         },
         {
           "type": "paragraph",
@@ -187,7 +187,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ein Beispiel zur IKK classic und firmus: 3,85 gegenüber 2,18 Prozent Zusatzbeitrag bedeuten bei dem angenommenen Einkommen 350,70 EUR Mehrbeitrag jährlich. Angenommene 405 EUR nutzbarer IKK-Zuschuss abzüglich 350,70 EUR und eines alternativen firmus-Bonus von 50 EUR ergeben nur 4,30 EUR Unterschied zugunsten der IKK. Die Herleitung und alle Bedingungen stehen im firmus-Ratgeber. Du kannst ebenso bei deiner Kasse bleiben. Kläre vor einem Wechsel offene Ansprüche: Bei der Barmer verfallen nach § 37 Abs. 6 mit Versicherungsende sämtliche Ansprüche aus diesem Bonusprogramm, auch wenn der Antrag vorher eingereicht wurde."
+          "text": "Ein Beispiel zur IKK classic und firmus: 3,85 gegenüber 2,18 Prozent Zusatzbeitrag bedeuten bei dem angenommenen Einkommen 350,70 EUR Mehrbeitrag jährlich. Angenommene 450 EUR nutzbarer IKK-Zuschuss abzüglich 350,70 EUR und eines alternativen firmus-Bonus von 50 EUR ergeben 49,30 EUR Unterschied zugunsten der IKK. Die Herleitung und alle Bedingungen stehen im firmus-Ratgeber. Du kannst ebenso bei deiner Kasse bleiben. Kläre vor einem Wechsel offene Ansprüche: Bei der Barmer verfallen nach § 37 Abs. 6 mit Versicherungsende sämtliche Ansprüche aus diesem Bonusprogramm, auch wenn der Antrag vorher eingereicht wurde."
         },
         {
           "type": "segments",

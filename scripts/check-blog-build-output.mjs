@@ -4,7 +4,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seoRoutes } from './seo-routes.mjs';
 import { applyBlogIkkBonus2027 } from '../src/lib/blogIkkBonus2027.js';
-import { istIkkBonus2027 } from '../src/lib/ikkBonusStand.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(rootDir, 'dist');
@@ -16,13 +15,8 @@ const knownBlogSlugs = [...new Set(
     .filter(Boolean),
 )];
 
-// IKK-Bonus 2027: Ab 01.01.2027 (oder mit VITE_IKK_BONUS_STAND=2027) ersetzt
-// applyBlogIkkBonus2027 Titel und Beschreibung einzelner Artikel. Verglichen wird
-// mit demselben Stand, sonst bricht der erste Build nach dem Jahreswechsel ab.
-const erzwungenerIkkStand = process.env.VITE_IKK_BONUS_STAND || process.env.IKK_BONUS_STAND;
-const ikkAb2027 = erzwungenerIkkStand === '2026' || erzwungenerIkkStand === '2027'
-  ? erzwungenerIkkStand === '2027'
-  : istIkkBonus2027();
+// IKK-Bonus 2027: applyBlogIkkBonus2027 ersetzt seit 18.12.2026 ohne
+// Datumsschalter Titel und Beschreibung einzelner Artikel (Fassung 2027).
 
 const readText = (filePath) => fs.readFileSync(filePath, 'utf8');
 
@@ -85,7 +79,7 @@ for (const slug of knownBlogSlugs) {
   assert.ok(fs.existsSync(htmlPath), `${route}: HTML-Datei fehlt.`);
 
   const html = readText(htmlPath);
-  const article = applyBlogIkkBonus2027(cachedBySlug.get(slug), ikkAb2027);
+  const article = applyBlogIkkBonus2027(cachedBySlug.get(slug));
   const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   assert.ok(html.includes(`<title>${escapeHtml(article.title)}</title>`), `${route}: HTML-Titel entspricht nicht dem aktuellen CMS-Artikel.`);
   assert.ok(html.includes(`name="description" content="${escapeHtml(article.meta_description)}"`), `${route}: HTML-Beschreibung entspricht nicht dem aktuellen CMS-Artikel.`);

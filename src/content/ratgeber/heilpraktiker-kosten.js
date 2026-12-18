@@ -57,9 +57,9 @@
  *     Abruf 07.10.2026; am 21.10.2026 war aok.de in Wartung).
  *   - SDK AVB Teil II, Abschnitt II: "Es bestehen keine Wartezeiten."
  *   - IKK classic Satzung Stand 15.10.2026 (81. Nachtrag), § 34: Zuschuss in
- *     dreifacher Höhe, auch für Krankenzusatzversicherungen. 810 EUR und
- *     1.155 EUR als Satzungs-Höchstwerte wie im Ratgeber
- *     ikk-classic-bonusprogramm-2026; 400 bis 700 EUR als Einschätzung aus der
+ *     dreifacher Höhe, auch für Krankenzusatzversicherungen, ab 2027
+ *     höchstens 500 EUR im Jahr wie im Ratgeber
+ *     ikk-classic-bonusprogramm-2026; 400 bis 500 EUR als Einschätzung aus der
  *     Beratung gekennzeichnet.
  */
 
@@ -321,7 +321,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Das ist der Geheimtipp dieser Seite. Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR; das sind theoretische Höchstwerte. In der breiten Masse kommen nach unserer Einschätzung aus der Beratung 400 bis 700 EUR zusammen. Erstattet wird höchstens der Beitrag, den du tatsächlich gezahlt hast, und gegenzurechnen ist der Zusatzbeitrag der Kasse. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
+          text: 'Das ist der Geheimtipp dieser Seite. Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. In der Regel kommen nach unserer Einschätzung aus der Beratung 400 bis 500 EUR zusammen, in der Schwangerschaft bringt schon die vollständige Mutterschaftsvorsorge 300 EUR. Erstattet wird höchstens der Beitrag, den du tatsächlich gezahlt hast, und gegenzurechnen ist der Zusatzbeitrag der Kasse. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus.',
         },
         {
           type: 'table',
@@ -329,13 +329,13 @@ export const article = {
           caption: 'Beispiel: Zuschuss der IKK classic und Beitrag Ambulant 100, Altersgruppe 21 bis 30',
           head: ['Position', 'Betrag im Jahr'],
           rows: [
-            ['Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung', '105 EUR Zuschuss'],
+            ['Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung', '150 EUR Zuschuss'],
             ['Fitnessstudio, Sportverein, BMI und Blutdruck im Normbereich', '300 EUR Zuschuss'],
-            ['Zuschuss zusammen', '405 EUR'],
+            ['Zuschuss zusammen', '450 EUR'],
             ['Beitrag Ambulant 100 (31,64 EUR mal 12)', '379,68 EUR'],
             ['Erstattet wird höchstens der gezahlte Beitrag', '379,68 EUR'],
           ],
-          note: 'Zuschusswerte nach Satzung und Infoblatt der IKK classic zum Bonusjahr 2026 (Zuschuss in dreifacher Höhe des Bonus, höchstens die nachgewiesenen Kosten). Beitrag nach der Beitragstabelle der SDK wie auf healio.de/ambulant, Stand 29.09.2026. Modellbeispiel, kein Versprechen: Was du erreichst, hängt von deinen Maßnahmen und Nachweisen ab.',
+          note: 'Zuschusswerte nach der Satzung der IKK classic in der Fassung des 81. Nachtrags, gültig ab 01.01.2027 (Zuschuss in dreifacher Höhe des Bonus, höchstens 500 EUR im Jahr und höchstens die nachgewiesenen Kosten). Beitrag nach der Beitragstabelle der SDK wie auf healio.de/ambulant, Stand 29.09.2026. Modellbeispiel, kein Versprechen: Was du erreichst, hängt von deinen Maßnahmen und Nachweisen ab.',
         },
         {
           type: 'segments',
@@ -634,7 +634,7 @@ export const article = {
     {
       question: 'Kann mein Kassenbonus die Zusatzversicherung bezahlen?',
       answer:
-        'Teilweise oder ganz, je nach Kasse, Maßnahmen und Beitrag. Viele Kassen zahlen den Bonus auf Wunsch als Zuschuss zum Beitrag einer Zusatzversicherung, höchstens bis zu deinen nachgewiesenen Kosten. Bei der IKK classic ergeben zum Beispiel Vorsorge, Studio, Verein, BMI und Blutdruck 405 EUR Zuschuss im Jahr, mehr als der Jahresbeitrag von Ambulant 100 mit 21 bis 30 Jahren. Gegenzurechnen ist der Zusatzbeitrag der Kasse.',
+        'Teilweise oder ganz, je nach Kasse, Maßnahmen und Beitrag. Viele Kassen zahlen den Bonus auf Wunsch als Zuschuss zum Beitrag einer Zusatzversicherung, höchstens bis zu deinen nachgewiesenen Kosten. Bei der IKK classic ergeben zum Beispiel Vorsorge, Studio, Verein, BMI und Blutdruck 450 EUR Zuschuss im Jahr, mehr als der Jahresbeitrag von Ambulant 100 mit 21 bis 30 Jahren. Gegenzurechnen ist der Zusatzbeitrag der Kasse.',
     },
     {
       question: 'Was klärst du vor dem ersten Termin?',

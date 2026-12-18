@@ -51,7 +51,7 @@
  *   - IKK classic Satzung Stand 01.08.2026 § 34 Abs. 8 (Zuschuss für Beiträge
  *     zu Krankenzusatzversicherungen, dreifacher Wert, höchstens tatsächliche
  *     Kosten); Krankenkassenliste GKV-Spitzenverband vom 21.10.2026: IKK
- *     classic 3,85 %. 810/1.155 EUR und 400 bis 700 EUR wortgleich mit
+ *     classic 3,85 %. IKK-Werte ab 2027 (bis zu 500 EUR, 400 bis 500 EUR) wie in
  *     bonusheft-zahnarzt und dentalContent.js (Franks Satzungsregel).
  * Zahn-Check-Logik (DentalZahnCheck.jsx): Zahnziehen, auch Weisheitszahn,
  * führt nie zum Sofortweg, sondern zur persönlichen Klärung.
@@ -426,15 +426,15 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Erst kommt der Schutz für die Behandlung, dann der Geheimtipp. Manche Krankenkassen zahlen ihren Bonus auf Wunsch als Zuschuss zum Beitrag einer Zusatzversicherung. Die IKK classic regelt das in § 34 ihrer Satzung: Der Zuschuss ist dreimal so hoch wie der normale Bonus, erstattet werden höchstens deine nachgewiesenen Kosten."
+          "text": "Erst kommt der Schutz für die Behandlung, dann der Geheimtipp. Manche Krankenkassen zahlen ihren Bonus auf Wunsch als Zuschuss zum Beitrag einer Zusatzversicherung. Die IKK classic regelt das in § 34 ihrer Satzung: Der Zuschuss ist dreimal so hoch wie der normale Bonus, erstattet werden höchstens deine nachgewiesenen Kosten und im Jahr höchstens 500 EUR."
         },
         {
           "type": "paragraph",
-          "text": "Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der Schwangerschaft bis zu 1.155 EUR, beides theoretische Höchstwerte. In der breiten Masse sind es 400 bis 700 EUR, das ist unsere Einschätzung aus der Beratung. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent."
+          "text": "Bei der IKK classic liegt der Höchstbetrag laut Satzung ab 2027 bei 500 EUR Zuschuss im Jahr. In der Regel sind es 400 bis 500 EUR, das ist unsere Einschätzung aus der Beratung. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent."
         },
         {
           "type": "paragraph",
-          "text": "Zum Vergleich: Komfort mit ZAHN Sofort kostet im Beispiel oben mit 33 Jahren im ersten Jahr 680,40 EUR. Ein Zuschuss von 400 bis 700 EUR im Jahr trägt davon einen großen Teil. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus."
+          "text": "Zum Vergleich: Komfort mit ZAHN Sofort kostet im Beispiel oben mit 33 Jahren im ersten Jahr 680,40 EUR. Ein Zuschuss von 400 bis 500 EUR im Jahr trägt davon einen großen Teil. Wie viel dein Kassenbonus bringt, hängt von deiner Krankenkasse und deinen Aktivitäten ab. Wir rechnen es individuell für dich aus."
         },
         {
           "type": "segments",

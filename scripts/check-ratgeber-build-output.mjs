@@ -18,8 +18,6 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { collectBlockText } from '../src/content/ratgeber/articleText.js';
 import { ratgeberArticles } from './lib/ratgeber-articles.mjs';
-import { ratgeberMitIkkStand } from '../src/content/ikkBonus2027Ratgeber.js';
-import { istIkkBonus2027 } from '../src/lib/ikkBonusStand.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -68,16 +66,8 @@ if (!fs.existsSync(path.join(distDir, 'index.html'))) {
   process.exit(1);
 }
 
-// IKK-Bonus 2027: Ab 01.01.2027 (oder mit VITE_IKK_BONUS_STAND=2027) zeigt die
-// Seite die Fassung nach dem 81. Satzungsnachtrag. Verglichen wird deshalb mit
-// demselben Stand, sonst bricht der erste Build nach dem Jahreswechsel ab.
-const erzwungenerIkkStand = process.env.VITE_IKK_BONUS_STAND || process.env.IKK_BONUS_STAND;
-const ikkAb2027 = erzwungenerIkkStand === '2026' || erzwungenerIkkStand === '2027'
-  ? erzwungenerIkkStand === '2027'
-  : istIkkBonus2027();
-
 for (const quellArtikel of ratgeberArticles) {
-  const article = ratgeberMitIkkStand(quellArtikel.slug, quellArtikel, ikkAb2027);
+  const article = quellArtikel;
   const label = `/ratgeber/${article.slug}`;
   const file = path.join(distDir, 'ratgeber', article.slug, 'index.html');
   if (!fs.existsSync(file)) {

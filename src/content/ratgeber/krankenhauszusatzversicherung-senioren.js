@@ -24,7 +24,7 @@
  *     Höchstaufnahmealter.“ Tarife SP1 1.754a und SP2 1.755a (01.08.2025): III.1 Alterungs-
  *     rückstellungen und Eintrittsalter, SP1 Abschnitt I Nr. 1 gesetzliche Zuzahlung, SP2 IV
  *     Optionsrecht; AVB Teil I 1.751 (01.01.2022) A.4 Abs. 2 und D.2 Abs. 1.
- *   - IKK classic: laut Satzung bis zu 810 EUR, breite Masse 400 bis 700 EUR, Zusatzbeitrag
+ *   - IKK classic: ab 2027 laut Satzung bis zu 500 EUR, in der Regel 400 bis 500 EUR, Zusatzbeitrag
  *     gegenrechnen, wie in den übrigen Ratgebern. Kassenbonus erst am Ende als Geheimtipp.
  * Keine SDK-Beiträge für Senioren genannt (keine aktuelle Tabelle ab 61), dafür Verweis auf den Rechner.
  */
@@ -441,7 +441,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Bei der IKK classic sind laut Satzung bis zu 810 EUR Zuschusswert im Jahr möglich, in der breiten Masse sind es 400 bis 700 EUR, höchstens bis zur Höhe deines nachgewiesenen Beitrags. Gegenzurechnen ist der Zusatzbeitrag der Kasse. Zum Vergleich: Komfort kostet mit 66 bis 70 Jahren 652,80 EUR im Jahr."
+          "text": "Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel sind es 400 bis 500 EUR, höchstens bis zur Höhe deines nachgewiesenen Beitrags. Gegenzurechnen ist der Zusatzbeitrag der Kasse. Zum Vergleich: Komfort kostet mit 66 bis 70 Jahren 652,80 EUR im Jahr."
         },
         {
           "type": "paragraph",

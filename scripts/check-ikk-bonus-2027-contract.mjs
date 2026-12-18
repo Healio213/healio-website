@@ -2,17 +2,19 @@
  * Prüfvertrag IKK-Bonus-Umstellung (81. Satzungsnachtrag, Zuschuss höchstens
  * 500 EUR im Jahr ab 01.01.2027).
  *
- * Stand 15.12.2026 nach Franks Vorgabe 10.12.2026: Rechner rechnen ab sofort mit den Werten
- * 2027 und dem Deckel 500 EUR. Werbe- und Produktseiten nennen bis 31.12.2026
- * die neuen Werte mit „ab 2027“, ab 01.01.2027 ohne Zeitbezug; ein alter Wert
- * steht dort in keinem Stand. Ratgeber und Blog schalten erst am 01.01.2027
- * per Ersatzliste um. Geprüft wird:
+ * Stand 18.12.2026 nach Franks Entscheidung: Die Werte 2026 (810, 1.155,
+ * 400 bis 700, „700 EUR+“) stehen nirgends mehr auf healio.de, in keinem
+ * Stand. Rechner rechnen mit den Werten 2027 und dem Deckel 500 EUR.
+ * Werbe- und Produktseiten nennen bis 31.12.2026 die neuen Werte mit
+ * „ab 2027“, ab 01.01.2027 ohne Zeitbezug. Ratgeber tragen die Fassung 2027
+ * direkt im Text, der Blog (Texte aus dem CMS) wird beim Anzeigen ohne
+ * Datumsschalter ersetzt. Geprüft wird:
  * - die Datumsgrenze (Mitternacht in Hamburg) und der eine Schalter,
  * - die Rechnerwerte und der Deckel,
  * - Zahnseite, Meta-Zielseiten und alle Übersetzungen in beiden Ständen,
- * - dass jede Ersetzung (Ratgeber, Blog) auf existierenden Text trifft und
- *   der Stand 2027 keine alten Werte mehr enthält,
- * - das FAQ-Schema der Ratgeber und alle SEO-Routen im Stand 2027,
+ * - dass kein Ratgeber alte Werte trägt und jede Blog-Ersetzung auf
+ *   existierenden Text trifft, mit Ergebnis ohne alte Werte,
+ * - das FAQ-Schema der Ratgeber und alle SEO-Routen in beiden Ständen,
  * - ein Altwert-Muster über src/, public/llms.txt und scripts/seo-routes.mjs
  *   mit begründeten Ausnahmen.
  */
@@ -27,7 +29,7 @@ const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relati
 
 // Alte Werte, die im Zusammenhang mit dem IKK-Bonus nicht mehr stehen dürfen
 // (als eigene Zahl, nicht als Teil einer Kennung wie in Links).
-const ALTE_WERTE = /(?<![0-9A-Za-z])810(?![0-9A-Za-z])|(?<![0-9A-Za-z.,])1[.,]155(?![0-9A-Za-z])|700[\s ]?(?:EUR|€|Euro)?\+|(?:EUR|€)[\s ]?700\+|400 bis 700|400 to 700|über 700[\s ]?(?:EUR|€|Euro)/;
+const ALTE_WERTE = /(?<![0-9A-Za-z])810(?![0-9A-Za-z])|(?<![0-9A-Za-z.,])1[.,]?155(?![0-9A-Za-z])|700[\s ]?(?:EUR|€|Euro)?\+|(?:EUR|€)[\s ]?700\+|400 bis 700|400 und 700|400 to 700|über 700[\s ]?(?:EUR|€|Euro)/;
 
 const strings = (value, out = []) => {
   if (typeof value === 'string') out.push(value);
@@ -165,83 +167,76 @@ for (const sprache of ['de', 'en']) {
   }
 }
 
-// Ratgeber: jeder Ersatz trifft, jeder betroffene Artikel ist abgedeckt.
-const { IKK_BONUS_2027_RATGEBER, ratgeberMitIkkStand } = await import(fileUrl('src/content/ikkBonus2027Ratgeber.js', 'frei'));
+// Ratgeber: Die Fassung 2027 steht seit 18.12.2026 direkt im Artikel, eine
+// Ersatzliste gibt es nicht mehr. Kein Artikel darf einen alten Wert tragen.
+check('Keine Ersatzliste für Ratgeber mehr', () => {
+  assert.equal(fs.existsSync(path.join(root, 'src/content/ikkBonus2027Ratgeber.js')), false);
+});
 const ratgeberDir = path.join(root, 'src/content/ratgeber');
 const ratgeberDateien = fs.readdirSync(ratgeberDir).filter((name) => name.endsWith('.js') && !name.startsWith('registry') && name !== 'gliederung.js');
 for (const name of ratgeberDateien) {
   const slug = name.replace(/\.js$/, '');
   const { article } = await import(fileUrl(`src/content/ratgeber/${name}`, 'frei'));
   if (!article || typeof article !== 'object') continue;
-  const paare = IKK_BONUS_2027_RATGEBER[slug] || [];
-  const texte = strings(article);
   check(`Ratgeber ${slug}`, () => {
-    for (const [alt] of paare) {
-      assert.ok(texte.some((text) => text.includes(alt)), `Ersatz trifft nicht mehr: „${alt.slice(0, 70)}…“`);
-    }
-    assert.deepEqual(findeAlteWerte(ratgeberMitIkkStand(slug, article, true)), [], 'Stand 2027 enthält noch alte Werte');
+    assert.deepEqual(findeAlteWerte(article), [], 'Artikel enthält noch alte Werte');
   });
-}
-for (const slug of Object.keys(IKK_BONUS_2027_RATGEBER)) {
-  check(`Ratgeber-Slug ${slug}`, () => assert.ok(ratgeberDateien.includes(`${slug}.js`), 'Artikel existiert nicht'));
 }
 
 // Blog: zwischengespeicherte Artikel nach den redaktionellen Korrekturen.
 const { BLOG_IKK_BONUS_2027, applyBlogIkkBonus2027 } = await import(fileUrl('src/lib/blogIkkBonus2027.js', 'frei'));
-const { applyBlogEditorialFixes } = await import(fileUrl('src/lib/blogEditorialFixes.js', 'frei'));
-const blogArtikel = readJson('public/data/blog-articles-cache.json').map((article) => applyBlogEditorialFixes(article));
-const blogTexte = blogArtikel.flatMap((article) => strings(article));
+const { applyBlogEditorialFixes, applyArticleFixes } = await import(fileUrl('src/lib/blogEditorialFixes.js', 'frei'));
+const blogCache = readJson('public/data/blog-articles-cache.json');
+// Suchtexte greifen auf den Stand nach den redaktionellen Korrekturen, vor der IKK-Ersetzung.
+const blogVorIkk = blogCache.map((article) => applyArticleFixes(article));
+const blogArtikel = blogCache.map((article) => applyBlogEditorialFixes(article));
+const blogTexte = blogVorIkk.flatMap((article) => strings(article));
 check('Blog-Ersetzungen treffen', () => {
   for (const [slug, paare] of Object.entries(BLOG_IKK_BONUS_2027)) {
-    for (const [alt] of paare) {
-      const quelle = slug === '*' ? blogTexte : strings(blogArtikel.find((article) => article.slug === slug) || {});
-      assert.ok(quelle.some((text) => text.includes(alt)), `${slug}: Ersatz trifft nicht mehr: „${alt.slice(0, 70)}…“`);
+    for (const [alt, neu] of paare) {
+      const quelle = slug === '*' ? blogTexte : strings(blogVorIkk.find((article) => article.slug === slug) || {});
+      // Nach npm run sync:blog-cache trägt der Cache schon die Fassung 2027.
+      assert.ok(quelle.some((text) => text.includes(alt) || text.includes(neu)), `${slug}: Ersatz trifft nicht mehr: „${alt.slice(0, 70)}…“`);
     }
   }
 });
+// applyBlogEditorialFixes wendet die Ersatzliste schon an, ohne Datumsschalter.
 for (const article of blogArtikel) {
-  check(`Blog ${article.slug}`, () => assert.deepEqual(findeAlteWerte(applyBlogIkkBonus2027(article, true)), []));
+  check(`Blog ${article.slug}`, () => {
+    assert.deepEqual(findeAlteWerte(article), []);
+    assert.deepEqual(applyBlogIkkBonus2027(article), article, 'Ersetzung ist schon angewendet');
+  });
 }
 
-// Punkt 7 und 37: FAQ-Schema der Ratgeber und alle SEO-Routen. Im Stand 2027
-// darf das statisch erzeugte HTML keine alten Werte tragen; im Stand 2026
-// greift die Ersatzliste noch nicht (Gegenprobe, dass der Schalter wirkt).
+// Punkt 7 und 37: FAQ-Schema der Ratgeber und alle SEO-Routen. In keinem Stand
+// darf das statisch erzeugte HTML alte Werte tragen.
 const seoMitStand = async (jahr) => (await ladeMitStand('scripts/seo-routes.mjs', jahr)).seoRoutes;
 const seo2026 = await seoMitStand(2026);
 const seo2027 = await seoMitStand(2027);
 const babybonus = (routen) => JSON.stringify(routen.find((route) => route.path === '/ratgeber/babybonus-krankenkasse')?.schemaMarkup || null);
-check('FAQ-Schema Ratgeber Stand 2027', () => {
+check('FAQ-Schema Ratgeber', () => {
   assert.notEqual(babybonus(seo2027), 'null', 'Route /ratgeber/babybonus-krankenkasse fehlt');
-  assert.deepEqual(findeAlteWerte(JSON.parse(babybonus(seo2027))), []);
-  assert.notEqual(babybonus(seo2026), babybonus(seo2027), 'FAQ-Schema wechselt nicht mit dem Stand');
+  assert.deepEqual(findeAlteWerte(JSON.parse(babybonus(seo2026))), []);
+  assert.equal(babybonus(seo2026), babybonus(seo2027), 'FAQ-Schema hängt nicht mehr vom Stand ab');
 });
-check('SEO-Routen Stand 2027', () => {
-  const funde = seo2027
-    .map((route) => [route.path, findeAlteWerte([route.title, route.description, route.schemaMarkup])])
-    .filter(([, treffer]) => treffer.length > 0);
-  assert.deepEqual(funde, []);
-});
-check('SEO-Routen außerhalb Ratgeber und Blog Stand 2026', () => {
-  const funde = seo2026
-    .filter((route) => !/^\/(?:en\/)?(?:ratgeber|blog)\//.test(route.path))
-    .map((route) => [route.path, findeAlteWerte([route.title, route.description, route.schemaMarkup])])
-    .filter(([, treffer]) => treffer.length > 0);
-  assert.deepEqual(funde, []);
-});
+for (const [jahr, routen] of [[2026, seo2026], [2027, seo2027]]) {
+  check(`SEO-Routen Stand ${jahr}`, () => {
+    const funde = routen
+      .map((route) => [route.path, findeAlteWerte([route.title, route.description, route.schemaMarkup])])
+      .filter(([, treffer]) => treffer.length > 0);
+    assert.deepEqual(funde, []);
+  });
+}
 
 // Punkt 37: Altwert-Muster über den Quelltext. Kommentare zählen nicht.
-// Begründete Ausnahmen:
-// - src/content/ratgeber/*: Artikel tragen bis 31.12.2026 die Werte 2026 und
-//   werden ab 01.01.2027 über src/content/ikkBonus2027Ratgeber.js ersetzt.
-// - src/content/ikkBonus2027Ratgeber.js, src/lib/blogIkkBonus2027.js: die
-//   Ersatzlisten enthalten die alten Sätze als Suchtext.
+// Begründete Ausnahmen (nur Suchtext für CMS-Sätze, die beim Anzeigen ersetzt
+// werden, bis sie im CMS selbst geändert sind):
+// - src/lib/blogIkkBonus2027.js: Ersatzliste mit den alten Sätzen als Suchtext.
 // - src/lib/blogEditorialFixes.js: redaktionelle Korrekturen am Blog (Supabase),
-//   bis 31.12.2026 gültig, ab 01.01.2027 durch blogIkkBonus2027.js überdeckt.
+//   deren Zwischenstand blogIkkBonus2027.js sofort überdeckt.
 // - public/downloads/*.pdf und public/mia-knowledge-base.txt liegen außerhalb
 //   dieser Prüfung (eigene Aufträge, Generator nach Franks Okay).
 const AUSNAHMEN = [
-  /^src\/content\/ratgeber\//,
-  /^src\/content\/ikkBonus2027Ratgeber\.js$/,
   /^src\/lib\/blogIkkBonus2027\.js$/,
   /^src\/lib\/blogEditorialFixes\.js$/,
 ];
