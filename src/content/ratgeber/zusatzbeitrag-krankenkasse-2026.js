@@ -8,6 +8,7 @@ export const article = {
   updatedAtLabel: "8. Oktober 2026",
   "slug": "zusatzbeitrag-krankenkasse-2026",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zusatzbeitrag Krankenkasse 2026: Höhe und Vergleich | Healio",
   "metaDescription": "Zusatzbeitrag 2026: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",

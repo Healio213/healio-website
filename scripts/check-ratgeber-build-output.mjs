@@ -126,6 +126,22 @@ for (const quellArtikel of ratgeberArticles) {
     const links = [...karte.matchAll(/<a\b[^>]*href="([^"]*)"/g)].map((match) => match[1]);
     expect(links.length === 4 && links.every((href) => href === '/check/naturheilkunde'), `${label}: Kurzcheck-Knöpfe zeigen nicht nur auf /check/naturheilkunde ohne Parameter (${links.join(', ')}).`);
   }
+
+  // Geheimtipp (18.12.2026): so viele schmale Hinweise wie Blöcke, Sprung auf
+  // den Tipp-Abschnitt oder Vergleich in neuem Tab.
+  const tippBloecke = article.sections.flatMap((section) => section.blocks || []).filter((block) => block.type === 'bonustipp');
+  const tipps = body.match(/<aside[^>]*data-ratgeber-bonustipp="[^"]*"[\s\S]*?<\/aside>/g) || [];
+  expect(tipps.length === tippBloecke.length, `${label}: ${tipps.length} Geheimtipps im HTML statt ${tippBloecke.length}.`);
+  for (const tipp of tipps) {
+    const href = tipp.match(/<a\b[^>]*href="([^"]*)"/)?.[1] || '';
+    if (href.startsWith('#')) expect(body.includes(`id="${href.slice(1)}"`), `${label}: Geheimtipp springt auf ${href}, der Abschnitt fehlt.`);
+    else expect(href.startsWith('https://kassenboost.de/') && /target="_blank"/.test(tipp), `${label}: Geheimtipp zeigt nicht auf den Kassenvergleich in neuem Tab (${href}).`);
+  }
+
+  // Helle KassenBoost-Karte steht vor dem Healio-Abschluss.
+  const hellPos = body.indexOf('data-ratgeber-rechner-ton="hell"');
+  const abschlussPos = body.indexOf('data-leistungsweg="ende"');
+  if (hellPos > -1 && abschlussPos > -1) expect(hellPos < abschlussPos, `${label}: helle KassenBoost-Karte steht nicht vor dem Healio-Abschluss.`);
 }
 
 if (failures.length > 0) {

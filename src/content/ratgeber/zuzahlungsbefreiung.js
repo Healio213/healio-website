@@ -13,6 +13,7 @@
 export const article = {
   "slug": "zuzahlungsbefreiung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zuzahlungsbefreiung Krankenkasse: Grenze und Antrag | Healio",
   "metaDescription": "Zuzahlungsbefreiung: 2- oder 1-Prozent-Grenze, Freibeträge 2026, Antrag und Beispiele. Welche Zuzahlungen ab 2027 steigen und was der Tarif trägt.",

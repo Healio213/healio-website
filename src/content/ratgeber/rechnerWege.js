@@ -55,13 +55,18 @@ const FAMILIE = {
   label: 'Klinikschutz berechnen',
 };
 
+// Geheimtipp (Franks Wunsch 18.12.2026): helle Karte, die in der Vorlage vor
+// dem Healio-Abschluss steht (platz), damit der letzte starke Knopf zum
+// Healio-Angebot führt. ton und platz gelten nur für diese Gruppe.
 const KASSE = {
   href: KASSENBOOST_RECHNER_URL,
   icon: 'comparison',
-  eyebrow: 'KassenBoost-Vergleich',
-  title: 'Welche Kasse zahlt dir am meisten?',
-  text: 'Vergleiche Bonus, Zusatzbeitrag und Extras der Krankenkassen auf kassenboost.de. Die Wahl der Kasse bleibt deine.',
+  eyebrow: 'Geheimtipp',
+  title: 'Holst du schon den höchsten Bonus für dich raus?',
+  text: 'Auf kassenboost.de vergleichst du Bonus, Zusatzbeitrag und Extras der Krankenkassen. Du siehst, was deine Kasse dazugibt und ob eine andere besser zu dir passt. Die Wahl bleibt deine.',
   label: 'Kassen vergleichen',
+  ton: 'hell',
+  platz: 'vor-abschluss',
 };
 
 export const RATGEBER_RECHNER_JE_GRUPPE = Object.freeze({

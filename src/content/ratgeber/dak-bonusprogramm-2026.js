@@ -135,7 +135,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Der erhöhte Punktwert macht keine beliebige Ausgabe zur anerkannten Gesundheitsleistung. Prüfe vor einem Kauf oder einer privat vereinbarten Behandlung die vorgesehene Kategorie. Eine Rechnung kann nur einmal für einen zweckgebundenen Zuschuss verwendet werden. Bereits vorhandene gesetzliche Leistungspflichten sind dabei zu berücksichtigen; der Bonus ist kein Anlass, denselben Kostenanteil doppelt einzuplanen."
-        }
+        },
+        { "type": "bonustipp" }
       ]
     },
     {

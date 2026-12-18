@@ -13,6 +13,7 @@ import { resolveRatgeberRechner } from '@/content/ratgeber/rechnerWege';
 import {
   ArticleByline,
   AuthorBox,
+  BonusTipp,
   CostCard,
   FaqAccordion,
   HonestBox,
@@ -274,6 +275,8 @@ const RatgeberBlock = ({ block, slug }) => {
   if (block.type === 'calculator') return <LazyZahnkostenRechner block={block} />;
   // Kurzcheck-Einstieg (02.12.2026): Frage mit den Antworten des Kurzchecks.
   if (block.type === 'kurzcheck') return <RatgeberKurzcheckEinstieg block={block} slug={slug} />;
+  // Geheimtipp der Bonus-Ratgeber (18.12.2026), Texte in bonusTipp.js.
+  if (block.type === 'bonustipp') return <BonusTipp block={block} />;
   if (block.type === 'tarifvergleich') {
     return (
       <Suspense fallback={<TarifvergleichPlatzhalter />}>
@@ -571,6 +574,12 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
             </section>
           )}
 
+          {/* Helle KassenBoost-Karte (Gruppe kasse-bonus, 18.12.2026) vor dem
+              Healio-Abschluss: Der letzte starke Knopf führt zum Angebot. */}
+          {rechner?.platz === 'vor-abschluss' && (
+            <RechnerKarte rechner={rechner} alleBausteine={leistungsweg.ende === 'rechner' && leistungsweg.alleBausteine} />
+          )}
+
           {leistungsweg.ende === 'block' && (
             <LeistungsHinweisEnde ziel={leistungsweg.ziel} alleBausteine={leistungsweg.alleBausteine} />
           )}
@@ -609,7 +618,7 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
             </nav>
           )}
 
-          {rechner && <RechnerKarte rechner={rechner} alleBausteine={leistungsweg.ende === 'rechner' && leistungsweg.alleBausteine} />}
+          {rechner && rechner.platz !== 'vor-abschluss' && <RechnerKarte rechner={rechner} alleBausteine={leistungsweg.ende === 'rechner' && leistungsweg.alleBausteine} />}
 
           {article.sources && <SourcesBlock sources={article.sources} />}
 

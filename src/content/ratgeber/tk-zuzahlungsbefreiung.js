@@ -13,6 +13,7 @@
 export const article = {
   "slug": "tk-zuzahlungsbefreiung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "TK Zuzahlungsbefreiung: Antrag, Grenze und Ablauf | Healio",
   "metaDescription": "TK Zuzahlungsbefreiung: passenden Antrag anfordern, Belege einreichen oder vorauszahlen. Freibeträge 2026 und Beispiele für die Belastungsgrenze.",

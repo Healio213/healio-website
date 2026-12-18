@@ -130,7 +130,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Der Nutzen hängt deshalb von zwei verschiedenen Fragen ab: Welche Maßnahmen kannst du anerkannt nachweisen, und welche Katalogkosten hast du tatsächlich? Ein voll ausgefüllter Aktivitätsnachweis beantwortet die zweite Frage noch nicht. Eine hohe Rechnung beantwortet wiederum nicht, welche Bonuswerte du mit deinen Maßnahmen erreicht hast."
-        }
+        },
+        { "type": "bonustipp" }
       ]
     },
     {

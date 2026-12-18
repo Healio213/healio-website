@@ -357,6 +357,7 @@ export const article = {
             { text: '.' },
           ],
         },
+        { type: 'bonustipp', gegen: 'die TK' },
       ],
     },
     {

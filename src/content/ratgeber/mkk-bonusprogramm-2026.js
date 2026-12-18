@@ -272,6 +272,7 @@ export const article = {
           type: 'paragraph',
           text: 'Die Extras aus § 13 der Satzung, etwa für Osteopathie oder professionelle Zahnreinigung, gehören nicht in diese Rechnung. Das sind keine Boni, sondern Zuschüsse zu einzelnen Leistungen.',
         },
+        { type: 'bonustipp', gegen: 'die mkk' },
       ],
     },
     {

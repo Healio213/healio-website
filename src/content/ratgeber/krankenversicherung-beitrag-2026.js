@@ -9,6 +9,7 @@ export const article = {
   updatedAtLabel: "27. Oktober 2026",
   "slug": "krankenversicherung-beitrag-2026",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenversicherung Beitrag 2026: Satz und Zusatzbeitrag | Healio",
   "metaDescription": "Krankenversicherung Beitrag 2026: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",

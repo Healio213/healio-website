@@ -12,6 +12,7 @@
 export const article = {
   "slug": "zuzahlungsbefreiung-schwerbehinderung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zuzahlungsbefreiung bei Schwerbehinderung | Healio",
   "metaDescription": "Zuzahlungsbefreiung bei Schwerbehinderung: Warum GdB 50 allein nicht genügt, wann die 1-Prozent-Grenze gilt und welche Belege du brauchst.",

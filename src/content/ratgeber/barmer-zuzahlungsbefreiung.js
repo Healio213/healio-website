@@ -15,6 +15,7 @@ export const article = {
   updatedAtLabel: "8. Oktober 2026",
   "slug": "barmer-zuzahlungsbefreiung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Barmer Zuzahlungsbefreiung: Antrag online und Formular | Healio",
   "metaDescription": "Barmer Zuzahlungsbefreiung 2026: Antrag online in Meine Barmer, die PDF-Formulare, Vorauszahlung, Belege, Freibeträge und Beispiele zur Belastungsgrenze.",

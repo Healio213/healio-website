@@ -7,6 +7,7 @@
 export const article = {
   "slug": "zuzahlungsbefreiung-chronisch-krank",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Barmer Zuzahlungsbefreiung chronisch krank: Formular | Healio",
   "metaDescription": "Chronisch krank: Wann die Zuzahlungsgrenze auf ein Prozent sinkt, welches Formular die Barmer verlangt und wie du Nachweise und Antrag vorbereitest.",

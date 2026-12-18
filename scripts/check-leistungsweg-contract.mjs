@@ -256,7 +256,7 @@ for (const article of ratgeberArticles) {
     const davor = article.sections[index]?.blocks?.at(-1);
     const danach = article.sections[index + 1]?.blocks?.[0];
     for (const block of [davor, danach]) {
-      expect(!['path', 'calculator', 'tarifvergleich', 'kurzcheck'].includes(block?.type), `${label}: Hinweis nach Abschnitt ${index} steht direkt neben einem ${block?.type}-Baustein.`);
+      expect(!['path', 'calculator', 'tarifvergleich', 'kurzcheck', 'bonustipp'].includes(block?.type), `${label}: Hinweis nach Abschnitt ${index} steht direkt neben einem ${block?.type}-Baustein.`);
     }
     if (article.kind === 'advertorial') expect(article.sections[index].id !== article.ctaAfterSectionId, `${label}: Hinweis an der Stelle des KassenBoost-Knopfs.`);
   }
@@ -370,9 +370,14 @@ expect(/leistungsweg\.ende === 'block' && \(\s*<LeistungsHinweisEnde/.test(layou
 expect(/alleBausteine=\{leistungsweg\.ende === 'rechner' && leistungsweg\.alleBausteine\}/.test(layout), 'Vorlage: Rechner-Karte bekommt den Textlink auf alle Bausteine.');
 expect(/leistungsweg\.ende === 'internalCta' && leistungsweg\.alleBausteine/.test(layout), 'Vorlage: Schlussknopf bekommt den Textlink auf alle Bausteine.');
 const endePos = layout.indexOf('<LeistungsHinweisEnde');
-expect(endePos > layout.indexOf('article.faqs?.length > 0') && endePos < layout.indexOf('<RechnerKarte') && endePos < layout.indexOf('<SourcesBlock'), 'Vorlage: Abschluss-Block nach den häufigen Fragen, vor Rechner-Karte und Quellen.');
+// Seit 18.12.2026 steht die helle KassenBoost-Karte (platz 'vor-abschluss',
+// nur Gruppe kasse-bonus) vor dem Abschluss, alle anderen Rechner-Karten danach.
+const rechnerAmEndePos = layout.indexOf("rechner && rechner.platz !== 'vor-abschluss' && <RechnerKarte");
+const rechnerVorAbschlussPos = layout.indexOf("rechner?.platz === 'vor-abschluss'");
+expect(endePos > layout.indexOf('article.faqs?.length > 0') && rechnerAmEndePos > endePos && endePos < layout.indexOf('<SourcesBlock'), 'Vorlage: Abschluss-Block nach den häufigen Fragen, vor Rechner-Karte und Quellen.');
+expect(rechnerVorAbschlussPos > layout.indexOf('article.faqs?.length > 0') && rechnerVorAbschlussPos < endePos, 'Vorlage: helle KassenBoost-Karte direkt vor dem Abschluss-Block.');
 const bausteine = read('src/components/ratgeber/RatgeberBausteine.jsx');
-expect(/\{alleBausteine && <AlleBausteineLink ton="dunkel" \/>\}/.test(bausteine), 'Rechner-Karte: Textlink „Alle Bausteine ansehen“ auf dunklem Grund.');
+expect(/\{alleBausteine && <AlleBausteineLink ton=\{hell \? 'hell' : 'dunkel'\} \/>\}/.test(bausteine), 'Rechner-Karte: Textlink „Alle Bausteine ansehen“ passend zum Grund (dunkel, helle Fassung hell).');
 const blogPage = read('src/pages/BlogArticlePage.jsx');
 expect(/planeBlogText\(articleBodyHtml\)/.test(blogPage) && /planBlogLeistungsweg\(/.test(blogPage), 'Blogseite: Text teilen und Leistungsweg planen.');
 expect(/<LeistungsHinweisMitte ziel=\{leistungsweg\.ziel\} platz=\{hinweisPlaetze\[index - 1\]\} \/>/.test(blogPage) && /<LeistungsHinweisEnde/.test(blogPage) && /<AlleBausteineLink ton="gruen" \/>/.test(blogPage), 'Blogseite: Hinweis, Abschluss und Textlink im Ziel-Kasten.');

@@ -220,6 +220,7 @@ export const article = {
           type: 'paragraph',
           text: 'Das sind Beispielwerte, keine Zusagen. Zwei Zahntermine zählen bei den meisten AOKs nur einmal, doppelt nur bei Bremen/Bremerhaven und Rheinland/Hamburg. Wer Sport mit erfüllten Auflagen, weitere Vorsorge oder Kinderuntersuchungen nachweist, kommt höher, bei der AOK NordWest etwa mit zertifiziertem Studio auf 90 EUR statt 40 EUR. Die AOK Sachsen-Anhalt begrenzt den Bonus auf 200 EUR im Jahr.',
         },
+        { type: 'bonustipp', gegen: 'deine AOK' },
       ],
     },
     {

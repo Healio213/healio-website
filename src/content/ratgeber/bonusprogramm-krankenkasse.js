@@ -152,7 +152,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Bei der IKK classic sind im passenden Maßnahmenmodell laut Satzung bis zu 810 EUR Zuschusswert im Jahr ohne Schwangerschaft möglich, wenn die passenden Maßnahmen ausgeschöpft werden und anerkannte eigene Kosten vorliegen. Healio nennt realistisch 400 bis 700 EUR als Planungsorientierung, keinen Anspruch jedes Versicherten. § 34 enthält einzelne Maßnahmewerte und den dreifachen Zuschuss, keine pauschale 810-EUR-Grenze. Dem möglichen Zuschuss steht unter anderem der Zusatzbeitrag von 3,85 Prozent laut GKV-Liste vom 7. Oktober 2026 gegenüber. Rechne deine tatsächlichen Maßnahmen, anerkannten Kosten und Mehrbeiträge, statt einen Modellhöchstwert als Ergebnis einzuplanen."
-        }
+        },
+        { "type": "bonustipp" }
       ]
     },
     {

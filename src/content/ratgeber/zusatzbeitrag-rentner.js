@@ -6,6 +6,7 @@
 export const article = {
   "slug": "zusatzbeitrag-rentner",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkassen Zusatzbeitrag Rentner 2026: Anteil | Healio",
   "metaDescription": "Zusatzbeitrag für Rentner 2026: Anteil der Rentenversicherung, Wirkung ab März und eigene Beispiele. Gesetzliche Rente und weitere Einnahmen trennen.",

@@ -210,7 +210,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Für Familien kommt der Bonus nach § 14b hinzu. In der Schwangerschaft und im ersten Lebensjahr zahlt die BKK firmus 100 EUR für die Inanspruchnahme aller nach den Mutterschaftsrichtlinien vorgesehenen Maßnahmen (Kopie des Mutterpasses), 50 EUR für einen Kurs Rückbildungsgymnastik und 100 EUR für den Nachweis aller Kindervorsorgeuntersuchungen U1 bis U6. Die Fristen laufen je Tatbestand bis zum 31.03. des Jahres, das auf die letzte Maßnahme, das Kursende oder die U6 folgt. Beim Arbeitnehmerbonus nach § 14d müssen die Angebote qualitätsgesichert, nach § 20 Abs. 5 SGB V zertifiziert und vom Arbeitgeber angeboten sein. Eine Bescheinigung über mindestens 90 Prozent Teilnahme ist erforderlich. Dafür gibt es 10 EUR je Maßnahme, höchstens für zwei Maßnahmen pro Kalenderjahr. Für die Familienleistungen ist der jeweilige eigene Nachweis nötig; das allgemeine Bonusheft allein ersetzt etwa die verlangte Mutterpasskopie nicht."
-        }
+        },
+        { "type": "bonustipp", "gegen": "die BKK firmus" }
       ]
     },
     {

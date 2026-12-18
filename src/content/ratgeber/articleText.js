@@ -10,6 +10,7 @@
  */
 
 import { KURZCHECK_EINSTIEGE, KURZCHECK_EINSTIEG_DACHZEILE, KURZCHECK_EINSTIEG_KLEINZEILE } from '../kurzcheck-themen.js';
+import { bonusTippInhalt } from './bonusTipp.js';
 
 const pushListItems = (items, parts) => {
   for (const item of items || []) {
@@ -65,6 +66,13 @@ export const collectBlockText = (blocks, parts) => {
         for (const option of KURZCHECK_EINSTIEGE[block.check]?.optionen || []) parts.push(option.label);
         parts.push(KURZCHECK_EINSTIEG_KLEINZEILE);
         break;
+      case 'bonustipp': {
+        // Geheimtipp (18.12.2026): Kleinzeile, Frage, Satz und Link stehen
+        // sichtbar im HTML und laufen durch dieselben Textprüfungen.
+        const tipp = bonusTippInhalt(block);
+        parts.push(tipp.kleinzeile, tipp.frage, tipp.satz, tipp.label);
+        break;
+      }
       case 'calculator':
         // Der Rechner bringt seinen Text aus src/lib/zahnkostenRechner.js mit;
         // der Vertragstest prüft ihn dort gesondert.
@@ -128,8 +136,18 @@ export const renderArticleText = (article, { includeMeta = true } = {}) => {
   return parts.filter(Boolean).join('\n');
 };
 
+// Der Geheimtipp (bonustipp) ist ein Hinweis, kein Artikeltext: Er zählt
+// nicht zur Länge und schaltet kein Inhaltsverzeichnis frei.
+const ohneHinweisBloecke = (article) => ({
+  ...article,
+  sections: (article.sections || []).map((section) => ({
+    ...section,
+    blocks: (section.blocks || []).filter((block) => block?.type !== 'bonustipp'),
+  })),
+});
+
 export const countArticleWords = (article) => (
-  renderArticleText(article, { includeMeta: false })
+  renderArticleText(ohneHinweisBloecke(article), { includeMeta: false })
     .split(/\s+/)
     .filter((word) => /[\p{L}\p{N}]/u.test(word))
     .length

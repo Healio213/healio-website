@@ -509,9 +509,10 @@ const woerter = (parts) => parts
   .split(/\s+/)
   .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 
-// Der Kurzcheck-Einstieg (Blocktyp kurzcheck) ist eine Frage an den Leser,
-// kein Fließtext: Er verschiebt weder Drittel noch Abstände der Hinweise.
-const fliesstextBloecke = (blocks) => (blocks || []).filter((block) => block?.type !== 'kurzcheck');
+// Der Kurzcheck-Einstieg (Blocktyp kurzcheck) und der Geheimtipp (bonustipp)
+// sind Hinweise an den Leser, kein Fließtext: Sie verschieben weder Drittel
+// noch Abstände der Hinweise.
+const fliesstextBloecke = (blocks) => (blocks || []).filter((block) => block?.type !== 'kurzcheck' && block?.type !== 'bonustipp');
 
 const abschnittWoerter = (section) => woerter(collectBlockText(fliesstextBloecke(section.blocks), [section.heading]));
 
@@ -546,6 +547,7 @@ const istKlickblock = (block) => Boolean(block) && (
   || block.type === 'calculator'
   || block.type === 'tarifvergleich'
   || block.type === 'kurzcheck'
+  || block.type === 'bonustipp'
   || (block.type === 'cards' && (block.items || []).some((card) => card.to))
 );
 

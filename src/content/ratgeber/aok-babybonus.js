@@ -175,7 +175,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Das SchwangerschaftPLUS-Paket ist davon getrennt. Seine Satzung nennt 500 EUR einmal je Schwangerschaft für ausgewählte Leistungen sowie unabhängig davon eine Willkommensbox nach der Geburt. Diese Regel begründet keine Erstattung beliebiger Baby-Kurse. Frage deshalb gezielt nach dem aktuellen PLUS-Leistungsverzeichnis, wenn du Bonuspunkte für eine konkrete Ausgabe verwenden möchtest."
-        }
+        },
+        { "type": "bonustipp" }
       ]
     },
     {

@@ -145,7 +145,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Die HKK entscheidet anhand der Nachweise und der zum Antrag geltenden Bedingungen. Kosten für die Beschaffung von Nachweisen übernimmt sie laut Anlage nicht. Frage daher bei einer kostenpflichtigen Bescheinigung zunächst nach der vorgesehenen Bestätigung. Eine übersichtliche Sammlung aus Aktivität, Datum und Bestätigung hilft dir, fehlende Unterlagen rechtzeitig zu erkennen."
-        }
+        },
+        { "type": "bonustipp" }
       ]
     },
     {

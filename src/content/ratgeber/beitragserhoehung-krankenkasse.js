@@ -12,6 +12,7 @@
 export const article = {
   "slug": "beitragserhoehung-krankenkasse",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse: Erhöhung des Zusatzbeitrags | Healio",
   "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die persönliche Informationspflicht ist entfallen.",

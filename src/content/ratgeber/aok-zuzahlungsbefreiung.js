@@ -9,6 +9,7 @@ export const article = {
   updatedAtLabel: "8. Oktober 2026",
   "slug": "aok-zuzahlungsbefreiung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "AOK Zuzahlungsbefreiung 2026: Antrag und Grenze | Healio",
   "metaDescription": "AOK Zuzahlungsbefreiung 2026: Grenze 2 Prozent deiner Bruttoeinnahmen, chronisch Kranke 1 Prozent. So findest du den Antrag deiner AOK und die Belege.",

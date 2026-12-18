@@ -218,6 +218,7 @@ export const article = {
           type: 'paragraph',
           text: 'Beim Treuebonus schreibt dir die BARMER weitere 500 Punkte gut, wenn du in drei aufeinanderfolgenden Kalenderjahren mindestens 500 Punkte erreichst. Plane dafür am besten in jedem der drei Jahre mindestens 500 Punkte ein. Weil die Rechnung bei 1.000 Punkten endet, hilft der Treuebonus vor allem dann, wenn du sonst darunter bleibst.',
         },
+        { type: 'bonustipp', gegen: 'die BARMER' },
       ],
     },
     {

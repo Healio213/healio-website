@@ -7,6 +7,7 @@
 export const article = {
   "slug": "zuzahlung-medikamente",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zuzahlung Medikamente 2026 und 2027: Regeln | Healio",
   "metaDescription": "Medikamenten-Zuzahlung 2026 und ab 2027: gesetzliche Grenzen, Ausnahmen und Jahresbefreiung. So trennst du Zuzahlungen von privaten Mehrkosten.",

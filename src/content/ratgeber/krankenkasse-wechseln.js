@@ -8,6 +8,7 @@ export const article = {
   updatedAtLabel: "8. Oktober 2026",
   "slug": "krankenkasse-wechseln",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse wechseln: Frist und Ablauf 2026 | Healio",
   "metaDescription": "Krankenkasse wechseln: zwölf Monate Bindung, zwei volle Monate Frist und Sonderkündigungsrecht. Was du bei Arbeitgeber und Wahltarif beachtest.",

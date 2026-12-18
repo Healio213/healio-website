@@ -7,6 +7,7 @@
 export const article = {
   "slug": "krankenkasse-wechseln-nachteile",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse wechseln Nachteile: was zählt | Healio",
   "metaDescription": "Krankenkasse wechseln: Welche Nachteile bei Bonus, Extras, Wahltarifen und Hilfsmitteln möglich sind und was bei Krankheit oder Beitragsschulden gilt.",

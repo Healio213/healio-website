@@ -6,6 +6,7 @@
 export const article = {
   "slug": "mindestbeitrag-krankenkasse",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse Mindestbeitrag 2026: ohne Einkommen | Healio",
   "metaDescription": "Krankenkasse Mindestbeitrag 2026: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",

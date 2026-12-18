@@ -11,6 +11,9 @@
 export const article = {
   slug: 'krankenkasse-2027-aenderungen',
   kind: 'ratgeber',
+  // Beitrag, Wechsel oder Zuzahlung: Die Frage nach dem höchsten Bonus passt
+  // hier nicht, die Karte behält ihren bisherigen Titel (18.12.2026).
+  rechner: { title: 'Welche Kasse zahlt dir am meisten?' },
   group: 'kasse-bonus',
   metaTitle: 'Krankenkasse 2027: Alle Änderungen der Reform | Healio',
   metaDescription:

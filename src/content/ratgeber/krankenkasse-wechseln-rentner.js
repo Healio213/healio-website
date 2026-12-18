@@ -2,6 +2,7 @@
 export const article = {
   "slug": "krankenkasse-wechseln-rentner",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse wechseln als Rentner: Regeln und Frist | Healio",
   "metaDescription": "Krankenkasse wechseln als Rentner: Bindung, Kündigungsfrist, KVdR und Zusatzbeitrag verständlich erklärt. Mit Rechenbeispielen für deine Rente.",

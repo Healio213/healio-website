@@ -6,6 +6,7 @@
 export const article = {
   "slug": "krankenkasse-studenten",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse für Studenten: Beiträge 2026 | Healio",
   "metaDescription": "Welche Krankenkasse passt zu Studenten? Beiträge 2026 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",

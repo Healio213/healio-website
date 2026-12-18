@@ -6,6 +6,7 @@
 export const article = {
   "slug": "dak-zuzahlungsbefreiung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "DAK Zuzahlungsbefreiung: Antrag und Formular | Healio",
   "metaDescription": "DAK Zuzahlungsbefreiung beantragen: offizieller Onlineweg und PDF, benötigte Nachweise, Belastungsgrenze und Vorauszahlung verständlich erklärt.",

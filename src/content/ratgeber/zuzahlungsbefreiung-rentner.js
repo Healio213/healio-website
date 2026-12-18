@@ -8,6 +8,7 @@
 export const article = {
   "slug": "zuzahlungsbefreiung-rentner",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zuzahlungsbefreiung Rentner: Einkommen, Ehepaare, Antrag | Healio",
   "metaDescription": "Zuzahlungsbefreiung für Rentner: Welche Einnahmen zählen, was bei Ehepaaren gilt, wie hoch die Grenze ist und wie der Antrag bei TK, Barmer und AOK läuft.",

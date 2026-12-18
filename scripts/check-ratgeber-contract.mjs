@@ -31,6 +31,7 @@ import { collectBlockText, countArticleWords, renderArticleText as renderSharedA
 import { AUTHORS } from '../src/content/ratgeber/authors.js';
 import { ZAHN_WEITERLESEN } from '../src/content/ratgeber/zahnWeiterlesen.js';
 import { RATGEBER_RECHNER_JE_GRUPPE, resolveRatgeberRechner } from '../src/content/ratgeber/rechnerWege.js';
+import { BONUSTIPP_ANKER, BONUSTIPP_VERGLEICH_URL, bonusTippInhalt } from '../src/content/ratgeber/bonusTipp.js';
 import {
   KASSENBOOST_ANCHOR,
   RATGEBER_INTERNAL_UTM_DEFAULTS,
@@ -1738,6 +1739,71 @@ for (const article of ratgeberArticles) {
 const kurzcheckEinstieg = fs.readFileSync(path.join(root, 'src/components/ratgeber/RatgeberKurzcheckEinstieg.jsx'), 'utf8');
 expect(/to=\{check\.to\}/.test(kurzcheckEinstieg) && /state=\{\{ kurzcheckStart: \{ thema: option\.value, von \} \}\}/.test(kurzcheckEinstieg), 'Kurzcheck-Einstieg: Ziel fest, Vorauswahl nur über den Router-State.');
 expect(!/[?&](utm_|thema=|von=)|useLocation|campaign\/KurzCheck|emailjs|anonyme-zaehler|analytics|meta-pixel/.test(kurzcheckEinstieg), 'Kurzcheck-Einstieg: keine Parameter in der Adresse, kein Check, kein Versand, keine Messung.');
+
+// Geheimtipp mitten im Text (Blocktyp bonustipp, Franks Wunsch 18.12.2026):
+// genau ein schmaler Hinweis in jedem Ratgeber zu einem Kassen-Bonusprogramm
+// oder Babybonus, nicht im IKK-classic-Ratgeber (der Leser ist schon dort)
+// und nicht beim Zahnarzt-Bonusheft. Mit Abschnitt tipp-ikk-classic springt
+// der Link dorthin und der Hinweis steht davor, sonst geht er zum
+// Kassenvergleich. Nie im ersten Abschnitt, nie im Schlussblock, nie direkt
+// neben einem Klickbaustein. Positiv: keine Euro-Zahlen, kein Ranking, keine
+// Kassennamen außer der im Artikel, kein „am meisten“, Wahlfreiheit sichtbar.
+const BONUSTIPP_SLUGS = [
+  'aok-bonusprogramm-2026', 'barmer-bonusprogramm-2026', 'bkk-firmus-bonusprogramm-2026', 'dak-bonusprogramm-2026',
+  'hek-bonusprogramm-2026', 'hkk-bonusprogramm-2026', 'mkk-bonusprogramm-2026', 'tk-bonusprogramm-2026',
+  'mobil-krankenkasse-bonusprogramm', 'bonusprogramm-krankenkasse', 'babybonus-krankenkasse', 'aok-babybonus',
+];
+expect(BONUSTIPP_VERGLEICH_URL.startsWith('https://kassenboost.de/?') && BONUSTIPP_VERGLEICH_URL.endsWith('#vergleich') && /utm_campaign=ratgeber-bonustipp/.test(BONUSTIPP_VERGLEICH_URL), 'Geheimtipp: Kassenvergleich auf kassenboost.de mit eigener Kampagne und Anker #vergleich.');
+for (const article of ratgeberArticles) {
+  const fundstellen = [];
+  article.sections.forEach((section, sectionIndex) => (section.blocks || []).forEach((block, blockIndex) => {
+    if (block.type === 'bonustipp') fundstellen.push({ block, sectionIndex, blockIndex, section });
+  }));
+  for (const block of article.internalCta?.blocks || []) expect(block.type !== 'bonustipp', `${article.slug}: Geheimtipp nicht im Schlussblock.`);
+  const soll = BONUSTIPP_SLUGS.includes(article.slug) ? 1 : 0;
+  expect(fundstellen.length === soll, `${article.slug}: ${fundstellen.length} Geheimtipps statt ${soll}.`);
+  const tippIndex = article.sections.findIndex((section) => section.id === BONUSTIPP_ANKER);
+  for (const { block, sectionIndex, blockIndex, section } of fundstellen) {
+    const tipp = bonusTippInhalt(block);
+    expect(sectionIndex > 0, `${article.slug}: Geheimtipp steht im ersten Abschnitt.`);
+    if (tippIndex > -1) {
+      expect(Boolean(block.gegen) && tipp.href === `#${BONUSTIPP_ANKER}`, `${article.slug}: Geheimtipp muss zum Abschnitt ${BONUSTIPP_ANKER} springen (Feld gegen).`);
+      expect(sectionIndex < tippIndex, `${article.slug}: Geheimtipp steht im Abschnitt ${BONUSTIPP_ANKER} oder danach.`);
+      expect(article.sections[tippIndex].heading.includes(block.gegen.replace(/^(?:die|deine) /, '')), `${article.slug}: Kassenname im Geheimtipp (${block.gegen}) folgt nicht der Schreibweise des Tipp-Abschnitts.`);
+    } else {
+      expect(!block.gegen && tipp.href === BONUSTIPP_VERGLEICH_URL, `${article.slug}: ohne Abschnitt ${BONUSTIPP_ANKER} führt der Geheimtipp zum Kassenvergleich.`);
+    }
+    const texte = [tipp.kleinzeile, tipp.frage, tipp.satz, tipp.label].join('\n');
+    expect(!/\d/.test(texte), `${article.slug}: Geheimtipp ohne Zahlen und Euro-Beträge.`);
+    expect(!/am meisten|mehrfach|doppelt|Bargeld|Gewinn|IKK|KassenKompass|verdien/i.test(texte), `${article.slug}: Geheimtipp ohne Ranking, Kassennamen, Bargeld- oder Vergütungsaussage.`);
+    expect(!SERIEN_SPERRWORTE.test(texte) && !/[–—]|\s-\s/.test(texte) && !/\bSie\b|\bIhre?[nmrs]?\b/.test(texte) && !UMLAUT_ERSATZ.test(texte), `${article.slug}: Geheimtipp verletzt die Schreibregeln.`);
+    if (tipp.extern) expect(/Die Wahl bleibt deine\./.test(tipp.satz), `${article.slug}: Geheimtipp zum Vergleich nennt die freie Wahl.`);
+    const nachbarn = [section.blocks[blockIndex - 1], section.blocks[blockIndex + 1]];
+    for (const nachbar of nachbarn) {
+      const klick = nachbar && (['path', 'calculator', 'tarifvergleich', 'kurzcheck', 'bonustipp'].includes(nachbar.type) || (nachbar.type === 'cards' && (nachbar.items || []).some((card) => card.to)));
+      expect(!klick, `${article.slug}: Geheimtipp direkt neben ${nachbar?.type}.`);
+    }
+  }
+}
+const bonusTippQuelle = bausteine.slice(bausteine.indexOf('export const BonusTipp'), bausteine.indexOf('export const RechnerKarte'));
+expect(bonusTippQuelle.length > 200, 'RatgeberBausteine.jsx: BonusTipp fehlt.');
+expect(!/fetch\(|sendBeacon|dataLayer|gtag|fbq|track[A-Z]\w*\(|onClick|localStorage|sessionStorage|FriendlyIcon|bg-\[#07111f\]/.test(bonusTippQuelle), 'BonusTipp: misst nichts, kein Symbol, kein dunkler Grund.');
+expect(/target="_blank" rel="noopener noreferrer"/.test(bonusTippQuelle) && /data-ratgeber-path="bonustipp"/.test(bonusTippQuelle), 'BonusTipp: Vergleich in neuem Tab, Link als Weg markiert (WhatsApp-Kreis tritt zurück).');
+expect(/if \(block\.type === 'bonustipp'\) return <BonusTipp block=\{block\} \/>;/.test(layout), 'Vorlage: Blocktyp bonustipp rendert BonusTipp.');
+
+// KassenBoost-Karte der Gruppe kasse-bonus (18.12.2026): hell und vor dem
+// Healio-Abschluss, damit der letzte starke Knopf zum Healio-Angebot führt.
+// Die Karten der anderen Gruppen bleiben dunkel am alten Platz.
+const kasseKarte = RATGEBER_RECHNER_JE_GRUPPE['kasse-bonus'];
+expect(kasseKarte?.ton === 'hell' && kasseKarte?.platz === 'vor-abschluss', 'Rechner-Karte kasse-bonus: hell und vor dem Healio-Abschluss.');
+expect(kasseKarte?.eyebrow === 'Geheimtipp' && /Die Wahl bleibt deine\.$/.test(kasseKarte?.text || ''), 'Rechner-Karte kasse-bonus: Kleinzeile Geheimtipp, Wahlfreiheit am Ende des Textes.');
+for (const [id, karte] of Object.entries(RATGEBER_RECHNER_JE_GRUPPE)) {
+  if (id === 'kasse-bonus') continue;
+  expect(!karte.ton && !karte.platz, `Rechner-Karte ${id}: Aussehen und Platz bleiben unverändert.`);
+}
+const vorAbschlussPos = layout.indexOf("rechner?.platz === 'vor-abschluss'");
+expect(vorAbschlussPos > -1 && vorAbschlussPos < layout.indexOf('<LeistungsHinweisEnde'), 'Vorlage: helle Rechner-Karte vor dem Healio-Abschluss.');
+expect(/rechner && rechner\.platz !== 'vor-abschluss' && <RechnerKarte/.test(layout), 'Vorlage: Rechner-Karte erscheint nur einmal.');
 
 if (failures.length > 0) {
   console.error(`Ratgeber-Vertrag verletzt (${failures.length}):`);

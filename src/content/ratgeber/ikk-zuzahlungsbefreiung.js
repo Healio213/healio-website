@@ -7,6 +7,7 @@
 export const article = {
   "slug": "ikk-zuzahlungsbefreiung",
   "kind": "ratgeber",
+  "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zuzahlungsbefreiung IKK: Formular und Antrag | Healio",
   "metaDescription": "Zuzahlungsbefreiung bei der IKK classic: der offizielle Antrag, nötige Nachweise, jährliche Belastungsgrenze und die Alternative zur Belegsammlung.",

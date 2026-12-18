@@ -7,6 +7,7 @@ import { AlleBausteineLink } from '@/components/leistungsweg/LeistungsHinweis';
 // Weg-Karten auf den Anfang von /ambulant springen direkt in die Tarifwahl
 // (17.12.2026), wie der Hinweis im Text.
 import { zielZurTarifwahl } from '@/content/leistungsweg';
+import { bonusTippInhalt } from '@/content/ratgeber/bonusTipp';
 import { AlleZeilenKnopf, useGekuerzteZeilen } from '@/components/ratgeber/TabellenHandy';
 
 /**
@@ -383,6 +384,51 @@ export const PathLink = ({ block }) => {
 };
 
 /* -------------------------------------------------------------------------
+ * Geheimtipp im Text der Bonus-Ratgeber (Blocktyp bonustipp, 18.12.2026)
+ * ---------------------------------------------------------------------- */
+
+// Schmal und hell: Kleinzeile, Frage, ein Satz, ein Textlink. Keine zweite
+// große Karte, kein Symbol. Der Sprung zum Tipp ist ein normaler Anker (der
+// Abschnitt trägt scroll-mt-28 wie bei den Einträgen des Inhaltsverzeichnisses),
+// der Kassenvergleich öffnet in neuem Tab wie die Rechner-Karte. Misst nichts.
+// data-ratgeber-path am Link: Der WhatsApp-Kreis am Handy tritt zurück, solange
+// der Link unten durch seine Zone läuft.
+export const BonusTipp = ({ block }) => {
+  const tipp = bonusTippInhalt(block);
+  const linkClass = `group mt-2 inline-flex min-h-11 items-center gap-1.5 font-display text-base font-extrabold text-[#087654] underline decoration-[#25c990] underline-offset-4 transition-colors hover:text-[#07111f] ${FOCUS_RING}`;
+  const linkBody = (
+    <>
+      {tipp.label}
+      <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
+    </>
+  );
+  return (
+    <aside
+      aria-label={tipp.kleinzeile}
+      data-ratgeber-bonustipp={tipp.variante}
+      className="mt-8 rounded-2xl border border-[#cfeee0] bg-[#f4faf7] px-4 pb-2 pt-4 sm:mt-10 sm:px-6 sm:pt-5"
+    >
+      <p className="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-[#087654] md:text-xs md:tracking-[0.18em]">
+        {tipp.kleinzeile}
+      </p>
+      <p className="mt-1 break-words font-display text-lg font-extrabold leading-snug tracking-[-0.01em] text-[#07111f] hyphens-manual sm:text-xl">
+        {tipp.frage}
+      </p>
+      <p className="mt-2 break-words text-base leading-7 text-slate-700 sm:text-[1.05rem]">{tipp.satz}</p>
+      {tipp.extern ? (
+        <a href={tipp.href} target="_blank" rel="noopener noreferrer" data-ratgeber-path="bonustipp" className={linkClass}>
+          {linkBody}
+        </a>
+      ) : (
+        <a href={tipp.href} data-ratgeber-path="bonustipp" className={linkClass}>
+          {linkBody}
+        </a>
+      )}
+    </aside>
+  );
+};
+
+/* -------------------------------------------------------------------------
  * Rechner-Karte am Ende des Artikels (vor Quellen und Autor, seit 08.10.2026)
  * ---------------------------------------------------------------------- */
 
@@ -396,7 +442,13 @@ export const PathLink = ({ block }) => {
 export const RechnerKarte = ({ rechner, alleBausteine = false }) => {
   const { search } = useLocation();
   if (!rechner) return null;
-  const buttonClass = `inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-full bg-[#25c990] px-6 text-center font-display text-base font-extrabold text-[#07111f] shadow-[0_14px_34px_rgba(37,201,144,0.28)] transition hover:bg-[#5ee0b1] sm:w-auto ${FOCUS_RING}`;
+  // Helle Fassung (KassenBoost-Karte der Gruppe kasse-bonus, 18.12.2026):
+  // steht vor dem Healio-Abschluss und tritt hinter ihm zurück, deshalb
+  // weißer Grund und ein Knopf mit Rand statt der vollen Fläche.
+  const hell = rechner.ton === 'hell';
+  const buttonClass = hell
+    ? `inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-full border-2 border-[#25c990] bg-white px-6 text-center font-display text-base font-extrabold text-[#07111f] transition hover:bg-[#effdf4] sm:w-auto ${FOCUS_RING}`
+    : `inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-full bg-[#25c990] px-6 text-center font-display text-base font-extrabold text-[#07111f] shadow-[0_14px_34px_rgba(37,201,144,0.28)] transition hover:bg-[#5ee0b1] sm:w-auto ${FOCUS_RING}`;
   const buttonBody = (
     <>
       {rechner.label}
@@ -407,14 +459,17 @@ export const RechnerKarte = ({ rechner, alleBausteine = false }) => {
     <section
       aria-labelledby="rechner-heading"
       data-ratgeber-rechner={rechner.to ? rechner.to.split(/[?#]/)[0] : 'extern'}
-      className="relative mt-12 overflow-hidden rounded-[1.75rem] bg-[#07111f] p-5 text-white shadow-[0_22px_52px_rgba(7,17,31,0.18)] sm:mt-14 sm:p-8"
+      data-ratgeber-rechner-ton={hell ? 'hell' : 'dunkel'}
+      className={hell
+        ? 'relative mt-12 overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-5 text-[#07111f] sm:mt-14 sm:p-8'
+        : 'relative mt-12 overflow-hidden rounded-[1.75rem] bg-[#07111f] p-5 text-white shadow-[0_22px_52px_rgba(7,17,31,0.18)] sm:mt-14 sm:p-8'}
     >
-      <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#25c990]/20 blur-3xl" aria-hidden="true" />
+      {!hell && <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#25c990]/20 blur-3xl" aria-hidden="true" />}
       <div className="relative flex items-start gap-4">
         <FriendlyIcon kind={rechner.icon || 'calculator'} tone="mint" size="sm" />
         <div className="min-w-0">
           {rechner.eyebrow && (
-            <p className="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-[#5ee0b1] md:text-xs md:tracking-[0.18em]">
+            <p className={`font-display text-sm font-extrabold uppercase tracking-[0.12em] md:text-xs md:tracking-[0.18em] ${hell ? 'text-[#087654]' : 'text-[#5ee0b1]'}`}>
               {rechner.eyebrow}
             </p>
           )}
@@ -426,7 +481,7 @@ export const RechnerKarte = ({ rechner, alleBausteine = false }) => {
         </div>
       </div>
       {rechner.text && (
-        <p className="relative mt-4 text-base leading-7 text-slate-300 sm:text-[1.05rem] sm:leading-8">{rechner.text}</p>
+        <p className={`relative mt-4 text-base leading-7 sm:text-[1.05rem] sm:leading-8 ${hell ? 'text-slate-700' : 'text-slate-300'}`}>{rechner.text}</p>
       )}
       <div className={`relative mt-5 sm:mt-6 ${alleBausteine ? 'flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3' : ''}`}>
         {rechner.to ? (
@@ -438,7 +493,7 @@ export const RechnerKarte = ({ rechner, alleBausteine = false }) => {
             {buttonBody}
           </a>
         )}
-        {alleBausteine && <AlleBausteineLink ton="dunkel" />}
+        {alleBausteine && <AlleBausteineLink ton={hell ? 'hell' : 'dunkel'} />}
       </div>
     </section>
   );

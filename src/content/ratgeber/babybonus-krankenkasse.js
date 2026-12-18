@@ -206,6 +206,7 @@ export const article = {
           type: 'paragraph',
           text: 'Eine eigene Rechnung für deine Lage macht KassenBoost, mit Beitrag, erreichbarem Bonus und Leistungen nach den Satzungen der Kassen.',
         },
+        { type: 'bonustipp' },
       ],
     },
     {

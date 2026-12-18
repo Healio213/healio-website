@@ -132,7 +132,8 @@ export const article = {
         {
           "type": "paragraph",
           "text": "Die höhere Zuschussstufe verlangt vier Aktivmaßnahmen, darunter zwingend einen Präventionskurs. Frage die HEK, welche deiner konkreten Aktivitäten als eigenständige Maßnahme gelten. Mehrere Besuche derselben Mitgliedschaft sind dadurch noch nicht automatisch mehrere Bonusmaßnahmen. Für Kinder gelten andere Regeln; bei Teilnehmern unter sechs Jahren entfällt laut Satzung die Passivvoraussetzung."
-        }
+        },
+        { "type": "bonustipp" }
       ]
     },
     {
