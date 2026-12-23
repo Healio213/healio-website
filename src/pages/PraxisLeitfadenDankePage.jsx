@@ -125,6 +125,30 @@ const PraxisLeitfadenDankePage = () => {
           </div>
           )}
         </div>
+
+        {/* App Healio Tree (23.12.2026): echter Link statt Router-Link, damit Handys über
+            vercel.json direkt im Store landen. In der Meta-Fassung bleibt der Kasten weg. */}
+        {campaign ? null : (
+          <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-5 rounded-2xl border border-emerald-100 bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] sm:flex-row sm:items-center sm:gap-8 sm:p-9">
+            <img src="/images/tree/funke-winkt.webp" alt="" width="259" height="280" loading="lazy" decoding="async" className="h-auto w-24 shrink-0 sm:w-28" />
+            <div>
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
+                Und wie steht es um dich?
+              </h2>
+              <p className="mt-3 leading-7 text-slate-600">
+                Du kümmerst dich den ganzen Tag um andere. Mit unserer kostenlosen App Healio Tree spielst du mal
+                deine eigene Rente, deine Steuern und deine Absicherung durch. Ohne Anmeldung, und wir sehen nichts
+                von dem, was du eintippst.
+              </p>
+              <a
+                href="/tree?utm_source=leitfaden"
+                className="mt-5 inline-flex min-h-12 items-center justify-center rounded-xl border border-[#0b4d4a] px-5 py-3 font-display text-base font-extrabold text-[#0b4d4a] transition hover:bg-[#f4faf7]"
+              >
+                Healio Tree ansehen
+              </a>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   </>

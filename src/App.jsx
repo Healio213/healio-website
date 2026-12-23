@@ -53,6 +53,7 @@ const KassenBoostBridgePage = React.lazy(() => import('@/pages/KassenBoostBridge
 const PartnerPage = React.lazy(() => import('@/pages/PartnerPage'));
 const PraxisLeitfadenPage = React.lazy(() => import('@/pages/PraxisLeitfadenPage'));
 const PraxisLeitfadenDankePage = React.lazy(() => import('@/pages/PraxisLeitfadenDankePage'));
+const TreePage = React.lazy(() => import('@/pages/TreePage'));
 const HebammenPage = React.lazy(() => import('@/pages/HebammenPage'));
 const ZahnaerztePage = React.lazy(() => import('@/pages/ZahnaerztePage'));
 const ZahnaerztePraxisChecklistePage = React.lazy(() => import('@/pages/ZahnaerztePraxisChecklistePage'));
@@ -369,6 +370,9 @@ function App() {
             {/* Bestätigung und Abmeldung der Eintragung (09.12.2026): noindex, ohne Messung */}
             <Route path="/check/bonus/bestaetigt" element={<CheckBonusSchluesselPage art="bestaetigen" />} />
             <Route path="/check/bonus/abmelden" element={<CheckBonusSchluesselPage art="abmelden" />} />
+
+            {/* App Healio Tree (23.12.2026): am Rechner QR-Code, Handys leitet vercel.json vorher in den passenden Store */}
+            <Route path="/tree" element={<TreePage />} />
 
             {/* Prüfseite des Antrags (09.11.2026): ohne Layout, noindex, kein Tracking.
                 Links zur Seite nur als echte Seitennavigation (Mail-Link), damit keine

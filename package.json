@@ -50,6 +50,7 @@
     "test:referrer": "node scripts/check-referrer-contract.mjs",
     "test:google-ads": "node scripts/check-google-ads-conversions.mjs",
     "test:leitfaden": "node scripts/check-praxis-leitfaden-contract.mjs",
+    "test:tree": "node scripts/check-tree-contract.mjs",
     "test:meta-check-consent": "node scripts/check-meta-check-consent-contract.mjs",
     "test:kurzcheck-lead": "node --test scripts/check-kurzcheck-lead-api.mjs",
     "test:check-bonus": "node --test scripts/check-check-bonus-api.mjs",

@@ -5,7 +5,7 @@ import { seoRoutes } from './seo-routes.mjs';
 const SITE_URL = 'https://healio.de';
 
 const publicRouterPaths = [
-  '/', '/about', '/leistungen', '/kassenboost', '/kassenbonus', '/unternehmen', '/unternehmen/vorsorge-rechner', '/partner', '/partner/leitfaden', '/partner/leitfaden/danke', '/hebammen', '/zahnaerzte',
+  '/', '/about', '/leistungen', '/kassenboost', '/kassenbonus', '/unternehmen', '/unternehmen/vorsorge-rechner', '/partner', '/partner/leitfaden', '/partner/leitfaden/danke', '/tree', '/hebammen', '/zahnaerzte',
   '/zahnaerzte/praxis-checkliste',
   '/heilberufe-vorsorge', '/lebenshilfe', '/fallen-anker', '/tabea', '/kontakt', '/terminvereinbarung', '/ambulant', '/schwangerschaft',
   '/zahn', '/stationaer', '/presse', '/impressum', '/agb', '/datenschutz', '/erstinformation',
@@ -34,7 +34,7 @@ const publicRouterPaths = [
 ];
 
 const noindexPaths = new Set([
-  '/partner/leitfaden/danke',
+  '/partner/leitfaden/danke', '/tree',
   '/check/naturheilkunde', '/check/naturheilkunde/danke', '/check/schwangerschaft', '/check/schwangerschaft/danke', '/check/bonus', '/check/bonus/danke', '/check/bonus/bestaetigt', '/check/bonus/abmelden', '/antrag/pruefen', '/antrag/aufnehmen', '/antrag/ambulant', '/antrag/zahn', '/antrag/stationaer', '/antrag/zahn-ukv',
   '/lebenshilfe', '/fallen-anker', '/tabea', '/zahnaerzte/praxis-checkliste', '/konto-loeschen', '/confirmation', '/en/confirmation',
   '/app-bestaetigt', '/reset-password', '/tiktok', '/en/tiktok',

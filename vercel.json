@@ -77,6 +77,18 @@
       "permanent": false
     },
     {
+      "source": "/tree",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(?:iPhone|iPod).*" }],
+      "destination": "https://apps.apple.com/de/app/healio-tree/id6818111720",
+      "permanent": false
+    },
+    {
+      "source": "/tree",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*Android.*" }],
+      "destination": "https://play.google.com/store/apps/details?id=de.healio.tree",
+      "permanent": false
+    },
+    {
       "source": "/betriebliche-vorsorge",
       "destination": "/unternehmen",
       "permanent": true

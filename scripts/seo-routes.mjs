@@ -821,6 +821,19 @@ export const seoRoutes = [
     lang: 'de',
     robots: 'noindex, nofollow',
   },
+  // App Healio Tree (23.12.2026): noindex, weil Handys (auch der Google-Abruf) direkt in den Store geleitet werden.
+  {
+    path: '/tree',
+    title: 'Healio Tree: Rente, Steuern und Absicherung durchspielen | Healio',
+    description: 'Kostenlose App von Healio, ohne Anmeldung. Du spielst Rente, Steuern und Absicherung mit deinen eigenen Werten durch. Deine Zahlen bleiben auf deinem Handy.',
+    canonical: 'https://healio.de/tree',
+    lang: 'de',
+    robots: 'noindex, follow',
+    ogImage: 'https://healio.de/images/tree/healio-tree-linkvorschau.jpg',
+    ogImageAlt: 'Healio Tree: leuchtender Baum und die Zeile „Fünf Minuten für dich.“',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+  },
   {
     path: '/lebenshilfe',
     title: 'Betriebliche Vorsorge für die Lebenshilfe | Healio',

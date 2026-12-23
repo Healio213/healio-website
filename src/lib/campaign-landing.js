@@ -5,6 +5,7 @@
  *   ohne Hauptmenue, nur mit Logo, Impressum und Datenschutz.
  * - /partner/leitfaden?kampagne=meta zeigt die bestehende Leitfaden-Strecke
  *   in derselben schlanken Huelle.
+ * - /tree (App Healio Tree, 23.12.2026) nutzt dieselbe Huelle, ohne Kontaktleiste.
  * - Ein Lead zaehlt erst auf der Dankeseite und nur einmal je erfolgreich
  *   abgeschickter Anfrage. Ein direkter Aufruf der Dankeseite zaehlt nicht.
  */
@@ -14,6 +15,7 @@ export const CAMPAIGN_META = 'meta';
 
 const LEITFADEN_CAMPAIGN_PATHS = new Set(['/partner/leitfaden', '/partner/leitfaden/danke']);
 const CHECK_PREFIX = '/check/';
+const TREE_PATH = '/tree';
 const PASS_THROUGH_PARAM = /^(?:utm_(?:source|medium|campaign|content|term)|fbclid)$/;
 const PENDING_PREFIX = 'healio:check-lead:';
 
@@ -27,7 +29,9 @@ export const isLeitfadenCampaign = (location) => {
 
 export const isCampaignLandingRoute = (location) => (
   Boolean(location)
-  && (normalizePath(location.pathname).startsWith(CHECK_PREFIX) || isLeitfadenCampaign(location))
+  && (normalizePath(location.pathname).startsWith(CHECK_PREFIX)
+    || normalizePath(location.pathname) === TREE_PATH
+    || isLeitfadenCampaign(location))
 );
 
 /**
