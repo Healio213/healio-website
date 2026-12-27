@@ -207,6 +207,12 @@ const DatenschutzPage = () => {
                 Art. 6 Abs. 1 lit. a, Freiwilligkeit, Widerruf), Gesundheitsangaben im Antrag (Art. 9),
                 Hinweis keine automatisierte Entscheidung.
               */}
+
+              <h3 id="app-chat-nita" className="scroll-mt-28 text-xl font-semibold mt-6 mb-3">{t('datenschutz.appChatTitle')}</h3>
+              <p>{t('datenschutz.appChatText')}</p>
+              <p>{t('datenschutz.appChatRecipients')}</p>
+              <p>{t('datenschutz.appChatStorage')}</p>
+              <p>{t('datenschutz.appChatHealth')}</p>
               <h3 className="text-xl font-semibold mt-6 mb-3">{t('datenschutz.calendarTitle')}</h3>
               <p>{t('datenschutz.calendarText')}</p>
               <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-healio-primary hover:underline">Google: Privacy Policy / Datenschutzerklärung</a></p>
