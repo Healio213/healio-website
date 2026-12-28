@@ -123,6 +123,15 @@ const seitenText = (page) => page.evaluate(() => {
 // Strict Mode doppelt gestartete und einmal abgebrochene Bereitschaftsabfrage des Startinfo-Fensters.
 const NUR_ENTWICKLUNG = [/UNSAFE_componentWillMount in strict mode/, /visual-editor-config\.js/, /AbortError: signal is aborted without reason/];
 
+const geheDurchStrecke = async (page) => {
+  const klick = async (text) => {
+    await page.waitForFunction((gesucht) => [...document.querySelectorAll('[data-riester-strecke] button')].some((element) => element.textContent.trim().startsWith(gesucht)), { timeout: 10000 }, text);
+    await page.evaluate((gesucht) => [...document.querySelectorAll('[data-riester-strecke] button')].find((element) => element.textContent.trim().startsWith(gesucht)).click(), text);
+  };
+  for (const text of ['Ja, ich zahle noch ein', 'Rentenversicherung', 'Weiter', 'Weiter', 'Mein Geld soll wachsen']) await klick(text);
+  await page.waitForSelector('[data-riester-ergebnis] [data-altersvorsorge-termin="riester_strecke"]', { timeout: 10000 });
+};
+
 for (const pfad of pfade) {
   const slug = pfad.split('/').pop();
   const inhalt = zielgruppenSeiten.find((seite) => seite.slug === slug);
@@ -164,8 +173,14 @@ for (const pfad of pfade) {
           if (schreibanfragen.length !== schreibVorher) fehler.push(`${pfad} ${breite}: Schreibanfrage beim Startinfo-Fenster`);
         }
       }
+      // Weg zum Termin: Der Hauptknopf im Zuschuss-Check öffnet den Kalender (28.12.2026).
+      if (!await page.$('#zuschuss-check [data-altersvorsorge-termin="landing_steps"] button')) fehler.push(`${pfad} ${breite}: Terminknopf im Zuschuss-Check fehlt`);
+      // Seite Riester: fünf Fragen statt Rechner, danach Stand, Termin und Kurzformular.
+      if (inhalt.strecke === 'riester') await geheDurchStrecke(page);
       // Weg zur Anfrage: Rechner-Knopf öffnet das bestehende Kurzformular.
-      const knopf = await page.$('#rechner button.bg-white');
+      const knopf = inhalt.strecke === 'riester'
+        ? (await page.evaluateHandle(() => [...document.querySelectorAll('[data-riester-ergebnis] button')].find((element) => element.textContent.trim() === 'Angaben vorab schicken') || null)).asElement()
+        : await page.$('#rechner button.bg-white');
       if (!knopf) fehler.push(`${pfad} ${breite}: Knopf im Rechner fehlt`);
       else {
         await knopf.click();
@@ -177,7 +192,7 @@ for (const pfad of pfade) {
         });
         if (formular.consentVorbelegt !== false) fehler.push(`${pfad} ${breite}: Einwilligung vorbelegt oder fehlt`);
         if (!/Diese Einwilligung kann ich jederzeit für die Zukunft widerrufen/.test(formular.consentText)) fehler.push(`${pfad} ${breite}: Einwilligungstext fehlt`);
-        if (formular.ueberschrift !== inhalt.vormerkung.ueberschrift) fehler.push(`${pfad} ${breite}: Formularüberschrift weicht ab`);
+        if (formular.ueberschrift !== (inhalt.vormerkung?.ueberschrift || 'Schick uns deine Angaben vorab')) fehler.push(`${pfad} ${breite}: Formularüberschrift weicht ab`);
         const nachher = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
         if (nachher > breite + 1) fehler.push(`${pfad} ${breite}: seitliches Scrollen mit offenem Formular (${nachher})`);
         eintrag.formular = formular;

@@ -42,7 +42,7 @@ const AltersvorsorgeRatgeberPage = () => (
             <p className="mt-6 max-w-[60ch] text-lg leading-8 text-slate-700">Das Altersvorsorgedepot ist ein staatlich geförderter Vertrag für deine private Altersvorsorge ab 2027. Bei unmittelbarer Förderberechtigung sind bis zu 540 EUR Grundzulage im Jahr möglich, wenn du 1.800 EUR selbst einzahlst. Dazu kann Kinderzulage kommen.</p>
             <p className="mt-4 max-w-[65ch] text-base leading-7 text-slate-600">Unsere {altersvorsorgeArticles.length} Ratgeber helfen dir, deine Förderung zu rechnen, einen Riester-Wechsel einzuordnen und Kosten, Steuern und Alternativen zu vergleichen. Wähle zuerst die Frage, die dich gerade beschäftigt.</p>
             <p className="mt-4 max-w-[65ch] text-base leading-7 text-slate-600">Das neue Depot kann ab 2027 staatlich gefördert werden. Es investiert in Wertpapiere, deren Wert schwankt. Förderung und Rendite sind unterschiedliche Dinge. Das Geld ist für die Rente bestimmt.</p>
-            <p className="mt-4 text-sm leading-6 text-slate-500">Redaktion: Healio GmbH · Quellenstand 8. Oktober 2026</p>
+            <p className="mt-4 text-sm leading-6 text-slate-500">Redaktion: Healio GmbH · Der Quellenstand steht in jedem Ratgeber</p>
           </div>
           <aside className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
             <FriendlyIcon kind="choice" tone="mint" size="lg" />

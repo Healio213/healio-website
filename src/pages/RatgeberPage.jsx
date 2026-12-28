@@ -79,7 +79,7 @@ const TOPICS = [
   { slug: 'altersvorsorgedepot-was-ist-das', group: 'altersvorsorge', label: 'Altersvorsorge und Riester', kind: 'money', tone: 'mint' },
 ];
 
-// Die Altersvorsorge hat eine eigene Übersicht aller 24 Ratgeber.
+// Die Altersvorsorge hat eine eigene Übersicht aller 27 Ratgeber.
 const groupHubPath = (group) => group.id === 'altersvorsorge'
   ? '/ratgeber/altersvorsorgedepot'
   : getRatgeberPath(group.hubSlug);

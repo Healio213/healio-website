@@ -102,6 +102,18 @@ const TITLES = new Map([
   [
     "altersvorsorgedepot-passt-das-zu-mir",
     "Passt das Altersvorsorgedepot zu mir? Fünf Fragen vor deiner Entscheidung"
+  ],
+  [
+    "altersvorsorgedepot-zinseszins",
+    "Zinseszins im Altersvorsorgedepot: Was aus 50, 100 oder 150 EUR im Monat werden kann"
+  ],
+  [
+    "altersvorsorgedepot-wie-viel-wird-angelegt",
+    "Depot oder Garantie: Wie viel von deinem Beitrag arbeitet am Markt?"
+  ],
+  [
+    "altersvorsorgedepot-oder-bav",
+    "Altersvorsorgedepot oder betriebliche Altersvorsorge: Frag zuerst, was dein Arbeitgeber dazugibt"
   ]
 ]);
 

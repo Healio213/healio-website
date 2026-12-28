@@ -1,7 +1,8 @@
 import React, { useId } from 'react';
 import MobileSwipeRow from '@/components/ui/MobileSwipeRow';
 import { Link, useLocation } from 'react-router-dom';
-import { CalendarCheck, ChevronRight, PhoneCall } from 'lucide-react';
+import { ChevronRight, PhoneCall } from 'lucide-react';
+import AltersvorsorgeTermin from './AltersvorsorgeTermin';
 import AltersvorsorgeIllustration from './AltersvorsorgeIllustration';
 import { friendlyIconAssets } from '@/components/ui/healioSoftClayIcons';
 import { MOTIV_SITZ, SCHRITT_MOTIVE, motivSitzStil } from '@/lib/altersvorsorgeBildmotive';
@@ -56,8 +57,8 @@ const SchrittBuehne = ({ name, nummer }) => {
 
 /**
  * Drei Schritte von der gespeicherten Rechnung zum vorbereiteten Januarstart.
- * Der Hauptknopf öffnet das Kurzformular beim Rechner (onVormerken).
- * Der bestehende Kontaktweg bleibt für eine gesonderte Rückrufanfrage erhalten.
+ * Der Hauptknopf öffnet den Kalender (Franks Vorgabe 28.12.2026: Ziel ist der Termin),
+ * daneben steht das Kurzformular beim Rechner (onVormerken), darunter der Rückruf.
  *
  * Alle Texte stehen in der Content-Datei (zuschussCheck). `kapazitaetHinweis`
  * zeigt den Satz zur begrenzten Zahl an Checks nur, wenn er dort eingeschaltet ist.
@@ -124,24 +125,25 @@ const AltersvorsorgeZuschussCheck = ({ rechnerWert, onVormerken, id = 'zuschuss-
           )}
         </div>
 
-        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <AltersvorsorgeTermin placement="landing_steps" dunkel className="mt-8" label={inhalt.knopfKalender}>
           <button
             type="button"
             onClick={onVormerken}
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-[#25c990] px-7 py-4 text-center font-display text-base font-extrabold text-[#07111f] shadow-lg shadow-[#25c990]/25 transition hover:bg-[#5ee0b1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ee0b1]"
+            className="inline-flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-white/60 px-6 py-3 text-center font-display text-base font-extrabold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8ee7ca] sm:w-auto"
           >
-            <CalendarCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
             {inhalt.knopfTermin}
           </button>
+        </AltersvorsorgeTermin>
+        <p className="mt-4 text-center">
           <Link
             to={kontaktUrl}
             state={createAltersvorsorgeKontaktState(rechnerWert, 'rueckruf')}
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-white/60 px-7 py-4 font-display text-base font-extrabold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ee0b1]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-[#8ee7ca] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8ee7ca]"
           >
-            <PhoneCall className="h-5 w-5" aria-hidden="true" />
+            <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
             {inhalt.knopfRueckruf}
           </Link>
-        </div>
+        </p>
       </div>
     </section>
   );

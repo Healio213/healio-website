@@ -438,7 +438,7 @@ export const RATGEBER_OVERVIEW = {
       "intro": "Das Altersvorsorgedepot ab 2027 verstehen: Förderung, Riester-Verträge, Kinderzulage, Selbstständige, Kosten und Auszahlung. Mit Beispielen und amtlichen Quellen.",
       "icon": "money",
       "hubSlug": "altersvorsorgedepot-was-ist-das",
-      "total": 24,
+      "total": 27,
       "entries": [
         {
           "slug": "altersvorsorgedepot-was-ist-das",

@@ -18,7 +18,12 @@ const expectedSlugs = [
   'altersvorsorgedepot-selbststaendige', 'altersvorsorgedepot-schwankendes-einkommen', 'altersvorsorgedepot-heilpraktiker', 'altersvorsorgedepot-oder-ruerup',
   'altersvorsorgedepot-kosten', 'altersvorsorgedepot-garantie', 'altersvorsorgedepot-etf-sparplan', 'altersvorsorgedepot-steuern',
   'altersvorsorgedepot-geld-entnehmen', 'altersvorsorgedepot-auszahlung', 'altersvorsorgedepot-anbieterwechsel', 'altersvorsorgedepot-passt-das-zu-mir',
+  'altersvorsorgedepot-zinseszins', 'altersvorsorgedepot-wie-viel-wird-angelegt', 'altersvorsorgedepot-oder-bav',
 ];
+// Zweite Runde: eigenes Veröffentlichungs- und Quellendatum statt des Standes der ersten 24.
+const neueSlugs = new Set(['altersvorsorgedepot-zinseszins', 'altersvorsorgedepot-wie-viel-wird-angelegt', 'altersvorsorgedepot-oder-bav']);
+const ERSTE_RUNDE = { publishedAt: '2026-10-09', checkedAt: '2026-10-08', checkedAtLabel: '8. Oktober 2026' };
+const ZWEITE_RUNDE = { publishedAt: '2026-12-28', checkedAt: '2026-12-28', checkedAtLabel: '28. Dezember 2026' };
 const revisedSlugs = new Set([
   'altersvorsorgedepot-foerderung', 'riester-altersvorsorgedepot-wechsel',
   'altersvorsorgedepot-selbststaendige', 'altersvorsorgedepot-kinderzulage',
@@ -27,16 +32,17 @@ const revisedSlugs = new Set([
 ]);
 assert.deepEqual(altersvorsorgeArticles.map((article) => article.slug).sort(), [...expectedSlugs].sort());
 assert.deepEqual(await validateRatgeberSources(), [], 'Register und Inhaltsdateien passen nicht zusammen');
-assert.deepEqual(RATGEBER_GROUPS.find((group) => group.id === 'altersvorsorge')?.slugs, expectedSlugs, 'Die neue Gruppe muss alle 24 Artikel enthalten');
-assert.equal(ratgeberArticles.length, 188, '164 weitere und 24 Altersvorsorgeartikel müssen im Register bleiben');
+assert.deepEqual(RATGEBER_GROUPS.find((group) => group.id === 'altersvorsorge')?.slugs, expectedSlugs, 'Die Gruppe muss alle 27 Artikel enthalten');
+assert.equal(ratgeberArticles.length, 191, '164 weitere und 27 Altersvorsorgeartikel müssen im Register bleiben');
 assert.equal(new Set(ratgeberArticles.map((article) => article.slug)).size, ratgeberArticles.length, 'Doppelte Artikelroute');
 const routeMap = new Map(seoRoutes.map((route) => [route.path, route]));
 const sitemap = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const readText = (article) => [article.headline, article.lead, ...article.sections.flatMap((section) => [section.heading, ...section.blocks.flatMap((block) => [block.text, block.caption, block.note, ...(block.head || []), ...(block.rows || []).flat(), ...(block.items || []).map((item) => typeof item === 'string' ? item : `${item.lead} ${item.text}`)])]), ...article.faqs.flatMap((faq) => [faq.question, faq.answer])].filter(Boolean).join(' ');
-const sourceHosts = new Set(['www.bundesregierung.de', 'dserver.bundestag.de', 'www.bundesfinanzministerium.de', 'www.deutsche-rentenversicherung.de', 'riester.deutsche-rentenversicherung.de', 'rvrecht.deutsche-rentenversicherung.de', 'www.gesetze-im-internet.de', 'familienportal.de']);
+const sourceHosts = new Set(['www.bundesregierung.de', 'dserver.bundestag.de', 'www.bundesfinanzministerium.de', 'www.deutsche-rentenversicherung.de', 'riester.deutsche-rentenversicherung.de', 'rvrecht.deutsche-rentenversicherung.de', 'www.gesetze-im-internet.de', 'familienportal.de', 'www.bafin.de']);
 const details = [];
 
 for (const article of altersvorsorgeArticles) {
+  const stand = neueSlugs.has(article.slug) ? ZWEITE_RUNDE : ERSTE_RUNDE;
   const example = getArtikelCheckVoreinstellung(article);
   const state = createArtikelCheckState(article.slug, { ...example, email: 'darf-nicht-weitergehen', vertragsnummer: 'fremdes-zusatzfeld' });
   assert.deepEqual(readArtikelCheckState(state), { slug: article.slug, value: example }, `${article.slug}: Navigation verändert die Beispielrechnung oder übernimmt Zusatzfelder`);
@@ -47,12 +53,13 @@ for (const article of altersvorsorgeArticles) {
   assert.equal(new Set(article.sections.map((section) => section.id)).size, article.sections.length, `${article.slug}: Doppelte Sprungmarke`);
   assert.ok(article.sections.some((section) => section.blocks.some((block) => block.type === 'table')), `${article.slug}: Praktische Tabelle fehlt`);
   assert.ok(!/\b(kostenlos|gratis|umsonst|ohne Kosten)\b|EUR sichern|sicher abholen|Platz sichern|Versorgungswerk|[\u2013\u2014]/i.test(text), `${article.slug}: Textregel verletzt`);
-  assert.equal(article.publishedAt, '2026-10-09', `${article.slug}: Veröffentlichung mit der Freigabe vom 9. Oktober`);
-  assert.equal(article.updatedAt, revisedSlugs.has(article.slug) ? '2026-10-27' : '2026-10-09', `${article.slug}: Nur redaktionell überarbeitete Artikel erhalten ein neues Änderungsdatum`);
+  assert.equal(article.publishedAt, stand.publishedAt, `${article.slug}: Veröffentlichungsdatum passt nicht zur Freigaberunde`);
+  assert.equal(article.updatedAt, revisedSlugs.has(article.slug) ? '2026-10-27' : stand.publishedAt, `${article.slug}: Nur redaktionell überarbeitete Artikel erhalten ein neues Änderungsdatum`);
   assert.equal(article.contentStatus, 'published');
   assert.ok(altersvorsorgeClusters.some((cluster) => cluster.id === article.cluster));
-  assert.equal(article.sources.checkedAt, '2026-10-08', `${article.slug}: Quellenstand darf nicht mit Veröffentlichung verwechselt werden`);
-  assert.equal(article.sources.checkedAtLabel, '8. Oktober 2026');
+  assert.equal(article.sources.checkedAt, stand.checkedAt, `${article.slug}: Quellenstand darf nicht mit Veröffentlichung verwechselt werden`);
+  assert.equal(article.sources.checkedAtLabel, stand.checkedAtLabel);
+  assert.ok(article.footnote.includes(`Quellenstand: ${stand.checkedAtLabel}`), `${article.slug}: Fußnote nennt einen anderen Quellenstand`);
   assert.ok(article.sources.items.length >= 1, `${article.slug}: Amtliche Quelle fehlt`);
   for (const source of article.sources.items) {
     assert.ok(source.label?.trim(), `${article.slug}: Quellenbeschriftung fehlt`);
@@ -81,7 +88,7 @@ for (const article of altersvorsorgeArticles) {
   assert.equal(route.title, article.metaTitle);
   assert.equal(route.description, article.metaDescription);
   assert.ok(sitemap.includes(`<loc>https://healio.de/ratgeber/${article.slug}</loc>`));
-  assert.ok(JSON.stringify(route.schemaMarkup).includes('"datePublished":"2026-10-09"'), `${article.slug}: Freigegebenes Veröffentlichungsdatum fehlt im Schema`);
+  assert.ok(JSON.stringify(route.schemaMarkup).includes(`"datePublished":"${stand.publishedAt}"`), `${article.slug}: Freigegebenes Veröffentlichungsdatum fehlt im Schema`);
   assert.ok(JSON.stringify(route.schemaMarkup).includes(`"dateModified":"${article.updatedAt}"`), `${article.slug}: Änderungsdatum fehlt im Schema`);
   details.push({ slug: article.slug, words });
 
@@ -90,7 +97,7 @@ for (const article of altersvorsorgeArticles) {
     assert.ok(html.includes('data-ratgeber-internal-cta="end"'), `${article.slug}: CTA nicht im ausgelieferten HTML`);
     assert.equal((html.match(/data-ratgeber-internal-cta=/g) || []).length, 1);
     assert.ok(html.includes('data-ratgeber-sources'));
-    assert.ok(html.includes('8. Oktober 2026'), `${article.slug}: Quellenstand fehlt`);
+    assert.ok(html.includes(stand.checkedAtLabel), `${article.slug}: Quellenstand fehlt`);
     assert.ok(html.includes('data-altersvorsorge-artikel-check'), `${article.slug}: Interaktiver Check fehlt`);
     assert.ok(html.includes('Mit meiner Rechnung weiter'));
     assert.ok(html.includes('Passende Ratgeber zum Weiterlesen'));
@@ -126,4 +133,4 @@ if (process.argv.includes('--built')) {
   for (const slug of expectedSlugs) assert.ok(html.includes(`/ratgeber/${slug}`), `Artikel im ausgelieferten Hub nicht erreichbar: ${slug}`);
 }
 const total = details.reduce((sum, entry) => sum + entry.words, 0);
-console.log(`24 Altersvorsorge-Ratgeber geprüft: ${total} Wörter, ${Math.min(...details.map((entry) => entry.words))}–${Math.max(...details.map((entry) => entry.words))} je Artikel; Quellen, Linkgraph, CTA, Textregeln, SEO und Publikationsstatus erfüllt${process.argv.includes('--built') ? ', auch im ausgelieferten HTML' : ''}.`);
+console.log(`${details.length} Altersvorsorge-Ratgeber geprüft: ${total} Wörter, ${Math.min(...details.map((entry) => entry.words))}–${Math.max(...details.map((entry) => entry.words))} je Artikel; Quellen, Linkgraph, CTA, Textregeln, SEO und Publikationsstatus erfüllt${process.argv.includes('--built') ? ', auch im ausgelieferten HTML' : ''}.`);

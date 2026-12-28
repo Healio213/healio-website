@@ -3,6 +3,8 @@
 // Öffentliche Kernbotschaft bei Riester: „Nicht kündigen, erst prüfen.“
 export default {
   slug: 'riester',
+  // Fünf Fragen statt Zulagenrechner (RiesterStrecke.jsx), Franks Auftrag 28.12.2026.
+  strecke: 'riester',
   seo: {
     title: 'Riester ins Altersvorsorgedepot übertragen? Erst prüfen | Healio',
     description: 'Ab 2027 kann dein Riestervertrag ins neue Depot umziehen. Vergleiche Förderung, Kosten und Garantie, bevor du etwas änderst. Nicht kündigen, erst prüfen.',
@@ -10,10 +12,11 @@ export default {
   },
   hero: {
     brotkrume: 'Riestervertrag',
-    eyebrow: 'Für alle mit Riestervertrag',
-    h1: 'Lohnt sich dein Riestervertrag noch, oder fressen die Kosten alles auf?',
-    unterzeile: 'Ab 2027 kann dein Vertrag ins neue Altersvorsorgedepot umziehen. Du kannst ihn auch weiterführen oder beitragsfrei stellen und neu sparen. Der Schritt ins neue Fördersystem ist endgültig. Deshalb legen wir vorher die echten Zahlen nebeneinander, und du entscheidest.',
+    eyebrow: 'Das Altersvorsorgedepot löst Riester ab 2027 ab',
+    h1: 'Du hast noch Riester? In fünf Fragen siehst du, was der Wechsel ins Altersvorsorgedepot bringt.',
+    unterzeile: 'Ab 2027 gibt es die neue Förderung mit dem Altersvorsorgedepot. Dein alter Vertrag darf weiterlaufen, ruhen oder umziehen. Sieh dir erst an, wo du stehst. Danach legen wir im Termin die echten Zahlen nebeneinander.',
     fussnote: 'Nicht kündigen, erst prüfen: Eine Kündigung mit Auszahlung kann Zulagen und Steuervorteile kosten.',
+    knopf: 'Zeig mir, wo ich stehe',
     linkInhalt: 'Erst die Regeln für den Umzug lesen',
     vertrauenszeile: 'Umzug per Übertragungsauftrag · Kostengrenzen im Gesetz · Vergleich mit deinen Unterlagen',
     karte: {
@@ -62,52 +65,20 @@ export default {
   rechner: {
     voreinstellung: { monatsbeitrag: 100, kinder: 0, unter25: false, selbststaendig: false, riester: true },
     felder: ['monatsbeitrag', 'kinder'],
-    texte: {
-      ueberschrift: 'Was bringt die neue Förderung bei deinem Beitrag?',
-      unterzeile: 'Rechne die neue Zulage aus. Den Vergleich mit deinem alten Vertrag machen wir anhand deiner Unterlagen.',
-      labels: {
-        monatsbeitrag: 'Wie viel zahlst du heute im Monat ein, oder möchtest du einzahlen?',
-        kinder: 'Für wie viele Kinder bekäme dein Vertrag Kinderzulage?',
-      },
-      ergebnis: {
-        vor: 'Neue Förderung bei deinem Beitrag',
-        nach: 'im Jahr, nach den Regeln ab 2027.',
-        monat: 'Je Monat {monat}. Für jeden eingezahlten Euro bekommst du {quote} Zulage.',
-      },
-      tipps: {
-        unter25MitKindern: 'Schon 25 EUR im Monat bringen im neuen System die volle Kinderzulage.',
-        unter30KeineKinder: 'Bis 30 EUR im Monat fördert das neue System jeden Euro mit 50 Cent.',
-        unter150: 'Für die höchste neue Grundzulage braucht es 150 EUR im Monat.',
-        bei150: 'Das ist die höchste Grundzulage im neuen System, mehr als dreimal so viel wie die alte.',
-      },
-      hinweisTitel: { riester: 'Vor dem Umzug: dein Vertrag im Vergleich' },
-      hinweise: {
-        riester: 'Nicht kündigen, erst prüfen. Wir legen deinen Vertrag neben die neue Förderung und zeigen dir Kosten und Garantie beider Wege.',
-        immer: 'Ob zusätzlich Steuern sinken, prüft das Finanzamt automatisch.',
-      },
-      teaser: { titel: 'Nach dem Speichern: dein Depotmodell', text: 'Alter und Steuersatz stellst du selbst ein. Eine Rendite sagen wir damit nicht zu.' },
-      knopfMitBetrag: 'Berechnung speichern & Vergleich anfragen',
-      knopfOhneAnspruch: 'Vergleich anfragen',
-      kleingedruckt: 'Gerechnet ist nur die neue Förderung für unmittelbar Berechtigte. Dein alter Vertrag behält seine vereinbarten Bedingungen. Auch im neuen Vertrag liegt das Geld bis zum Rentenbeginn fest. Eine Anlage- oder Steuerberatung ist das nicht.',
-    },
   },
   check: {
     eyebrow: 'Unverbindlich, mit deinem Vertrag',
     ueberschrift: 'Dein Riester-Check vor dem Umzug',
     unterzeile: 'Wir vergleichen deinen Vertrag mit der neuen Förderung, bevor du irgendetwas unterschreibst.',
     karten: [
-      { icon: 'rechnung', titel: 'Neue Zulage festhalten', text: 'Das Ergebnis des Rechners übernimmst du mit einem Klick. Für den Rückweg zu dir reichen Vorname und E-Mail.' },
-      { icon: 'vertragsvergleich', titel: 'Vertrag nebeneinanderlegen', text: 'Im Vorabcheck, rund 10 Minuten, schauen wir auf Jahresmitteilung, Kosten und Garantie deines Vertrags.' },
+      { icon: 'rechnung', titel: 'Stand ansehen', text: 'Fünf Fragen zu Vertrag, Beitrag und Alter. Danach kennst du die neue Zulage und weißt, was du mitbringen solltest.' },
+      { icon: 'vertragsvergleich', titel: 'Vertrag nebeneinanderlegen', text: 'Im Termin schauen wir auf Jahresmitteilung, Kosten und Garantie. Rechne mit rund 10 Minuten.' },
       { icon: 'weg', titel: 'Weg wählen', text: 'Weiterführen, ruhen lassen oder übertragen. Für einen Umzug in eine Versicherungsvariante bereiten wir den schriftlichen Übertragungsauftrag vor.' },
     ],
-    ablaufzeile: 'Wir melden uns nach deiner Vormerkung. Leg dir bis dahin deine letzte Jahresmitteilung bereit.',
+    ablaufzeile: 'Such dir einen Termin aus und leg deine letzte Jahresmitteilung bereit.',
     startzeile: 'Zielverträge für einen Umzug sind ab dem 1. Januar 2027 abschließbar. Eine allgemeine Wechselfrist existiert nicht.',
-    knopfTermin: 'Vergleich vormerken',
+    knopfTermin: 'Erst die fünf Fragen',
     knopfRueckruf: 'Rückruf zum Riestervertrag',
-  },
-  vormerkung: {
-    ueberschrift: 'Deine Riester-Prüfung vormerken',
-    intro: 'Nach dem Absenden siehst du dein Depotmodell. Den Vergleich mit deinem Vertrag machen wir im Vorabcheck.',
   },
   startinfo: {
     eyebrow: 'Du willst noch nichts entscheiden?',
@@ -150,7 +121,7 @@ export default {
   ],
   weiterlesen: ['riester-altersvorsorgedepot-wechsel', 'riester-alte-oder-neue-foerderung', 'altersvorsorgedepot-garantie'],
   weiterlesenTitel: 'Weiterlesen zum Wechsel',
-  abschlussKnopf: 'Neue Förderung für meinen Beitrag rechnen',
+  abschlussKnopf: 'Meinen Stand in fünf Fragen ansehen',
   verwandt: ['riester-kuendigen', 'selbststaendige', 'ehepartner', 'eltern', 'unter-25', 'elternzeit', 'kindergeld-endet'],
-  fussHinweis: 'Hinweis zu bestehenden Riesterverträgen und zur Reform. Eine Prüfung deines konkreten Vertrags ersetzt sie nicht. Ohne Garantie kann ein Depot Verluste machen.',
+  fussHinweis: 'Hinweis zu bestehenden Riesterverträgen und zur Reform. Eine Prüfung deines konkreten Vertrags ersetzt er nicht. Auch im neuen Vertrag liegt das Geld grundsätzlich bis zur Rente fest. Ohne Garantie kann ein Depot Verluste machen.',
 };

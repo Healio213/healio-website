@@ -60,6 +60,7 @@ try {
       await layout(width, 'article');
       assert.equal(await page.$eval('article h1', (element) => element.textContent), article.headline);
       assert.equal((await page.$$('[data-ratgeber-internal-cta]')).length, 1);
+      assert.equal((await page.$$('article [data-altersvorsorge-termin]')).length, 2, 'Jeder Ratgeber führt im Rechner und am Ende zum Termin');
       assert.equal(await page.$eval('[data-altersvorsorge-artikel-check] input[type="range"]', (input) => input.max), '150', 'Artikelrechner endet bei 150 EUR Monatsbeitrag');
       const info = await page.$eval('[data-altersvorsorge-artikel-check]', (element) => ({
         contactInputs: element.querySelectorAll('input[type="email"], input[type="tel"]').length,
@@ -70,7 +71,7 @@ try {
       assert.ok(info.inputs.every((input) => input.label && input.font >= 16), 'Eingabefelder brauchen lesbare Beschriftungen');
       assert.ok(info.text.includes('unmittelbar Förderberechtigte'));
     }
-    console.log(`${width}px: Übersicht und alle 24 Ratgeber erreichbar, volle Seitenbreite und lesbare Eingaben.`);
+    console.log(`${width}px: Übersicht und alle ${altersvorsorgeArticles.length} Ratgeber erreichbar, volle Seitenbreite und lesbare Eingaben.`);
   }
 
   await page.setViewport({ width: 390, height: 844 });
@@ -96,7 +97,7 @@ try {
   await page.waitForSelector('[data-altersvorsorge-vormerkung] input[name="first_name"]', { visible: true });
   await page.waitForFunction(() => document.getElementById('altersvorsorge-vormerkung').getBoundingClientRect().top < 200);
   assert.equal((await page.$$('a[href*="TODO-"]')).length, 0, 'Unfertiger Buchungslink darf nicht klickbar sein');
-  const checkLink = await page.evaluateHandle(() => [...document.querySelectorAll('#zuschuss-check button')].find((link) => link.textContent.includes('Berechnung speichern')));
+  const checkLink = await page.evaluateHandle(() => [...document.querySelectorAll('#zuschuss-check button')].find((link) => link.textContent.includes('Berechnung vorab schicken')));
   assert.ok(checkLink.asElement(), 'Vormerkung braucht einen direkten Formularweg');
   await checkLink.asElement().click();
   await page.waitForSelector('[data-altersvorsorge-vormerkung] input[name="first_name"]');
@@ -105,7 +106,7 @@ try {
   assert.ok(/50 EUR/.test(checkMessage) && /1.140 EUR/.test(checkMessage) && /3 berücksichtigte/.test(checkMessage), 'Kurzformular übernimmt die gewählten Beispielwerte');
   assert.equal(new URL(page.url()).searchParams.get('email'), null);
   await page.waitForSelector('#zuschuss-check');
-  const callback = await page.evaluateHandle(() => [...document.querySelectorAll('#zuschuss-check a')].find((link) => link.textContent.includes('Rückruf anfragen')));
+  const callback = await page.evaluateHandle(() => [...document.querySelectorAll('#zuschuss-check a')].find((link) => link.textContent.includes('Lieber anrufen lassen')));
   assert.ok(callback.asElement(), 'Rückruf muss als Anfrage bezeichnet sein');
   await callback.asElement().click();
   await page.waitForSelector('#kontaktformular #message');

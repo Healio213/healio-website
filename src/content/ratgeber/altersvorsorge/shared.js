@@ -24,6 +24,20 @@ const SOURCE_URLS = {
   rv10a: ['Deutsche Rentenversicherung: Sonderausgaben und Förderberechtigung, § 10a für 2027', 'https://rvrecht.deutsche-rentenversicherung.de/SharedDocs/rvRecht/05_Normen_und_Vertraege/02_C-K/EStG/0010a/0010a_2027_01_01.html'],
   'reform-drv': ['Deutsche Rentenversicherung: Altersvorsorge-Reformgesetz und Riesterwechsel', 'https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Moeglichkeiten-der-Altersvorsorge/Altervorsorgereformgesetz'],
   kindergeld: ['Familienportal: Kindergeld und Altersgrenzen', 'https://familienportal.de/familienportal/familienleistungen/kindergeld/faq/bis-zu-welchem-alter-meines-kindes-bekomme-ich-kindergeld--124966'],
+  bafin: ['BaFin: Neue Produkte in der privaten Altersvorsorge ab 2027', 'https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/altersvorsorge/private_altersvorsorge/altersvorsorge_depot/altersvorsorge_depot_node.html'],
+  'bafin-hybrid': ['BaFin: Fachartikel zu dynamischen Hybridprodukten', 'https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Fachartikel/2025/fa_250702_dynamischen_Hybridprodukte.html'],
+  deckrv2: ['Deckungsrückstellungsverordnung: Höchstzinssatz, § 2', 'https://www.gesetze-im-internet.de/deckrv_2016/__2.html'],
+  betravg1a: ['Betriebsrentengesetz: Entgeltumwandlung und Zuschuss, § 1a', 'https://www.gesetze-im-internet.de/betravg/__1a.html'],
+  betravg1b: ['Betriebsrentengesetz: Ansprüche beim Ausscheiden, § 1b', 'https://www.gesetze-im-internet.de/betravg/__1b.html'],
+  betravg4: ['Betriebsrentengesetz: Übertragung beim Jobwechsel, § 4', 'https://www.gesetze-im-internet.de/betravg/__4.html'],
+  betravg26a: ['Betriebsrentengesetz: Zuschuss bei älteren Vereinbarungen, § 26a', 'https://www.gesetze-im-internet.de/betravg/__26a.html'],
+  estg3: ['Einkommensteuergesetz: steuerfreie Beiträge, § 3 Nr. 63', 'https://www.gesetze-im-internet.de/estg/__3.html'],
+  svev1: ['Sozialversicherungsentgeltverordnung: beitragsfreie Beiträge, § 1', 'https://www.gesetze-im-internet.de/svev/__1.html'],
+  sgb226: ['Sozialgesetzbuch V: Beiträge auf Betriebsrenten und Freibetrag, § 226', 'https://www.gesetze-im-internet.de/sgb_5/__226.html'],
+  sgb229: ['Sozialgesetzbuch V: Betriebsrenten als Versorgungsbezüge, § 229', 'https://www.gesetze-im-internet.de/sgb_5/__229.html'],
+  sv2027: ['Bundesrat: Rechengrößen der Sozialversicherung 2027, BR-Drs. 576/26', 'https://dserver.bundestag.de/brd/2026/0576-26.pdf'],
+  'sv2027-drv': ['Deutsche Rentenversicherung: Rechengrößen für 2027 beschlossen', 'https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261120-sv-rechengroessen-vo-2027.html'],
+  'drv-bav': ['Deutsche Rentenversicherung: Broschüre Betriebliche Altersversorgung', 'https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Broschueren/national/betriebliche_altersversorgung.pdf?__blob=publicationFile&v=6'],
 };
 
 const NEXT_STEPS = {
@@ -35,14 +49,17 @@ const NEXT_STEPS = {
 export function makeAltersvorsorgeArticle(raw) {
   const {
     sourceIds, relatedSlugs, nextStep = 'webinar', audience = 'standard',
-    updatedAt = '2026-10-09', updatedAtLabel = '9. Oktober 2026',
+    // Ohne eigene Angabe gilt der gemeinsame Stand der ersten 24 Ratgeber.
+    publishedAt = '2026-10-09', publishedAtLabel = '9. Oktober 2026',
+    updatedAt = publishedAt, updatedAtLabel = publishedAtLabel,
+    sourcesCheckedAt = ALTERSVORSORGE_REVIEW_DATE, sourcesCheckedAtLabel = '8. Oktober 2026',
     sourceReviewNote, ...content
   } = raw;
   const step = NEXT_STEPS[nextStep];
   if (!step) throw new Error(`Unbekannter nächster Schritt: ${nextStep}`);
   const sources = {
-    checkedAt: ALTERSVORSORGE_REVIEW_DATE,
-    checkedAtLabel: '8. Oktober 2026',
+    checkedAt: sourcesCheckedAt,
+    checkedAtLabel: sourcesCheckedAtLabel,
     ...(sourceReviewNote ? { intro: sourceReviewNote } : {}),
     items: sourceIds.map((id) => {
       const source = SOURCE_URLS[id];
@@ -60,8 +77,8 @@ export function makeAltersvorsorgeArticle(raw) {
     audience,
     nextStep,
     listTitle: content.headline,
-    publishedAt: '2026-10-09',
-    publishedAtLabel: '9. Oktober 2026',
+    publishedAt,
+    publishedAtLabel,
     updatedAt,
     updatedAtLabel,
     readingTimeMinutes: Math.max(3, Math.ceil(wordCount / 210)),
@@ -85,6 +102,6 @@ export function makeAltersvorsorgeArticle(raw) {
     },
     sources,
     relatedSlugs,
-    footnote: 'Redaktion: Healio GmbH. Quellenstand: 8. Oktober 2026. Allgemeine Information zur privaten Altersvorsorge, keine individuelle Anlage- oder Steuerempfehlung. Beispielrechnungen sind keine Renditezusagen. Anbieterbedingungen und persönliche Voraussetzungen müssen vor einem Abschluss geprüft werden.',
+    footnote: `Redaktion: Healio GmbH. Quellenstand: ${sourcesCheckedAtLabel}. Allgemeine Information zur privaten Altersvorsorge, keine individuelle Anlage- oder Steuerempfehlung. Beispielrechnungen sind keine Renditezusagen. Anbieterbedingungen und persönliche Voraussetzungen müssen vor einem Abschluss geprüft werden.`,
   };
 }

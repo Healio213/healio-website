@@ -97,9 +97,9 @@ export default {
       { icon: 'unterlagen', titel: 'Unterlagen durchgehen', text: 'Im Vorabcheck schauen wir auf Guthaben, Zulagen, Garantie und Kosten deines Vertrags.' },
       { icon: 'entscheiden', titel: 'In Ruhe entscheiden', text: 'Du wählst zwischen behalten, beitragsfrei stellen und übertragen. Gekündigt wird dabei nichts, ein Umzug läuft per schriftlichem Auftrag.' },
     ],
-    ablaufzeile: 'Schick die Kündigung erst ab, wenn du alle drei Wege kennst. Healio ruft dich an oder schreibt dir, sobald deine Anfrage da ist.',
+    ablaufzeile: 'Schick die Kündigung erst ab, wenn du alle drei Wege kennst. Dafür reicht ein kurzer Termin.',
     startzeile: 'Für den Wechsel läuft keine allgemeine Frist ab. Neue Zielverträge gibt es ab dem 1. Januar 2027.',
-    knopfTermin: 'Riester-Prüfung vormerken',
+    knopfTermin: 'Riester-Prüfung anfragen',
     knopfRueckruf: 'Rückruf vor der Kündigung',
   },
   vormerkung: {

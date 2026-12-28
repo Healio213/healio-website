@@ -6,11 +6,12 @@ import MobileSwipeRow from '@/components/ui/MobileSwipeRow';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import AltersvorsorgeHero from '@/components/sections/altersvorsorge/AltersvorsorgeHero';
 import AltersvorsorgeIllustration from '@/components/sections/altersvorsorge/AltersvorsorgeIllustration';
+import RiesterStrecke from '@/components/sections/altersvorsorge/RiesterStrecke';
 import ZulagenRechner from '@/components/sections/altersvorsorge/ZulagenRechner';
 import AltersvorsorgeZuschussCheck from '@/components/sections/altersvorsorge/AltersvorsorgeZuschussCheck';
 import AltersvorsorgeVormerkung from '@/components/sections/altersvorsorge/AltersvorsorgeVormerkung';
 import { trackAltersvorsorgeFunnel } from '@/lib/altersvorsorgeAnalytics';
-import { openAltersvorsorgeStartinfo } from '@/lib/altersvorsorgeArtikelCheck';
+import { openAltersvorsorgeStartinfo, readArtikelCheckState } from '@/lib/altersvorsorgeArtikelCheck';
 import { berechneZulagen, formatEuroDE } from '@/lib/altersvorsorgeZulagen';
 import {
   EINGAENGE, QUELLEN, RATGEBER_TITEL, ZIELGRUPPEN_BASIS_PFAD, ZIELGRUPPEN_QUELLENSTAND,
@@ -131,13 +132,16 @@ const BeispielKarte = ({ karte, index, labels: eigeneLabels }) => {
 };
 
 const AltersvorsorgeZielgruppePage = ({ inhalt }) => {
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
+  // Beitrag und Kinder aus dem Rechner im Ratgeber, nur aus der internen Navigation.
+  const artikelWerte = readArtikelCheckState(state)?.value || null;
   const herkunft = `${ZIELGRUPPEN_BASIS_PFAD}/${inhalt.slug}`;
   const canonical = zielgruppenCanonical(inhalt);
   const schema = useMemo(() => ({ '@context': 'https://schema.org', '@graph': zielgruppenSchema(inhalt) }), [inhalt]);
   const rechnerTexte = useMemo(() => ({ ...inhalt.rechner.texte, webinarLink: inhalt.startinfo.rechnerLink }), [inhalt]);
   const [rechnerWert, setRechnerWert] = useState(() => ({ ...inhalt.rechner.voreinstellung }));
   const [vormerkungAnfrage, setVormerkungAnfrage] = useState(hash === '#altersvorsorge-vormerkung' ? 1 : 0);
+  const mitStrecke = inhalt.strecke === 'riester';
   const calculatorStarted = useRef(false);
   const formOpened = useRef(false);
 
@@ -146,19 +150,19 @@ const AltersvorsorgeZielgruppePage = ({ inhalt }) => {
     setRechnerWert(value);
   };
   const vormerken = (placement) => {
-    if (!formOpened.current) formOpened.current = trackAltersvorsorgeFunnel('form_open', placement);
+    if (!mitStrecke && !formOpened.current) formOpened.current = trackAltersvorsorgeFunnel('form_open', placement);
     setVormerkungAnfrage((number) => number + 1);
   };
   useEffect(() => {
-    if (vormerkungAnfrage > 0) scrollToId('altersvorsorge-vormerkung');
-  }, [vormerkungAnfrage]);
+    if (vormerkungAnfrage > 0) scrollToId(mitStrecke ? 'rechner' : 'altersvorsorge-vormerkung');
+  }, [vormerkungAnfrage, mitStrecke]);
 
   // Reihenfolge je Seite: die naheliegenden Eingänge zuerst.
   const andereEingaenge = (inhalt.verwandt || EINGAENGE.map((eingang) => eingang.slug))
     .map((slug) => EINGAENGE.find((eingang) => eingang.slug === slug))
     .filter((eingang) => eingang && eingang.slug !== inhalt.slug)
     .slice(0, 4);
-  const variante = { eyebrow: inhalt.hero.eyebrow, h1: inhalt.hero.h1, unterzeile: inhalt.hero.unterzeile, fussnote: inhalt.hero.fussnote };
+  const variante = { eyebrow: inhalt.hero.eyebrow, h1: inhalt.hero.h1, unterzeile: inhalt.hero.unterzeile, fussnote: inhalt.hero.fussnote, knopf: inhalt.hero.knopf };
 
   return (
     <>
@@ -179,6 +183,13 @@ const AltersvorsorgeZielgruppePage = ({ inhalt }) => {
           onRechner={() => scrollToId('rechner')}
           sekundaer={{ label: inhalt.hero.linkInhalt, href: '#fakten', onClick: () => scrollToId('fakten') }}
         />
+
+        {/* Seite Riester: fünf Fragen statt Rechner, direkt nach dem Einstieg */}
+        {mitStrecke && (
+          <section className="healio-container bg-white px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+            <RiesterStrecke id="rechner" herkunft={herkunft} start={artikelWerte} />
+          </section>
+        )}
 
         {/* Belegte Zahlen, jede Karte mit Quelle */}
         <Abschnitt id="fakten" labelledBy="fakten-heading">
@@ -244,20 +255,22 @@ const AltersvorsorgeZielgruppePage = ({ inhalt }) => {
           </div>
         </Abschnitt>
 
-        {/* Rechner; das Kurzformular öffnet sich erst über „Berechnung speichern“ */}
-        <section className="healio-container bg-white px-4 py-14 sm:px-6 lg:px-8">
-          <ZulagenRechner
-            value={rechnerWert}
-            onChange={updateRechner}
-            onCheck={() => vormerken('landing_calculator')}
-            onWebinar={() => scrollToId('bescheid')}
-            texte={rechnerTexte}
-            felder={inhalt.rechner.felder}
-            vormerkung={vormerkungAnfrage > 0 ? (
-              <AltersvorsorgeVormerkung value={rechnerWert} requestNumber={vormerkungAnfrage} texte={inhalt.vormerkung} herkunft={herkunft} />
-            ) : null}
-          />
-        </section>
+        {/* Rechner; das Kurzformular öffnet sich erst über den Knopf im Rechner */}
+        {!mitStrecke && (
+          <section className="healio-container bg-white px-4 py-14 sm:px-6 lg:px-8">
+            <ZulagenRechner
+              value={rechnerWert}
+              onChange={updateRechner}
+              onCheck={() => vormerken('landing_calculator')}
+              onWebinar={() => scrollToId('bescheid')}
+              texte={rechnerTexte}
+              felder={inhalt.rechner.felder}
+              vormerkung={vormerkungAnfrage > 0 ? (
+                <AltersvorsorgeVormerkung value={rechnerWert} requestNumber={vormerkungAnfrage} texte={inhalt.vormerkung} herkunft={herkunft} />
+              ) : null}
+            />
+          </section>
+        )}
 
         <AltersvorsorgeZuschussCheck
           rechnerWert={rechnerWert}

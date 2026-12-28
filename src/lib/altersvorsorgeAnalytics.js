@@ -8,9 +8,10 @@ const EVENTS = Object.freeze({
   calculator_start: 'altersvorsorge_calculator_start',
   form_open: 'altersvorsorge_form_open',
   form_start: 'altersvorsorge_form_start',
+  termin_open: 'altersvorsorge_termin_open',
   lead: 'altersvorsorge_lead',
 });
-const PLACEMENTS = new Set(['article_calculator', 'landing_calculator', 'landing_hero', 'landing_steps', 'inline_form']);
+const PLACEMENTS = new Set(['article_calculator', 'landing_calculator', 'landing_hero', 'landing_steps', 'inline_form', 'landing_zinseszins', 'article_zinseszins', 'article_end', 'riester_strecke']);
 
 export function trackAltersvorsorgeFunnel(stage, placement) {
   if (typeof stage !== 'string' || !Object.hasOwn(EVENTS, stage) || !PLACEMENTS.has(placement)) return false;

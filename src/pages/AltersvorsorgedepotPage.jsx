@@ -5,6 +5,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { createFAQSchema } from '@/lib/createSchemaMarkup';
+import ZinseszinsRechner from '@/components/sections/altersvorsorge/ZinseszinsRechner';
 import ZulagenRechner from '@/components/sections/altersvorsorge/ZulagenRechner';
 import AltersvorsorgeWebinarForm from '@/components/sections/altersvorsorge/AltersvorsorgeWebinarForm';
 import AltersvorsorgeHero from '@/components/sections/altersvorsorge/AltersvorsorgeHero';
@@ -18,12 +19,11 @@ import {
   CANONICAL_URL,
   FUER_WERTE,
   getVariante,
+  weiche,
   beispiele,
-  problemLoesung,
   neuerungen,
   fuerWenEs,
   einstiege,
-  ablauf,
   faq,
   fussHinweis,
 } from '@/content/altersvorsorgedepotContent';
@@ -40,9 +40,10 @@ const scrollToId = (id) => {
 
 /**
  * Landingpage /altersvorsorgedepot. Aufbau nach Eisert (Q23): Eyebrow, H1
- * mit Ergebnis, Unterzeile, Angebotskarte, Rechner ohne Anmeldung,
- * Zuschuss-Check (Ziel der Seite: der Termin), Problem/Verstärkung/Lösung,
- * Ablauf, Webinar-Anmeldung als weicher Weg, Begleitung durch Healio, FAQ.
+ * mit Ergebnis, Unterzeile, Angebotskarte, Weiche (Riester vorhanden, neu
+ * anfangen, Zinseszins), Rechner ohne Anmeldung, Zinseszinsrechner,
+ * Zuschuss-Check (Ziel der Seite: der Termin), was sich ändert,
+ * Webinar-Anmeldung als weicher Weg, Begleitung durch Healio, FAQ.
  * Reihenfolge und Texte siehe
  * Healio/Altersvorsorgedepot-Funnel/LANDINGPAGE-TEXT.md.
  *
@@ -127,8 +128,35 @@ const AltersvorsorgedepotPage = () => {
         <AltersvorsorgeHero
           variante={variante}
           onRechner={() => scrollToId('rechner')}
-          onCheck={() => vormerken('landing_hero')}
+          onCheck={() => scrollToId('zuschuss-check')}
         />
+
+        {/* Weiche: Riester vorhanden, neu anfangen oder erst den Zinseszins sehen */}
+        <section className="healio-container px-4 pb-2 pt-8 sm:px-6 lg:px-8" aria-labelledby="altersvorsorge-weiche-heading" data-altersvorsorge-weiche>
+          <div className="mx-auto max-w-5xl">
+            <h2 id="altersvorsorge-weiche-heading" className="text-center font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{weiche.ueberschrift}</h2>
+            <div className="mt-6 grid gap-3 md:grid-cols-3 md:gap-5">
+              {weiche.karten.map((karte) => {
+                const inhalt = (
+                  <>
+                    <FriendlyIcon kind={karte.motiv.kind} tone={karte.motiv.tone} size="md" className="shrink-0" />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="font-display text-lg font-extrabold leading-snug text-slate-950">{karte.titel}</span>
+                      <span className="mt-1 hidden text-base leading-6 text-slate-600 md:block">{karte.text}</span>
+                      <span className="mt-2 inline-flex items-center gap-1.5 text-base font-semibold text-[#076046] md:mt-auto md:pt-3">
+                        {karte.knopf}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </>
+                );
+                const klasse = 'group flex w-full items-center gap-4 rounded-2xl border border-emerald-100 bg-white p-4 text-left shadow-sm transition hover:border-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 md:h-full md:flex-col md:items-start md:p-6';
+                return karte.to
+                  ? <Link key={karte.key} to={karte.to} className={klasse}>{inhalt}</Link>
+                  : <button key={karte.key} type="button" onClick={() => scrollToId(karte.ziel)} className={klasse}>{inhalt}</button>;
+              })}
+            </div>
+          </div>
+        </section>
 
         {/* Abschnitt 2: Drei Beispielkarten */}
         <section className="healio-container px-4 py-10 sm:px-6 lg:px-8">
@@ -177,32 +205,20 @@ const AltersvorsorgedepotPage = () => {
           />
         </section>
 
+        {/* Abschnitt 3b: Zinseszins mit drei Annahmen, ohne Anmeldung (Franks Auftrag 28.12.2026) */}
+        <section className="healio-container px-4 py-14 sm:px-6 lg:px-8">
+          <ZinseszinsRechner startAlter={fuerParam === 'einsteiger' ? 22 : 41} startBeitrag={fuerParam === 'einsteiger' ? 30 : 100} />
+        </section>
+
         {/* Abschnitt 3a: Zuschuss-Check, Ziel der Seite (Anker #zuschuss-check) */}
         {artikelCheck && (
           <div data-artikel-check-uebernahme className="mx-auto mt-6 max-w-5xl px-4 sm:px-6">
             <p className="rounded-2xl border border-emerald-200 bg-white p-5 text-base leading-7 text-slate-700">
-              Deine Beispielrechnung ist übernommen: {formatEuroDE(rechnerWert.monatsbeitrag)} Monatsbeitrag und {rechnerWert.kinder} berücksichtigte Kinder. Die persönliche Berechtigung und Kinderzuordnung klären wir im Zuschuss-Check.
+              Deine Beispielrechnung ist übernommen: {formatEuroDE(rechnerWert.monatsbeitrag)} Monatsbeitrag und {rechnerWert.kinder === 1 ? '1 berücksichtigtes Kind' : `${rechnerWert.kinder} berücksichtigte Kinder`}. Die persönliche Berechtigung und Kinderzuordnung klären wir im Zuschuss-Check.
             </p>
           </div>
         )}
         <AltersvorsorgeZuschussCheck rechnerWert={rechnerWert} onVormerken={() => vormerken('landing_steps')} />
-
-        {/* Abschnitt 4: Problem, Verstärkung, Lösung */}
-        <section className="healio-container px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              {problemLoesung.ueberschrift}
-            </h2>
-            <div className="mt-8 space-y-5">
-              {problemLoesung.bloecke.map((block) => (
-                <div key={block.titel} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                  <p className="font-display text-base font-bold uppercase tracking-wide text-[#0b4d4a]">{block.titel}</p>
-                  <p className="mt-2 leading-7 text-slate-700">{block.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Abschnitt 5: Das ist neu */}
         <section className="healio-container bg-white px-4 py-14 sm:px-6 lg:px-8">
@@ -282,27 +298,6 @@ const AltersvorsorgedepotPage = () => {
                 </Link>
               ))}
             </MobileSwipeRow>
-          </div>
-        </section>
-
-        {/* Abschnitt 7: Ablauf als Zeitstrahl */}
-        <section className="healio-container bg-white px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-5xl">
-            <h2 className="text-center font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              {ablauf.ueberschrift}
-            </h2>
-            <div className="relative mt-10 grid gap-8 sm:grid-cols-3">
-              <div className="absolute left-0 right-0 top-6 hidden h-0.5 bg-emerald-200 sm:block" aria-hidden="true" />
-              {ablauf.schritte.map((schritt, index) => (
-                <div key={schritt.titel} className="relative z-10 text-center sm:text-left">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#25c990] font-display text-lg font-extrabold text-[#07111f] sm:mx-0">
-                    {index + 1}
-                  </div>
-                  <p className="mt-3 font-display text-base font-extrabold text-slate-950">{schritt.titel}</p>
-                  <p className="mt-2 text-base leading-7 text-slate-600">{schritt.text}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

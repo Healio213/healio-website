@@ -46,6 +46,8 @@ const TarifvergleichPlatzhalter = () => (
 );
 
 const AltersvorsorgeArtikelCheck = React.lazy(() => import('@/components/ratgeber/AltersvorsorgeArtikelCheck'));
+const AltersvorsorgeArtikelTermin = React.lazy(() => import('@/components/ratgeber/AltersvorsorgeArtikelTermin'));
+const ZinseszinsRechner = React.lazy(() => import('@/components/sections/altersvorsorge/ZinseszinsRechner'));
 const AltersvorsorgeEinstiege = React.lazy(() => import('@/components/sections/altersvorsorge/AltersvorsorgeEinstiege'));
 const SchwangerschaftAnlassEinstiege = React.lazy(() => import('@/components/sections/schwangerschaft/SchwangerschaftAnlassEinstiege'));
 const AmbulantAnlassEinstiege = React.lazy(() => import('@/components/sections/ambulant/AmbulantAnlassEinstiege'));
@@ -492,7 +494,13 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
                 <RatgeberBlock key={`${section.id}-${index}`} block={block} slug={article.slug} />
               ))}
 
-              {article.topic === 'altersvorsorge' && sectionIndex === 1 && <React.Suspense fallback={null}><AltersvorsorgeArtikelCheck article={article} search={search} /></React.Suspense>}
+              {/* Ratgeber mit eigenem Zinseszinsrechner: Rechner nach dem ersten Abschnitt, Zulagenrechnung später */}
+              {article.zinseszinsRechner && sectionIndex === 0 && (
+                <div className="mt-10">
+                  <React.Suspense fallback={null}><ZinseszinsRechner placement="article_zinseszins" mitTermin={false} /></React.Suspense>
+                </div>
+              )}
+              {article.topic === 'altersvorsorge' && sectionIndex === (article.zinseszinsRechner ? 2 : 1) && <React.Suspense fallback={null}><AltersvorsorgeArtikelCheck article={article} search={search} /></React.Suspense>}
 
               {isAdvertorial && section.id === article.ctaAfterSectionId && (
                 <div className="mt-8 sm:mt-10">
@@ -535,6 +543,12 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
                 ? <FaqAccordion faqs={article.faqs} />
                 : <RatgeberFaqList faqs={article.faqs} />}
             </section>
+          )}
+
+          {article.topic === 'altersvorsorge' && (
+            <React.Suspense fallback={null}>
+              <AltersvorsorgeArtikelTermin article={article} />
+            </React.Suspense>
           )}
 
           {getSchwangerschaftRatgeberEinstiege(article.slug).length > 0 && (
@@ -600,7 +614,7 @@ const RatgeberArticleLayout = ({ article, groupId = null }) => {
               <AltersvorsorgeEinstiege
                 eingaenge={getRatgeberEinstiege(article.slug)}
                 ueberschrift="Die passende Seite für deine Lage"
-                intro="Hier findest du die Regeln für deine Situation, ein Rechenbeispiel und den Weg zum Zuschuss-Check."
+                intro="Hier findest du die Regeln für deine Situation, ein Rechenbeispiel und den Weg zum Termin."
                 headingId="altersvorsorge-zielgruppen-einstiege-heading"
                 variante="kompakt"
               />

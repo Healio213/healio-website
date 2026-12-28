@@ -5,14 +5,18 @@ import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import { trackEvent } from '@/lib/analytics';
 
 // Die beiden ersten Zielgruppen des Leitbilds (LEITBILD-HEALIO.md, Abschnitt 2) auf der
-// Startseite. Beträge und Aussagen wie auf /altersvorsorgedepot/riester und /eltern.
+// Startseite. Beträge und Aussagen wie auf /altersvorsorgedepot und /altersvorsorgedepot/eltern.
+// Franks Vorgabe 28.12.2026: Das Altersvorsorgedepot steht vorne, Riester ist nur der Ausgangspunkt.
 const topics = [
   {
-    key: 'riester',
-    icon: { kind: 'weighing', tone: 'butter' },
-    title: 'Lohnt sich dein alter Riestervertrag noch?',
-    text: 'Weiterführen, ruhen lassen oder ab 2027 umziehen: Sieh dir die Zahlen an, bevor du etwas änderst. Nicht kündigen, erst prüfen.',
-    links: [{ to: '/altersvorsorgedepot/riester', label: 'Meine drei Möglichkeiten ansehen' }],
+    key: 'depot',
+    icon: { kind: 'budget', tone: 'butter' },
+    title: 'Was legt der Staat zu deiner Rente dazu?',
+    text: 'Das neue Altersvorsorgedepot löst Riester ab. Bist du förderberechtigt, gibt es ab 2027 bis zu 540 EUR Zulage im Jahr, dafür brauchst du 150 EUR im Monat. Sieh dir an, was mit Zinseszins daraus werden kann.',
+    links: [
+      { to: '/altersvorsorgedepot', label: 'Zulage und Zinseszins ausrechnen' },
+      { to: '/altersvorsorgedepot/riester', label: 'Ich habe schon Riester und will wechseln' },
+    ],
   },
   {
     key: 'eltern',
@@ -29,7 +33,7 @@ const topics = [
 const HomeLifeTopics = () => (
   <section className="bg-[#FDFAF6] px-4 py-10 text-home-midnight md:py-16 lg:px-8 lg:py-20" aria-labelledby="home-life-topics-title" data-home-life-topics>
     <div className="mx-auto w-full max-w-7xl">
-      <h2 id="home-life-topics-title" className="max-w-[24ch] font-display text-3xl font-extrabold leading-tight tracking-[-0.025em] md:text-4xl">Riester oder Kinder? Dann fang hier an.</h2>
+      <h2 id="home-life-topics-title" className="max-w-[24ch] font-display text-3xl font-extrabold leading-tight tracking-[-0.025em] md:text-4xl">Rente oder Kinder? Dann fang hier an.</h2>
       <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
         {topics.map(({ key, icon, title, text, links }) => (
           <article key={key} className="flex min-w-0 flex-col rounded-3xl border border-[#E6DFD3] bg-white p-5 shadow-[0_2px_10px_rgba(7,17,31,0.05)] md:p-7">

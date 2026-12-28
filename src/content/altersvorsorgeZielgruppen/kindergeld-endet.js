@@ -92,17 +92,17 @@ export default {
     ueberschrift: 'Dein Zuschuss-Check, wenn das Kindergeld endet',
     unterzeile: 'Wir sortieren das letzte Jahr mit Kinderzulage und den neuen Plan, für dich und auf Wunsch fürs Kind.',
     karten: [
-      { icon: 'rechnung', titel: 'Neuen Beitrag festhalten', text: 'Dein künftiger Beitrag geht aus dem Rechner in die Vormerkung. Kontakt per E-Mail reicht, telefonisch nur, wenn du magst.' },
+      { icon: 'rechnung', titel: 'Neuen Beitrag festhalten', text: 'Deinen künftigen Beitrag übernehmen wir aus dem Rechner. Kontakt per E-Mail reicht, telefonisch nur, wenn du magst.' },
       { icon: 'uebergang', titel: 'Übergangsjahr klären', text: 'Im Vorabcheck gehen wir durch, bis wann das Kindergeld läuft und welchem Elternteil die Zulage zuletzt zusteht.' },
       { icon: 'ausbildung', titel: 'Kind mitdenken', text: 'Macht dein Kind eine Ausbildung, zeigen wir dir, wie es mit eigenem Vertrag und Startbonus beginnen kann.' },
     ],
-    ablaufzeile: 'Healio meldet sich nach deiner Vormerkung und stimmt mit dir einen Termin ab.',
+    ablaufzeile: 'Am besten sprechen wir, bevor das letzte Kindergeld kommt.',
     startzeile: 'Die neuen Verträge laufen ab 2027. Ob für dein Kind ein Bonusjahr ansteht, hängt an seinem Alter zu Beginn des Beitragsjahres.',
-    knopfTermin: 'Übergangs-Check vormerken',
+    knopfTermin: 'Neuen Beitrag vorab schicken',
     knopfRueckruf: 'Bitte zurückrufen',
   },
   vormerkung: {
-    ueberschrift: 'Deinen neuen Plan vormerken',
+    ueberschrift: 'Schick uns deinen neuen Beitrag',
     intro: 'Nach dem Absenden siehst du dein Modell bis 67. Das Übergangsjahr klären wir im Vorabcheck.',
   },
   startinfo: {

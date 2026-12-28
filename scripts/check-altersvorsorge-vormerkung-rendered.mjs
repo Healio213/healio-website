@@ -18,7 +18,7 @@ const browser = await puppeteer.launch({
 const errors = [];
 const forbiddenWrites = [];
 const sends = [];
-const synthetic = { name: 'Vormerkung Prüffall', email: 'vormerkung-pruefung@example.invalid', phone: '+49 30 0000000' };
+const synthetic = { name: 'Vormerkung Prüffall', email: 'info+test-vormerkung@healio.de', phone: '+49 30 0000000' };
 const formRoot = '[data-altersvorsorge-vormerkung]';
 const screenshotDirectory = new URL('../../qa/', import.meta.url);
 await mkdir(screenshotDirectory, { recursive: true });
@@ -76,6 +76,10 @@ const createPage = async (width = 390) => {
     if (url.hostname === 'anfragen.healio.de' && request.method() === 'POST') {
       await request.respond({ status: 503, headers: corsHeaders, contentType: 'application/json', body: '{"ok":false}' }); return;
     }
+    // Tippfehlerprüfung der Adresse: im Test nie nach außen, „nicht erreichbar“ lässt das Formular weiterlaufen.
+    if (url.origin === origin && url.pathname === '/api/email-pruefen') {
+      await request.respond({ status: 503, contentType: 'application/json', body: '{"ok":false}' }); return;
+    }
     if (request.method() !== 'GET') {
       forbiddenWrites.push(`${request.method()} ${url.pathname}`);
       await request.abort(); return;
@@ -102,7 +106,7 @@ const clickButton = async (page, selector, pattern) => {
   await button.dispose();
 };
 const open = async (page, root = '#rechner') => {
-  await clickButton(page, root, 'Berechnung speichern|für Januar vormerken');
+  await clickButton(page, root, 'Mit dieser Berechnung weiter|Berechnung vorab schicken');
   await page.waitForSelector(formRoot + ' input[name="first_name"]', { visible: true });
 };
 const fill = async (page, { phone = false, consent = true } = {}) => {

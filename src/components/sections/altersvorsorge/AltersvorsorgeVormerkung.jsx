@@ -6,6 +6,7 @@ import EmailHinweis, { useEmailPruefung } from '@/components/forms/EmailPruefung
 import { getAltersvorsorgeArticleSource, trackAltersvorsorgeFunnel } from '@/lib/altersvorsorgeAnalytics';
 import { emailjsService } from '@/services/emailjsService';
 import { berechneZulagen, formatEuroDE } from '@/lib/altersvorsorgeZulagen';
+import AltersvorsorgeTermin from './AltersvorsorgeTermin';
 import { berechneVorsorgeModell, berechneSteuerModell, buildVormerkungMessage, vormerkungConsent } from '@/lib/altersvorsorgeVormerkung';
 
 const Modellrechnung = ({ value }) => {
@@ -37,12 +38,14 @@ const Modellrechnung = ({ value }) => {
 };
 
 const STANDARD_TEXTE = {
-  ueberschrift: 'Deine Berechnung für Januar vormerken',
-  intro: 'Nach dem Absenden siehst du dein Steuer- und ETF-Modell. Deine persönliche Einschätzung klären wir im unverbindlichen Vorabcheck.',
+  knopf: 'Berechnung an Healio schicken',
+  ueberschrift: 'Schick uns deine Berechnung vorab',
+  intro: 'Nach dem Absenden siehst du dein Steuer- und ETF-Modell und kannst dir gleich einen Termin aussuchen.',
 };
 
 // herkunft: fester Seitenpfad einer Unterseite (aus dem Content, nie aus der Adresse).
-const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug = null, texte = null, herkunft = null }) => {
+// zusatz: Zeilen aus der Riester-Strecke. Sie stehen sichtbar im Formular und gehen mit.
+const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug = null, texte = null, herkunft = null, zusatz = null }) => {
   const anzeige = { ...STANDARD_TEXTE, ...(texte || {}) };
   const firstNameRef = useRef(null);
   const pendingRef = useRef(false);
@@ -94,6 +97,7 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
         phone: String(data.get('phone') || '').trim(), company: '',
         message: [
           buildVormerkungMessage(snapshot, mitTelefon),
+          zusatz?.length ? `Angaben aus der Riester-Strecke:\n${zusatz.join('\n')}` : '',
           articleSource ? `Ratgeber-Herkunft: /ratgeber/${articleSource}` : '',
           typeof herkunft === 'string' && /^\/altersvorsorgedepot\/[a-z0-9-]+$/.test(herkunft) ? `Seiten-Herkunft: ${herkunft}` : '',
         ].filter(Boolean).join('\n\n'),
@@ -116,14 +120,24 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
     <div id="altersvorsorge-vormerkung" data-altersvorsorge-vormerkung className="mt-8 scroll-mt-28 rounded-2xl border border-emerald-200 bg-[#f4faf7] p-5 sm:p-8" aria-labelledby="vormerkung-heading">
       {status === 'success' ? (
         <div data-vormerkung-erfolg>
-          <div role="status"><CheckCircle2 className="h-8 w-8 text-emerald-700" aria-hidden="true" /><h3 id="vormerkung-heading" className="mt-3 font-display text-2xl font-extrabold text-slate-950">Deine Berechnung ist bei uns angekommen.</h3><p className="mt-3 text-base leading-7 text-slate-700">Übernommen: {formatEuroDE(savedValue.monatsbeitrag)} Monatsbeitrag und {formatEuroDE(berechneZulagen(savedValue).zulageJahr)} jährliche Zulage im Beispiel. Healio meldet sich zu deinem Vorabcheck und zur Vorbereitung für Januar 2027. Mit deiner Anfrage gehst du keinen Vertrag ein.</p></div>
-          <Modellrechnung value={savedValue} />
+          <div role="status"><CheckCircle2 className="h-8 w-8 text-emerald-700" aria-hidden="true" /><h3 id="vormerkung-heading" className="mt-3 font-display text-2xl font-extrabold text-slate-950">Deine Berechnung ist bei uns angekommen.</h3><p className="mt-3 text-base leading-7 text-slate-700">Übernommen: {formatEuroDE(savedValue.monatsbeitrag)} Monatsbeitrag und {formatEuroDE(berechneZulagen(savedValue).zulageJahr)} jährliche Zulage im Beispiel. Healio meldet sich bei dir für den Vorabcheck. Mit deiner Anfrage gehst du keinen Vertrag ein.</p></div>
+          <div className="mt-6 rounded-2xl border border-emerald-200 bg-white p-5">
+            <p className="font-display text-lg font-extrabold text-slate-950">Such dir am besten gleich deinen Termin aus</p>
+            <p className="mb-4 mt-1 text-base leading-7 text-slate-600">Dann musst du nicht auf unseren Anruf warten.</p>
+            <AltersvorsorgeTermin placement="inline_form" className="sm:[&>div:first-child]:justify-start" />
+          </div>
+          {!zusatz && <Modellrechnung value={savedValue} />}
         </div>
       ) : (
         <>
           <h3 id="vormerkung-heading" className="font-display text-2xl font-extrabold text-slate-950">{anzeige.ueberschrift}</h3>
-          <p className="mt-3 rounded-xl border border-emerald-200 bg-white p-4 text-base font-semibold leading-7 text-[#064b3d]" aria-live="polite">Deine aktuelle Berechnung: {formatEuroDE(value.monatsbeitrag)} Monatsbeitrag, {formatEuroDE(ergebnis.zulageJahr)} jährliche Zulage und {value.kinder} berücksichtigte Kinder.{ergebnis.startbonus > 0 ? ` Dazu ${formatEuroDE(ergebnis.startbonus)} einmaliger Startbonus.` : ''}</p>
+          <p className="mt-3 rounded-xl border border-emerald-200 bg-white p-4 text-base font-semibold leading-7 text-[#064b3d]" aria-live="polite">Deine aktuelle Berechnung: {formatEuroDE(value.monatsbeitrag)} Monatsbeitrag, {formatEuroDE(ergebnis.zulageJahr)} jährliche Zulage und {value.kinder === 1 ? '1 berücksichtigtes Kind' : `${value.kinder} berücksichtigte Kinder`}.{ergebnis.startbonus > 0 ? ` Dazu ${formatEuroDE(ergebnis.startbonus)} einmaliger Startbonus.` : ''}</p>
           <p className="mt-3 text-base leading-7 text-slate-600">{anzeige.intro}</p>
+          {zusatz?.length > 0 && (
+            <ul className="mt-2 space-y-1 text-base leading-7 text-slate-700">
+              {zusatz.map((zeile) => <li key={zeile}>{zeile}</li>)}
+            </ul>
+          )}
           <form method="post" action="/kontakt" onSubmit={submit} onInput={beginForm} className="mt-5 space-y-4">
             <fieldset disabled={status === 'sending'} className="grid min-w-0 gap-4 sm:grid-cols-2">
               <legend className="sr-only">Deine Kontaktdaten</legend>
@@ -135,7 +149,7 @@ const AltersvorsorgeVormerkung = ({ value, requestNumber = 0, sourceArticleSlug 
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-600 sm:col-span-2"><input name="consent" type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-emerald-700" /><span>{vormerkungConsent(phone.trim() !== '')} Mehr dazu in der <Link to="/datenschutz" className="font-semibold text-emerald-800 underline">Datenschutzerklärung</Link>.</span></label>
             </fieldset>
             {error && <p role="alert" className="text-base leading-7 text-red-700">{error} <Link to="/kontakt#kontaktformular" className="underline">Zum Kontaktformular</Link></p>}
-            <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-[#25c990] px-5 py-4 text-center font-display text-base font-extrabold text-[#07111f] hover:bg-[#5ee0b1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 disabled:opacity-60">{status === 'sending' ? 'Berechnung wird gesendet …' : 'Berechnung speichern & für Januar vormerken'}</button>
+            <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-[#25c990] px-5 py-4 text-center font-display text-base font-extrabold text-[#07111f] hover:bg-[#5ee0b1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 disabled:opacity-60">{status === 'sending' ? 'Berechnung wird gesendet …' : anzeige.knopf}</button>
             <p className="text-sm leading-6 text-slate-500">Unverbindliche Anfrage an Healio. Deine Daten nutzen wir für diese Anfrage. Du gehst keinen Vorsorgevertrag ein.</p>
           </form>
         </>

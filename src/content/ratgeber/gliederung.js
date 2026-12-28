@@ -311,7 +311,10 @@ export const RATGEBER_GROUPS = [
       "altersvorsorgedepot-geld-entnehmen",
       "altersvorsorgedepot-auszahlung",
       "altersvorsorgedepot-anbieterwechsel",
-      "altersvorsorgedepot-passt-das-zu-mir"
+      "altersvorsorgedepot-passt-das-zu-mir",
+      "altersvorsorgedepot-zinseszins",
+      "altersvorsorgedepot-wie-viel-wird-angelegt",
+      "altersvorsorgedepot-oder-bav"
     ]
   }
 ];

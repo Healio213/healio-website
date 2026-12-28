@@ -1249,7 +1249,7 @@ for (const group of RATGEBER_GROUPS) {
   expect(Boolean(RATGEBER_FELDER[group.id]), `Gruppe ${group.id} in gliederung.js ohne Eintrag in RATGEBER_FELDER (erlaubte Angebotspfade).`);
   expect(group.slugs.includes(group.hubSlug), `Gruppe ${group.id}: Die Bereichsseite ${group.hubSlug} steht nicht in slugs.`);
   if (group.id === 'altersvorsorge') {
-    expect(group.slugs.length === 24 && group.slugs.every((slug) => ALTERSVORSORGE_SLUGS.has(slug)), 'Altersvorsorge-Gruppe: alle 24 ausdrücklich freigegebenen Artikel.');
+    expect(group.slugs.length === 27 && group.slugs.every((slug) => ALTERSVORSORGE_SLUGS.has(slug)), 'Altersvorsorge-Gruppe: alle 27 ausdrücklich freigegebenen Artikel.');
     expect(routeByPath.has(ALTERSVORSORGE_HUB_PATH), 'Altersvorsorge-Gruppe: eigene Themenübersicht als SEO-Route.');
     continue;
   }

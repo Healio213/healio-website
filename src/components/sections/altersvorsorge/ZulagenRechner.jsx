@@ -10,7 +10,7 @@ const MAX_KINDER = 6;
 const ALLE_FELDER = ['monatsbeitrag', 'kinder', 'unter25', 'selbststaendig', 'riester'];
 const STANDARD_TEASER = {
   titel: 'Steuervorteil & ETF-Modell bis 67',
-  text: 'Nach der Vormerkung: deine Modellrechnung mit anpassbarem Alter und Steuersatz. Die persönliche Prüfung folgt im Vorabcheck.',
+  text: 'Kommt nach dem Absenden: deine Modellrechnung mit anpassbarem Alter und Steuersatz.',
 };
 
 // Wortlaut der Hauptseite (Abschnitt 3 der Vorlage); {monat} und {quote}
@@ -123,7 +123,7 @@ const ZulagenRechner = ({ value, onChange, onCheck, onWebinar, vormerkung, id = 
                 onChange={(event) => setzeFeld({ monatsbeitrag: Number(event.target.value) })}
                 aria-valuetext={formatEuroDE(monatsbeitrag)}
                 className="mt-4 h-3 w-full cursor-pointer"
-                style={{ accentColor: '#25c990' }}
+                style={{ accentColor: '#087654' }}
               />
               <div className="mt-1 flex justify-between text-base text-healio-text-light">
                 <span>{formatEuroDE(MIN_BEITRAG)}</span>

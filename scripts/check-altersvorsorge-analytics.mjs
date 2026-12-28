@@ -43,6 +43,8 @@ const create = async (analytics) => {
     // Seit 08.11.2026 geht jede Anfrage zusätzlich an die Anfragen-Zentrale. Im Test lokal mit
     // „nicht erreichbar“ beantworten (nie senden), damit allein der EmailJS-Ausgang über Erfolg entscheidet.
     if (url.hostname === 'anfragen.healio.de' && request.method() === 'POST') { await request.respond({ status: 503, headers: { 'access-control-allow-origin': origin }, contentType: 'application/json', body: '{"ok":false}' }); return; }
+    // Tippfehlerprüfung der Adresse: im Test nie nach außen, „nicht erreichbar“ lässt das Formular weiterlaufen.
+    if (url.origin === origin && url.pathname === '/api/email-pruefen') { await request.respond({ status: 503, contentType: 'application/json', body: '{"ok":false}' }); return; }
     if (request.method() !== 'GET') { forbiddenWrites.push(`${request.method()} ${url.hostname}${url.pathname}`); await request.abort(); return; }
     if (url.origin === origin && url.pathname.startsWith('/api/')) { await request.respond({ status: 200, contentType: 'application/json', body: '{"ready":false}' }); return; }
     if (url.origin === origin || ['data:', 'blob:'].includes(url.protocol)) await request.continue(); else await request.abort();
@@ -59,18 +61,20 @@ const load = async (page, path) => {
 const events = (page) => page.evaluate(() => (window.dataLayer || []).map((entry) => Array.from(entry)).filter(([command, name]) => command === 'event' && name.startsWith('altersvorsorge_')));
 const count = async (page, name, placement) => (await events(page)).filter(([, eventName, params]) => eventName === name && (!placement || params.placement === placement)).length;
 const open = async (page) => {
-  const button = await page.evaluateHandle(() => [...document.querySelectorAll('#rechner button')].find((item) => /Berechnung speichern/.test(item.textContent)));
+  const button = await page.evaluateHandle(() => [...document.querySelectorAll('#rechner button')].find((item) => /Mit dieser Berechnung weiter/.test(item.textContent)));
   await button.asElement().click(); await button.dispose();
   await page.waitForSelector(form + ' input[name="first_name"]', { visible: true });
 };
 const fill = async (page) => {
   await page.type(form + ' input[name="first_name"]', 'Analytics Prüffall');
-  await page.type(form + ' input[name="email"]', 'analytics-pruefung@example.invalid');
+  await page.type(form + ' input[name="email"]', 'info+test-analytics@healio.de');
   await page.type(form + ' input[name="phone"]', '+49 30 0000000');
   await page.click(form + ' input[name="consent"]');
 };
 const changeCalculator = async (page, selector) => { await page.focus(selector); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); };
 const submit = (page) => page.$eval(form + ' form', (element) => element.requestSubmit());
+// Der Versand beginnt erst nach der Tippfehlerprüfung der Adresse.
+const waitHeld = async () => { for (let i = 0; i < 40 && !heldRequest; i += 1) await new Promise((resolve) => setTimeout(resolve, 50)); };
 const waitSending = async (page) => { await page.waitForFunction(() => document.querySelector('[data-altersvorsorge-vormerkung] button[type="submit"]')?.disabled === true); };
 
 try {
@@ -109,7 +113,7 @@ try {
     { status: 200, destination: '/zahn', expected: 0 },
   ]) {
     page = await create(true); delivery = 'hold';
-    await load(page, '/altersvorsorgedepot'); await open(page); await fill(page); await submit(page); await waitSending(page);
+    await load(page, '/altersvorsorgedepot'); await open(page); await fill(page); await submit(page); await waitSending(page); await waitHeld();
     if (destination === '/zahn') {
       // Browser-History-Navigation lässt die SPA bestehen und wechselt die Route.
       await page.evaluate((path) => { history.pushState(null, '', path); window.dispatchEvent(new PopStateEvent('popstate')); }, destination);
@@ -141,7 +145,7 @@ try {
   delivery = 'hold';
   const sendsBefore = posts.length;
   await page.$eval(form + ' form', (element) => { element.requestSubmit(); element.requestSubmit(); });
-  await waitSending(page);
+  await waitSending(page); await waitHeld();
   assert.equal(await count(page, 'altersvorsorge_lead'), 0, 'Vor Annahme kein Erfolgsereignis');
   assert.equal(posts.length, sendsBefore + 1, 'Doppelklick darf keinen zweiten Versand auslösen');
   assert.ok(heldRequest); await reply(heldRequest); heldRequest = null;

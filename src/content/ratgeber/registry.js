@@ -2192,6 +2192,45 @@ export const RATGEBER_ENTRIES = [
     "metaDescription": "Mit fünf Fragen Förderung, Geldbindung, tragbaren Beitrag, Risiko und Kosten einordnen. Eine Entscheidungshilfe ohne pauschale Produktempfehlung.",
     "publishedAt": "2026-10-09",
     "updatedAt": "2026-10-09"
+  },
+  {
+    "slug": "altersvorsorgedepot-zinseszins",
+    "kind": "ratgeber",
+    "group": "altersvorsorge",
+    "cluster": "entscheidung",
+    "listTitle": "Zinseszins im Altersvorsorgedepot: Was aus 50, 100 oder 150 EUR im Monat werden kann",
+    "listTeaser": "Was 50, 100 oder 150 EUR im Monat bis 67 ausmachen können, mit Zulage, Kosten und schlechten Börsenjahren.",
+    "readingTimeMinutes": 6,
+    "metaTitle": "Altersvorsorgedepot: Was der Zinseszins ausmacht | Healio",
+    "metaDescription": "Was aus 50, 100 oder 150 EUR im Monat bis 67 werden kann: Zinseszins, Zulage, Kosten und schlechte Börsenjahre mit drei Szenarien gerechnet.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "slug": "altersvorsorgedepot-wie-viel-wird-angelegt",
+    "kind": "ratgeber",
+    "group": "altersvorsorge",
+    "cluster": "entscheidung",
+    "listTitle": "Depot oder Garantie: Wie viel von deinem Beitrag arbeitet am Markt?",
+    "listTeaser": "Warum bei einer Garantie weniger Geld in Fonds liegt und welche fünf Fragen du jedem Anbieter stellst.",
+    "readingTimeMinutes": 5,
+    "metaTitle": "Altersvorsorge: Wie viel Beitrag wird angelegt? | Healio",
+    "metaDescription": "Depot ohne Garantie oder Vertrag mit Garantie: Wie viel von deinem Beitrag am Markt arbeitet, was das ändert und welche fünf Fragen du stellst.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "slug": "altersvorsorgedepot-oder-bav",
+    "kind": "ratgeber",
+    "group": "altersvorsorge",
+    "cluster": "entscheidung",
+    "listTitle": "Altersvorsorgedepot oder betriebliche Altersvorsorge: Frag zuerst, was dein Arbeitgeber dazugibt",
+    "listTeaser": "Zuschuss vom Arbeitgeber oder Zulage vom Staat: Steuer, Abgaben, Jobwechsel und Rente im Vergleich.",
+    "readingTimeMinutes": 6,
+    "metaTitle": "Altersvorsorgedepot oder Betriebsrente? | Healio",
+    "metaDescription": "Zuschuss vom Arbeitgeber oder Zulage vom Staat? Betriebliche Altersvorsorge und Altersvorsorgedepot im Vergleich: Steuer, Abgaben, Jobwechsel, Rente.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
   }
 ];
 

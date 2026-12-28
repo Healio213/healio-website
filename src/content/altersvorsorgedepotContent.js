@@ -38,9 +38,9 @@ const STANDARD_VOREINSTELLUNG = {
 // steht vorn) und die Rechner-Voreinstellung, alles andere bleibt gleich.
 export const VARIANTEN = {
   standard: {
-    eyebrow: 'Neu ab 1. Januar 2027: das Altersvorsorgedepot',
+    eyebrow: 'Neu ab 2027: das Altersvorsorgedepot',
     h1: 'Bis zu 540 EUR im Jahr vom Staat für deine Rente. Plus bis zu 300 EUR je zugeordnetem Kind.',
-    unterzeile: 'Auf jeden Euro, den du fürs Alter zurücklegst, legt der Staat bis zu 50 Cent drauf. Ab Januar gilt das auch für Selbstständige. Wie viel für dich drin ist, rechnest du hier in einer Minute aus.',
+    unterzeile: 'Auf jeden Euro, den du fürs Alter zurücklegst, legt der Staat bis zu 50 Cent drauf. Das gilt ab 2027 auch für Selbstständige. Hier rechnest du in einer Minute aus, wie viel für dich drin ist.',
     fussnote: 'Für unmittelbar Förderberechtigte. Kinderzulage bei Kindergeldanspruch und gesetzlicher Zuordnung.',
     kachelFokus: null,
     voreinstellung: STANDARD_VOREINSTELLUNG,
@@ -94,7 +94,7 @@ export const getVariante = (fuer) => (FUER_WERTE.includes(fuer) ? VARIANTEN[fuer
 
 export const hero = {
   knopfRechner: 'Meinen Zuschuss berechnen',
-  linkCheck: 'Oder deinen Start für Januar vorbereiten',
+  linkCheck: 'Oder gleich einen Termin aussuchen',
   vertrauenszeile: 'Gesetz beschlossen · gilt ab 01.01.2027 · Rechnen ohne Anmeldung',
   // Rechte Seite des Hero: helle Angebotskarte nach dem Muster von /stationaer,
   // ohne Foto und ohne Person. Wert groß, Text klein. Der Schlüssel (key) legt
@@ -124,7 +124,7 @@ export const getHeroKacheln = (variante) => {
 
 // Abschnitt 2: Drei Beispielkarten.
 export const beispiele = {
-  ueberschrift: 'Drei Beispiele, was ab Januar drin ist',
+  ueberschrift: 'Drei Beispiele, was ab 2027 drin ist',
   karten: [
     {
       titel: 'Mutter mit zwei Kindern',
@@ -149,33 +149,34 @@ export const beispiele = {
 };
 
 // Abschnitt 3a: Zuschuss-Check, direkt nach dem Rechner (Anker #zuschuss-check).
-// Ziel der Seite ist die Vormerkung mit übernommener Beispielrechnung.
+// Ziel der Seite ist der Termin, die Beispielrechnung kann vorab mitgehen.
 // Der Zuschuss-Fahrplan bleibt der weiche Weg (Abschnitt 8).
 export const zuschussCheck = {
   eyebrow: 'Unverbindlich und persönlich',
-  ueberschrift: 'Dein Weg zum Start im Januar',
-  unterzeile: 'Bereite deinen Start ins Altersvorsorgedepot jetzt vor. Wir prüfen deine Förderberechtigung, die Kinderzuordnung und einen möglichen Riesterwechsel.',
+  ueberschrift: 'So kommst du zu deinem Vertrag',
+  unterzeile: 'Rechnen kannst du allein. Ob dir die Zulage zusteht und was mit deinem alten Vertrag passiert, klären wir zusammen.',
   karten: [
     {
-      icon: 'rechnung',
-      titel: 'Jetzt Berechnung speichern',
-      text: 'Übernimm deine Auswahl aus dem Rechner und merke dich für den Start ab Januar 2027 vor. Vorname und E-Mail genügen; deine Mobilnummer für Rückfragen ist optional.',
+      icon: 'januarstart',
+      titel: 'Termin aussuchen',
+      text: 'Such dir einen Zeitpunkt im Kalender aus. Deine Berechnung kannst du uns vorab schicken, Vorname und E-Mail genügen.',
     },
     {
       icon: 'vorabcheck',
-      titel: 'Etwa 10 Minuten Vorabcheck',
-      text: 'Wir klären telefonisch deine Förderberechtigung, die Kinderzuordnung und welche Unterlagen nötig sind. Bei Riester vergleichen wir auch Kosten, Förderung und bestehende Garantien.',
+      titel: 'Kurz miteinander sprechen',
+      text: 'Per Video oder Telefon klären wir, ob dir die Zulage zusteht und wer die Kinderzulage bekommt. Hast du Riester, legen wir Kosten, Zulage und Garantie nebeneinander.',
     },
     {
-      icon: 'januarstart',
-      titel: 'Januarstart vorbereiten',
-      text: 'Wir ordnen deine Angaben und Unterlagen vorab. Sobald passende Angebote verfügbar sind, prüfen wir deinen persönlichen Vorschlag und die nächsten Schritte zum Abschluss.',
+      icon: 'vertragsvergleich',
+      titel: 'In Ruhe entscheiden',
+      text: 'Sobald ein passender Vertrag verfügbar ist, bekommst du deinen Vorschlag mit allen Kosten. Du entscheidest, ob und wann du startest.',
     },
   ],
-  ablaufzeile: 'Die Vormerkung dauert nur einen Moment. Deinen etwa 10-minütigen Vorabcheck vereinbaren wir anschließend persönlich mit dir.',
-  startzeile: 'Mach jetzt den ersten Schritt für Januar: Berechnung speichern, Fördervoraussetzungen klären und einen möglichen Vertragswechsel vorbereiten.',
-  knopfTermin: 'Berechnung speichern & für Januar vormerken',
-  knopfRueckruf: 'Rückruf anfragen',
+  ablaufzeile: 'Der Termin ist unverbindlich. Leg dir dafür die letzte Renteninformation bereit und, falls vorhanden, die Jahresmitteilung deines Riestervertrags.',
+  startzeile: 'Du hast schon Riester? Nicht kündigen, erst prüfen.',
+  knopfKalender: 'Termin aussuchen',
+  knopfTermin: 'Berechnung vorab schicken',
+  knopfRueckruf: 'Lieber anrufen lassen',
   // Nur einschalten, wenn es stimmt.
   kapazitaetHinweis: false,
   kapazitaetText: 'Wir sind ein kleines Team und vergeben pro Woche nur eine begrenzte Zahl an Checks.',
@@ -208,37 +209,18 @@ export const rechner = {
   hinweise: {
     selbststaendig: 'Auch für Selbstständige ist die Förderung ab 2027 möglich. Wir prüfen, ob du die Voraussetzungen erfüllst – dazu gehören grundsätzlich ein Alter unter 67, entsprechende Einkünfte und die Einkommensteuererklärung für das Beitragsjahr.',
     riester: 'Riester-Vertrag vorhanden: Wir prüfen, ob sich ein Wechsel für dich lohnt – einschließlich Kosten, Förderung und bestehender Garantien. Eine Kündigung mit Auszahlung kann Förderung kosten. Ein neuer geförderter Vertrag kann die Fördersystematik weiterer Riester-Bestandsverträge verändern.',
-    immer: 'Zusätzlich zur Zulage ist ein Steuervorteil möglich. Lass uns deine Gesamtrechnung inklusive Steuerprüfung und ETF-Modell für deinen Start im Januar vorbereiten.',
+    immer: 'Zusätzlich zur Zulage ist ein Steuervorteil möglich. Ob du ihn bekommst, prüft das Finanzamt mit deiner Steuererklärung.',
   },
   // Hauptknopf öffnet das Kurzformular direkt beim Rechner.
-  knopfMitBetrag: 'Berechnung speichern & für Januar vormerken',
-  knopfOhneAnspruch: 'Für den Start im Januar vormerken',
+  knopfMitBetrag: 'Mit dieser Berechnung weiter',
+  knopfOhneAnspruch: 'Trotzdem beraten lassen',
   webinarLink: 'Erst den Zuschuss-Fahrplan ansehen',
   kleingedruckt: 'Unverbindliches Beispiel für unmittelbar Förderberechtigte im neuen System ab 2027. Kinderzulage nur bei Kindergeldanspruch und gesetzlicher Zuordnung; die Regeln unterscheiden sich für 2027 und ab 2028. Mittelbar berechtigte Partner haben eine eigene Rechnung. Vor Vertragskosten und Wertentwicklung; ohne zusätzliche Steuerermäßigung. Grundsätzlich bis zur Rente gebunden, keine Anlage- oder Steuerberatung.',
 };
 
-// Abschnitt 4: Problem, Verstärkung, Lösung.
-export const problemLoesung = {
-  ueberschrift: 'Hier liegt Geld auf der Straße',
-  bloecke: [
-    {
-      titel: 'Bisher:',
-      text: 'Die gesetzliche Rente reicht bei vielen nicht. Riester galt als kompliziert und teuer. Und Selbstständige waren meist ganz außen vor.',
-    },
-    {
-      titel: 'Was liegen bleibt:',
-      text: 'Zulagen gibt es nur für Jahre, in denen du einzahlst. Startest du erst 2029, zahlt dir niemand die Zulagen für 2027 und 2028 nach.',
-    },
-    {
-      titel: 'Ab Januar:',
-      text: 'Die neue Förderung steigt mit deinem Beitrag, geeignete ETFs sind möglich und die Auszahlung wird flexibler. Ob die neue Förderung für dich besser ist, muss gerade bei Riester-Bestand individuell verglichen werden.',
-    },
-  ],
-};
-
 // Abschnitt 5: Das ist neu.
 export const neuerungen = {
-  ueberschrift: 'Was sich ab Januar ändert und was du davon hast',
+  ueberschrift: 'Was sich ab 2027 ändert und was du davon hast',
   punkte: [
     {
       titel: 'Schon 10 EUR im Monat bringen dir Geld vom Staat.',
@@ -290,13 +272,13 @@ export const einstiege = {
   intro: 'Für jede Lebenslage gibt es eine eigene Seite mit den Regeln, die für dich gelten, und einem passenden Rechenbeispiel.',
 };
 
-// Abschnitt 7: Ablauf in drei Schritten.
-export const ablauf = {
-  ueberschrift: 'So bereitest du deinen Start für Januar vor',
-  schritte: [
-    { titel: 'Jetzt Berechnung speichern.', text: 'Deine Auswahl übernehmen und mit dem Kurzformular für den Start ab Januar 2027 vormerken.' },
-    { titel: 'Kurzer Vorabcheck.', text: 'In etwa 10 Minuten Förderberechtigung, Kinderzuordnung und einen möglichen Riesterwechsel telefonisch klären.' },
-    { titel: 'Januarstart vorbereiten.', text: 'Unterlagen vorab ordnen. Sobald passende Angebote verfügbar sind, deinen persönlichen Vorschlag prüfen und den Abschluss vorbereiten.' },
+// Weiche direkt nach dem Einstieg: Wer Riester hat, geht in die Strecke, alle anderen rechnen hier.
+export const weiche = {
+  ueberschrift: 'Wo fängst du an?',
+  karten: [
+    { key: 'riester', motiv: { kind: 'switch', tone: 'butter' }, titel: 'Ich habe schon Riester und denke über einen Wechsel nach', text: 'Fünf Fragen, dann siehst du alte und neue Zulage nebeneinander.', knopf: 'Meinen Stand ansehen', to: '/altersvorsorgedepot/riester#rechner' },
+    { key: 'neu', motiv: { kind: 'budget', tone: 'mint' }, titel: 'Ich fange neu an und will meine Zulage wissen', text: 'Beitrag und Kinder einstellen, Ergebnis sofort.', knopf: 'Zulage ausrechnen', ziel: 'rechner' },
+    { key: 'zinseszins', motiv: { kind: 'calculator', tone: 'sky' }, titel: 'Ich will sehen, was bis zur Rente daraus wird', text: 'Mit Zinseszins und drei Annahmen, von vorsichtig bis chancenreich.', knopf: 'Zinseszins ansehen', ziel: 'zinseszins' },
   ],
 };
 
@@ -348,7 +330,7 @@ export const faq = [
   },
   {
     question: 'Was passiert im Zuschuss-Check?',
-    answer: 'Nach deiner Vormerkung vereinbaren wir einen etwa 10-minütigen telefonischen Vorabcheck. Dabei klären wir deine Förderberechtigung, die Kinderzuordnung, deinen Beitrag und einen möglichen Riesterwechsel. Wir bereiten deine Unterlagen vor und prüfen passende Angebote, sobald sie verfügbar sind.',
+    answer: 'Du suchst dir einen Termin aus, und wir sprechen etwa 10 Minuten per Video oder Telefon. Dabei klären wir deine Förderberechtigung, die Kinderzuordnung, deinen Beitrag und einen möglichen Riesterwechsel. Wir bereiten deine Unterlagen vor und prüfen passende Angebote, sobald sie verfügbar sind.',
   },
   {
     question: 'Muss ich nach dem Check etwas abschließen?',
@@ -356,7 +338,7 @@ export const faq = [
   },
   {
     question: 'Ab wann gibt es das?',
-    answer: 'Die Reform ist beschlossen. Neue Produkte können ab 1. Januar 2027 angeboten werden. Mit deiner Vormerkung kannst du deine Fördervoraussetzungen und Unterlagen schon jetzt klären. Der Vertragsstart hängt vom passenden Angebot und dessen Verfügbarkeit ab. Für die Zulagenhöhe zählt der Jahresbeitrag; ein Vertragsbeginn im Januar ist dafür keine Voraussetzung.',
+    answer: 'Die Reform ist beschlossen. Neue Produkte können ab 1. Januar 2027 angeboten werden. In einem Termin kannst du deine Fördervoraussetzungen und Unterlagen schon jetzt klären. Der Vertragsstart hängt vom passenden Angebot und dessen Verfügbarkeit ab. Für die Zulagenhöhe zählt der Jahresbeitrag; ein Vertragsbeginn im Januar ist dafür keine Voraussetzung.',
   },
   {
     question: 'Wie hoch ist die Zulage?',
@@ -411,6 +393,6 @@ export const danke = {
   checkKastenKnopf: 'Zuschuss-Check anfragen',
   fahrplanKnopf: 'Zuschuss-Fahrplan 2027 herunterladen',
   teilenBlockTitel: 'Kennst du jemanden, der Geld liegen lässt?',
-  teilenText: 'Schau mal, ab Januar legt der Staat auf die Rente drauf, sogar für Selbstständige und Eltern: healio.de/altersvorsorgedepot',
+  teilenText: 'Schau mal, ab 2027 legt der Staat auf die Rente drauf, sogar für Selbstständige und Eltern: healio.de/altersvorsorgedepot',
   teilenKnopf: 'Per WhatsApp teilen',
 };

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { berechneZulagen, formatEuroDE, RECHNER_MAX_MONATSBEITRAG } from '@/lib/altersvorsorgeZulagen';
 import { getArtikelCheckVoreinstellung, createArtikelCheckState } from '@/lib/altersvorsorgeArtikelCheck';
 import { trackAltersvorsorgeFunnel } from '@/lib/altersvorsorgeAnalytics';
+import AltersvorsorgeTermin from '@/components/sections/altersvorsorge/AltersvorsorgeTermin';
 import { RATGEBER_INTERNAL_UTM_DEFAULTS, buildInternalRatgeberUrl } from '@/lib/ratgeber-cta';
 
 const ZIELGRUPPEN = new Set(['eltern', 'riester', 'selbststaendige', 'einsteiger']);
@@ -30,6 +31,9 @@ const AltersvorsorgeArtikelCheck = ({ article, search = '' }) => {
   };
   const checkUrl = buildInternalRatgeberUrl(`/altersvorsorgedepot${zielgruppe}#altersvorsorge-vormerkung`, search, defaults);
   const webinarUrl = buildInternalRatgeberUrl(`/altersvorsorgedepot${zielgruppe}#webinar`, search, defaults);
+  // Riester-Ratgeber führen in die Strecke mit fünf Fragen (Franks Auftrag 28.12.2026).
+  const riester = article.cluster === 'riester';
+  const weiterUrl = riester ? buildInternalRatgeberUrl('/altersvorsorgedepot/riester#rechner', search, defaults) : checkUrl;
   const heading = article.cluster === 'riester'
     ? 'Deine Zulage und deinen Riester-Vertrag zusammen prüfen'
     : 'Was könnte der Staat zu deinem Beitrag dazulegen?';
@@ -54,7 +58,7 @@ const AltersvorsorgeArtikelCheck = ({ article, search = '' }) => {
         {heading}
       </h2>
       <p className="mt-3 text-base leading-7 text-slate-700">
-        Rechne ohne Anmeldung. Deine Eingaben gehen zur Anfrage für den Zuschuss-Check mit.
+        Rechne ohne Anmeldung und so oft du magst.
       </p>
 
       <div className="mt-5 grid min-w-0 gap-4 sm:grid-cols-2">
@@ -160,28 +164,25 @@ const AltersvorsorgeArtikelCheck = ({ article, search = '' }) => {
       </p>
       </details>
 
-      <div className="mt-5 flex min-w-0 flex-col gap-3">
+      <AltersvorsorgeTermin placement="article_calculator" className="mt-5">
         <Link
-          to={checkUrl}
-          state={{ ...state, altersvorsorgeVormerkung: true }}
+          to={weiterUrl}
+          state={riester ? state : { ...state, altersvorsorgeVormerkung: true }}
           onClick={() => trackAltersvorsorgeFunnel('article_click', 'article_calculator')}
           data-ratgeber-internal-cta="end"
-          className={`inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-[#25c990] px-4 py-3 text-center text-base font-extrabold leading-6 text-[#07111f] transition hover:bg-[#5ee0b1] ${LINK_FOCUS_CLASS}`}
+          className={`inline-flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-[#087654] bg-white px-5 py-3 text-center text-base font-extrabold leading-6 text-[#064b3d] transition hover:bg-[#e9f8f1] sm:w-auto ${LINK_FOCUS_CLASS}`}
         >
-          Mit meiner Rechnung weiter
+          {riester ? 'Erst meinen Vertrag einordnen' : 'Erst meine Rechnung schicken'}
         </Link>
-        <Link
-          to={webinarUrl}
-          state={state}
-          className={`inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-base font-semibold leading-6 text-[#07111f] transition hover:bg-slate-50 ${LINK_FOCUS_CLASS}`}
-        >
+      </AltersvorsorgeTermin>
+      <p className="mt-4 text-base leading-7 text-slate-700">
+        {riester
+          ? 'Fünf Fragen zu Vertrag, Beitrag und Alter, dann siehst du alte und neue Zulage nebeneinander. Im Termin schauen wir gemeinsam auf Kosten und Garantie.'
+          : 'Im Termin klären wir, ob dir die Zulage zusteht und was du dafür brauchst. Per Video oder Telefon, etwa zehn Minuten, unverbindlich.'}
+        {' '}
+        <Link to={webinarUrl} state={state} className={`font-semibold text-[#087654] underline underline-offset-4 ${LINK_FOCUS_CLASS}`}>
           Erst den Zuschuss-Fahrplan ansehen
         </Link>
-      </div>
-      <p className="mt-3 text-base leading-7 text-slate-700">
-        Deine Auswahl wird ins Kurzformular übernommen. Wenn du deinen Start für Januar vormerken möchtest,
-        trägst du dort deine Kontaktdaten ein. Im etwa 10-minütigen Vorabcheck klären wir deine Förderberechtigung
-        und die nächsten Schritte. Die Zulagenrechnung bleibt ohne Anmeldung verfügbar.
       </p>
       <p className="mt-2 text-base leading-7 text-slate-600">
         Neue Produkte können ab 2027 angeboten werden. Ein konkreter Vertrag setzt ein tatsächlich

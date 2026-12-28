@@ -63,7 +63,7 @@ const AltersvorsorgeHero = ({
               onClick={onRechner}
               className="inline-flex min-h-14 max-w-full items-center justify-center gap-3 rounded-full bg-[#25c990] px-5 py-4 text-center font-display text-base font-extrabold leading-6 text-[#07141d] shadow-[0_12px_36px_rgba(37,201,144,0.18)] transition-colors hover:bg-[#5edcaf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#06131c] sm:px-6"
             >
-              {hero.knopfRechner}
+              {variante.knopf || hero.knopfRechner}
               <ArrowRight className="hidden h-5 w-5 shrink-0 sm:block" aria-hidden="true" />
             </button>
             <a

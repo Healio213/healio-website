@@ -1237,6 +1237,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://healio.de/ratgeber/altersvorsorgedepot-zinseszins</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://healio.de/ratgeber/altersvorsorgedepot-wie-viel-wird-angelegt</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://healio.de/ratgeber/altersvorsorgedepot-oder-bav</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- /Ratgeberartikel -->
   <url>
     <loc>https://healio.de/blog</loc>

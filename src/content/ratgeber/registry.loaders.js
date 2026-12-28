@@ -197,6 +197,9 @@ export const RATGEBER_LOADERS = new Map([
   ['altersvorsorgedepot-auszahlung', () => import('./altersvorsorgedepot-auszahlung.js')],
   ['altersvorsorgedepot-anbieterwechsel', () => import('./altersvorsorgedepot-anbieterwechsel.js')],
   ['altersvorsorgedepot-passt-das-zu-mir', () => import('./altersvorsorgedepot-passt-das-zu-mir.js')],
+  ['altersvorsorgedepot-zinseszins', () => import('./altersvorsorgedepot-zinseszins.js')],
+  ['altersvorsorgedepot-wie-viel-wird-angelegt', () => import('./altersvorsorgedepot-wie-viel-wird-angelegt.js')],
+  ['altersvorsorgedepot-oder-bav', () => import('./altersvorsorgedepot-oder-bav.js')],
 ]);
 
 // Themengruppe je Slug (nur Artikel mit Gruppe). Die Vorlage wählt damit die
@@ -390,4 +393,7 @@ export const RATGEBER_GROUP_OF = new Map([
   ['altersvorsorgedepot-auszahlung', 'altersvorsorge'],
   ['altersvorsorgedepot-anbieterwechsel', 'altersvorsorge'],
   ['altersvorsorgedepot-passt-das-zu-mir', 'altersvorsorge'],
+  ['altersvorsorgedepot-zinseszins', 'altersvorsorge'],
+  ['altersvorsorgedepot-wie-viel-wird-angelegt', 'altersvorsorge'],
+  ['altersvorsorgedepot-oder-bav', 'altersvorsorge'],
 ]);

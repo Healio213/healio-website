@@ -94,17 +94,17 @@ export default {
     ueberschrift: 'Euer Zuschuss-Check als Paar',
     unterzeile: 'Wir klären, wer von euch selbst förderberechtigt ist, und stimmen beide Verträge aufeinander ab.',
     karten: [
-      { icon: 'rechnung', titel: 'Paarrechnung speichern', text: 'Der Beitrag des förderberechtigten Partners geht in die Vormerkung. Für die Rückmeldung genügen dein Vorname und eine Mailadresse.' },
+      { icon: 'rechnung', titel: 'Paarrechnung speichern', text: 'Der Beitrag des förderberechtigten Partners geht mit an uns. Für die Rückmeldung genügen dein Vorname und eine Mailadresse.' },
       { icon: 'paar', titel: 'Status beider klären', text: 'Im Vorabcheck schauen wir, ob dein Partner nicht doch selbst förderberechtigt ist, und welche Unterlagen ihr braucht.' },
       { icon: 'abstimmen', titel: 'Zwei Verträge abstimmen', text: 'Wir planen beide Beiträge so, dass die Zulage des mitgeförderten Partners nicht liegen bleibt.' },
     ],
-    ablaufzeile: 'Nach eurer Vormerkung meldet sich Healio, gern auch für einen Termin mit euch beiden.',
+    ablaufzeile: 'Sucht euch einen Termin aus, an dem ihr beide könnt.',
     startzeile: 'Neue Verträge für beide Partner gibt es ab 1. Januar 2027. Gerechnet wird je Beitragsjahr.',
-    knopfTermin: 'Paar-Check vormerken',
+    knopfTermin: 'Paarrechnung vorab schicken',
     knopfRueckruf: 'Rückruf für uns beide',
   },
   vormerkung: {
-    ueberschrift: 'Eure Paarrechnung vormerken',
+    ueberschrift: 'Schickt uns eure Paarrechnung',
     intro: 'Nach dem Absenden siehst du das Modell für den förderberechtigten Partner. Den mitgeförderten Partner rechnen wir im Vorabcheck.',
   },
   startinfo: {
