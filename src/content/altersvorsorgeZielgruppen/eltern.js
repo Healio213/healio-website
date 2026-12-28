@@ -11,7 +11,7 @@ export default {
     brotkrume: 'Für Eltern',
     eyebrow: 'Die Kinderzulage im neuen Fördersystem',
     h1: 'Für jedes Kind bis zu 300 EUR Zulage im Jahr. Dafür reichen 25 EUR im Monat.',
-    unterzeile: 'Was du selbst einzahlst, legt der Staat für jedes Kind mit Kindergeld noch einmal obendrauf, bis 300 EUR im Jahr. Deine eigene Grundzulage kommt dazu. Hier siehst du, was für deine Familie drin ist.',
+    unterzeile: 'Was du einzahlst, legt der Staat für jedes Kind mit Kindergeld noch einmal obendrauf, bis 300 EUR im Jahr. Deine eigene Grundzulage kommt dazu. Rechne in einer Minute aus, was deine Familie bekommt.',
     fussnote: 'Gilt bei unmittelbarer Förderberechtigung und für Kinder mit Kindergeldanspruch, die dir gesetzlich zugeordnet sind.',
     linkInhalt: 'Erst lesen, was für Familien gilt',
     vertrauenszeile: 'Kinderzulage gesetzlich geregelt · Start der neuen Verträge 2027 · Rechner ohne Anmeldung',
@@ -53,7 +53,8 @@ export default {
       { titel: 'Ab dem Beitragsjahr 2028', text: 'Dann zählt grundsätzlich der Elternteil, für den das Kindergeld festgesetzt ist. Mit übereinstimmender Erklärung lässt sich die Zulage dem anderen Elternteil zuordnen. Für ein abgelaufenes Jahr kann diese Wahl nicht mehr widerrufen werden.' },
       { titel: 'Wenn das Kindergeld endet', text: 'Mit dem Kindergeld läuft auch die Kinderzulage aus, deine Grundzulage nicht. Wie das letzte Jahr gerechnet wird und wie dein Kind selbst starten kann, steht auf einer eigenen Seite.', link: { to: '/altersvorsorgedepot/kindergeld-endet', label: 'Zur Seite Kindergeld endet' } },
       { titel: 'Partner ohne eigene Förderung', text: 'Ist dein Ehe- oder Lebenspartner nicht selbst förderberechtigt, kann er unter weiteren Voraussetzungen über dich mittelbar gefördert werden. Dafür gilt eine eigene Rechnung mit mindestens 120 EUR Beitrag im Jahr und höchstens 175 EUR Grundzulage. Diesen Teil rechnen wir im Check getrennt.' },
-      { titel: 'Riester in der Familie', text: 'Viele Familien sparen seit Jahren mit Riester, oft wegen der Kinderzulage. Nicht kündigen, erst prüfen. Hast du ein eher kleines Einkommen und mehrere Kinder, schneidet der alte Vertrag manchmal besser ab. Wir legen beide Rechnungen nebeneinander.', link: { to: '/altersvorsorgedepot/riester', label: 'Mehr zum Riester-Umzug' } },
+      { titel: 'Riester in der Familie', text: 'Viele Familien sparen seit Jahren mit Riester, oft wegen der Kinderzulage. Nicht kündigen, erst prüfen. Hast du ein eher kleines Einkommen und mehrere Kinder, schneidet der alte Vertrag manchmal besser ab. Wir legen beide Rechnungen nebeneinander.', link: { to: '/altersvorsorgedepot/riester', label: 'Mehr zum Umzug von Riester' } },
+      { titel: 'Und wenn die Zahnspange kommt?', text: 'Die Kinderzulage hilft dir bei der Rente. Zahnspange, Brille oder Osteopathie für dein Kind sind ein anderes Thema. Dafür gibt es eigenen Zusatzschutz, und bei der Zahnspange kommt es auf den richtigen Zeitpunkt an.', link: { to: '/ratgeber/zahnzusatzversicherung-kinder', label: 'Zahnschutz für Kinder ansehen' } },
     ],
   },
   rechner: {
@@ -65,7 +66,7 @@ export default {
       labels: {
         monatsbeitrag: 'Welchen Betrag legst du im Monat zurück?',
         kinder: 'Wie viele Kinder mit Kindergeld sind dir zugeordnet?',
-        riester: 'Gibt es in der Familie schon einen Riester-Vertrag?',
+        riester: 'Gibt es in der Familie schon einen Riestervertrag?',
       },
       ergebnis: {
         vor: 'Zulagen für deine Familie im Jahr',
@@ -74,11 +75,11 @@ export default {
       },
       tipps: {
         unter25MitKindern: 'Ab 25 EUR im Monat bekommt jedes Kind die volle Kinderzulage.',
-        unter30KeineKinder: 'Mit 30 EUR im Monat ist die 50-Prozent-Stufe ganz ausgeschöpft.',
+        unter30KeineKinder: 'Mit 30 EUR im Monat holst du die Stufe mit 50 Prozent ganz heraus.',
         unter150: 'Bei 150 EUR im Monat käme die volle Grundzulage von 540 EUR dazu.',
         bei150: 'Mehr Grundzulage als bei diesem Beitrag gibt es nicht.',
       },
-      hinweisTitel: { riester: 'Riester-Vertrag in der Familie' },
+      hinweisTitel: { riester: 'Riestervertrag in der Familie' },
       hinweise: {
         riester: 'Nicht kündigen, erst prüfen. Wir vergleichen alte und neue Förderung für eure Kinder, bevor ihr etwas ändert.',
         immer: 'Ob zusätzlich ein Steuervorteil drin ist, prüft das Finanzamt automatisch. Im Check schauen wir auch, bei welchem Elternteil der Vertrag am meisten bringt.',
@@ -95,8 +96,8 @@ export default {
     unterzeile: 'In drei Schritten von der Beispielrechnung zu einem Plan, bei dem keine Kinderzulage liegen bleibt.',
     karten: [
       { icon: 'rechnung', titel: 'Familienrechnung speichern', text: 'Beitrag und Kinderzahl wandern aus dem Rechner in deine Vormerkung. Dein Vorname und deine E-Mail genügen, eine Telefonnummer ist freiwillig.' },
-      { icon: 'kinder', titel: 'Zuordnung klären', text: 'Im etwa 10-minütigen Vorabcheck klären wir, welchem Elternteil die Kinder zugeordnet sind und ob das Kindergeld für alle läuft.' },
-      { icon: 'beitrag', titel: 'Beitrag festlegen', text: 'Wir planen den Beitrag so, dass jede Kinderzulage voll ankommt, und nehmen einen vorhandenen Riester-Vertrag mit in den Blick.' },
+      { icon: 'kinder', titel: 'Zuordnung klären', text: 'Im Vorabcheck, rund 10 Minuten, klären wir, welchem Elternteil die Kinder zugeordnet sind und ob das Kindergeld für alle läuft.' },
+      { icon: 'beitrag', titel: 'Beitrag festlegen', text: 'Wir planen den Beitrag so, dass jede Kinderzulage voll ankommt, und nehmen einen vorhandenen Riestervertrag mit in den Blick.' },
     ],
     ablaufzeile: 'Sobald deine Familienrechnung bei uns ist, melden wir uns für den Vorabcheck.',
     startzeile: 'Die neuen Verträge starten am 1. Januar 2027. Die Kinderzulage richtet sich nach den Beiträgen des jeweiligen Jahres.',
@@ -135,7 +136,7 @@ export default {
     { question: 'Können beide Eltern die Kinderzulage bekommen?', answer: 'Für dasselbe Kind nicht. 2027 geht sie bei verheirateten Eltern grundsätzlich an die Mutter, auf gemeinsamen Antrag an den Vater. Ab 2028 zählt grundsätzlich, für wen das Kindergeld festgesetzt ist. Die eigene Grundzulage kann dagegen jeder Elternteil bekommen, der selbst förderberechtigt ist und einzahlt.' },
     { question: 'Gibt es die Kinderzulage auch für ältere Kinder?', answer: 'Solange Kindergeld läuft. In der Regel ist das bis 18 der Fall, unter bestimmten Voraussetzungen bis 21 oder 25, zum Beispiel während einer Ausbildung. Sonderfälle schauen wir uns einzeln an.' },
     { question: 'Kommt das Geld beim Kind an?', answer: 'Nein. Die Kinderzulage fließt in den Vorsorgevertrag des Elternteils und bleibt dort bis zur Rente. Sie stärkt deine Altersvorsorge und ist kein Sparplan fürs Kind.' },
-    { question: 'Wir haben schon einen Riester-Vertrag. Was nun?', answer: 'Nicht kündigen, erst prüfen. Lässt du dir das Geld auszahlen, gibst du Zulagen zurück. Schließt du ab 2027 einen neuen geförderten Vertrag ab, greift das neue Fördersystem für sämtliche Riester-Verträge in deinem Namen. Das Geld bleibt in den alten Verträgen, nur die Förderregeln wechseln, und zurück geht es nicht. Deshalb rechnen wir vorher beide Wege.' },
+    { question: 'Wir haben schon einen Riestervertrag. Was nun?', answer: 'Nicht kündigen, erst prüfen. Lässt du dir das Geld auszahlen, gibst du Zulagen zurück. Schließt du ab 2027 einen neuen geförderten Vertrag ab, greift das neue Fördersystem für sämtliche Riesterverträge in deinem Namen. Das Geld bleibt in den alten Verträgen, nur die Förderregeln wechseln, und zurück geht es nicht. Deshalb rechnen wir vorher beide Wege.' },
   ],
   quellen: [
     { id: 'rv85', wofuer: 'Höhe der Kinderzulage' },

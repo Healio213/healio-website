@@ -10,7 +10,7 @@
         "key": "private",
         "routeKey": "leistungen",
         "title": "Ich bin Privatperson",
-        "description": "Ambulant, Zahn und Klinik: mehr Leistung, als deine Kasse zahlt.",
+        "description": "Ambulant, Zahn und Klinik: Schutz für das, was deine Kasse nicht zahlt.",
         "example": "Beispiel: bis zu 3.000 EUR Gesundheitsbudget in 2 Jahren.",
         "cta": "Schutz auswählen"
       },
@@ -30,7 +30,7 @@
       }
     ],
     "primaryCta": "Kassenpotenzial in 90 Sekunden prüfen",
-    "ctaHint": "100 % kostenfrei · Keine Kündigungspflicht · Kein Vertreterbesuch"
+    "ctaHint": "Unverbindlich · Keine Kündigungspflicht · Kein Vertreterbesuch"
   },
   "explanationVideo": {
     "eyebrow": "ERKLÄRVIDEO · 1 MINUTE",
@@ -41,7 +41,7 @@
   },
   "seo": {
     "title": "Versicherungen für Privatkunden & Unternehmen | Healio",
-    "description": "Private Absicherung und betriebliche Vorsorge verständlich verbinden. Healio begleitet unabhängig, digital und persönlich, von Zusatzschutz bis bAV.",
+    "description": "Ambulant, Zahn oder Klinik: Zusatzschutz auswählen, Beitrag ansehen und online abschließen. Dazu betriebliche Vorsorge für Unternehmen und Praxen.",
     "ogTitle": "Healio: Gesundheit clever absichern. Privat und im Unternehmen.",
     "ogDescription": "Zusatzschutz, Kassenbonus und betriebliche Vorsorge, verständlich erklärt und unabhängig begleitet."
   },
@@ -298,7 +298,7 @@
     "subtitle": "Wählen Sie die Versicherung, die zu Ihrem Leben passt.",
     "moreInfo": "Mehr erfahren",
     "notSure": "Nicht sicher, welche Versicherung die richtige für Sie ist?",
-    "freeConsultation": "Kostenlose Beratung anfragen"
+    "freeConsultation": "Unverbindlich beraten lassen"
   },
   "mobile": {
     "hero": {
@@ -308,19 +308,19 @@
       "budgetLink": "Ambulant: bis zu 3.000 EUR in 2 Jahren",
       "budgetNote": "Tarifleistungen nach Bedingungen, kein auszahlbares Guthaben.",
       "primaryCta": "Kasse in 90 Sekunden prüfen",
-      "ctaHint": "Kostenfrei · Wechsel freiwillig",
+      "ctaHint": "Unverbindlich · Wechsel freiwillig",
       "paths": {
         "private": "Für mich",
         "employer": "Für Unternehmen",
         "practice": "Für Praxen"
       },
       "switchDescriptions": {
-        "private": "Ambulant, Zahn oder Klinik: dein passender Zusatzschutz.",
+        "private": "Ambulant, Zahn oder Klinik: Du suchst dir aus, was du brauchst.",
         "employer": "bAV und bKV als Benefit für dein Team.",
         "practice": "Patienten entlasten. Healio übernimmt die Versicherungsberatung."
       },
       "switchCtas": {
-        "private": "Schutz wählen",
+        "private": "Schutz ansehen",
         "employer": "Lösungen ansehen",
         "practice": "Partnerprogramm ansehen"
       }
@@ -358,7 +358,7 @@
     },
     "trust": {
       "title": "Deine Unterlagen griffbereit.",
-      "description": "In der Healio App behältst du einfach den Überblick.",
+      "description": "Vertrag, Budget und Rechnungen liegen zusammen in der Healio App.",
       "detailsTitle": "Makler und Begleitung",
       "itemDescriptions": [
         "Makler mit Erlaubnis nach § 34d Abs. 1 GewO.",
@@ -368,7 +368,7 @@
     },
     "finalCta": {
       "title": "Was steckt in deiner Kasse?",
-      "cta": "Jetzt kostenfrei prüfen"
+      "cta": "Jetzt unverbindlich prüfen"
     },
     "explanationVideo": {
       "title": "Healio in einer Minute"

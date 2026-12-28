@@ -54,7 +54,7 @@ export const CHECK_BONUS_TEXT = {
   rechnerKnopf: 'Auswertung per Mail anfordern',
   eintragung: {
     titel: 'Deine Auswertung per Mail',
-    text: 'Per Mail bekommst du deine drei Beträge: den möglichen Zuschuss, den Jahresbeitrag im Beispiel und den Geldbonus als Alternative. Dazu kurz, wie der Zusatzschutz funktioniert. Kostenlos und unverbindlich.',
+    text: 'Per Mail bekommst du deine drei Beträge: den möglichen Zuschuss, den Jahresbeitrag im Beispiel und den Geldbonus als Alternative. Dazu kurz, wie der Zusatzschutz funktioniert. Unverbindlich.',
     vorname: 'Vorname',
     email: 'E-Mail-Adresse',
     serie: EINWILLIGUNG.serie,

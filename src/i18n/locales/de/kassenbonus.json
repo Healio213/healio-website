@@ -11,7 +11,7 @@
     "title": "Wie viel Geld lässt du jedes Jahr bei deiner Krankenkasse liegen?",
     "description": "Der niedrigste Beitrag ist nur die halbe Antwort. Finde heraus, was du sparen kannst, welchen Bonus du realistisch erreichst und welche Leistungen zu deinem Alltag passen.",
     "cta": "Kassenvorteil prüfen",
-    "ctaHint": "Kostenlos · ohne Kontaktdaten",
+    "ctaHint": "Unverbindlich · ohne Kontaktdaten",
     "proof": [
       "Ergebnis vor dem Antrag",
       "Beitrag, Bonus und Leistung getrennt",
@@ -197,7 +197,7 @@
       "Du entscheidest selbst"
     ],
     "cta": "Kassenvorteil prüfen",
-    "hint": "Kostenlos bei KassenBoost.",
+    "hint": "Unverbindlich bei KassenBoost.",
     "characterNote": "Erst vergleichen. Dann selbst entscheiden."
   }
 }

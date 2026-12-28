@@ -55,7 +55,7 @@ const Layout = () => {
   // Menü und ohne Fußleisten-Links, nur Logo, Impressum und Datenschutz.
   if (isLeitfadenCampaign(location)) {
     return (
-      <CampaignShell trustNote="Kostenloser Leitfaden als PDF">
+      <CampaignShell trustNote="Leitfaden als PDF, unverbindlich">
         <Outlet />
       </CampaignShell>
     );

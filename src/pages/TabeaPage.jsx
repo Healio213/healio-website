@@ -134,7 +134,7 @@ const TEXTE = {
     nettoNote: 'Dein Beitrag geht vom Bruttolohn ab. Darauf zahlst du weniger Steuern und Abgaben. Darum fehlt dir netto weniger, als du einzahlst. Wie viel genau, rechnen wir in der Beratung für dich aus.',
     kbBadge: 'Krankenkasse',
     kbTitle: 'Hast du die passende Krankenkasse?',
-    kbText: 'KassenBoost vergleicht die gesetzlichen Krankenkassen in wenigen Minuten: Zusatzbeitrag nach Bundesland, Bonus und Leistungen. Du siehst, wie viel Geld in deiner Kasse für dich steckt. Kostenlos.',
+    kbText: 'KassenBoost vergleicht die gesetzlichen Krankenkassen in wenigen Minuten: Zusatzbeitrag nach Bundesland, Bonus und Leistungen. Du siehst, wie viel Geld in deiner Kasse für dich steckt.',
     kbPoints: ['Zusatzbeitrag nach Bundesland', 'Bonus', 'Leistungen'],
     kbButton: 'Jetzt vergleichen',
     rvBadge: 'Möglich, wenn dein Arbeitgeber mitmacht',
@@ -195,7 +195,7 @@ const TEXTE = {
     afterPoints: ['Was bringt ein eigener Beitrag?', 'Was bleibt dir netto im Monat?', 'Welcher Schutz passt zu dir?'],
     faq: [
       { q: 'Was ist mit meiner EZVK?', a: 'Deine EZVK bleibt unverändert. Alles auf dieser Seite kommt freiwillig dazu. Du gibst nichts auf.' },
-      { q: 'Kostet mich das etwas?', a: 'Die Beratung ist für dich kostenlos. Wenn du selbst einen Beitrag zahlst, geht er von deinem Bruttolohn ab. Netto fehlt dir dann weniger, als du einzahlst.' },
+      { q: 'Kostet mich das etwas?', a: 'Für die Beratung zahlst du nichts. Wenn du selbst einen Beitrag zahlst, geht er von deinem Bruttolohn ab. Netto fehlt dir dann weniger, als du einzahlst.' },
       { q: 'Was ist eine Berufsunfähigkeitsversicherung?', a: 'Sie zahlt dir jeden Monat eine Rente, wenn du deinen Beruf aus gesundheitlichen Gründen nicht mehr ausüben kannst. Die genauen Bedingungen stehen im Vertrag.' },
       { q: 'Was ist mit Steuern?', a: 'Beiträge zur zusätzlichen Altersvorsorge aus dem Bruttolohn sind bis zu einer Grenze frei von Steuern und Sozialabgaben. Steuern zahlst du später, wenn das Geld in der Rente ausgezahlt wird. Dann fallen auch Beiträge zur Kranken- und Pflegeversicherung an.' },
       { q: 'Muss ich etwas tun?', a: 'Nein. Alles hier ist freiwillig. Wenn du möchtest, schauen wir gemeinsam, was zu dir passt.' }

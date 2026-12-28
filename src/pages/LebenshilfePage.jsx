@@ -91,7 +91,7 @@ const nachleseThemen = [
   {
     frage: 'Was kostet mich die Beratung?',
     antwort:
-      'Das Erstgespräch und die Analyse Ihres Ist-Zustands sind für Sie kostenfrei und unverbindlich. Healio wird als Versicherungsmakler im Fall einer Vermittlung über die im Produkt einkalkulierte Vergütung bezahlt. Alle Kosten eines Vorschlags legen wir vor einer Entscheidung offen.'
+      'Das Erstgespräch und die Analyse Ihres Ist-Zustands kosten Sie nichts und sind unverbindlich. Healio wird als Versicherungsmakler im Fall einer Vermittlung über die im Produkt einkalkulierte Vergütung bezahlt. Alle Kosten eines Vorschlags legen wir vor einer Entscheidung offen.'
   }
 ];
 
@@ -555,7 +555,7 @@ const LebenshilfePage = () => {
               <p className="text-white/80 mb-3 leading-relaxed max-w-2xl mx-auto">
                 Kein Formular, kein Unterschriftenzettel, keine Umwege: Wählen Sie einfach unten
                 einen freien Termin. Wir schauen gemeinsam auf Ihren Stand: Was läuft bereits, wo
-                liegt Ihr Spielraum, und wo arbeitet Ihr Geld heute? Kostenfrei und unverbindlich,
+                liegt Ihr Spielraum, und wo arbeitet Ihr Geld heute? Unverbindlich,
                 per Google Meet.
               </p>
               <div className="bg-white rounded-2xl overflow-hidden shadow-xl p-1 sm:p-2 mb-8">

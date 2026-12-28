@@ -92,7 +92,7 @@ const KassenbonusPage = () => {
         offers: {
           description: lang === 'en'
             ? 'Free comparison of contributions, realistic bonuses and relevant benefits'
-            : 'Kostenloser Vergleich von Beitrag, realistischem Bonus und passenden Leistungen',
+            : 'Unverbindlicher Vergleich von Beitrag, realistischem Bonus und passenden Leistungen',
         },
       })),
       withoutContext(createFAQSchema((Array.isArray(faqItems) ? faqItems : []).map((faq) => ({

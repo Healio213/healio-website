@@ -184,7 +184,7 @@ const PotenzialanalysePage = () => {
         schemaMarkup={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "name": "Kostenlose Potenzialanalyse",
+          "name": "Unverbindliche Potenzialanalyse",
           "description": "Erfahren Sie, wie Ihr Unternehmen von betrieblicher Vorsorge profitieren kann.",
           "url": canonicalUrl,
           "publisher": { "@type": "Organization", "name": "Healio GmbH" }

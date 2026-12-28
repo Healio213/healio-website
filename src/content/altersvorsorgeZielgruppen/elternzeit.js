@@ -54,7 +54,7 @@ export default {
       { titel: 'Den Mindestbeitrag weiterzahlen', text: 'Gefördert wird jedes Jahr nur, wenn Geld eingeht. Mit 10 EUR im Monat geht dir kein Förderjahr verloren.' },
       { titel: 'Die Kinderzulage zuordnen', text: 'Je Kind geht sie nur an einen Elternteil. Wer sie 2027 bekommt und was sich 2028 ändert, steht auf unserer Seite für Eltern.', link: { to: '/altersvorsorgedepot/eltern', label: 'Zur Seite für Eltern' } },
       { titel: 'Danach in Teilzeit', text: 'Arbeitest du nach der Elternzeit in Teilzeit und bist rentenversicherungspflichtig, bleibst du förderberechtigt. Weil die Zulage nicht vom Gehalt abhängt, bekommst du bei gleichem Beitrag dieselbe Zulage wie in Vollzeit.' },
-      { titel: 'Riester aus der Zeit davor', text: 'Läuft schon ein Riester-Vertrag, gilt auch hier: nicht kündigen, erst prüfen. Beitragsfrei stellen ist möglich, und ob ein Umzug ins neue Depot passt, klären wir in Ruhe.', link: { to: '/altersvorsorgedepot/riester', label: 'Zum Riester-Umzug' } },
+      { titel: 'Riester aus der Zeit davor', text: 'Läuft schon ein Riestervertrag, gilt auch hier: nicht kündigen, erst prüfen. Beitragsfrei stellen ist möglich, und ob ein Umzug ins neue Depot passt, klären wir in Ruhe.', link: { to: '/altersvorsorgedepot/riester', label: 'Zum Riester-Umzug' } },
     ],
   },
   rechner: {

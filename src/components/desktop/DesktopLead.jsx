@@ -12,7 +12,7 @@ import { getDesktopLeadContent } from './desktopLeadContent';
 import HighlightText from '@/components/ui/HighlightText';
 import SceneHero, { sceneAccentClass, sceneBelow, scenePrimaryButtonClass } from './SceneHero';
 import { GUIDED_CALLBACK_ENABLED } from '@/lib/guided-callback';
-import GuidedCallbackButton from '@/components/guided/GuidedCallbackButton';
+import HomeCoverLink from '@/components/home/HomeCoverLink';
 import { getGuidedHomeContent } from '@/components/home/guidedHomeContent';
 import { zahnBeispielpreisText } from '@/data/zahnBeispielpreis';
 import DentalEntryActions, { useZahnDirekt, zahnEinstiegHinweis } from '@/components/sections/dental/DentalEntryActions';
@@ -84,7 +84,7 @@ const DesktopLead = ({ surface = 'home', language = 'de', fromBonusTopic = false
   // Nachbesserung 22.11.2026: Mit der gemeinsamen Zahn-Maske führt der Knopf direkt in den Antrag (DentalEntryActions).
   const zahnDirekt = useZahnDirekt();
   // Besuchertest 11.10.2026: Auf /zahn und /stationaer steht dieselbe Auswahl (zwei Zahn-Wege,
-  // vier Klinik-Tarife) weiter unten ausführlich; die Kurzliste im Kopfbereich entfällt.
+  // vier Kliniktarife) weiter unten ausführlich; die Kurzliste im Kopfbereich entfällt.
   // Frank 01.11.2026: ebenso auf /ambulant, die Töpfe je Stufe zeigt die Tarifwahl.
   const showOffer = surface !== 'zahn' && surface !== 'stationaer' && surface !== 'ambulant' && !(guidedCallbackEnabled && isHome);
   const headingId = `desktop-${surface}-heading`;
@@ -128,17 +128,10 @@ const DesktopLead = ({ surface = 'home', language = 'de', fromBonusTopic = false
           {guidedCallbackEnabled && surface === 'zahn' ? <DentalEntryActions desktop /> : guidedCallbackEnabled && selfServiceSurface ? (
             <SelfServiceEntryActions desktop product={surface} target={surface === 'ambulant' ? 'tarifwahl' : 'tarife'} />
           ) : guidedCallbackEnabled ? (
-            <>
-              <GuidedCallbackButton data-desktop-primary product={isHome ? 'any' : surface} className={scenePrimaryButtonClass}>
-                {guidedCopy.cta}
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </GuidedCallbackButton>
-              {isHome && (
-                <a href="#desktop-home-products" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#5ee0b1] underline underline-offset-4">
-                  {copy.discoverCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
-            </>
+            <HomeCoverLink data-desktop-primary placement="desktop-hero" className={scenePrimaryButtonClass}>
+              {guidedCopy.cta}
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </HomeCoverLink>
           ) : <a
             data-desktop-primary
             href={action}

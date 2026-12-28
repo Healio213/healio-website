@@ -199,13 +199,13 @@
   },
   "workforce": {
     "eyebrow": "KassenBoost für Mitarbeiter",
-    "title": "Kostenloser Mehrwert. Ohne Arbeitgeberblick.",
-    "description": "Mit KassenBoost vergleichen Mitarbeiter freiwillig und kostenlos. Jede Entscheidung bleibt privat.",
+    "title": "Mehrwert fürs Team. Ohne Arbeitgeberblick.",
+    "description": "Mit KassenBoost vergleichen Mitarbeiter freiwillig und unverbindlich. Jede Entscheidung bleibt privat.",
     "cardEyebrow": "Privater Mitarbeiterzugang",
     "cardTitle": "Mitarbeiter vergleichen selbst.",
     "privacyTitle": "Was privat bleibt",
     "privacyDescription": "Individuelle Eingaben und Ergebnisse bleiben beim Mitarbeiter. Sie werden weder an den Arbeitgeber noch an Healio übermittelt.",
-    "points": ["Freiwillig und kostenlos", "Ohne Kontaktdaten", "Keine Weitergabe individueller Ergebnisse"],
+    "points": ["Freiwillig und unverbindlich", "Ohne Kontaktdaten", "Keine Weitergabe individueller Ergebnisse"],
     "primaryCta": "KassenBoost öffnen",
     "secondaryCta": "Zugang für die Belegschaft besprechen",
     "detailsShow": "Ablauf & Datenschutz",
@@ -279,7 +279,7 @@
       },
       {
         "question": "Was, wenn heute kein eigenes Benefit-Budget möglich ist?",
-        "answer": "Dann kann das Unternehmen freiwillig auf den kostenlosen KassenBoost-Vergleich hinweisen. Mitarbeiter nutzen ihn privat und ohne Kontaktdaten; individuelle Eingaben und Ergebnisse werden weder dem Arbeitgeber noch Healio übermittelt. Erst wenn sich ein Mitarbeiter später für eine getrennte Beratung oder Lösung entscheidet, können daraus Kosten entstehen."
+        "answer": "Dann kann das Unternehmen freiwillig auf den Vergleich von KassenBoost hinweisen. Mitarbeiter nutzen ihn privat und ohne Kontaktdaten; individuelle Eingaben und Ergebnisse werden weder dem Arbeitgeber noch Healio übermittelt. Erst wenn sich ein Mitarbeiter später für eine getrennte Beratung oder Lösung entscheidet, können daraus Kosten entstehen."
       }
     ]
   },

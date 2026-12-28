@@ -10,7 +10,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 // keine Budgetaddition oder Kombination mit SDK/UKV voraussetzen.
 const COPY = {
   de: {
-    entry: 'Weitere Vorsorge-Alternative: ARAG V100',
+    entry: 'Auch möglich für mehr Vorsorge: ARAG V100',
     eyebrow: 'Eigener Vorsorgeweg · ARAG V100',
     title: 'Nur zusätzliche ärztliche Vorsorge wichtig?',
     body: 'Wenn du gezielte Checks suchst, ist ARAG V100 ein eigener Prüfweg: bis zu 1.000 EUR für Vorsorge aus einem festen Tarifkatalog, etwa großer Gesundheitscheck, Sonografie der inneren Organe, Lungencheck und Krebsfrüherkennung.',

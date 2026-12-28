@@ -25,10 +25,10 @@ const TARIFFS = ['Prestige', 'Komfort', 'Smart'];
 
 const COPY = {
   de: {
-    eyebrow: 'Weitere Klinik-Tarife',
+    eyebrow: 'Weitere Kliniktarife',
     title: 'Lieber die Bayerische? Auch das geht.',
-    lead: 'Neben der SDK und dem Einbettzimmer-Tarif DKV UZ1 kannst du auch die Klinik-Tarife der Bayerischen vergleichen. Du wählst, was besser zu dir passt.',
-    tariffsLabel: 'Klinik-Tarife der Bayerischen',
+    lead: 'Neben SDK und DKV hat auch die Bayerische Tarife fürs Krankenhaus. Du wählst, was besser zu dir passt.',
+    tariffsLabel: 'Kliniktarife der Bayerischen',
     facts: [
       {
         label: 'Wartezeit',
@@ -48,10 +48,10 @@ const COPY = {
         link: { href: '#familie', label: 'Wann SDK, wann Bayerische?' },
       },
     ],
-    cta: 'Klinik-Tarif der Bayerischen berechnen',
-    ctaAria: 'Klinik-Tarif der Bayerischen berechnen (neuer Tab)',
+    cta: 'Kliniktarif der Bayerischen berechnen',
+    ctaAria: 'Kliniktarif der Bayerischen berechnen (neuer Tab)',
     pregnancyQuestion: 'Du bist schwanger?',
-    pregnancyLink: 'Dann lies zuerst, was ein Klinik-Tarif jetzt noch leistet.',
+    pregnancyLink: 'Dann lies zuerst, was ein Kliniktarif jetzt noch leistet.',
   },
   en: {
     eyebrow: 'More hospital plans',

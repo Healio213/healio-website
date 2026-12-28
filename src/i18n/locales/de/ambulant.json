@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Ambulante Zusatzversicherung",
     "title": "Warum zahlst du Heilpraktiker und Brille noch selbst? <highlight>Bis zu 3.000 EUR zurück, ohne Wartezeit.</highlight>",
-    "subtitle": "Fünf Heilpraktiker-Sitzungen à 90 EUR? Ohne Zusatzschutz zahlst du 450 EUR selbst. Der SDK-Tarif erstattet <highlight>bis zu 100 %</highlight> und kostet dafür mit 30 rund 32 EUR im Monat, weniger als eine halbe Sitzung. Keine Ablehnung, Vorerkrankungen werden mit Zuschlag mitversichert. <highlight>Unser Geheimtipp:</highlight> Dein Kassenbonus kann den Beitrag ganz oder teilweise zurückholen.",
+    "subtitle": "Fünf Sitzungen beim Heilpraktiker für je 90 EUR? Ohne Zusatzschutz zahlst du 450 EUR selbst. Der SDK-Tarif erstattet <highlight>bis zu 100 %</highlight> und kostet dafür mit 30 rund 32 EUR im Monat, weniger als eine halbe Sitzung. Keine Ablehnung, Vorerkrankungen werden mit Zuschlag mitversichert. <highlight>Unser Geheimtipp:</highlight> Dein Kassenbonus kann den Beitrag ganz oder teilweise zurückholen.",
     "factsLabel": "Kurz erklärt",
     "facts": [
       "Erstattung versicherter Rechnungen. Gesundheitsangaben, Leistungsgrenzen und Tarifbedingungen entscheiden.",
@@ -582,7 +582,7 @@
     "title": "So <highlight>einfach</highlight> funktioniert's",
     "subtitle": "Wir vergleichen nicht Tarif A mit Tarif B. Wir schauen zuerst, wie sich dein Schutz finanzieren lässt, beginnend bei deiner Kasse. Dann finden wir den Schutz, der zu dir passt. In 3 klaren Schritten zu deiner <highlight>perfekten Absicherung</highlight>.",
     "step1Title": "Tarif berechnen",
-    "step1Desc": "Nutze unseren kostenlosen Tarifrechner oder kontaktiere uns direkt für dein individuelles Angebot.",
+    "step1Desc": "Sieh im Tarifrechner deinen Beitrag oder schreib uns, wenn du Fragen hast.",
     "step2Title": "Beratung erhalten",
     "step2Desc": "Wir zeigen dir völlig unverbindlich, wie viel Bonus du bei der IKK für dich herausholen kannst.",
     "step3Title": "Leistungen genießen",
@@ -880,9 +880,9 @@
     "ctaCalculate": "Beitrag berechnen"
   },
   "ikkServices": {
-    "badge": "Kostenlose IKK-Extras",
-    "title": "Telemedizin & Spezialisten, <highlight>kostenlos</highlight> für dich",
-    "subtitle": "Als IKK-classic-Mitglied bekommst du zwei starke Digital-Services <highlight>gratis dazu</highlight>. Kein Aufpreis, kein Papierkram.",
+    "badge": "Extras der IKK classic",
+    "title": "Telemedizin & Spezialisten, <highlight>ohne Aufpreis</highlight> für dich",
+    "subtitle": "Bist du bei der IKK classic, sind zwei digitale Angebote <highlight>schon dabei</highlight>. Kein Papierkram.",
     "teleclinic": {
       "title": "TeleClinic",
       "badge": "24/7 Online-Arzt",
@@ -907,7 +907,7 @@
         "title": "Premium-Status",
         "desc": "Als IKK-Mitglied genießt du bevorzugte Behandlung in der App"
       },
-      "priceTag": "Kostenlos für IKK-Mitglieder",
+      "priceTag": "Für IKK-Mitglieder dabei",
       "priceNote": "Einfach TeleClinic-App herunterladen und mit IKK-Versichertennummer registrieren"
     },
     "betterdoc": {
@@ -916,7 +916,7 @@
       "desc": "Du brauchst einen Spezialisten oder bist unsicher vor einer OP? BetterDoc findet den besten Arzt für dein Anliegen.",
       "feature1": {
         "title": "Unabhängige Arztsuche",
-        "desc": "BetterDoc recherchiert den optimal qualifizierten Spezialisten für deine Diagnose"
+        "desc": "BetterDoc recherchiert den passenden Spezialisten für deine Diagnose"
       },
       "feature2": {
         "title": "Zweitmeinung vor OPs",
@@ -930,7 +930,7 @@
         "title": "Terminservice",
         "desc": "BetterDoc übernimmt auf Wunsch die Terminvereinbarung beim Spezialisten"
       },
-      "priceTag": "Kostenlos & unverbindlich",
+      "priceTag": "Unverbindlich",
       "priceNote": "Hotline: 0800 444 6 999 (Mo-Fr, 9-17 Uhr)",
       "videoTitle": "So funktioniert BetterDoc, in 2 Minuten erklärt"
     },

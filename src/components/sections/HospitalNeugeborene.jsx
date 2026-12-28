@@ -8,7 +8,7 @@ import { buildSdkUrl, trackSdkClick } from '@/lib/sdk-url';
 import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import HighlightText from '@/components/ui/HighlightText';
 
-// Hinweis für werdende Eltern: Kindernachversicherung im SDK-Klinik-Tarif.
+// Hinweis für werdende Eltern: Kindernachversicherung im SDK-Kliniktarif.
 // Fachliche Grundlage identisch zur Klinik-Sektion auf /hebammen: Elternteil
 // muss bei der Geburt versichert sein, danach 2 Monate Zeit für die Anmeldung
 // des Kindes ohne Gesundheitsprüfung, rückwirkend ab dem Tag der Geburt.

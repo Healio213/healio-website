@@ -110,7 +110,7 @@ const LeadMagnetLanding = ({ config }) => {
               <div className="absolute -inset-4 rotate-2 rounded-[2rem] border border-[#25c990]/20" aria-hidden="true" />
               <div className="relative rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-7">
                 <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#5ee0b1]">
-                  Kostenloses E-Book
+                  E-Book als PDF
                 </p>
                 <p className="mt-2 font-display text-2xl font-extrabold leading-tight text-white">
                   {config.ebookTitle}

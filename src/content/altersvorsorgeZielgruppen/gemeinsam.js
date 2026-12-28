@@ -130,7 +130,7 @@ export const RATGEBER_TITEL = {
 export const EINGAENGE = [
   { slug: 'eltern', label: 'Eltern', kurz: 'Bis zu 300 EUR je Kind und Jahr', motiv: 'kinderzulage' },
   { slug: 'selbststaendige', label: 'Selbstständige und Heilpraktiker', kurz: 'Ab 2027 neu förderberechtigt', motiv: 'selbststaendige' },
-  { slug: 'riester', label: 'Riester-Vertrag', kurz: 'Umzug ins neue Depot prüfen', motiv: 'riester' },
+  { slug: 'riester', label: 'Riestervertrag', kurz: 'Umzug ins neue Depot prüfen', motiv: 'riester' },
   { slug: 'unter-25', label: 'Unter 25', kurz: '200 EUR Startbonus, einmalig', motiv: 'startbonus' },
   { slug: 'ehepartner', label: 'Ehepartner ohne eigene Förderung', kurz: 'Bis zu 175 EUR Zulage über den Partner', motiv: 'zulage' },
   { slug: 'elternzeit', label: 'Elternzeit', kurz: 'Zulage auch ohne Gehalt', motiv: 'familien' },

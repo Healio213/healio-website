@@ -42,7 +42,7 @@ const COPY = {
   de: {
     region: 'Persönliche Beratung',
     teaserTitle: 'Sprich mit einem Experten',
-    teaserText: '100\u00a0% unverbindlich und kostenlos.',
+    teaserText: 'Unverbindlich und ohne Vertreterbesuch.',
     teaserButton: 'Beratung anfragen',
     teaserClose: 'Hinweis schließen',
     launcher: 'Beratung anfragen',
@@ -52,7 +52,7 @@ const COPY = {
     phone: 'Telefonnummer',
     consent: 'Ja, die Healio GmbH darf mich zu meiner Anfrage anrufen. Meine Angaben werden nur dafür genutzt.',
     privacyLink: 'Mehr im Datenschutz',
-    submit: 'Kostenlos beraten lassen',
+    submit: 'Unverbindlich beraten lassen',
     sending: 'Wird gesendet …',
     retry: 'Noch einmal senden',
     nextStep: 'Im nächsten Schritt wählst du deinen Wunschtermin für den Videocall. Ohne Termin rufen wir dich zurück.',

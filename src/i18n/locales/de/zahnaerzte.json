@@ -5,7 +5,7 @@
     "subtitle": "Geben Sie Ihren Patienten eine neutrale Informationsquelle zu Kassenboni, Festzuschüssen und privater Absicherung an die Hand. Ihre Praxis bleibt medizinischer Behandler; Healio übernimmt die unabhängige Versicherungsberatung.",
     "primaryCta": "Unverbindlich kennenlernen",
     "secondaryCta": "Praxis-Checkliste herunterladen",
-    "note": "Für Ihre Praxis kostenfrei. Ohne Provision, Tarifempfehlung oder Übermittlung von Patientendaten durch Ihr Team.",
+    "note": "Für Ihre Praxis ohne Kosten. Ohne Provision, Tarifempfehlung oder Übermittlung von Patientendaten durch Ihr Team.",
     "visualLabel": "Schematische Darstellung eines Behandlungsplans mit neutraler Patienteninformation",
     "plan": {
       "kicker": "Behandlung & Kosten",
@@ -54,7 +54,7 @@
         "text": "Die UKV-Tarife ZahnPRIVAT 90 und 100 erstatten professionelle Zahnreinigung ohne jährliche Begrenzung."
       },
       {
-        "kicker": "Hochwertiger Zahnersatz",
+        "kicker": "Zahnersatz",
         "title": "Bis zu 100 % Erstattung",
         "text": "Leistungsstarke Tarife können je nach Ausgangslage bis zu 100 % der erstattungsfähigen Kosten einschließlich der Kassenleistung absichern."
       },
@@ -157,7 +157,7 @@
     "items": [
       {
         "q": "Was kostet die Zusammenarbeit für meine Praxis?",
-        "a": "Das Kennenlernen und das abgestimmte Informationsmaterial sind für Ihre Praxis kostenfrei. Es gibt keine Mindestlaufzeit und keine Vergütung für Empfehlungen."
+        "a": "Das Kennenlernen und das abgestimmte Informationsmaterial kosten Ihre Praxis nichts. Es gibt keine Mindestlaufzeit und keine Vergütung für Empfehlungen."
       },
       {
         "q": "Soll mein Team Patienten aktiv auf eine Versicherung ansprechen?",

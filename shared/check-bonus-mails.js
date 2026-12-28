@@ -81,7 +81,7 @@ const MAILS = Object.freeze({
       ERGEBNIS,
       `Mit einem ambulanten Zusatzschutz zahlst du Heilpraktiker und Osteopathie nicht mehr allein. Im Tarif Ambulant 100 der SDK sind es 100 Prozent, bis zu ${betragDe(SDK_AMBULANT_BUDGETS.naturheilverfahren)} Euro in zwei Kalenderjahren, ohne Wartezeit für neue Behandlungen ab Versicherungsbeginn. Vorerkrankungen sind mit einem Zuschlag mitversichert. Für eine 30-Jährige kostet das 31,64 Euro im Monat.`,
       IKK_ABSATZ,
-      'Am schnellsten geht das im Gespräch: 45 Minuten per Video, kostenlos und unverbindlich.',
+      'Am schnellsten geht das im Gespräch: 45 Minuten per Video, unverbindlich.',
       KNOPF,
       ABSCHLUSS,
     ],

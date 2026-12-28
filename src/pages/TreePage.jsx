@@ -36,10 +36,10 @@ const PUNKTE = [
 ];
 
 const TreePage = () => (
-  <CampaignShell trustNote="Kostenlos, ohne Anmeldung">
+  <CampaignShell trustNote="Ohne Anmeldung, ohne Kosten">
     <SEOHead
       title="Healio Tree: Rente, Steuern und Absicherung durchspielen | Healio"
-      description="Kostenlose App von Healio, ohne Anmeldung. Du spielst Rente, Steuern und Absicherung mit deinen eigenen Werten durch. Deine Zahlen bleiben auf deinem Handy."
+      description="App von Healio, ohne Anmeldung. Du spielst Rente, Steuern und Absicherung mit deinen eigenen Werten durch. Deine Zahlen bleiben auf deinem Handy."
       canonicalUrl="https://healio.de/tree"
       robots="noindex, follow"
       ogImage="https://healio.de/images/tree/healio-tree-linkvorschau.jpg"

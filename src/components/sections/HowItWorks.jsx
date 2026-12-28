@@ -5,7 +5,7 @@ import FriendlyIcon from '@/components/ui/FriendlyIcon';
 const steps = [
   { kind: 'protection', tone: 'mint', title: "1. Zusatzversicherung wählen", description: "Die Basis für deine Top-Erstattungen bei Heilpraktiker, Brille & Co." },
   { kind: 'bonus', tone: 'butter', title: "2. IKK Bonusprogramm nutzen", description: "Dein Schlüssel, um Prämien zu sammeln und Restkosten zu decken." },
-  { kind: 'budget', tone: 'sky', title: "3. Kostenlos behandelt werden", description: "Die verbleibenden Kosten deckst du einfach mit deinem angesammelten IKK-Bonus." }
+  { kind: 'budget', tone: 'sky', title: "3. Behandeln lassen", description: "Dein Kassenbonus kann den Beitrag ganz oder teilweise ausgleichen." }
 ];
 
 const HowItWorks = () => {

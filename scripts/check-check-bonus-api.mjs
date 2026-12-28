@@ -352,7 +352,7 @@ test('Rechner: Werte ab 2027 und Deckel 500 in allen Darstellungen, auch auf der
   assert.match(read('src/content/check-bonus.js'), /Bonuswerten der IKK classic ab 2027/);
 });
 
-test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), kostenlos und unverbindlich', () => {
+test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), unverbindlich', () => {
   const opt = { vorname: 'Anna', abmeldeUrl: 'u' };
   // Beitrag angepasst (nicht der Beispielbeitrag 379,68 €), sonst hieße es „In diesem Beispiel“.
   const voll = baueSerienmail(1, { ...opt, ergebnis: { zuschuss: 400, jahresbeitrag: 372, geldbonus: 133 } });
@@ -363,7 +363,7 @@ test('Runde 1: Leistung konkret, Satz ans eigene Ergebnis (drei Fälle), kostenl
       assert.match(f, /Im Tarif Ambulant 100 der SDK sind es 100 Prozent, bis zu 1\.000 Euro in zwei Kalenderjahren, ohne Wartezeit für neue Behandlungen ab Versicherungsbeginn\./);
       assert.match(f, /Bis 40 Jahre kann das den kompletten Beitrag von Ambulant 100 tragen\./);
       assert.doesNotMatch(f, /reicht das für den kompletten Beitrag/);
-      assert.match(f, /Am schnellsten geht das im Gespräch: 45 Minuten per Video, kostenlos und unverbindlich\./);
+      assert.match(f, /Am schnellsten geht das im Gespräch: 45 Minuten per Video, unverbindlich\./);
       assert.doesNotMatch(f, /ohne Gesundheitsfragen/i);
     }
   }

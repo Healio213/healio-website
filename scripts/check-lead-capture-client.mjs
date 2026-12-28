@@ -15,7 +15,7 @@ const guidedRoutes = [
   ['/zahn', 'zahn'], ['/en/dental', 'zahn'],
   ['/stationaer', 'stationaer'], ['/en/inpatient', 'stationaer'],
 ];
-// Frank 01.11.2026: Nur die Startseite behält den Termin im Kopf; Produktseiten führen zum Onlineabschluss.
+// Frank 01.11.2026: Produktseiten führen zum Onlineabschluss. Seit 28.12.2026 führt die Startseite zu den Schutzkarten.
 const guidedHeaderRoutes = guidedRoutes.filter(([, product]) => product === 'any');
 const selfServiceHeaderTargets = { ambulant: 'tarifwahl', zahn: 'zahn-check', stationaer: 'tarife' };
 // 22.11.2026 (Zahn an): Auf deutschen Seiten führt jeder Zahn-Link direkt in die gemeinsame Maske /antrag/zahn, das
@@ -264,70 +264,24 @@ test('DE/EN-Header führt auf Produktseiten zum Onlineabschluss statt zum Termin
   }
 });
 
-test('DE/EN-Header verlinkt im Release direkt den bestehenden Kalender in einem sicheren neuen Tab', async () => {
-  for (const [path, product] of guidedHeaderRoutes) for (const placement of ['desktop', 'mobile']) {
-    const h = await harness('header', { path });
+// Seit 28.12.2026 (Franks Auftrag „Ja, umschreiben“) führt der Kopfknopf der Startseite zu den
+// Schutzkarten auf der Seite. Der Termin steht dort nur noch einmal klein am Seitenende.
+test('DE/EN-Startseite: Der Kopfknopf führt zu den Schutzkarten, ohne Termin im Kopf', async () => {
+  for (const guidedPreview of [false, true]) for (const [path] of guidedHeaderRoutes) for (const placement of ['desktop', 'mobile']) {
+    const h = await harness('header', { path, guidedPreview });
     try {
       h.consent.saveConsentPreferences({ analytics: true, marketing: true });
       Object.defineProperty(window, 'scrollY', { configurable: true, value: 120 });
       await h.act(() => window.dispatchEvent(new window.Event('scroll')));
-      const selector = placement === 'mobile'
-        ? `[data-guided-callback="${product}"][data-guided-header="mobile"]`
-        : `[data-guided-callback="${product}"]:not([data-guided-header="mobile"])`;
-      const link = document.querySelector(selector);
-      assert.equal(link?.tagName, 'A', `${path}/${placement}: direkter Kalenderlink`);
-      assert.equal(link.getAttribute('href'), APPOINTMENT_BOOKING.url);
-      assert.equal(link.target, '_blank');
-      assert.deepEqual([...link.relList].sort(), ['noopener', 'noreferrer']);
-      assert.equal(document.querySelector('[data-guided-preview-notice], [role="dialog"], iframe'), null);
-      // Ziel und Schutzattribute prüfen, ohne den externen Kalender aufzurufen.
+      const link = document.querySelector(`[data-home-cover-link="header-${placement}"]`);
+      assert.equal(link?.tagName, 'A', `${path}/${placement}: Link zu den Schutzkarten`);
+      assert.equal(link.getAttribute('href'), '#schutz');
+      assert.equal(document.querySelector('[data-guided-callback]'), null, `${path}: kein Termin-Knopf im Kopf`);
+      assert.equal(document.querySelector('[role="dialog"], iframe'), null);
       assert.equal(h.requests.length, 0);
       assert.equal(h.tabs.length, 0);
       assert.equal(h.guidedRequests.length, 0);
       assert.equal(h.capture.hasCapturedLeadThisSession(), false);
-      assert.equal((window.dataLayer || []).filter((entry) => entry[0] === 'event').length, 0);
-    } finally { await h.cleanup(); }
-  }
-});
-
-test('DE/EN-Header öffnet in der Vorschau den Termin-Platzhalter und schließt ohne Anfrage oder Conversion', async () => {
-  for (const [path, product] of guidedHeaderRoutes) for (const placement of ['desktop', 'mobile']) {
-    const h = await harness('header', { path, guidedPreview: true });
-    try {
-      // Die echte Statistikfunktion wird lokal ausgeführt; jsdom lädt keine Tags.
-      h.consent.saveConsentPreferences({ analytics: true, marketing: true });
-      Object.defineProperty(window, 'scrollY', { configurable: true, value: 120 });
-      await h.act(() => window.dispatchEvent(new window.Event('scroll')));
-      const english = path.startsWith('/en');
-      const selector = placement === 'mobile'
-        ? `[data-guided-callback="${product}"][data-guided-header="mobile"]`
-        : `[data-guided-callback="${product}"]:not([data-guided-header="mobile"])`;
-      const trigger = document.querySelector(selector);
-      assert.equal(trigger?.tagName, 'BUTTON');
-      assert.equal(trigger.textContent, placement === 'mobile'
-        ? (english ? 'Book appointment' : 'Termin buchen')
-        : (english ? 'Book an appointment' : 'Termin buchen'));
-      assert(document.querySelector('[data-guided-preview-notice]'));
-      await h.click(selector);
-      const dialog = document.querySelector('[role="dialog"]');
-      assert(dialog);
-      assert.deepEqual(h.guidedRequests, [{ product, tariff: '' }]);
-      assert.equal(dialog.querySelector('h2').textContent, english ? 'Your appointment with Healio.' : 'Dein Termin mit Healio.');
-      assert.match(dialog.textContent, english ? /This preview does not book appointments/ : /Diese Vorschau bucht keine Termine/);
-      assert.doesNotMatch(dialog.textContent, /Wir rufen dich|We call you/);
-      assert.equal(dialog.querySelector('form, input, textarea, iframe'), null);
-      assert.ok(document.activeElement === dialog.querySelector('h2'), `${path}/${placement}: Dialogtitel erhält den Fokus`);
-      assert.equal(h.requests.length, 0);
-      assert.equal(h.tabs.length, 0);
-      assert.equal(h.capture.hasCapturedLeadThisSession(), false);
-      assert.equal((window.dataLayer || []).filter((entry) => entry[0] === 'event').length, 0);
-      await h.click(`[role="dialog"] button[aria-label="${english ? 'Close' : 'Schließen'}"]`);
-      // Radix gibt den Fokus nach dem Abbau seines FocusScope per Timer zurück.
-      await h.act(() => new Promise((resolve) => nativeSetTimeout(resolve, 1)));
-      assert.equal(document.querySelector('[role="dialog"]'), null);
-      assert.ok(document.activeElement === trigger, `${path}/${placement}: Schließen stellt den Auslöserfokus wieder her`);
-      assert.equal(h.requests.length, 0);
-      assert.equal(h.tabs.length, 0);
     } finally { await h.cleanup(); }
   }
 });

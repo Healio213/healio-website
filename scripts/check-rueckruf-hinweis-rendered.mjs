@@ -127,7 +127,7 @@ try {
     await revealTeaser(page, 4_500);
     const teaserText = await page.$eval(TEASER, (element) => element.innerText);
     check(teaserText.includes('Sprich mit einem Experten'), 'Überschrift fehlt.');
-    check(teaserText.includes('100\u00a0% unverbindlich und kostenlos.') || teaserText.includes('100 % unverbindlich und kostenlos.'), 'Unterzeile fehlt.');
+    check(teaserText.includes('Unverbindlich und ohne Vertreterbesuch.'), 'Unterzeile fehlt.');
     check(teaserText.includes('Beratung anfragen'), 'Knopf fehlt.');
     check(await page.$eval(TEASER, (element) => element.getAttribute('aria-label')) === 'Persönliche Beratung', 'Bereichsname fehlt.');
     check(await page.evaluate(() => !document.activeElement?.closest('[data-rueckruf]')), 'Der Hinweis darf den Fokus nicht an sich ziehen.');

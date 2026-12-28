@@ -69,7 +69,7 @@ test('Texte: Du-Form, echte Umlaute, keine Gedankenstriche, Terminlink für Endk
   assert.doesNotMatch(copyBlock, /[–—]/, 'Keine Gedankenstriche in sichtbaren Texten.');
   assert.doesNotMatch(copyBlock, /\b(Sie|Ihre?|Ihnen)\b/, 'Der Hinweis spricht Endkunden mit du an.');
   assert.doesNotMatch(copyBlock, /\b(fuer|ueber|waehl|bestaetig|schliess|persoen|naechst)/i, 'Echte Umlaute statt ae, oe, ue.');
-  for (const text of ['Sprich mit einem Experten', '100\\u00a0% unverbindlich und kostenlos.', 'Beratung anfragen', 'Termin jetzt wählen']) {
+  for (const text of ['Sprich mit einem Experten', 'Unverbindlich und ohne Vertreterbesuch.', 'Beratung anfragen', 'Termin jetzt wählen']) {
     assert(copyBlock.includes(text), `Text fehlt: ${text}`);
   }
   assert.match(copyBlock, /terminPath: '\/terminvereinbarung'/);

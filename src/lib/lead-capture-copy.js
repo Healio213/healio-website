@@ -34,7 +34,7 @@ const common = {
     captured: 'Deine Anfrage ist gespeichert. Falls dein Browser den neuen Tab blockiert hat, öffne den Rechner hier:',
     manualOpen: 'Weiter zum Rechner ➔',
     skip: 'Ohne Leitfaden direkt zum Rechner',
-    microcopy: '100 % kostenlos · Einmalige E-Mail · Kein Newsletter',
+    microcopy: 'Unverbindlich · Einmalige E-Mail · Kein Newsletter',
     permission: 'Mit deiner Anfrage dürfen wir dir einmalig den Kassenbonus-Leitfaden per E-Mail senden.',
     privacyLabel: 'Datenschutz',
     privacyUrl: '/datenschutz',
@@ -80,7 +80,7 @@ const offers = {
     submit: 'Persönliches Angebot anfragen ➔',
     captured: 'Deine V100-Angebotsanfrage ist gespeichert. Wir melden uns per E-Mail für die persönliche Abstimmung. Damit ist noch keine Versicherung beantragt oder abgeschlossen.',
     returnLabel: 'Zurück zur Vorsorgeübersicht',
-    microcopy: 'Kostenfreie Anfrage · Persönliche Abstimmung · Kein Versicherungsantrag',
+    microcopy: 'Unverbindliche Anfrage · Persönliche Abstimmung · Kein Versicherungsantrag',
     permission: 'Mit deiner Anfrage dürfen wir dich per E-Mail zu ARAG V100 kontaktieren und dir den Kassenbonus-Leitfaden senden.',
   },
   en: {

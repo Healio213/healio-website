@@ -24,13 +24,13 @@ export const LEAD_MAGNETS = {
     audienceLabel: 'Für Arbeitgeber und Personalverantwortliche',
     seoTitle: 'Das Geschenk an Ihre Belegschaft, das Sie nichts kostet | Healio',
     seoDescription:
-      'Kostenloses E-Book für Arbeitgeber: Was in der gesetzlichen Krankenkasse Ihrer Mitarbeitenden bereitliegt und wie Sie es ihnen zugänglich machen, ohne Budget einzusetzen.',
+      'E-Book für Arbeitgeber: Was in der gesetzlichen Krankenkasse Ihrer Mitarbeitenden bereitliegt und wie Sie es ihnen zugänglich machen, ohne Budget einzusetzen.',
     headline: 'Das beste Geschenk an Ihre Belegschaft kostet Sie keinen Cent.',
     subline:
       'Jedes Jahr wird über Benefits verhandelt. Und die ganze Zeit liegt in derselben Belegschaft Geld, das längst bezahlt ist. Fast alle Ihre Leute sind gesetzlich versichert, und fast niemand von ihnen weiß, was die eigene Kasse hergibt.',
     ebookTitle: 'Der Belegschafts-Check',
     ebookSubtitle: 'Zwei Hebel in der gesetzlichen Krankenkasse, die Sie Ihrem Team zugänglich machen können',
-    ebookFacts: 'PDF · kostenlos · kein Newsletter-Abo',
+    ebookFacts: 'PDF · unverbindlich · kein Newsletter',
     problemTitle: 'Warum das jedes Jahr still verfällt',
     problemBody:
       'Auf dem Kontoauszug fehlt nichts, was nie da war. Genau deshalb fällt es niemandem auf. Der Haken ist nicht die Bürokratie, der Haken ist, dass es niemand sagt.',
@@ -74,13 +74,13 @@ export const LEAD_MAGNETS = {
     audienceLabel: 'Für Praxen in Heilberufen',
     seoTitle: 'Wenn Patienten an den Kosten scheitern | Material für Praxen | Healio',
     seoDescription:
-      'Kostenloses E-Book für Praxen in Heilberufen: Was Sie zur Finanzierungsfrage sagen dürfen, ohne zu beraten, und wie Sie Therapieabbrüche aus Kostengründen seltener machen.',
+      'E-Book für Praxen in Heilberufen: Was Sie zur Finanzierungsfrage sagen dürfen, ohne zu beraten, und wie Sie Therapieabbrüche aus Kostengründen seltener machen.',
     headline: 'Die Lücke in Ihrem Terminkalender hat selten mit Ihnen zu tun.',
     subline:
       'Der Termin wird verschoben. Beim zweiten Mal kommt gar keine neue Anfrage mehr. Offen sagt das am Empfang niemand. Da heißt es „ich melde mich wieder“, und gemeint ist oft „ich kann das gerade nicht mehr bezahlen“.',
     ebookTitle: 'Die Kostenfrage in der Praxis',
     ebookSubtitle: 'Was Sie sagen dürfen, ohne zu beraten, und wo Ihre Rolle endet',
-    ebookFacts: 'PDF · kostenlos · kein Newsletter-Abo',
+    ebookFacts: 'PDF · unverbindlich · kein Newsletter',
     problemTitle: 'Der Abbruch kostet zweimal',
     problemBody:
       'Den Patienten die Behandlung und Sie die Stunde im Kalender. Dabei hat kaum jemand aus Überzeugung abgelehnt. Die meisten wissen nur nicht, woher sie das Geld nehmen sollen. Es ist eine Schande, dass Menschen ihre Therapie am Kontostand ausrichten, während bei ihrer Kasse Geld liegen bleibt, das niemand abruft. Sie sind für viele die erste vertraute Ansprechperson. Wer Ihnen Vertrauen und Geld mitbringt, dem dürfen Sie etwas zurückgeben: einen Hinweis, wo er nachsehen kann.',
@@ -124,13 +124,13 @@ export const LEAD_MAGNETS = {
     audienceLabel: 'Für Zahnarztpraxen',
     seoTitle: 'Nach dem Heil- und Kostenplan wird es still | Material für Zahnarztpraxen | Healio',
     seoDescription:
-      'Kostenloses E-Book für Zahnarztpraxen zur wirtschaftlichen Aufklärung beim Eigenanteil, mit klarer Rollentrennung zwischen Praxis und Versicherungsberatung.',
+      'E-Book für Zahnarztpraxen zur wirtschaftlichen Aufklärung beim Eigenanteil, mit klarer Rollentrennung zwischen Praxis und Versicherungsberatung.',
     headline: 'Der Heil- und Kostenplan liegt auf dem Tisch. Danach wird es still.',
     subline:
       'Der Patient nimmt den Plan mit, sagt, er überlege es sich noch einmal, und danach kommt keine Nachfrage mehr. Die Behandlung wollte er. Er weiß nur nicht, woher er den Eigenanteil nehmen soll.',
     ebookTitle: 'Nach dem Heil- und Kostenplan',
     ebookSubtitle: 'Wirtschaftliche Aufklärung beim Eigenanteil, ohne die Rolle der Praxis zu verlassen',
-    ebookFacts: 'PDF · kostenlos · kein Newsletter-Abo',
+    ebookFacts: 'PDF · unverbindlich · kein Newsletter',
     problemTitle: 'Die Pflicht besteht ohnehin',
     problemBody:
       'Nach Paragraf 630c Absatz 3 BGB trifft die Praxis eine wirtschaftliche Aufklärungspflicht bei Leistungen, die die Kasse nicht trägt. Eine neutrale Information über Prüfwege flankiert diese Pflicht, statt Fremdwerbung zu sein. Und sie gibt etwas zurück: Wer mit einem Heil- und Kostenplan in der Hand fragt, wie er das stemmen soll, bringt Ihnen Vertrauen entgegen. Eine ehrliche Antwort darauf, wo er nachsehen kann, kostet nichts und verspricht nichts. Und sie liegt im Interesse der Praxis: Ein Patient, der weiß, wie er den Eigenanteil stemmt, nimmt den Plan an, statt ihn liegen zu lassen. Wir sind dabei an keinen einzelnen Anbieter gebunden und schauen je Patient, welcher Weg passt.',

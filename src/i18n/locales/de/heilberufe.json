@@ -175,7 +175,7 @@
     "items": [
       {
         "q": "Kostet der Check etwas?",
-        "a": "Nein. Die Erstberatung und der Vergleich sind kostenfrei und unverbindlich."
+        "a": "Nein. Erstberatung und Vergleich kosten Sie nichts und sind unverbindlich."
       },
       {
         "q": "Kann ich einzelne Bausteine wählen?",
@@ -221,7 +221,7 @@
     "liability": "Tarifabhängig bis zu 10 Mio. EUR Berufshaftpflicht",
     "flexibleModules": "Einzelne Schutzbausteine flexibel wählbar",
     "contractCheck": "Bestehende Verträge prüfen: kein blinder Wechsel",
-    "freeCheck": "Kostenfreier Check durch Healio, Makler nach §34d GewO"
+    "freeCheck": "Unverbindlicher Check durch Healio, Makler nach § 34d GewO"
   },
   "miaPrompt": {
     "ariaLabel": "Nita bietet Hilfe zum Vorsorgekonzept für Heilberufe an",

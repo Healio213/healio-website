@@ -11,7 +11,7 @@ const COPY = {
     eyebrow: 'Bonus selbst ausprobieren',
     title: 'Wie viel Beitrag holst du dir zurück?',
     text: 'Wähle deine Aktivitäten und sieh, was als Zuschuss zum Tarifbeitrag möglich sein kann.',
-    badge: 'Interaktives IKK-classic-Beispiel',
+    badge: 'Beispiel mit der IKK classic',
     open: 'Bonus-Rechner aufklappen',
     close: 'Bonus-Rechner schließen',
     disclosure: 'Beispiel mit dem Bonusmodell der IKK classic 2026. Maßgeblich sind immer die aktuellen Bedingungen der Krankenkasse.',

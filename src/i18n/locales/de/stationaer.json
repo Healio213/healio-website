@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "<highlight>Privatpatient</highlight> im Krankenhaus. Mit dem stationären Tarif.",
-    "subtitle": "Einbettzimmer, Chefarztbehandlung und freie Klinikwahl mit den Klinik-Tarifen der SDK, ohne Wartezeiten. Für 30-Jährige zum Beispiel ab 7,00 EUR im Monat. Erst die richtige Kasse, dann der Bonus, damit zahlst du den Beitrag zum Teil oder ganz. Beitrag in 2 Minuten berechnen.",
+    "subtitle": "Einbettzimmer, Chefarztbehandlung und freie Klinikwahl mit den Kliniktarifen der SDK, ohne Wartezeiten. Für 30-Jährige zum Beispiel ab 7,00 EUR im Monat. Erst die richtige Kasse, dann der Bonus, damit zahlst du den Beitrag zum Teil oder ganz. Beitrag in 2 Minuten berechnen.",
     "ikkNote": "<strong>Refinanzierung über den IKK classic Bonus:</strong> Für anerkannte Aktivitäten wählst du zwischen Geldbonus und dreifach höherem Zuschuss für nachgewiesene zuschussfähige Kosten. Je nach deinen Aktivitäten kann das einen großen Teil deines Beitrags decken, beim Unfall-Tarif sogar bis zu 100 %. Rechne es unten individuell aus.",
     "ctaCalculate": "Tarif berechnen",
     "ctaBonus": "Bonus sichern",
@@ -9,7 +9,7 @@
   },
   "ticker": {
     "ariaLabel": "Aktuelle Highlights der Krankenhauszusatzversicherung",
-    "privateRoom": "Ein- oder Zweibettzimmer, je nach Klinik-Tarif",
+    "privateRoom": "Ein- oder Zweibettzimmer, je nach Kliniktarif",
     "privateDoctor": "Privatärztliche Behandlung durch Chefarzt oder Belegarzt",
     "clinicChoice": "Freie Krankenhauswahl, auch Privat- und Spezialkliniken",
     "noWait": "Keine Wartezeit für neue Versicherungsfälle ab Versicherungsbeginn",
@@ -25,7 +25,7 @@
     "partnersLabel": "Unsere Partner: SDK Süddeutsche Krankenversicherung & IKK classic",
     "awardsLabel": "Auszeichnungen der SDK",
     "cooperationLabel": "In Kooperation mit",
-    "cooperationText": "Das IKK classic Bonusprogramm kann den Beitrag deines Klinik-Tarifs je nach erfüllten Bonusmaßnahmen teilweise oder vollständig ausgleichen.",
+    "cooperationText": "Das IKK classic Bonusprogramm kann den Beitrag deines Kliniktarifs je nach erfüllten Bonusmaßnahmen teilweise oder vollständig ausgleichen.",
     "ikkAwardsLabel": "Aktuelle IKK classic Auszeichnungen",
     "moreAwardsLabel": "Weitere IKK classic Auszeichnungen",
     "ikkLogoAlt": "Logo der IKK classic",
@@ -45,7 +45,7 @@
     }
   },
   "concept": {
-    "title": "Die SDK Klinik-Tarife: Privatpatient im Krankenhaus",
+    "title": "Die SDK Kliniktarife: Privatpatient im Krankenhaus",
     "subtitle": "Wir vergleichen nicht Tarif A mit Tarif B. Wir schauen zuerst, wie sich dein Schutz finanzieren lässt, beginnend bei deiner Kasse. Dann finden wir den Schutz, der zu dir passt. Einbettzimmer, Chefarztbehandlung, freie Krankenhauswahl. Erstattung auch über die Höchstsätze der Gebührenordnung für Ärzte (GOÄ) hinaus.",
     "empfehlung": "Empfehlung",
     "tariffName": "Klinik 1-Bett (Tarif SP1)",
@@ -165,7 +165,7 @@
     "examplesSourceTariff": "Aktuelle Tarifbedingungen",
     "examplesShow": "Modellrechnungen ansehen",
     "examplesHide": "Modellrechnungen ausblenden",
-    "besonderheitenTitle": "Das zeichnet die SDK Klinik-Tarife aus",
+    "besonderheitenTitle": "Das zeichnet die SDK Kliniktarife aus",
     "besonderheitenShow": "Alle Besonderheiten anzeigen",
     "besonderheitenHide": "Besonderheiten ausblenden",
     "besonderheiten": [
@@ -262,7 +262,7 @@
   },
   "faq": {
     "title": "Häufige Fragen zur Krankenhauszusatzversicherung",
-    "subtitle": "Alles über die SDK Klinik-Tarife und den IKK classic Bonus.",
+    "subtitle": "Alles über die SDK Kliniktarife und den IKK classic Bonus.",
     "items": [
       {
         "q": "Was kostet die Krankenhauszusatzversicherung?",
@@ -278,7 +278,7 @@
       },
       {
         "q": "Gibt es Wartezeiten?",
-        "a": "Nein. Die SDK verzichtet in den Klinik-Tarifen auf Wartezeiten, der volle Schutz gilt ab Versicherungsbeginn. Wichtig ist nur: Der Vertrag muss vor der Behandlung stehen, denn für Versicherungsfälle, die vor Versicherungsbeginn eingetreten sind, wird nicht geleistet."
+        "a": "Nein. Die SDK verzichtet in den Kliniktarifen auf Wartezeiten, der volle Schutz gilt ab Versicherungsbeginn. Wichtig ist nur: Der Vertrag muss vor der Behandlung stehen, denn für Versicherungsfälle, die vor Versicherungsbeginn eingetreten sind, wird nicht geleistet."
       },
       {
         "q": "Werden auch privatärztliche Leistungen über dem Höchstsatz erstattet?",
@@ -290,7 +290,7 @@
       },
       {
         "q": "Gilt der Schutz auch für Kinder?",
-        "a": "Ja, die Klinik-Tarife gibt es für alle gesetzlich Versicherten, auch für Kinder. Rooming-in gehört zu den Leistungen: Ein Elternteil bleibt beim Kind im Krankenhaus."
+        "a": "Ja, die Kliniktarife gibt es für alle gesetzlich Versicherten, auch für Kinder. Rooming-in gehört zu den Leistungen: Ein Elternteil bleibt beim Kind im Krankenhaus."
       },
       {
         "q": "Gibt es eine Gesundheitsprüfung?",
@@ -307,24 +307,24 @@
     "close": "Nita-Hinweis schließen",
     "eyebrow": "Nita von Healio",
     "title": "Soll ich dir den Klinikschutz erklären?",
-    "body": "Ich erkläre dir kurz, wie Klinik-Tarif und IKK-Bonus zusammenspielen und welcher Schutz zu dir passt.",
+    "body": "Ich erkläre dir kurz, wie Kliniktarif und IKK-Bonus zusammenspielen und welcher Schutz zu dir passt.",
     "cta": "Ja, Klinikschutz erklären"
   },
   "neugeborene": {
     "eyebrow": "Für werdende Eltern",
     "title": "Dein Baby, von <highlight>Tag eins</highlight> bestens versorgt",
-    "subtitle": "Schließt du den Klinik-Tarif noch in der Schwangerschaft ab, kannst du dein Kind nach der Geburt ohne Gesundheitsprüfung nachversichern: innerhalb von zwei Monaten, rückwirkend ab dem Tag der Geburt.",
+    "subtitle": "Schließt du den Kliniktarif noch in der Schwangerschaft ab, kannst du dein Kind nach der Geburt ohne Gesundheitsprüfung nachversichern: innerhalb von zwei Monaten, rückwirkend ab dem Tag der Geburt.",
     "card1Title": "Ohne Gesundheitsprüfung",
     "card1Text": "Für ein Neugeborenes spielt der Gesundheitszustand keine Rolle. Dieses Zeitfenster gibt es genau einmal im Leben: Es dauert zwei Monate und beginnt mit der Geburt.",
     "card2Title": "Bei Komplikationen der beste Rahmen",
     "card2Text": "Frühgeburt, Gelbsucht unter der Lampe, Verlegung auf die Neonatologie: Kommt es nach der Geburt zu Komplikationen, hat dein Kind von Anfang an den vollen Versorgungsrahmen des Tarifs, inklusive Klinikwahl und Spezialisten.",
     "card3Title": "Du bleibst bei deinem Kind",
     "card3Text": "Muss dein Kind stationär behandelt werden, wird ein Elternteil als Begleitperson mit aufgenommen. Unterbringung und Verpflegung übernimmt der Tarif (Rooming-in).",
-    "requirement": "Voraussetzung: Ein Elternteil ist bei der Geburt versichert. Die SDK-Klinik-Tarife kommen ohne Wartezeit aus, ein Abschluss ist also auch in der laufenden Schwangerschaft noch sinnvoll, vor allem für dein Kind.",
+    "requirement": "Voraussetzung: Ein Elternteil ist bei der Geburt versichert. Die SDK-Kliniktarife kommen ohne Wartezeit aus, ein Abschluss ist also auch in der laufenden Schwangerschaft noch sinnvoll, vor allem für dein Kind.",
     "cta": "Beitrag für deine Familie berechnen"
   },
   "bonusRechner": {
-    "tariffInfo": "Klinik-Tarif 2-Bett, Beispielbeitrag 33,41 EUR (30 Jahre)",
+    "tariffInfo": "Kliniktarif 2-Bett, Beispielbeitrag 33,41 EUR (30 Jahre)",
     "effectiveLabel": "Dafür bekommst du im Krankenhaus",
     "effectiveValue": "Privatpatienten-Status",
     "effectiveNote": "Beispielrechnung: Klinik 2-Bett mit 33,41 EUR im Monat (30 Jahre). Der Zuschuss ist auf den nachgewiesenen Jahresbeitrag begrenzt; maßgeblich sind die aktuellen Bonus- und Tarifbedingungen."
@@ -370,22 +370,22 @@
     "selector": {
       "eyebrow": "Deine Entscheidung in einem Blick",
       "title": "Welcher Klinikschutz passt zu dir?",
-      "subtitle": "Vier Wege: nur Zimmer, Zimmer mit Wahlarzt oder Klinik-Extras ausschließlich nach Unfall. Wähle zuerst die Leistungen, dann berechne deinen persönlichen Beitrag.",
-      "sdkTitle": "Mit Arztwahl: die drei Klinik-Tarife der SDK",
+      "subtitle": "Nur das Zimmer, Zimmer mit Wahlarzt oder beides ausschließlich nach einem Unfall. Wähle zuerst deinen Schutz, dann siehst du deinen Beitrag.",
+      "sdkTitle": "Mit Arztwahl: die drei Kliniktarife der SDK",
       "choose": "Diesen Schutz wählen",
       "selected": "Ausgewählt",
       "resultEyebrow": "Deine gewählte Richtung",
       "resultNote": "Im SDK-Rechner wählst du denselben Tarif, siehst deinen Beitrag und schließt direkt online ab.",
       "calculate": "Beitrag berechnen & online abschließen",
       "empty": "Wähle eine der drei Karten. Der Button zum Beitragsrechner erscheint danach unter den Karten.",
-      "disclosure": "SP1 und SP2 enthalten Gesundheitsfragen im Antrag. SPU gilt ausschließlich für unfallbedingte Behandlungen und kommt ohne Gesundheitsprüfung aus. Leistungen gelten im tariflich vereinbarten Umfang; der persönliche Beitrag hängt insbesondere vom Eintrittsalter ab.",
+      "disclosure": "SP1 und SP2 enthalten Gesundheitsfragen im Antrag. SPU gilt ausschließlich nach einem Unfall und kommt ohne Gesundheitsprüfung aus. Es gelten die Tarifbedingungen. Dein Beitrag hängt vor allem davon ab, wie alt du beim Einstieg bist.",
       "options": {
         "sp2": {
           "code": "SP2",
           "useCase": "Krankheit und Unfall",
           "title": "Klinik 2-Bett",
           "price": "z. B. 33,41 EUR/Monat mit 30 Jahren",
-          "description": "Der ausgewogene Schutz für mehr Komfort und privatärztliche Behandlung im Krankenhaus.",
+          "description": "Zimmer zu zweit, und du suchst dir den Arzt aus.",
           "features": [
             "Zweibettzimmer",
             "Privatärztliche Behandlung",
@@ -399,7 +399,7 @@
           "useCase": "Krankheit und Unfall",
           "title": "Klinik 1-Bett",
           "price": "z. B. 50,72 EUR/Monat mit 30 Jahren",
-          "description": "Der umfassendere Weg, wenn dir Ruhe, Privatsphäre und zusätzliche Familienleistungen wichtig sind.",
+          "description": "Dein eigenes Zimmer, dein Wunscharzt und mehr Leistungen für die Familie.",
           "features": [
             "Ein- oder Zweibettzimmer",
             "Privatärztliche Behandlung",
@@ -413,31 +413,31 @@
           "useCase": "Ausschließlich nach Unfall",
           "title": "Klinik bei Unfall",
           "price": "z. B. 7,00 EUR/Monat mit 30 Jahren",
-          "description": "Der günstige Einstieg für Privatpatienten-Komfort, wenn eine stationäre Behandlung durch einen Unfall nötig wird.",
+          "description": "Eigenes Zimmer und Wunscharzt, wenn du nach einem Unfall ins Krankenhaus musst.",
           "features": [
             "Ein- oder Zweibettzimmer nach Unfall",
             "Privatärztliche Behandlung nach Unfall",
             "Freie Krankenhauswahl nach Tarifbedingungen",
             "Ohne Gesundheitsprüfung"
           ],
-          "result": "SPU: Privatpatienten-Komfort nach Unfall"
+          "result": "SPU: Zimmer und Wunscharzt nach Unfall"
         }
       }
     },
     "benefits": {
       "eyebrow": "Leistung vor Preis",
       "title": "Im Ernstfall zählt, was wirklich versichert ist.",
-      "subtitle": "Die gesetzliche Krankenkasse übernimmt die medizinisch notwendige Versorgung. Hier siehst du, welche Wahlleistungen die SDK-Klinik-Tarife ergänzen. DKV UZ1 ist der separate Weg fürs Einbettzimmer ohne privatärztliche Behandlung.",
+      "subtitle": "Die gesetzliche Krankenkasse übernimmt die medizinisch notwendige Versorgung. Zimmer und Arztwahl kommen erst mit einem Zusatztarif dazu. DKV UZ1 zahlt nur das Einbettzimmer, ohne privatärztliche Behandlung.",
       "contextTitle": "SDK: Der Tarif bestimmt den Anlass",
-      "contextBody": "SP1 und SP2 greifen im vereinbarten Umfang bei Krankheit und Unfall. SPU übernimmt die Klinik-Extras ausschließlich nach einem Unfall.",
+      "contextBody": "SP1 und SP2 zahlen bei Krankheit und Unfall. SPU zahlt ausschließlich nach einem Unfall.",
       "cards": {
         "doctor": {
           "title": "Privatärztliche Behandlung",
-          "body": "Behandlung durch Chefarzt oder Belegarzt; die Erstattung ist in den SDK Klinik-Tarifen nicht auf die GOÄ-Höchstsätze begrenzt."
+          "body": "Dich behandelt der Chefarzt oder ein Belegarzt. Die SDK erstattet auch über den Höchstsätzen der Gebührenordnung für Ärzte (GOÄ)."
         },
         "room": {
           "title": "Mehr Ruhe im Zimmer",
-          "body": "SP2 sichert das Zweibettzimmer. SP1 bietet Ein- oder Zweibettzimmer. SPU übernimmt diese Wahlleistung nur nach einem Unfall."
+          "body": "SP2 zahlt das Zweibettzimmer, SP1 das Ein- oder Zweibettzimmer. SPU zahlt das Zimmer nur nach einem Unfall."
         },
         "choice": {
           "title": "Mehr Wahl bei der Klinik",
@@ -456,7 +456,7 @@
       "parents": {
         "label": "Werdende Eltern · SDK",
         "title": "Elternschutz öffnet den Weg fürs Kind",
-        "body": "Ist ein Elternteil am Tag der Geburt im SDK-Klinik-Tarif versichert und geht die Anmeldung deines Kindes binnen zwei Monaten bei der SDK ein, gilt sein Schutz rückwirkend ab Geburt. Ohne Gesundheitsprüfung, Risikozuschlag oder neue Leistungsausschlüsse, höchstens im Umfang des besser versicherten Elternteils. Eine Vorversicherungszeit ist nicht nötig.",
+        "body": "Ist ein Elternteil am Tag der Geburt im SDK-Kliniktarif versichert und geht die Anmeldung deines Kindes binnen zwei Monaten bei der SDK ein, gilt sein Schutz rückwirkend ab Geburt. Ohne Gesundheitsprüfung, Risikozuschlag oder neue Leistungsausschlüsse, höchstens im Umfang des besser versicherten Elternteils. Eine Vorversicherungszeit ist nicht nötig.",
         "items": [
           "Geburtsschäden und angeborene Krankheiten sind innerhalb des gewählten Tarifs eingeschlossen",
           "Für SP1 beim Kind braucht ein Elternteil selbst SP1",
@@ -493,7 +493,7 @@
       "midwife": {
         "eyebrow": "Hebamme und Geburt",
         "title": "Deine Hebamme: Wer zahlt was?",
-        "lead": "Die meiste Hebammenhilfe zahlt deine Krankenkasse. Was die Klinik-Tarife von SDK und Bayerischer zusätzlich übernehmen, siehst du hier im Überblick. Beleghebammen arbeiten freiberuflich im Kreißsaal. Eine Beleghebamme kannst du dir auch selbst aussuchen, sie begleitet dich dann zur Geburt in die Klinik.",
+        "lead": "Die meiste Hebammenhilfe zahlt deine Krankenkasse. Was die Kliniktarife von SDK und Bayerischer zusätzlich übernehmen, siehst du hier im Überblick. Beleghebammen arbeiten freiberuflich im Kreißsaal. Eine Beleghebamme kannst du dir auch selbst aussuchen, sie begleitet dich dann zur Geburt in die Klinik.",
         "rows": [
           {
             "who": "Deine Krankenkasse",
@@ -562,7 +562,7 @@
     "trust": {
       "eyebrow": "Digital vergleichen, persönlich begleitet",
       "title": "Du entscheidest informiert, und bleibst nicht allein.",
-      "subtitle": "Healio ordnet Leistungen und Grenzen vor deiner Entscheidung ein und bleibt auch nach dem Abschluss erreichbar.",
+      "subtitle": "Wir zeigen dir vorher, was ein Tarif zahlt und was nicht. Auch nach dem Abschluss erreichst du uns.",
       "cards": {
         "broker": {
           "title": "Registrierter Makler",
@@ -570,11 +570,11 @@
         },
         "clarity": {
           "title": "Bedingungen zuerst verstehen",
-          "body": "Wir trennen Krankheit, Unfall und Familienleistungen, bevor du deinen Beitrag berechnest."
+          "body": "Krankheit, Unfall, Familie: Du siehst vorher, wofür welcher Tarif zahlt."
         },
         "support": {
           "title": "Danach persönlich erreichbar",
-          "body": "Bei Fragen zum Antrag, Vertrag oder Leistungsfall erreichst du Healio persönlich."
+          "body": "Fragen zum Antrag, zum Vertrag oder zu einer Erstattung? Du erreichst uns persönlich."
         }
       }
     },
@@ -588,11 +588,11 @@
         },
         {
           "q": "Ist SPU eine vollwertige Krankenhauszusatzversicherung?",
-          "a": "SPU bietet umfassende Klinik-Extras, aber nur bei unfallbedingter Behandlung. Für einen Krankenhausaufenthalt wegen Krankheit leistet SPU nicht. Dafür kommt der Tarif ohne Gesundheitsprüfung aus."
+          "a": "Nein. SPU zahlt Zimmer und Wahlarzt nur, wenn du nach einem Unfall ins Krankenhaus musst. Bei Krankheit zahlt SPU nicht. Dafür kommt der Tarif ohne Gesundheitsprüfung aus."
         },
         {
           "q": "Gibt es Wartezeiten?",
-          "a": "Die SDK Klinik-Tarife haben keine tarifliche Wartezeit für neue Versicherungsfälle ab Versicherungsbeginn. Bereits vorher eingetretene Fälle sind nicht versichert. DKV UZ1 hat drei Monate allgemeine Wartezeit und acht Monate für Entbindung; die allgemeine Wartezeit entfällt bei Unfall. Bei der Bayerischen gibt es keine allgemeine Wartezeit, für Entbindung und Psychotherapie gelten acht Monate, nach einem Unfall entfallen sie. Eine schon bestehende Schwangerschaft wird nicht rückwirkend versichert."
+          "a": "Die SDK Kliniktarife haben keine tarifliche Wartezeit für neue Versicherungsfälle ab Versicherungsbeginn. Bereits vorher eingetretene Fälle sind nicht versichert. DKV UZ1 hat drei Monate allgemeine Wartezeit und acht Monate für Entbindung; die allgemeine Wartezeit entfällt bei Unfall. Bei der Bayerischen gibt es keine allgemeine Wartezeit, für Entbindung und Psychotherapie gelten acht Monate, nach einem Unfall entfallen sie. Eine schon bestehende Schwangerschaft wird nicht rückwirkend versichert."
         },
         {
           "q": "Muss ich Gesundheitsfragen beantworten?",
@@ -616,7 +616,7 @@
       "selector": "Unsicher, ob SP2, SP1 oder SPU zu dir passt? Zögere nicht und frag uns.",
       "result": "Der Rechner öffnet sich in einem neuen Tab. Hängst du dort irgendwo? Frag uns per WhatsApp.",
       "supportTitle": "Fragen? Frag uns einfach",
-      "supportBody": "Vor dem Antrag, beim Antrag oder im Leistungsfall: Zögere nicht und frag uns."
+      "supportBody": "Vor dem Antrag, beim Antrag oder wenn eine Rechnung kommt: Frag uns einfach."
     },
     "final": {
       "eyebrow": "Bereit für deine Entscheidung?",

@@ -15,7 +15,7 @@ import { direkteMaske } from '@/components/LeadCaptureProvider';
 import { useStationaerSelection } from '@/lib/stationaer-selection';
 import { useAmbulantStufe } from '@/lib/ambulant-stufe';
 import { useAmbulantGeburtsjahr } from '@/lib/ambulant-geburtsjahr';
-import GuidedCallbackButton from '@/components/guided/GuidedCallbackButton';
+import HomeCoverLink from '@/components/home/HomeCoverLink';
 import { scrollToTarget } from '@/components/guided/SelfServiceEntryActions';
 import { GUIDED_CALLBACK_ENABLED, getGuidedProduct } from '@/lib/guided-callback';
 import { UKV_URL } from '@/components/sections/dental/dentalLinks';
@@ -52,8 +52,8 @@ const Header = () => {
   const isInpatient = location.pathname === '/stationaer' || location.pathname === '/en/inpatient';
   const guidedSurface = GUIDED_CALLBACK_ENABLED && (isHome || isAmbulant || isDental || isInpatient);
   const guidedProduct = getGuidedProduct(location.pathname);
-  // Frank 01.11.2026: Auf den Produktseiten führt der Kopfknopf zum Onlineabschluss,
-  // nur die Startseite behält den Termin.
+  // Frank 01.11.2026: Auf den Produktseiten führt der Kopfknopf zum Onlineabschluss.
+  // Seit 28.12.2026 führt er auf der Startseite zu den Schutzkarten statt zum Termin.
   const selfServiceTarget = guidedSurface ? { ambulant: 'tarifwahl', zahn: 'zahn-check', stationaer: 'tarife' }[guidedProduct] : undefined;
   // Frank 20.11.2026: Steht „abschließen“ oben, öffnet der Knopf gleich den Antrag,
   // nicht erst die Tarifwahl. Für Stationär und (seit 21.11.2026) Ambulant auf deutschen
@@ -453,9 +453,9 @@ const Header = () => {
             {t('langSwitch')}
           </button>
           {selfServiceTarget ? selfServiceLink('desktop', 'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-home-mint px-5 text-sm font-bold text-home-midnight transition hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white') : guidedSurface ? (
-            <GuidedCallbackButton product={guidedProduct} className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-home-mint px-5 text-sm font-bold text-home-midnight transition hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-              {lang === 'de' ? 'Termin buchen' : 'Book an appointment'}<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-            </GuidedCallbackButton>
+            <HomeCoverLink placement="header-desktop" className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-home-mint px-5 text-sm font-bold text-home-midnight transition hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              {t('nav.schutzWaehlen')}<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </HomeCoverLink>
           ) : isAmbulant ? (
             <AnimatePresence initial={false}>
               {showSolidHeader && ambulantCtaReady && (
@@ -551,9 +551,9 @@ const Header = () => {
 
         {selfServiceTarget && showSolidHeader && !mobileMenuOpen && selfServiceLink('mobile', 'absolute right-[4.5rem] inline-flex min-h-11 items-center justify-center rounded-full bg-home-mint px-4 text-sm font-bold text-home-midnight transition hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:hidden')}
         {guidedSurface && !selfServiceTarget && showSolidHeader && !mobileMenuOpen && (
-          <GuidedCallbackButton product={guidedProduct} data-guided-header="mobile" className="absolute right-[4.5rem] inline-flex min-h-11 items-center justify-center rounded-full bg-home-mint px-4 text-sm font-bold text-home-midnight transition hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:hidden">
-            {lang === 'de' ? 'Termin buchen' : 'Book appointment'}
-          </GuidedCallbackButton>
+          <HomeCoverLink placement="header-mobile" className="absolute right-[4.5rem] inline-flex min-h-11 items-center justify-center rounded-full bg-home-mint px-4 text-sm font-bold text-home-midnight transition hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:hidden">
+            {t('nav.schutzWaehlen')}
+          </HomeCoverLink>
         )}
 
         <button
@@ -670,7 +670,7 @@ const Header = () => {
                 className="w-full max-w-xs bg-home-mint hover:bg-home-mint-active text-home-midnight py-6 text-lg shadow-xl shadow-home-mint/20 rounded-xl mt-6 border-0 shrink-0"
               >
                 {selfServiceTarget ? selfServiceLink('menu', undefined, () => setMobileMenuOpen(false)) : guidedSurface ? (
-                  <GuidedCallbackButton product={guidedProduct} onClick={() => setMobileMenuOpen(false)}>{lang === 'de' ? 'Termin buchen' : 'Book an appointment'}</GuidedCallbackButton>
+                  <HomeCoverLink placement="header-menu" onClick={() => setMobileMenuOpen(false)}>{t('nav.schutzWaehlen')}</HomeCoverLink>
                 ) : isHome ? (
                   <a href={KASSENBOOST_COMPARE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
                     {ctaLabel}

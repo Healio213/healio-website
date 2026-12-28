@@ -5,13 +5,13 @@ export default {
   slug: 'riester-kuendigen',
   seo: {
     title: 'Riester kündigen? Erst prüfen, dann entscheiden | Healio',
-    description: 'Bevor du deinen Riester-Vertrag kündigst: Eine Auszahlung kann Zulagen und Steuervorteile kosten. Drei Alternativen, fünf Prüffragen, ein unverbindlicher Check.',
+    description: 'Bevor du deinen Riestervertrag kündigst: Eine Auszahlung kann Zulagen und Steuervorteile kosten. Drei Alternativen, fünf Prüffragen, ein unverbindlicher Check.',
     ogImageAlt: 'Healio: Riester kündigen oder erst prüfen',
   },
   hero: {
     brotkrume: 'Riester kündigen?',
     eyebrow: 'Kurz vor dem Kündigungsschreiben',
-    h1: 'Riester-Vertrag kündigen? Nicht kündigen, erst prüfen.',
+    h1: 'Riestervertrag kündigen? Nicht kündigen, erst prüfen.',
     unterzeile: 'Wer mit Auszahlung kündigt, muss Zulagen und Steuervorteile grundsätzlich zurückzahlen. Oft gibt es einen Weg, der weniger kostet: weiterlaufen lassen, ruhen lassen oder übertragen.',
     fussnote: 'Allgemeine Information. Welcher Weg für deinen Vertrag passt, hängt von seinen Bedingungen ab.',
     linkInhalt: 'Lesen, was eine Kündigung auslöst',
@@ -63,7 +63,7 @@ export default {
       ueberschrift: 'Was ein neuer Vertrag an Zulage hätte',
       unterzeile: 'Rechne aus, welche Zulage ein neuer Vertrag mit deinem heutigen Beitrag hätte. Deinen alten Vertrag vergleichen wir anschließend mit dir.',
       labels: {
-        monatsbeitrag: 'Welchen Monatsbeitrag zahlst du heute in deinen Riester-Vertrag?',
+        monatsbeitrag: 'Welchen Monatsbeitrag zahlst du heute in deinen Riestervertrag?',
         kinder: 'Hast du Kinder, für die eine Kinderzulage in Frage kommt?',
       },
       hinweise: {
@@ -117,7 +117,7 @@ export default {
   passt: {
     passtTitel: 'Der Check hilft dir, wenn',
     passtItems: [
-      'du gerade überlegst, deinen Riester-Vertrag zu kündigen,',
+      'du gerade überlegst, deinen Riestervertrag zu kündigen,',
       'du nicht weißt, wie viel Förderung schon in deinem Vertrag steckt,',
       'du das Geld nicht sofort brauchst und eine Alternative suchst.',
     ],
@@ -146,5 +146,5 @@ export default {
   verwandt: ['riester', 'ehepartner', 'eltern', 'elternzeit', 'unter-25', 'selbststaendige', 'kindergeld-endet'],
   weiterlesen: ['riester-kuendigen-oder-behalten', 'riester-jahresmitteilung-checkliste', 'altersvorsorgedepot-geld-entnehmen'],
   weiterlesenTitel: 'Ratgeber vor der Entscheidung',
-  fussHinweis: 'Hier geht es allgemein um die Kündigung geförderter Riester-Verträge. Das ist keine Rechts- oder Steuerberatung, für deinen Vertrag gelten seine eigenen Bedingungen. Wertpapiere in einem neuen Vertrag ohne Garantie schwanken im Kurs.',
+  fussHinweis: 'Hier geht es allgemein um die Kündigung geförderter Riesterverträge. Das ist keine Rechts- oder Steuerberatung, für deinen Vertrag gelten seine eigenen Bedingungen. Wertpapiere in einem neuen Vertrag ohne Garantie schwanken im Kurs.',
 };

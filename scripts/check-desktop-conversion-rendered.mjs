@@ -12,7 +12,7 @@ const outputDir = path.resolve('docs/desktop-2026-10-07/pruefung');
 // /zahn springt zum Zahn-Check. Externe Ziele werden nur am Link geprüft, nicht
 // angeklickt (sonst öffnet sich das Fenster vor dem Rechner).
 const routes = [
-  { path: '/', key: 'home', destination: { host: 'calendar.google.com' } },
+  { path: '/', key: 'home', destination: 'schutz' },
   { path: '/ambulant', key: 'ambulant', destination: { host: 'insurances-online.levelnine.biz', tariffs: 'SDKAP1@' } },
   { path: '/zahn', key: 'zahn', destination: 'zahn-check' },
   { path: '/stationaer', key: 'stationaer', destination: { host: 'insurances-online.levelnine.biz', tariffs: 'SDKSP2@' } },
@@ -22,7 +22,7 @@ await fs.mkdir(outputDir, { recursive: true });
 const browser = await puppeteer.launch({ headless: true });
 const report = { desktop: [], mobile: [], breakpoints: [], navigation: [] };
 const mobileHeadlines = {
-  '/': 'Passender Schutz. Gemeinsam geklärt.',
+  '/': 'Zahnarzt, Brille, Heilpraktiker. Warum zahlst du das noch selbst?',
   '/ambulant': 'Warum zahlst du Heilpraktiker und Brille noch selbst? Bis zu 3.000 EUR zurück, ohne Wartezeit.',
   '/zahn': 'Starker Schutz für deine Zähne.',
   '/stationaer': 'Dein Zimmer. Deine Arztwahl.',

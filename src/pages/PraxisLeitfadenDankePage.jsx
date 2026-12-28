@@ -136,7 +136,7 @@ const PraxisLeitfadenDankePage = () => {
                 Und wie steht es um dich?
               </h2>
               <p className="mt-3 leading-7 text-slate-600">
-                Du kümmerst dich den ganzen Tag um andere. Mit unserer kostenlosen App Healio Tree spielst du mal
+                Du kümmerst dich den ganzen Tag um andere. Mit unserer App Healio Tree spielst du mal
                 deine eigene Rente, deine Steuern und deine Absicherung durch. Ohne Anmeldung, und wir sehen nichts
                 von dem, was du eintippst.
               </p>

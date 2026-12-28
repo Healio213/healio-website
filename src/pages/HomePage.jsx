@@ -42,7 +42,7 @@ const HomePage = () => {
     <>
       <SEOHead
         title="Healio - Ganzheitliche Gesundheit & Bonusoptimierung | healio.de"
-        description="Healio revolutioniert Gesundheit durch intelligente Bonusoptimierung. Maximiere deine Gesundheitsvorteile mit unserem innovativen Konzept. Jetzt kostenlos entdecken."
+        description="Zusatzschutz für Heilpraktiker, Zähne und Klinik auswählen, Beitrag ansehen und online abschließen. Dein Kassenbonus kann mitzahlen."
         canonicalUrl="https://healio.de/"
         ogTitle="Healio - Ganzheitliche Gesundheit & Bonusoptimierung"
         ogDescription="Maximiere deine Gesundheitsvorteile mit Healio. Bis zu 100% Erstattung für Heilpraktiker, Massagen und mehr durch clevere Kombination aus Zusatzversicherung und IKK Bonusprogramm."

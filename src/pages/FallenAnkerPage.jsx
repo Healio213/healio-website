@@ -182,7 +182,7 @@ const TEXTE = {
       },
       {
         q: 'Kostet mich das etwas?',
-        a: 'Nein. Den Beitrag von 4 % zahlt dein Arbeitgeber. Nur wenn du selbst etwas dazulegst, geht das von deinem Bruttolohn ab. Die Beratung ist für dich kostenlos.'
+        a: 'Nein. Den Beitrag von 4 % zahlt dein Arbeitgeber. Nur wenn du selbst etwas dazulegst, geht das von deinem Bruttolohn ab. Für die Beratung zahlst du nichts.'
       },
       {
         q: 'Was passiert, wenn ich den Arbeitgeber wechsle?',

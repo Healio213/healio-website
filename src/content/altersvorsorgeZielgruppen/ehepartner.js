@@ -56,7 +56,7 @@ export default {
       { titel: 'Zwei eigene Verträge', text: 'Jeder von euch braucht einen eigenen Vertrag. Der förderberechtigte Partner zahlt seinen Beitrag, der mitgeförderte mindestens 120 EUR im Jahr.' },
       { titel: 'Die Höhe hängt am Partner', text: 'Berechnet wird die Zulage des mitgeförderten Partners anhand der geförderten Beiträge des anderen, höchstens 175 EUR. Zahlt der förderberechtigte Partner wenig ein, kann sie kleiner ausfallen.' },
       { titel: 'Wenn ihr euch trennt', text: 'Leben die Partner dauernd getrennt, fällt die Voraussetzung für die mittelbare Förderung weg. Dann zählt nur noch eine eigene Förderberechtigung.' },
-      { titel: 'Riester-Verträge in der Ehe', text: 'Nicht kündigen, erst prüfen. Wechselt der förderberechtigte Partner ins neue Fördersystem, hat das auch Folgen für den mitgeförderten Partner. Das rechnen wir vorher für euch beide durch.', link: { to: '/altersvorsorgedepot/riester', label: 'Riester-Umzug im Überblick' } },
+      { titel: 'Riesterverträge in der Ehe', text: 'Nicht kündigen, erst prüfen. Wechselt der förderberechtigte Partner ins neue Fördersystem, hat das auch Folgen für den mitgeförderten Partner. Das rechnen wir vorher für euch beide durch.', link: { to: '/altersvorsorgedepot/riester', label: 'Riester-Umzug im Überblick' } },
     ],
   },
   rechner: {
@@ -141,7 +141,7 @@ export default {
     { id: 'gesetz', wofuer: 'Höchstbetrag 175 EUR und Mindestbeitrag 120 EUR' },
     { id: 'zfaFoerderung', wofuer: 'Wer mittelbar gefördert werden kann' },
     { id: 'rv84', wofuer: 'Startbonus nur bei eigener Berechtigung' },
-    { id: 'zfa', wofuer: 'Förderwechsel bei Riester-Verträgen' },
+    { id: 'zfa', wofuer: 'Förderwechsel bei Riesterverträgen' },
     { id: 'rv10a', wofuer: 'Wer selbst förderberechtigt ist' },
   ],
   weiterlesen: ['altersvorsorgedepot-wer-ist-berechtigt', 'altersvorsorgedepot-was-ist-das'],

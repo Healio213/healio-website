@@ -4,7 +4,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { KASSENBOOST_COMPARE_URL } from '@/config/kassenBoost';
 import { useLanguage } from '@/hooks/useLanguage';
 import { GUIDED_CALLBACK_ENABLED } from '@/lib/guided-callback';
-import GuidedCallbackButton from '@/components/guided/GuidedCallbackButton';
+import { TerminNebenweg } from '@/components/guided/SelfServiceEntryActions';
+import HomeCoverLink from '@/components/home/HomeCoverLink';
+import HomeLifeTopics from '@/components/home/HomeLifeTopics';
 import HomeContributionExample from '@/components/home/HomeContributionExample';
 import { getGuidedHomeContent } from '@/components/home/guidedHomeContent';
 
@@ -37,24 +39,24 @@ const content = {
       },
     ],
     productsTitle: 'Welche Leistungen sind dir wichtig?',
-    productsText: 'Vertiefe den Bereich, der zu deinem Alltag passt. Du siehst zuerst die Leistungen und ihre Grenzen.',
+    productsText: 'Such dir den Bereich aus, der zu deinem Alltag passt. Auf jeder Seite stehen Leistungen, Grenzen und Beitrag.',
     products: [
       {
         routeKey: 'ambulant',
         title: 'Heilpraktiker, Brille und Vorsorge.',
-        text: 'Ambulanter Zusatzschutz für Heilpraktiker, Osteopathie, Sehhilfen und Vorsorge. Prüfe, welche Erstattung der jeweilige Tarif vorsieht.',
+        text: 'Die Sitzung beim Heilpraktiker, die neue Brille, die Vorsorge: Im Tarif Ambulant 100 bekommst du dafür zusammen bis zu 3.000 EUR in zwei Jahren erstattet.',
         link: 'Ambulante Leistungen ansehen',
       },
       {
         routeKey: 'zahn',
         title: 'Zahnersatz und Prophylaxe.',
-        text: 'Vergleiche Erstattung, Eigenanteil und die Regeln für bereits angeratene Behandlungen. Der Zahn-Check zeigt dir den passenden nächsten Schritt.',
+        text: 'Ein Implantat kostet schnell 3.000 EUR, die Kasse zahlt nur den Festzuschuss. Der Zahn-Check zeigt dir mit vier kurzen Fragen, welcher Weg zu dir passt.',
         link: 'Zahnleistungen ansehen',
       },
       {
         routeKey: 'stationaer',
         title: 'Zimmer und Arztwahl im Krankenhaus.',
-        text: 'Ein- oder Zweibettzimmer, wahlärztliche Leistungen oder Unfallschutz: Sieh dir an, welche Wahlmöglichkeiten tatsächlich im Vertrag stehen.',
+        text: 'Ein eigenes Zimmer, der Chefarzt oder nur der Schutz nach einem Unfall: Du siehst je Tarif, was wirklich im Vertrag steht.',
         link: 'Klinikleistungen ansehen',
       },
     ],
@@ -68,11 +70,11 @@ const content = {
       },
       {
         title: 'Persönlich erreichbar',
-        text: 'Bei Fragen zu Auswahl, Vertrag und Belegen begleiten wir dich auch nach dem Abschluss.',
+        text: 'Fragen zu Vertrag oder Rechnung? Wir helfen dir auch nach dem Abschluss.',
       },
       {
         title: 'Grenzen vor dem Abschluss',
-        text: 'Leistungen, Beiträge, Voraussetzungen und Tarifgrenzen stellen wir gegenüber, bevor du dich entscheidest.',
+        text: 'Was ein Tarif nicht zahlt, liest du vorher. Nicht erst, wenn die Rechnung da ist.',
       },
     ],
     primaryCta: 'Jetzt Kassenpotenzial berechnen',
@@ -96,7 +98,7 @@ const content = {
       },
     ],
     productsTitle: 'Which benefits matter to you?',
-    productsText: 'Explore the area that fits your everyday needs. Understand the benefits and their limits first.',
+    productsText: 'Pick the area that fits your everyday life. Every page shows benefits, limits and premium.',
     products: [
       {
         routeKey: 'ambulant',
@@ -147,7 +149,6 @@ const DesktopHomeJourney = ({ language = 'de' }) => {
       trustTitle: guidedCopy.trustTitle,
       trustText: guidedCopy.trustText,
       primaryCta: guidedCopy.cta,
-      ctaHint: guidedCopy.hint,
     } : {}),
   };
   const { getPath } = useLanguage();
@@ -232,6 +233,8 @@ const DesktopHomeJourney = ({ language = 'de' }) => {
 
       {GUIDED_CALLBACK_ENABLED && <HomeContributionExample language={language} compact idPrefix="desktop-home-contribution" />}
 
+      {language === 'de' && <HomeLifeTopics />}
+
       <section
         id="desktop-home-trust"
         className="bg-home-midnight py-20 text-white xl:py-24"
@@ -247,9 +250,9 @@ const DesktopHomeJourney = ({ language = 'de' }) => {
             </h2>
             <p className="mt-5 max-w-[45ch] text-lg leading-8 text-[#d4e1e5]">{copy.trustText}</p>
             {GUIDED_CALLBACK_ENABLED ? (
-              <GuidedCallbackButton product="any" className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-home-mint px-7 py-4 font-display text-base font-extrabold text-home-midnight transition-colors hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <HomeCoverLink placement="desktop-trust" className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-home-mint px-7 py-4 font-display text-base font-extrabold text-home-midnight transition-colors hover:bg-home-mint-active focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {copy.primaryCta}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-              </GuidedCallbackButton>
+              </HomeCoverLink>
             ) : <a
               href={KASSENBOOST_COMPARE_URL}
               target="_blank"
@@ -259,7 +262,9 @@ const DesktopHomeJourney = ({ language = 'de' }) => {
               {copy.primaryCta}
               <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </a>}
-            <p className="mt-4 text-sm leading-6 text-[#c5d6de]">{copy.ctaHint}</p>
+            {GUIDED_CALLBACK_ENABLED
+              ? <TerminNebenweg product="any" tone="dark" className="mt-4" />
+              : <p className="mt-4 text-sm leading-6 text-[#c5d6de]">{copy.ctaHint}</p>}
           </div>
 
           <ul className="divide-y divide-[#49606d] border-y border-[#49606d]">

@@ -10,6 +10,7 @@ import { GUIDED_CALLBACK_ENABLED } from '@/lib/guided-callback';
 import DesktopHomeJourney from '@/components/desktop/DesktopHomeJourney';
 import InsurancePathway from '@/components/home/InsurancePathway';
 import HowHealioWorks from '@/components/home/HowHealioWorks';
+import HomeLifeTopics from '@/components/home/HomeLifeTopics';
 import HomeTrust from '@/components/home/HomeTrust';
 import AudienceLinks from '@/components/home/AudienceLinks';
 import HomeFinalCTA from '@/components/home/HomeFinalCTA';
@@ -92,6 +93,7 @@ const MainHomePage = () => {
         <div className="lg:hidden">
         <HowHealioWorks />
         <InsurancePathway />
+        {lang === 'de' && <HomeLifeTopics />}
         <HomeTrust />
         <HomeFinalCTA />
         {/* Experiment Handy-Conversion 10/2026: Der Abschnitt wiederholt die Hero-Karten

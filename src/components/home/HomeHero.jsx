@@ -13,7 +13,7 @@ import useDesktopLayout from '@/hooks/useDesktopLayout';
 import { trackEvent } from '@/lib/analytics';
 import { getDesktopLeadContent } from '@/components/desktop/desktopLeadContent';
 import { GUIDED_CALLBACK_ENABLED } from '@/lib/guided-callback';
-import GuidedCallbackButton from '@/components/guided/GuidedCallbackButton';
+import HomeCoverLink from './HomeCoverLink';
 import { getGuidedHomeContent } from './guidedHomeContent';
 
 const entranceEase = [0.16, 1, 0.3, 1];
@@ -64,7 +64,7 @@ const HomeHero = () => {
   });
 
   // Mobil: kurze Texte, die große Szene und die ursprünglichen Wischkarten bleiben sichtbar.
-  // Der begleitete Weg nutzt gebuchte Gesprächstermine mit dem Healio-Team.
+  // Seit 28.12.2026 führt der Hauptknopf zu den Schutzkarten, nicht mehr zum Termin.
   return (
     <div ref={heroRef}>
       <DesktopLead surface="home" language={lang} />
@@ -119,14 +119,9 @@ const HomeHero = () => {
 
           <motion.div {...entrance(0.21)} className="order-2 mt-6 flex flex-col items-start md:mt-5">
             {GUIDED_CALLBACK_ENABLED ? (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <GuidedCallbackButton product="any" className="home-focus inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-home-mint px-6 py-3 font-display text-base font-extrabold leading-6 text-home-midnight transition hover:bg-home-mint-active">
-                  {guidedCopy.cta}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-                </GuidedCallbackButton>
-                <Link to={getPath('leistungen')} className="home-focus inline-flex min-h-11 items-center gap-2 font-semibold text-home-mint-active underline underline-offset-4">
-                  {guidedCopy.discoverCta}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-              </div>
+              <HomeCoverLink placement="mobile-hero" className="home-focus inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-home-mint px-6 py-3 font-display text-base font-extrabold leading-6 text-home-midnight transition hover:bg-home-mint-active">
+                {guidedCopy.cta}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+              </HomeCoverLink>
             ) : <a
               href={KASSENBOOST_COMPARE_URL}
               target="_blank"

@@ -16,7 +16,7 @@ Unser Konzept kombiniert die ambulante Zusatzversicherung der SDK Süddeutsche K
 
 Schritt 1: Du schließt eine ambulante Zusatzversicherung bei der SDK ab. Das geht komplett online in wenigen Minuten und greift ohne Wartezeit ab dem ersten Tag. Gesundheitsfragen werden gestellt, müssen wahrheitsgemäß beantwortet werden.
 
-Schritt 2: Optional wechselst du zur IKK Classic als gesetzliche Krankenkasse. Das ist kostenlos, die IKK erledigt die Kündigung bei deiner alten Kasse. 98% aller Leistungen sind bei allen gesetzlichen Kassen identisch.
+Schritt 2: Optional wechselst du zur IKK Classic als gesetzliche Krankenkasse. Das kostet dich nichts, die IKK erledigt die Kündigung bei deiner alten Kasse. 98% aller Leistungen sind bei allen gesetzlichen Kassen identisch.
 
 Wichtig bei laufenden Behandlungen: Die Kündigung der alten Krankenkasse wird automatisch erledigt, aber laufende Behandlungen werden aus Datenschutzgründen nicht automatisch von der alten Krankenkasse an die IKK Classic übertragen. Kunden sollen die IKK Classic nach dem Wechsel einmal kurz informieren, wenn bereits eine laufende Behandlung besteht und bei welchem Arzt, Therapeuten oder Behandler diese stattfindet. Dann kann die IKK die Versorgung sauber zuordnen und die notwendigen Informationen beim Behandler anfragen. Nita soll das beruhigend erklären: Das ist kein Problem und kein zusätzlicher Antrag, sondern ein kurzer Hinweis, damit es nahtlos weiterlaufen kann.
 
@@ -237,7 +237,7 @@ Schritt 2: Die IKK Classic kündigt deine alte Kasse automatisch für dich. Du m
 
 Schritt 3: Nach Ablauf der Kündigungsfrist bist du bei der IKK versichert und kannst sofort das volle Bonusprogramm nutzen.
 
-98% aller Leistungen sind bei allen gesetzlichen Kassen identisch. Der Wechsel ist kostenlos und ohne Risiko.
+98% aller Leistungen sind bei allen gesetzlichen Kassen identisch. Der Wechsel kostet dich nichts.
 
 ---
 
@@ -299,10 +299,10 @@ Grundsätzlich für alle gesetzlich Versicherten in Deutschland. Besonders profi
 
 ## Für Heilpraktiker und Hebammen — Partnerschaft
 
-HEALIO bietet eine kostenlose Netzwerkpartnerschaft:
+HEALIO bietet eine unverbindliche Netzwerkpartnerschaft:
 - Patienten können sich Therapien leisten, dank Gesundheitsbudget von bis zu 3.000 Euro in 2 Jahren
 - Für die Praxis: Weniger Therapieabbrüche, Behandlungspläne werden durchgezogen, das bedeutet planbare Auslastung
-- Kostenloses Flyer-Startpaket für die Praxis
+- Flyer-Startpaket für die Praxis
 - Alle Informationen auf healio.de/partner, für Hebammen auf healio.de/hebammen
 
 Speziell für Hebammen: Sie sind für werdende Eltern die Vertrauensperson Nummer eins und geben lediglich einen Hinweis weiter. Sie beraten nicht, verkaufen nichts und tragen keine Verantwortung, die Eltern kümmern sich um alles Weitere selbst. Damit bleibt die berufsrechtliche Neutralität gewahrt. Das wichtigste inhaltliche Argument für Hebammen ist die Timing-Regel im Abschnitt "Krankenhaus für Familien": Für die laufende Geburt ist es zu spät, für das Kind nie.

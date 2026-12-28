@@ -231,7 +231,7 @@ expect(/Es fehlen keine Zähne, es soll kein Zahn gezogen werden und es gibt kei
 // Kieferorthopädie (UKV-Antrag 4.4) kennt keine 2-Jahres-Grenze: Wo ältere Empfehlungen als
 // versichert gelten, steht die Ausnahme Zahnspange dabei, ebenso im Familien-Ergebnis.
 expect((dentalContent.match(/Ausnahme Zahnspange: Da zählt auch eine ältere Empfehlung\./g) || []).length >= 3 && (dentalContent.match(/Exception: for braces, an older recommendation still counts\./g) || []).length >= 3, 'Regelkasten und FAQ zu älteren Empfehlungen brauchen in DE und EN die Ausnahme Zahnspange.');
-expect(/Für Zahnspangen gilt keine 2-Jahres-Grenze\./.test(dentalContent) && /Braces have no 2-year lookback limit\./.test(dentalContent), 'Die UKV-Wegekarte braucht die gesonderte Zahnspangen-Regel in DE und EN.');
+expect(/Bei Zahnspangen zählt auch eine ältere Empfehlung\./.test(dentalContent) && /Braces have no 2-year lookback limit\./.test(dentalContent), 'Die UKV-Wegekarte braucht die gesonderte Zahnspangen-Regel in DE und EN.');
 expect(/warning: 'Ist eine Zahnspange für dein Kind notwendig, angeraten, beabsichtigt oder läuft sie bereits/.test(dentalContent) && /warning: 'If braces for your child are necessary, recommended, intended or underway/.test(dentalContent), 'Das Familien-Ergebnis muss die eigene UKV-Kieferorthopädiefrage wiedergeben.');
 // Ob UKV-Antrag 4.2 schon abgerechnete Behandlungen der letzten 2 Jahre erfasst, ist offen.
 expect(!/(?:fertige Behandlungen mit Rechnung|schon abgerechnete Behandlungen|finished treatment with an invoice|treatments already invoiced)/.test(dentalContent), 'Der Zahn-Check darf nicht behaupten, dass abgerechnete Behandlungen für die Behandlungsfrage nicht zählen.');

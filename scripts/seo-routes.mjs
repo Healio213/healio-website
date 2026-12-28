@@ -141,7 +141,7 @@ export const seoRoutes = [
   {
     path: '/',
     title: 'Versicherungen für Privatkunden & Unternehmen | Healio',
-    description: 'Private Absicherung und betriebliche Vorsorge verständlich verbinden. Healio begleitet unabhängig, digital und persönlich – von Zusatzschutz bis bAV.',
+    description: 'Ambulant, Zahn oder Klinik: Zusatzschutz auswählen, Beitrag ansehen und online abschließen. Dazu betriebliche Vorsorge für Unternehmen und Praxen.',
     canonical: 'https://healio.de',
     keywords: 'Versicherungen Privatkunden, betriebliche Vorsorge, Krankenzusatzversicherung, bAV, bKV, Kassenbonus, Healio',
     lang: 'de',
@@ -162,7 +162,7 @@ export const seoRoutes = [
   {
     path: '/kassenboost',
     title: 'Kassenbonus nutzen: Von KassenBoost zu Healio',
-    description: 'Du hast bei KassenBoost verglichen? Healio zeigt dir, wie du deinen Kassenbonus als Geld auszahlen lässt oder verdreifacht in Zusatzschutz übersetzt. Kostenlos, unabhängig, ohne Datenübergabe.',
+    description: 'Du hast bei KassenBoost verglichen? Healio zeigt dir, wie du deinen Kassenbonus als Geld auszahlen lässt oder verdreifacht in Zusatzschutz übersetzt. Unverbindlich, unabhängig, ohne Datenübergabe.',
     canonical: 'https://healio.de/kassenboost',
     keywords: 'Krankenkassenvergleich, gesetzliche Krankenkasse vergleichen, KassenBoost, Healio, privater Krankenkassenvergleich',
     ogImage: 'https://healio.de/images/kassenboost-bridge-og.png',
@@ -391,7 +391,7 @@ export const seoRoutes = [
   {
     path: '/potenzialanalyse',
     title: 'Potenzialanalyse für KassenBoost, bAV und bKV | Healio',
-    description: 'Kostenlose Potenzialanalyse für KassenBoost als Mitarbeiterzugang, betriebliche Altersvorsorge (bAV), bKV oder ein integriertes Gesamtsystem.',
+    description: 'Unverbindliche Potenzialanalyse für KassenBoost als Mitarbeiterzugang, betriebliche Altersvorsorge (bAV), bKV oder ein integriertes Gesamtsystem.',
     canonical: 'https://healio.de/potenzialanalyse',
     lang: 'de',
     hreflang: { de: 'https://healio.de/potenzialanalyse', en: 'https://healio.de/en/potential-analysis' },
@@ -401,7 +401,7 @@ export const seoRoutes = [
       '@id': 'https://healio.de/potenzialanalyse#webpage',
       url: 'https://healio.de/potenzialanalyse',
       name: 'Potenzialanalyse für KassenBoost, bAV und bKV | Healio',
-      description: 'Kostenlose Potenzialanalyse für KassenBoost als Mitarbeiterzugang, betriebliche Altersvorsorge (bAV), bKV oder ein integriertes Gesamtsystem.',
+      description: 'Unverbindliche Potenzialanalyse für KassenBoost als Mitarbeiterzugang, betriebliche Altersvorsorge (bAV), bKV oder ein integriertes Gesamtsystem.',
       inLanguage: 'de-DE',
       isPartOf: { '@id': 'https://healio.de/#website' },
       about: { '@id': 'https://healio.de/#organization' },
@@ -825,7 +825,7 @@ export const seoRoutes = [
   {
     path: '/tree',
     title: 'Healio Tree: Rente, Steuern und Absicherung durchspielen | Healio',
-    description: 'Kostenlose App von Healio, ohne Anmeldung. Du spielst Rente, Steuern und Absicherung mit deinen eigenen Werten durch. Deine Zahlen bleiben auf deinem Handy.',
+    description: 'App von Healio, ohne Anmeldung. Du spielst Rente, Steuern und Absicherung mit deinen eigenen Werten durch. Deine Zahlen bleiben auf deinem Handy.',
     canonical: 'https://healio.de/tree',
     lang: 'de',
     robots: 'noindex, follow',
@@ -917,7 +917,7 @@ export const seoRoutes = [
   {
     path: '/unternehmen/team-vorteil',
     title: 'Das Geschenk an Ihre Belegschaft, das Sie nichts kostet | Healio',
-    description: 'Kostenloses E-Book für Arbeitgeber: Was in der gesetzlichen Krankenkasse Ihrer Mitarbeitenden bereitliegt und wie Sie es ihnen zugänglich machen, ohne Budget einzusetzen.',
+    description: 'E-Book für Arbeitgeber: Was in der gesetzlichen Krankenkasse Ihrer Mitarbeitenden bereitliegt und wie Sie es ihnen zugänglich machen, ohne Budget einzusetzen.',
     canonical: 'https://healio.de/unternehmen/team-vorteil',
     lang: 'de',
     robots: 'noindex, nofollow',
@@ -925,7 +925,7 @@ export const seoRoutes = [
   {
     path: '/heilberufe-vorsorge/praxis-material',
     title: 'Wenn Patienten an den Kosten scheitern | Material für Praxen | Healio',
-    description: 'Kostenloses E-Book für Praxen in Heilberufen: Was Sie zur Finanzierungsfrage sagen dürfen, ohne zu beraten, und wie Sie Therapieabbrüche aus Kostengründen seltener machen.',
+    description: 'E-Book für Praxen in Heilberufen: Was Sie zur Finanzierungsfrage sagen dürfen, ohne zu beraten, und wie Sie Therapieabbrüche aus Kostengründen seltener machen.',
     canonical: 'https://healio.de/heilberufe-vorsorge/praxis-material',
     lang: 'de',
     robots: 'noindex, nofollow',
@@ -933,7 +933,7 @@ export const seoRoutes = [
   {
     path: '/zahnaerzte/praxis-material',
     title: 'Nach dem Heil- und Kostenplan wird es still | Material für Zahnarztpraxen | Healio',
-    description: 'Kostenloses E-Book für Zahnarztpraxen zur wirtschaftlichen Aufklärung beim Eigenanteil, mit klarer Rollentrennung zwischen Praxis und Versicherungsberatung.',
+    description: 'E-Book für Zahnarztpraxen zur wirtschaftlichen Aufklärung beim Eigenanteil, mit klarer Rollentrennung zwischen Praxis und Versicherungsberatung.',
     canonical: 'https://healio.de/zahnaerzte/praxis-material',
     lang: 'de',
     robots: 'noindex, nofollow',

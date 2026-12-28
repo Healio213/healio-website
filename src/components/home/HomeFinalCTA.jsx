@@ -6,7 +6,8 @@ import { KASSENBOOST_COMPARE_URL } from '@/config/kassenBoost';
 import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import { useLanguage } from '@/hooks/useLanguage';
 import { GUIDED_CALLBACK_ENABLED } from '@/lib/guided-callback';
-import GuidedCallbackButton from '@/components/guided/GuidedCallbackButton';
+import { TerminNebenweg } from '@/components/guided/SelfServiceEntryActions';
+import HomeCoverLink from './HomeCoverLink';
 import { getGuidedHomeContent } from './guidedHomeContent';
 
 const HomeFinalCTA = () => {
@@ -37,9 +38,12 @@ const HomeFinalCTA = () => {
           </div>
 
           {GUIDED_CALLBACK_ENABLED ? (
-            <GuidedCallbackButton product="any" className="home-focus mx-auto inline-flex min-h-14 items-center gap-2 rounded-full bg-home-mint px-7 py-4 font-display text-sm font-extrabold text-home-midnight transition hover:bg-home-mint-active lg:mx-0">
-              {guidedCopy.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </GuidedCallbackButton>
+            <div className="flex flex-col items-center gap-2 lg:items-start">
+              <HomeCoverLink placement="final-cta" className="home-focus mx-auto inline-flex min-h-14 items-center gap-2 rounded-full bg-home-mint px-7 py-4 font-display text-sm font-extrabold text-home-midnight transition hover:bg-home-mint-active lg:mx-0">
+                {guidedCopy.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </HomeCoverLink>
+              <TerminNebenweg product="any" tone="dark" />
+            </div>
           ) : <a
             href={KASSENBOOST_COMPARE_URL}
             target="_blank"

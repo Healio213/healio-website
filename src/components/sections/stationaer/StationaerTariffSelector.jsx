@@ -36,7 +36,7 @@ const StationaerTariffSelector = () => {
     if (GUIDED_CALLBACK_ENABLED) setGuidedSelection('stationaer', guidedTariff);
   }, [guidedTariff]);
   const referrer = useReferrer();
-  // Der gewählte Klinik-Tarif kommt im Rechner schon vorausgewählt an.
+  // Der gewählte Kliniktarif kommt im Rechner schon vorausgewählt an.
   const sdkUrl = buildSdkUrl({ ref: referrer, tarifTypes: 'Stationär', tarif: selected });
   const helpVisible = useWhatsAppHelp();
   const scrollToResult = useRef(false);

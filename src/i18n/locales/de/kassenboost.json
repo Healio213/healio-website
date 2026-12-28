@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Kassenbonus für deinen Zusatzschutz nutzen | Healio",
-    "description": "Wähle ambulanten, Zahn- oder Klinikschutz. Dein Kassenbonus kann den Beitrag ganz oder teilweise ausgleichen. Auf Wunsch berät dich Healio kostenlos.",
+    "description": "Wähle ambulanten, Zahn- oder Klinikschutz. Dein Kassenbonus kann den Beitrag ganz oder teilweise ausgleichen. Auf Wunsch berät dich Healio unverbindlich.",
     "ogTitle": "Dein Bonus. Dein passender Zusatzschutz.",
     "ogDescription": "Zusatzschutz selbst entdecken und verstehen, wie dein Kassenbonus beim Beitrag helfen kann.",
     "ogImageAlt": "KassenBoost und Healio: vergleichen, Bonus nutzen, absichern"
@@ -18,7 +18,7 @@
     "items": [
       {
         "label": "Was bringt KassenBoost?",
-        "text": "KassenBoost zeigt dir kostenlos und ohne Kontaktdaten, welche Krankenkasse dir bei Beitrag, Bonus und Leistungen mehr bringt."
+        "text": "KassenBoost zeigt dir unverbindlich und ohne Kontaktdaten, welche Krankenkasse dir bei Beitrag, Bonus und Leistungen mehr bringt."
       },
       {
         "label": "Was übernimmt Healio?",
@@ -48,12 +48,12 @@
         "example": "Bei manchen Kassen wird der Bonus sogar höher, wenn du ihn für eine Zusatzversicherung einsetzt. Wie das konkret aussieht, zeigt das Rechenbeispiel weiter unten."
       }
     ],
-    "note": "Beides passt zu dir? Dann kann sich auch ein starker Bonus lohnen. KassenBoost rechnet dir beide Wege getrennt aus, kostenlos und ohne Kontaktdaten."
+    "note": "Beides passt zu dir? Dann kann sich auch ein starker Bonus lohnen. KassenBoost rechnet dir beide Wege getrennt aus, unverbindlich und ohne Kontaktdaten."
   },
   "paths": {
     "eyebrow": "Dein nächster Schritt",
     "title": "Wie möchtest du weitermachen?",
-    "description": "Beides ist kostenlos. Du kannst auch erst vergleichen und dich später beraten lassen.",
+    "description": "Beides ist unverbindlich. Du kannst auch erst vergleichen und dich später beraten lassen.",
     "compare": {
       "title": "Selbst vergleichen",
       "description": "Krankenkasse bei KassenBoost vergleichen: Beitrag, Bonus und Leistungen getrennt, ohne Kontaktdaten.",
@@ -119,7 +119,7 @@
   "termin": {
     "eyebrow": "Beratung auf Wunsch",
     "title": "Noch unsicher? Wir rechnen mit dir nach.",
-    "description": "Wenn du Unterstützung möchtest: 45 Minuten, Google Meet, kostenlos und unverbindlich. Ein KassenBoost-Ergebnis kannst du mitbringen. Ein vorheriger Check ist nicht nötig.",
+    "description": "Wenn du Unterstützung möchtest: 45 Minuten, Google Meet, unverbindlich. Ein KassenBoost-Ergebnis kannst du mitbringen. Ein vorheriger Check ist nicht nötig.",
     "transparency": [
       "Beratung und Vermittlung kosten dich nichts. Bei einem Abschluss erhält Healio eine Vergütung vom Versicherer.",
       "Der KassenBoost-Vergleich bleibt davon getrennt. Kein Ranking dort wird durch Vergütung beeinflusst.",

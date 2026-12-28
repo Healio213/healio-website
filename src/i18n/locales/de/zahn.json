@@ -134,7 +134,7 @@
         "cta": "Beitrag berechnen und abschließen",
         "ctaType": "bayerische",
         "note": "Du wirst zum Online-Rechner der Bayerischen weitergeleitet. Dort beantwortest du 4 kurze Gesundheitsfragen.",
-        "secondary": "Lieber erst sprechen? Kostenlose Beratung anfragen",
+        "secondary": "Lieber erst sprechen? Rückruf anfragen",
         "secondaryType": "contact"
       },
       "ukvLuecke": {
@@ -150,7 +150,7 @@
         "cta": "Tarife ansehen und online abschließen",
         "ctaType": "ukv",
         "note": "Du wirst zur Online-Abschlussstrecke der Versicherungskammer (UKV) weitergeleitet. Gib dort die Anzahl der fehlenden Zähne an.",
-        "secondary": "Lieber erst sprechen? Kostenlose Beratung anfragen",
+        "secondary": "Lieber erst sprechen? Rückruf anfragen",
         "secondaryType": "contact"
       },
       "ukvVorgeschichte": {
@@ -165,7 +165,7 @@
         "cta": "Tarife ansehen und online abschließen",
         "ctaType": "ukv",
         "note": "Du wirst zur Online-Abschlussstrecke der Versicherungskammer (UKV) weitergeleitet.",
-        "secondary": "Unsicher wegen deiner Vorgeschichte? Kostenlose Beratung anfragen",
+        "secondary": "Unsicher wegen deiner Vorgeschichte? Rückruf anfragen",
         "secondaryType": "contact"
       },
       "ukvFamilie": {
@@ -218,7 +218,7 @@
       "preis": {
         "insurer": "UKV (Union Krankenversicherung)",
         "title": "ZahnPRIVAT 75: solider Einstieg mit kleinerem Beitrag",
-        "text": "Bei gesunden Zähnen und Preis-Fokus ist ZahnPRIVAT 75 die Einstiegsstufe der UKV.",
+        "text": "Gesunde Zähne, kleiner Beitrag: Dann passt ZahnPRIVAT 75, die Einstiegsstufe der UKV.",
         "reasons": [
           "Kasse und Tarif zahlen zusammen 75 % der Rechnung, auch wenn die Kasse nicht vorleistet",
           "Keine Wartezeiten, Implantate, Brücken und Prothesen erstattungsfähig",
@@ -231,9 +231,9 @@
       "sonderLuecke": {
         "insurer": "Dein Sonderweg bei Healio",
         "title": "Für dich gibt es einen Sonderweg, den kaum jemand kennt",
-        "text": "Ehrliche Ansage: Für die Kombination aus angeratener Behandlung und fehlenden Zähnen passt keine der beiden Online-Strecken hier, dort würdest du abgelehnt oder zurückgestellt. Ruf uns kostenlos an. Wir schauen mit dir, welcher Weg für deinen Fall bleibt.",
+        "text": "Ehrliche Ansage: Für die Kombination aus angeratener Behandlung und fehlenden Zähnen passt keine der beiden Online-Strecken hier, dort würdest du abgelehnt oder zurückgestellt. Ruf uns an, wir schauen mit dir, welcher Weg für deinen Fall bleibt.",
         "reasons": [
-          "Du erfährst konkret, welcher Sofort-Tarif deinen Fall annimmt, kostenlos und unverbindlich",
+          "Du erfährst konkret, welcher Sofort-Tarif deinen Fall annimmt, und das unverbindlich",
           "Ein kurzes Telefonat reicht, danach kannst du direkt online abschließen",
           "Wichtig: Die Behandlung darf noch nicht abgeschlossen sein, warte also nicht zu lange"
         ],
@@ -244,10 +244,10 @@
       "sonderVorgeschichte": {
         "insurer": "Dein Sonderweg bei Healio",
         "title": "Eine Frage entscheidet deinen Weg, in 2 Minuten hast du sie geklärt",
-        "text": "Bei angeratener Behandlung plus Vorgeschichte hängt der richtige Tarif davon ab, ob bei dir Zahnersatz (Krone, Brücke, Prothese) oder eine Zahnbehandlung (Füllung, Wurzel- oder Parodontitis-Behandlung) ansteht. Welcher Weg für dich bleibt, klären wir kostenlos mit dir am Telefon.",
+        "text": "Bei angeratener Behandlung plus Vorgeschichte hängt der richtige Tarif davon ab, ob bei dir Zahnersatz (Krone, Brücke, Prothese) oder eine Zahnbehandlung (Füllung, Wurzel- oder Parodontitis-Behandlung) ansteht. Welcher Weg für dich bleibt, klären wir mit dir am Telefon.",
         "reasons": [
           "Am Telefon klärst du in 2 Minuten, welcher Sofort-Tarif zu deiner Behandlung passt",
-          "Kostenlos und unverbindlich, danach schließt du direkt online ab",
+          "Unverbindlich am Telefon, danach schließt du direkt online ab",
           "Wichtig: Die Behandlung darf noch nicht abgeschlossen sein, warte also nicht zu lange"
         ],
         "cta": "Passenden Tarif nennen lassen",
@@ -257,9 +257,9 @@
       "sonderViele": {
         "insurer": "Dein Sonderweg bei Healio",
         "title": "Auch mit vielen fehlenden Zähnen gibt es einen Weg",
-        "text": "Ab 4 fehlenden Zähnen nehmen die beiden Partner-Versicherer hier nicht an, und die meisten Zahntarife am Markt auch nicht. Ruf uns kostenlos an. Wir sagen dir ehrlich, welcher Weg für dich bleibt.",
+        "text": "Ab 4 fehlenden Zähnen nehmen die beiden Partner-Versicherer hier nicht an, und die meisten Zahntarife am Markt auch nicht. Ruf uns an, wir sagen dir ehrlich, welcher Weg für dich bleibt.",
         "reasons": [
-          "Du erfährst den Tarif, der deine Situation wirklich mitversichert, kostenlos und unverbindlich",
+          "Du erfährst den Tarif, der deine Situation wirklich mitversichert, und das unverbindlich",
           "Ehrliche Einordnung dazu: was bezahlt wird, wo die Grenzen liegen und wie du die Versorgung klug planst",
           "Ein kurzes Telefonat reicht, danach kannst du direkt online abschließen"
         ],
@@ -365,7 +365,7 @@
         },
         {
           "situation": "Mehr als 3 fehlende Zähne",
-          "empfehlung": "Sonderweg: Die beiden Partner hier nehmen ab 4 fehlenden Zähnen nicht an. Welcher Weg für dich bleibt, klären wir kostenlos: 040 89755705.",
+          "empfehlung": "Sonderweg: Die beiden Partner hier nehmen ab 4 fehlenden Zähnen nicht an. Welcher Weg für dich bleibt, klären wir am Telefon: 040 89755705.",
           "weg": "beide"
         },
         {
@@ -468,14 +468,14 @@
       "badge": "Die Kostenfalle",
       "title": "Das Problem: Gesetzliche Krankenversicherung deckt fast nichts ab",
       "text1": "Wenn es beim Zahnarzt ernst wird, wird es teuer. Die gesetzlichen Kassen zahlen bei Zahnersatz nur einen geringen Festzuschuss, oft weniger als 50% der einfachsten Versorgung.",
-      "text2": "Hochwertige Implantate, Keramikkronen oder Inlays bezahlst du fast komplett selbst. Eine einzelne Rechnung kann schnell <strong>mehrere tausend Euro</strong> betragen. Ohne Zusatzversicherung bleibst du auf diesen Kosten sitzen."
+      "text2": "Implantate, Keramikkronen oder Inlays bezahlst du fast komplett selbst. Eine einzelne Rechnung kann schnell <strong>mehrere tausend Euro</strong> betragen. Ohne Zusatzversicherung bleibst du auf diesen Kosten sitzen."
     },
     "solution": {
       "badge": "Die Lösung",
       "title": "Rundum-Schutz für deine Zähne",
       "erstattung": {
         "title": "100% Erstattung",
-        "desc": "Bis zu 100% der Kosten für hochwertigen Zahnersatz, Inlays und Implantate bekommst du erstattet. Keine Kompromisse mehr bei der Qualität."
+        "desc": "Bis zu 100% der Kosten für Zahnersatz, Inlays und Implantate bekommst du erstattet."
       },
       "zahnreinigung": {
         "title": "Zahnreinigung inklusive",
