@@ -124,7 +124,7 @@ export const getHeroKacheln = (variante) => {
 
 // Abschnitt 2: Drei Beispielkarten.
 export const beispiele = {
-  ueberschrift: 'Drei Beispiele, was ab 2027 drin ist',
+  ueberschrift: 'Hier liegt Geld auf der Straße: drei Beispiele ab 2027',
   karten: [
     {
       titel: 'Mutter mit zwei Kindern',

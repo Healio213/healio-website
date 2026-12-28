@@ -202,6 +202,8 @@ if (process.argv.includes('--browser')) {
           if (mode === 'hold') { heldRequest = request; return; }
           await request.respond({ status: mode === 'rate' ? 429 : mode === 'server-error' ? 500 : 200, contentType: 'application/json', body: JSON.stringify(['accepted', 'server-error'].includes(mode) ? { accepted: true } : { accepted: false }) });
         } else { forbiddenWrites.push(request.method() + ' ' + url.pathname); await request.abort(); }
+      } else if (url.origin === origin && url.pathname === '/api/email-pruefen') {
+        await request.respond({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
       } else if (request.method() !== 'GET') {
         forbiddenWrites.push(request.method() + ' ' + url.pathname); await request.abort();
       } else if (url.origin === origin || ['data:', 'blob:'].includes(url.protocol)) await request.continue();
@@ -224,7 +226,7 @@ if (process.argv.includes('--browser')) {
   const advance = (page, delta) => page.evaluate((time) => { window.__startinfoTime += time; window.dispatchEvent(new Event('scroll')); }, delta);
   const fill = async (page) => {
     await page.type('#startinfo-name', 'Prüfname');
-    await page.type('#startinfo-email', 'startinfo@example.invalid');
+    await page.type('#startinfo-email', 'info+test-startinfo@healio.de');
     await page.click(popup + ' input[name="consent"]');
     await advance(page, 3000);
   };
@@ -280,7 +282,7 @@ if (process.argv.includes('--browser')) {
     await page.click(popup + ' button[type="submit"]');
     await page.waitForSelector(popup + ' [role="alert"]');
     assert.equal(await page.$eval('#startinfo-name', (input) => input.value), 'Prüfname');
-    assert.equal(await page.$eval('#startinfo-email', (input) => input.value), 'startinfo@example.invalid');
+    assert.equal(await page.$eval('#startinfo-email', (input) => input.value), 'info+test-startinfo@healio.de');
     assert.equal(await page.$eval(popup + ' input[name="consent"]', (input) => input.checked), true);
     assert.equal(await page.$eval(popup, (dialog) => dialog.textContent.includes('Ein Klick fehlt noch.')), false, 'accepted:false darf keinen Erfolg zeigen');
     mode = 'rate';
@@ -298,7 +300,7 @@ if (process.argv.includes('--browser')) {
     assert.equal(submitted.consent, true); assert.equal(submitted.consent_version, STARTINFO_CONSENT_VERSION);
     assert.equal(submitted.source_path, '/ratgeber/altersvorsorgedepot-kinderzulage');
     assert.ok(submitted.elapsed_ms >= 2000);
-    assert.ok(await page.evaluate(() => ![...Object.values(localStorage), ...Object.values(sessionStorage)].some((value) => /startinfo@example.invalid|Prüfname/.test(value))), 'Keine Kontaktwerte im Browser-Speicher');
+    assert.ok(await page.evaluate(() => ![...Object.values(localStorage), ...Object.values(sessionStorage)].some((value) => /info\+test-startinfo@healio\.de|Prüfname/.test(value))), 'Keine Kontaktwerte im Browser-Speicher');
     await page.close();
 
     for (const [width, height] of [[360, 800], [390, 844], [1440, 900]]) {

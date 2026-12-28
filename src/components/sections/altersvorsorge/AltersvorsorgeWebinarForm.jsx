@@ -37,7 +37,7 @@ const AltersvorsorgeWebinarForm = forwardRef(({ rechnerWert, id = 'webinar' }, r
             Zuschuss-Fahrplan herunterladen
           </a>
           <button type="button" onClick={openAltersvorsorgeStartinfo} className="inline-flex min-h-14 items-center justify-center rounded-xl border border-[#087654] px-5 py-3 text-center text-base font-semibold text-[#087654] transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087654]">
-            Den Start nicht verpassen
+            Zum Start Bescheid bekommen
           </button>
           <Link ref={kontaktRef} to={kontaktUrl} state={createAltersvorsorgeKontaktState(rechnerWert, purpose)} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-center text-base font-semibold text-[#07111f] transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087654]">
             {purpose === 'rueckruf' ? 'Rückruf anfragen' : content.knopf}

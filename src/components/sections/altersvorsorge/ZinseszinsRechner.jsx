@@ -204,7 +204,7 @@ const ZinseszinsRechner = ({
 
         <div className="mt-8 rounded-[1.75rem] border border-emerald-100 bg-white p-5 shadow-[0_18px_50px_rgba(7,17,31,0.07)] sm:p-8">
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-10">
-            <Regler id={`${feldId}-beitrag`} label="Dein Beitrag im Monat" wert={monatsbeitrag} anzeige={formatEuroDE(monatsbeitrag)} min={10} max={150} step={5} onChange={aendern(setMonatsbeitrag)} />
+            <Regler id={`${feldId}-beitrag`} label="Beitrag im Monat" wert={monatsbeitrag} anzeige={formatEuroDE(monatsbeitrag)} min={10} max={150} step={5} onChange={aendern(setMonatsbeitrag)} />
             <Regler id={`${feldId}-alter`} label="Dein Alter heute" wert={alter} anzeige={`${alter} Jahre`} min={MIN_ALTER} max={MAX_ALTER} step={1} onChange={aendern(setAlter)} />
           </div>
 

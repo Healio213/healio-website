@@ -2,7 +2,7 @@
  * Unsichtbare Prüfung der Nachverfolgung im Zuschuss-Check (Vormerkung) auf
  * den Altersvorsorge-Seiten. Kein einziger Treffer verlässt den Rechner:
  * Google, Meta, EmailJS und die Anfragen-Zentrale werden lokal abgefangen und
- * nur mitgeschrieben. Nur synthetische Daten (…@example.invalid).
+ * nur mitgeschrieben. Nur synthetische Daten (info+test-…@healio.de).
  *
  * Baut dafür eine Testfassung mit einer Platzhalter-Pixel-ID, damit der
  * Meta-Pfad überhaupt aktiv wird, und prüft drei Fälle:
@@ -12,14 +12,15 @@
  *   C  noch keine Entscheidung: gar keine Messung, die Anfrage kommt trotzdem an
  * Dazu: Seiten-Herkunft und Kampagne (utm) stehen in Mail und Zentrale.
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { build, preview } from 'vite';
 import puppeteer from 'puppeteer';
 
 const PORT = Number(process.env.HEALIO_NACHVERFOLGUNG_PORT || 4936);
-const OUT_DIR = new URL('../.pruefskripte/dist-nachverfolgung/', import.meta.url).pathname;
+const OUT_DIR = fileURLToPath(new URL('../.pruefskripte/dist-nachverfolgung/', import.meta.url));
 const PIXEL_PLATZHALTER = '000000000000001';
-const SYNTH = { name: 'Nachverfolgung Prüffall', email: 'nachverfolgung-pruefung@example.invalid' };
+const SYNTH = { name: 'Nachverfolgung Prüffall', email: 'info+test-nachverfolgung@healio.de' };
 const UTM = 'utm_source=instagram&utm_medium=paid_social&utm_campaign=altersvorsorge-test';
 const MESSDIENSTE = /(^|\.)(googletagmanager\.com|google-analytics\.com|analytics\.google\.com|googleadservices\.com|doubleclick\.net|google\.com|connect\.facebook\.net|facebook\.com|facebook\.net)$/;
 

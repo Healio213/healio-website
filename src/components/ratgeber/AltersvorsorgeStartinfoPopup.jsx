@@ -142,7 +142,7 @@ const AltersvorsorgeStartinfoPopup = () => {
       ) : (
         <>
           <Bell className="h-9 w-9 text-emerald-700" aria-hidden="true" />
-          <h2 id="startinfo-title" className="mt-5 pr-6 font-display text-3xl font-extrabold leading-tight">Den Start nicht verpassen.</h2>
+          <h2 id="startinfo-title" className="mt-5 pr-6 font-display text-3xl font-extrabold leading-tight">Wir sagen dir Bescheid.</h2>
           <p id="startinfo-description" className="mt-4 text-base leading-7 text-slate-700">Wir informieren dich, sobald es neue Details zum Altersvorsorgedepot und zum Start ab 2027 gibt. Auch passende Webinar-Einladungen bekommst du per E-Mail.</p>
           {ready === false ? <p role="status" className="mt-5 rounded-xl bg-slate-50 p-4 text-base leading-7">Die direkte Anmeldung ist gerade nicht verfügbar. <Link to="/kontakt" onClick={close} className="font-semibold text-emerald-800 underline">Schreib uns über das Kontaktformular.</Link></p> : (
             <form method="post" action="/kontakt" onSubmit={submit} className="mt-6 space-y-4">
