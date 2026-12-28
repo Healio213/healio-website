@@ -99,7 +99,8 @@ for (const article of altersvorsorgeArticles) {
     assert.ok(html.includes('data-ratgeber-sources'));
     assert.ok(html.includes(stand.checkedAtLabel), `${article.slug}: Quellenstand fehlt`);
     assert.ok(html.includes('data-altersvorsorge-artikel-check'), `${article.slug}: Interaktiver Check fehlt`);
-    assert.ok(html.includes('Mit meiner Rechnung weiter'));
+    assert.ok((html.match(/Termin aussuchen/g) || []).length >= 2, `${article.slug}: Weg zum Termin fehlt`);
+    assert.ok(/Erst meine Rechnung schicken|Erst meinen Vertrag einordnen/.test(html), `${article.slug}: Zweiter Weg neben dem Termin fehlt`);
     assert.ok(html.includes('Passende Ratgeber zum Weiterlesen'));
     assert.ok(html.includes('"@type":"Article"'));
     assert.ok(!/<meta[^>]+name="robots"[^>]*noindex/.test(html));
