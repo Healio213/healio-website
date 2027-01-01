@@ -66,7 +66,7 @@ assert.match(page, /min=\{0\}[\s\S]{0,100}max=\{12\}[\s\S]{0,100}step=\{0\.1\}/)
 assert.match(page, /DURATION_OPTIONS = \[25, 30, 35\]/);
 assert.match(page, /COST_PRESETS = \[0\.9, 1\.3, 1\.7, 2\]/);
 assert.match(page, /min=\{2001\}/);
-assert.match(page, /max=\{6450\}/);
+assert.match(page, /max=\{7012\}/);
 assert.match(page, /publicExample[\s\S]{0,260}credit:/);
 assert.match(page, /publicExample[\s\S]{0,260}impact:/);
 assert.match(page, /aria-describedby/);
@@ -81,8 +81,8 @@ assert.match(page, /valueLabel=\{formatCurrency\(annualRevenue\)\}/);
 assert.match(page, /data-results-announcement/);
 assert.doesNotMatch(page, /<section aria-labelledby="results-title" aria-live=/);
 
-assert.equal(de.hero.eyebrow, 'bAV-Entscheidungsrechner 2026');
-assert.match(de.hero.title, /676 EUR/);
+assert.equal(de.hero.eyebrow, 'bAV-Entscheidungsrechner 2027');
+assert.match(de.hero.title, /708 EUR/);
 assert.equal(de.results.company.title, 'Unternehmensaufwand');
 assert.equal(de.results.employee.title, 'Mitarbeiterwirkung');
 assert.equal(de.results.capital.title, 'Kapitalprojektion');
@@ -94,14 +94,14 @@ assert.equal(en.results.employee.title, 'Employee impact');
 assert.equal(en.results.capital.title, 'Capital projection');
 assert.equal(de.results.company.total, 'modellierter Gesamtaufwand pro Jahr');
 assert.equal(en.results.company.total, 'modelled total annual employer cost');
-assert.match(de.controls.salary.hint, /2\.001-6\.450 EUR/);
+assert.match(de.controls.salary.hint, /2\.001-7\.012 EUR/);
 assert.match(de.controls.salary.hint, /Übergangsbereich/);
 assert.match(de.controls.salary.hint, /Jahresarbeitsentgeltgrenze/);
-assert.match(en.controls.salary.hint, /EUR 2,001–6,450/);
+assert.match(en.controls.salary.hint, /EUR 2,001–7,012/);
 assert.match(en.controls.salary.hint, /transition zone/);
 assert.match(en.controls.salary.hint, /annual income threshold/);
-assert.match(de.controls.contribution.splitFree, /338 EUR/);
-assert.match(de.controls.contribution.splitLiable, /338 EUR/);
+assert.match(de.controls.contribution.splitFree, /354 EUR/);
+assert.match(de.controls.contribution.splitLiable, /354 EUR/);
 assert.equal(de.controls.returnRate.standard, 'Standardszenario');
 assert.equal(de.controls.returnRate.historical, 'Historischer 15-Jahres-Wert');
 assert.equal(de.controls.costs.formulaExample, '10 % − 2 % = 8 %');
@@ -126,32 +126,32 @@ assert.match(de.disclaimers.legalFramework, /§ 3 Nr\. 63 EStG/);
 assert.match(de.disclaimers.legalFramework, /Pensionsfonds/);
 assert.match(de.disclaimers.legalFramework, /Pensionskasse/);
 assert.match(de.disclaimers.legalFramework, /Direktversicherung/);
-assert.match(de.disclaimers.legalFramework, /8\.112 EUR/);
-assert.match(de.disclaimers.legalFramework, /4\.056 EUR/);
+assert.match(de.disclaimers.legalFramework, /8\.496 EUR/);
+assert.match(de.disclaimers.legalFramework, /4\.248 EUR/);
 assert.match(de.disclaimers.legalFramework, /nicht durch andere Beiträge ausgeschöpft/);
 assert.match(de.disclaimers.legalFramework, /zwölf gleich hohe Monatsbeiträge/);
 assert.match(en.disclaimers.legalFramework, /Section 3 no\. 63 EStG/);
 assert.match(en.disclaimers.legalFramework, /pension fund/);
 assert.match(en.disclaimers.legalFramework, /pension scheme/);
 assert.match(en.disclaimers.legalFramework, /direct insurance/);
-assert.match(en.disclaimers.legalFramework, /EUR 8,112/);
-assert.match(en.disclaimers.legalFramework, /EUR 4,056/);
+assert.match(en.disclaimers.legalFramework, /EUR 8,496/);
+assert.match(en.disclaimers.legalFramework, /EUR 4,248/);
 assert.match(en.disclaimers.legalFramework, /not (?:been )?used by other contributions/);
 assert.match(en.disclaimers.legalFramework, /twelve equal monthly contributions/);
 assert.equal(
   de.sources.drv.url,
   'https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Arbeitgeber-und-Steuerberater/summa-summarum/Lexikon/B/beitragsfreiheit_von_arbeitgeberbeitraegen_zur_betrieblichen_altersversorgung.html',
 );
-assert.match(de.sources.drv.description, /8\.112 EUR/);
-assert.match(de.sources.drv.description, /4\.056 EUR/);
+assert.match(de.sources.drv.description, /8\.496 EUR/);
+assert.match(de.sources.drv.description, /4\.248 EUR/);
 assert.equal(
   de.sources.federalGovernment.url,
-  'https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514',
+  'https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html',
 );
-assert.match(de.sources.federalGovernment.description, /8\.450 EUR/);
-assert.match(de.sources.federalGovernment.description, /5\.812,50 EUR/);
-assert.match(de.sources.federalGovernment.description, /6\.450 EUR/);
-assert.equal(de.sources.bmgHealth.url, 'https://www.bundesgesundheitsministerium.de/beitraege/seite');
+assert.match(de.sources.federalGovernment.description, /8\.850 EUR/);
+assert.match(de.sources.federalGovernment.description, /6\.375 EUR/);
+assert.match(de.sources.federalGovernment.description, /7\.012,50 EUR/);
+assert.equal(de.sources.bmgHealth.url, 'https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt');
 assert.match(de.sources.bmgHealth.description, /14,6 %/);
 assert.match(de.sources.bmgHealth.description, /2,9 %/);
 assert.equal(

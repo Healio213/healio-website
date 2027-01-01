@@ -641,7 +641,7 @@ export const article = {
         "accessedAt": "01.01.2027"
       },
       {
-        "label": "SGB V § 61: Tageszuzahlung 2026",
+        "label": "SGB V § 61: Tageszuzahlung 2027",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
         "stand": "Fassung ab 01.01.2027",
