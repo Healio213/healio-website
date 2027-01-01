@@ -363,11 +363,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Private Wahlleistungen für Begleitpersonen, Frage 5",
+        "label": "Private Wahlleistungen für Begleitpersonen",
         "publisher": "Gemeinsame FAQ zum Hebammenhilfevertrag",
-        "href": "https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/ambulante_leistungen/hebammen/26-06-16_FAQ_VP_Hebammenhilfevertrag.pdf",
-        "stand": "Dokumentstand 3. Juni 2026, angeboten 16. Juni 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/gp/fileadmin/user_upload/Hebammenhilfe/Vertraege/FAQ_VP_Hebammenhilfevertrag.pdf",
+        "stand": "Dokumentstand 9. November 2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Kursinhalte, Anmeldung und Begleitung",

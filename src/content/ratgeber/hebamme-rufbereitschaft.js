@@ -87,7 +87,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wie teuer das wird, legt die Hebamme selbst fest. Laut GKV-Spitzenverband belaufen sich Rufbereitschaftspauschalen regelmäßig auf mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt setzt er 500 EUR an. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR, dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft.',
+          text: 'Wie teuer das wird, legt die Hebamme selbst fest. Laut GKV-Spitzenverband belaufen sich Rufbereitschaftspauschalen regelmäßig auf mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt setzt er 800 EUR an. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR, dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft.',
         },
       ],
     },
@@ -283,7 +283,7 @@ export const article = {
     {
       question: 'Was kostet die Rufbereitschaft einer Hebamme?',
       answer:
-        'Das legt die Hebamme selbst fest. Laut GKV-Spitzenverband sind es regelmäßig mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt 500 EUR. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR.',
+        'Das legt die Hebamme selbst fest. Laut GKV-Spitzenverband sind es regelmäßig mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt 800 EUR. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR.',
     },
     {
       question: 'Welche Krankenkasse zahlt am meisten für die Rufbereitschaft?',
@@ -333,9 +333,9 @@ export const article = {
       {
         label: 'Zahlen, Daten, Fakten zu freiberuflichen Hebammen, Seite 3',
         publisher: 'GKV-Spitzenverband',
-        href: 'https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/ambulante_leistungen/hebammen/25-10-31_ZDF_Hebammen.pdf',
-        stand: '31.10.2025',
-        accessedAt: '08.10.2026',
+        href: 'https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung/ambulante-leistungen/hebammen/26-10-29-zdf-hebammen.pdf',
+        stand: '29.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung der Techniker Krankenkasse, § 27g',
