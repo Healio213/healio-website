@@ -158,7 +158,7 @@ try {
     amount: '500 EUR',
     cta: 'Zahn-Check starten',
   });
-  assert.match(germanDentalBonus.cardText, /Höchstbetrag laut Satzung ab 2027 · passende Nachweise · anerkannte Eigenkosten/);
+  assert.match(germanDentalBonus.cardText, /Höchstbetrag laut Satzung · passende Nachweise · anerkannte Eigenkosten/);
   assert.doesNotMatch(germanDentalBonus.cardText, /810|1\.155|400 bis 700/);
   assert.match(germanDentalBonus.cardText, /tatsächlich erreichbare.*hängt von den aktuellen Bonusbedingungen ab/i);
   const germanDentalTarget = new URL(germanDentalBonus.ctaHref, `http://127.0.0.1:${address.port}/zahn`);
@@ -170,7 +170,7 @@ try {
     amount: '€500',
     cta: 'Start the dental check',
   });
-  assert.match(englishDentalBonus.cardText, /Maximum under the statutes from 2027 · suitable evidence · recognised out-of-pocket costs/);
+  assert.match(englishDentalBonus.cardText, /Maximum under the statutes · suitable evidence · recognised out-of-pocket costs/);
   assert.match(englishDentalBonus.cardText, /actually available depends on the current bonus terms/i);
   const englishDentalTarget = new URL(englishDentalBonus.ctaHref, `http://127.0.0.1:${address.port}/en/dental`);
   assert.equal(englishDentalTarget.pathname, '/en/dental', 'The English dental bonus CTA must stay on its route.');
