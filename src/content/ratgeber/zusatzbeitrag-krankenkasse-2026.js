@@ -187,7 +187,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Seit dem 30. Juli 2026 besteht die frühere Pflicht der Kassen zur persönlichen Information über die Erhöhung nicht mehr. Darauf weist die Verbraucherzentrale mit Bezug auf die gesetzliche Änderung ausdrücklich hin. Prüfe deshalb den veröffentlichten Kassensatz selbst. Eine ältere Wechselanleitung, die einen Pflichtbrief voraussetzt, beschreibt nicht mehr die aktuelle Regel."
+          "text": "Seit dem 18. Dezember 2026 muss deine Kasse dich vor einer Erhöhung wieder informieren, per Brief oder elektronisch. Der Hinweis nennt auch dein Kündigungsrecht und den durchschnittlichen Zusatzbeitrag. Prüfe den veröffentlichten Kassensatz trotzdem auch selbst."
         }
       ]
     },
@@ -287,7 +287,7 @@ export const article = {
     },
     {
       "question": "Gilt das Sonderkündigungsrecht auch ohne Erhöhungsbrief?",
-      "answer": "Grundsätzlich ja. Die frühere persönliche Informationspflicht besteht seit dem 30. Juli 2026 nicht mehr. Die Frist bis zum Ende des Erhöhungsmonats und die Wechselregeln bleiben relevant."
+      "answer": "Ja. Du kannst bis zum Ende des Monats wählen, für den der höhere Satz zum ersten Mal gilt. Seit dem 18. Dezember 2026 muss die Kasse dich vorher wieder informieren. Kommt der Hinweis zu spät, gilt auch eine spätere Kündigung als im Monat der Erhöhung erklärt."
     }
   ],
   "onward": {
@@ -350,8 +350,8 @@ export const article = {
         "label": "SGB V § 175: Ausübung des Wahlrechts",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "stand": "geltende Fassung am 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "geltende Fassung am 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zusatzbeitrag: Sonderkündigung und Wechsel",
@@ -361,11 +361,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "GKV-Beitragssatzstabilisierungsgesetz: Änderung des Wahlrechts",
+        "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz",
-        "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
-        "stand": "29. Juli 2026, Art. 1 Nr. 58 und Art. 8 Abs. 1",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1",
+        "stand": "17. Dezember 2026, Art. 1 Nr. 20a",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

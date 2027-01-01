@@ -72,7 +72,6 @@ export const article = {
             ['Homöopathie auf Kassenrezept', 'möglich', 'nicht mehr', '30. Juli 2026'],
             ['Homöopathie als Extra der Kasse', 'möglich', 'nicht mehr erlaubt', '1. Januar 2027'],
             ['Krankengeld nach Wahlerklärung', 'ohne Wartezeit', '3 Monate Wartezeit', '1. Januar 2027'],
-            ['Brief der Kasse bei höherem Zusatzbeitrag', 'Pflicht', 'entfällt', '30. Juli 2026'],
             ['Ehepartner in der Familienversicherung', 'beitragsfrei', 'Zuschlag 2,5 Prozentpunkte', '1. Januar 2028'],
           ],
           note: 'Nach dem GKV-Beitragssatzstabilisierungsgesetz vom 24. Juli 2026 (BGBl. 2026 I Nr. 228). Ausnahmen und Einzelheiten stehen in den Abschnitten unten.',
@@ -220,7 +219,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wichtig: Seit dem 30. Juli 2026 muss deine Kasse dir keinen Brief mehr schreiben, wenn sie den Zusatzbeitrag erhöht. Dein Sonderkündigungsrecht bleibt aber. Hat sie zum 1. Januar 2027 erhöht, kannst du bis zum 31. Januar 2027 kündigen, die neue Kasse gilt dann ab dem 1. April 2027. Schau deshalb selbst auf deinen Zusatzbeitrag, zum Beispiel auf der Gehaltsabrechnung.',
+          text: 'Wichtig: Seit dem 18. Dezember 2026 muss deine Kasse dich vor einer Erhöhung des Zusatzbeitrags wieder informieren, per Brief oder elektronisch. Hat sie zum 1. Januar 2027 erhöht, kannst du bis zum 31. Januar 2027 kündigen, die neue Kasse gilt dann ab dem 1. April 2027. Schau trotzdem auch selbst auf deinen Zusatzbeitrag, zum Beispiel auf der Gehaltsabrechnung.',
         },
         {
           type: 'paragraph',
@@ -406,7 +405,7 @@ export const article = {
     {
       question: 'Muss mich meine Krankenkasse über eine Beitragserhöhung informieren?',
       answer:
-        'Nicht mehr per eigenem Brief, diese Pflicht ist seit dem 30. Juli 2026 gestrichen. Dein Sonderkündigungsrecht bleibt: Hat sie zum 1. Januar 2027 erhöht, kannst du bis zum 31. Januar 2027 kündigen.',
+        'Ja. Seit dem 18. Dezember 2026 ist das wieder Pflicht, per Brief oder elektronisch und vor der Erhöhung. Hat deine Kasse zum 1. Januar 2027 erhöht, kannst du bis zum 31. Januar 2027 kündigen.',
     },
     {
       question: 'Wird die Familienversicherung für Ehepartner teurer?',
@@ -456,7 +455,14 @@ export const article = {
         label: 'SGB V § 175 Ausübung des Wahlrechts (Sonderkündigungsrecht)',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__175.html',
-        accessedAt: '04.11.2026',
+        accessedAt: '01.01.2027',
+      },
+      {
+        label: 'Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung',
+        publisher: 'Bundesgesetzblatt, Bundesministerium der Justiz',
+        href: 'https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1',
+        stand: '17. Dezember 2026, Art. 1 Nr. 20a',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Zusatzbeitragssatz bleibt auch 2027 stabil',

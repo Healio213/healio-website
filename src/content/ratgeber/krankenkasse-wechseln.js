@@ -148,7 +148,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Seit dem 30. Juli 2026 müssen Kassen ihre Mitglieder nicht mehr persönlich über eine Zusatzbeitragserhöhung informieren. Das bestätigt die Verbraucherzentrale zur neuen Gesetzeslage. Prüfe den Satz deshalb auf der Kassenseite oder in der Liste des GKV-Spitzenverbandes selbst. Ein ausgebliebener Brief verlängert nicht automatisch die Sonderkündigungsfrist."
+          "text": "Seit dem 18. Dezember 2026 müssen Kassen ihre Mitglieder vor einer Erhöhung des Zusatzbeitrags wieder informieren, per Brief oder elektronisch. Kommt der Hinweis zu spät, gilt auch eine spätere Kündigung als im Monat der Erhöhung erklärt. Prüfe den Satz trotzdem auch selbst auf der Kassenseite oder in der Liste des GKV-Spitzenverbandes."
         }
       ]
     },
@@ -303,8 +303,8 @@ export const article = {
         "label": "SGB V § 175: Ausübung des Wahlrechts",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "stand": "geltende Fassung am 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "geltende Fassung am 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 53: Wahltarife",
@@ -335,11 +335,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "GKV-Beitragssatzstabilisierungsgesetz: Änderung des Wahlrechts",
+        "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz",
-        "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
-        "stand": "29. Juli 2026, Art. 1 Nr. 58 und Art. 8 Abs. 1",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1",
+        "stand": "17. Dezember 2026, Art. 1 Nr. 20a",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

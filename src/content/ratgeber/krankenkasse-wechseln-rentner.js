@@ -8,6 +8,8 @@ export const article = {
   "metaDescription": "Krankenkasse wechseln als Rentner: Bindung, Kündigungsfrist, KVdR und Zusatzbeitrag verständlich erklärt. Mit Rechenbeispielen für deine Rente.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 9,
   "listTitle": "Krankenkasse wechseln als Rentner: so geht es und was sich ändert",
   "listTeaser": "Wer als Rentner die Kasse wechseln darf, wie lange die Bindung und die Frist dauern, ob die KVdR bleibt und was ein anderer Zusatzbeitrag in der Rente ausmacht.",
@@ -99,7 +101,7 @@ export const article = {
               "§ 175 Abs. 4 SGB V"
             ]
           ],
-          "note": "Rechtsstand 7. Oktober 2026: §§ 175 und 53 SGB V. Art. 1 Nr. 58 des GKV-Beitragssatzstabilisierungsgesetzes hat seit 30. Juli 2026 die früheren Informationsregeln in § 175 Abs. 4 Satz 7 und 8 sowie Abs. 4a gestrichen. Die Verbraucherzentrale erläutert den KVdR-Eintritt; das konkrete Ende der alten Mitgliedschaft prüft deine Kasse."
+          "note": "Rechtsstand 1. Januar 2027: §§ 175 und 53 SGB V. Seit dem 18. Dezember 2026 muss die Kasse dich vor einer Erhöhung des Zusatzbeitrags wieder informieren (BGBl. 2026 I Nr. 383). Die Verbraucherzentrale erläutert den KVdR-Eintritt; das konkrete Ende der alten Mitgliedschaft prüft deine Kasse."
         },
         {
           "type": "paragraph",
@@ -348,7 +350,7 @@ export const article = {
         "label": "SGB V § 175: Bindung und Wechsel",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "SGB V § 53: Wahltarife",
@@ -441,10 +443,10 @@ export const article = {
         "accessedAt": "2026-10-07"
       },
       {
-        "label": "BGBl. 2026 I Nr. 228: Art. 1 Nr. 58 und Art. 8",
+        "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
         "publisher": "Bundesgesetzblatt",
-        "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Healio: ambulante Zusatzversicherung",

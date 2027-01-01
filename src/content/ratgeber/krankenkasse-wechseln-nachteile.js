@@ -56,7 +56,7 @@ export const article = {
         "label": "§ 175 SGB V: Wahlrecht und Fristen",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -78,7 +78,7 @@ export const article = {
         "publisher": "Verbraucherzentrale",
         "href": "https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/krankenversicherung/zusatzbeitrag-der-krankenkasse-sonderkuendigung-und-wechsel-moeglich-10581",
         "accessedAt": "2026-10-07",
-        "note": "Stand 19.08.2026, neue Regel seit 30.07.2026"
+        "note": "Stand 19.08.2026"
       },
       {
         "label": "Versorgung beim Kassenwechsel",
@@ -109,11 +109,11 @@ export const article = {
         "note": "Anlage 2 Nr. 4; konkretes Beispiel, keine Regel für alle Kassen"
       },
       {
-        "label": "GKV-Beitragssatzstabilisierungsgesetz: Änderung des Wahlrechts",
+        "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz",
-        "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
-        "stand": "29. Juli 2026, Art. 1 Nr. 58 und Art. 8 Abs. 1",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1",
+        "stand": "17. Dezember 2026, Art. 1 Nr. 20a",
+        "accessedAt": "01.01.2027"
       }
     ]
   },
@@ -235,7 +235,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Warte bei einer Beitragserhöhung nicht auf einen persönlichen Informationsbrief. Nach der aktuellen Verbraucherzentrale-Information ist die bisherige individuelle Informationspflicht seit dem 30. Juli 2026 entfallen. Das Sonderkündigungsrecht besteht weiterhin, seine Frist musst du aber selbst im Blick behalten."
+          "text": "Seit dem 18. Dezember 2026 muss deine Kasse dich vor einer Beitragserhöhung wieder informieren, per Brief oder elektronisch. Verlass dich nicht allein darauf und behalte die Frist für dein Sonderkündigungsrecht auch selbst im Blick."
         },
         {
           "type": "paragraph",
@@ -350,8 +350,8 @@ export const article = {
       "answer": "Für den Krankengeld-Wahltarif gilt eine dreijährige Mindestbindung und eine Ausnahme vom gewöhnlichen Sonderkündigungsrecht bei Beitragserhöhung. Besondere Härtefälle sind gesondert nach der Satzung zu prüfen."
     },
     {
-      "question": "Muss die Kasse mir 2027 noch einen Beitragserhöhungsbrief senden?",
-      "answer": "Die bisherige individuelle Informationspflicht ist seit 30. Juli 2026 entfallen. Behalte den Zusatzbeitrag selbst im Blick. Das Sonderkündigungsrecht bleibt bestehen."
+      "question": "Muss die Kasse mich 2027 über eine Beitragserhöhung informieren?",
+      "answer": "Ja. Seit dem 18. Dezember 2026 muss die Kasse dich vor einer Erhöhung wieder informieren, per Brief oder elektronisch. Kommt der Hinweis zu spät, gilt auch eine spätere Kündigung als im Monat der Erhöhung erklärt."
     },
     {
       "question": "Sind Beitragsschulden ein Grund, sofort zu wechseln?",

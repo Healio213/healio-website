@@ -1,7 +1,8 @@
 /**
  * Welle C, Kasse/Bonus, CSV-Zeile 105. Quellen und Grenzen in gleichnamiger Belegdatei.
- * Aktueller § 175 am 07.10.2026 direkt gelesen. Keine alte persönliche Briefpflicht:
- * Informationspflicht seit 30.07.2026 entfallen, Sonderrecht und Frist bleiben.
+ * Aktueller § 175 am 01.01.2027 direkt gelesen. Hinweispflicht der Kasse war vom
+ * 30.07. bis 17.12.2026 gestrichen, seit 18.12.2026 wieder da (BGBl. 2026 I Nr. 383,
+ * Art. 1 Nr. 20a). Sonderrecht und Frist unverändert.
  * Erhöhungsmonat, Erklärung und zwei volle Folgemonate getrennt. Ausnahme für
  * Krankengeld-Wahltarife nach § 53 Abs.6 ausdrücklich. § 247 Rentenabzug zeitversetzt.
  * §§ 242/249a wegen Timeout der Einzelnormen im aktuellen Gesetzesvolltext gelesen.
@@ -15,7 +16,7 @@ export const article = {
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Krankenkasse: Erhöhung des Zusatzbeitrags | Healio",
-  "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die persönliche Informationspflicht ist entfallen.",
+  "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die Kasse muss dich wieder vorab informieren.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "updatedAt": "2027-01-01",
@@ -69,11 +70,11 @@ export const article = {
     },
     {
       "id": "information",
-      "heading": "Muss dich die Kasse noch persönlich über die Erhöhung informieren?",
+      "heading": "Muss dich die Kasse über die Erhöhung informieren?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die frühere persönliche Informationspflicht besteht seit dem 30. Juli 2026 nicht mehr. Die aktuelle Verbraucherzentrale-Information erklärt ausdrücklich, dass weder der bisherige Pflichtbrief noch eine allgemeine Pflicht zur persönlichen digitalen Erhöhungsmitteilung geblieben ist. Das Sonderkündigungsrecht selbst besteht weiterhin. Warte deshalb nicht auf einen Brief, um den Beitrag zu prüfen."
+          "text": "Ja. Seit dem 18. Dezember 2026 muss deine Kasse dich wieder informieren, in einem eigenen Brief oder elektronisch, und zwar bevor der höhere Satz gilt. Im Hinweis stehen dein Kündigungsrecht, der durchschnittliche Zusatzbeitrag und die Liste aller Kassen. Kommt er zu spät, gilt auch eine spätere Kündigung als im Monat der Erhöhung erklärt. Warte trotzdem nicht auf den Brief, um deinen Beitrag zu prüfen."
         },
         {
           "type": "paragraph",
@@ -287,15 +288,15 @@ export const article = {
       ]
     }
   ],
-  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Seit dem 30. Juli 2026 ist die frühere persönliche Informationspflicht bei erhöhtem Zusatzbeitrag entfallen. Die Sonderkündigung bleibt möglich: fristgerechte Wahl bis zum Ende des Erhöhungsmonats und grundsätzlich zwei volle Kalendermonate bis zum Wechsel.",
+  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Seit dem 18. Dezember 2026 muss die Krankenkasse ihre Mitglieder vor einer Erhöhung des Zusatzbeitrags wieder informieren. Die Sonderkündigung bleibt möglich: fristgerechte Wahl bis zum Ende des Erhöhungsmonats und grundsätzlich zwei volle Kalendermonate bis zum Wechsel.",
   "faqs": [
     {
       "question": "Kann ich wegen jeder höheren Beitragsabrechnung sonderkündigen?",
       "answer": "§ 175 nennt die erstmalige Erhebung oder Erhöhung des Zusatzbeitragssatzes. Eine höhere Rechnung allein wegen gestiegenen Einkommens ist davon zu unterscheiden. Prüfe Satzänderung und Geltungsdatum, bevor du die Sonderfrist berechnest."
     },
     {
-      "question": "Muss ich einen Brief mit der Erhöhungsmitteilung bekommen?",
-      "answer": "Die frühere persönliche Informationspflicht ist seit dem 30. Juli 2026 entfallen. Das Sonderkündigungsrecht besteht weiter. Prüfe den Satz selbst auf der Kassenwebsite und in der offiziellen GKV-Liste, statt auf einen Pflichtbrief zu warten."
+      "question": "Muss mir die Kasse eine Erhöhung mitteilen?",
+      "answer": "Ja, per Brief oder elektronisch. Dazu ist die Kasse seit dem 18. Dezember 2026 wieder verpflichtet, und zwar vor der Erhöhung. Prüfe den Satz trotzdem auch selbst auf der Kassenwebsite und in der offiziellen GKV-Liste."
     },
     {
       "question": "Bis wann muss ich die Sonderkündigung erklären?",
@@ -338,8 +339,8 @@ export const article = {
         "label": "Wahlrecht, Sonderkündigung und elektronische Meldung",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Entfallene Informationspflicht und Wechselablauf",
@@ -398,11 +399,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "GKV-Beitragssatzstabilisierungsgesetz: Änderung des Wahlrechts",
+        "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz",
-        "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
-        "stand": "29. Juli 2026, Art. 1 Nr. 58 und Art. 8 Abs. 1",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1",
+        "stand": "17. Dezember 2026, Art. 1 Nr. 20a",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

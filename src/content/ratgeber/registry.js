@@ -346,7 +346,7 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Erhöhungsmonat, Kündigungsfrist und tatsächlichen Wechselbeginn auseinanderhalten. So prüfst du Beitrag und passende Kassenextras.",
     "readingTimeMinutes": 6,
     "metaTitle": "Krankenkasse: Erhöhung des Zusatzbeitrags | Healio",
-    "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die persönliche Informationspflicht ist entfallen.",
+    "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die Kasse muss dich wieder vorab informieren.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2027-01-01"
   },
@@ -443,7 +443,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Krankenkasse wechseln als Rentner: Regeln und Frist | Healio",
     "metaDescription": "Krankenkasse wechseln als Rentner: Bindung, Kündigungsfrist, KVdR und Zusatzbeitrag verständlich erklärt. Mit Rechenbeispielen für deine Rente.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenzusatzversicherung-vergleichen",

@@ -169,7 +169,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Erhöht die Kasse ihren Zusatzbeitrag, bleibt das Sonderkündigungsrecht bestehen. Die Wahl der neuen Kasse muss bis zum Ende des Monats erklärt werden, für den die Erhöhung erstmals gilt. Die bisherige Pflicht zur persönlichen Erhöhungsmitteilung besteht seit dem 30. Juli 2026 nicht mehr. Prüfe den Beitrag selbst regelmäßig. Bei einem Wahltarif können besondere Bindungsregeln gelten."
+          "text": "Erhöht die Kasse ihren Zusatzbeitrag, bleibt das Sonderkündigungsrecht bestehen. Die Wahl der neuen Kasse muss bis zum Ende des Monats erklärt werden, für den die Erhöhung erstmals gilt. Seit dem 18. Dezember 2026 muss die Kasse dich vor einer Erhöhung wieder informieren, per Brief oder elektronisch. Prüfe den Beitrag trotzdem auch selbst regelmäßig. Bei einem Wahltarif können besondere Bindungsregeln gelten."
         }
       ]
     },
@@ -317,8 +317,8 @@ export const article = {
         "label": "§ 175 Ausübung des Wahlrechts",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "§ 65a Bonusbedingungen",
@@ -342,11 +342,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "GKV-Beitragssatzstabilisierungsgesetz: Änderung des Wahlrechts",
+        "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz",
-        "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
-        "stand": "29. Juli 2026, Art. 1 Nr. 58 und Art. 8 Abs. 1",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf?__blob=publicationFile&v=1",
+        "stand": "17. Dezember 2026, Art. 1 Nr. 20a",
+        "accessedAt": "01.01.2027"
       }
     ]
   },
