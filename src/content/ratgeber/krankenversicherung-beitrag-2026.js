@@ -15,8 +15,6 @@ export const article = {
   "metaDescription": "Krankenversicherung Beitrag 2027: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
-  "updatedAt": "2026-10-27",
-  "updatedAtLabel": "27. Oktober 2026",
   "readingTimeMinutes": 9,
   "listTitle": "Krankenkassenbeitrag 2027: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
   "listTeaser": "Aus welchen Teilen dein Beitrag besteht, was die Kassen als Zusatzbeitrag verlangen, bis zu welchem Einkommen du zahlst und wie du den Unterschied in Euro ausrechnest.",

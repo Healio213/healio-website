@@ -116,7 +116,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Zusatzbeitrag Krankenkasse 2027: Höhe und Vergleich | Healio",
     "metaDescription": "Zusatzbeitrag 2027: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenkasse-wechseln",
@@ -384,7 +384,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Krankenversicherung Beitrag 2027: Satz und Zusatzbeitrag | Healio",
     "metaDescription": "Krankenversicherung Beitrag 2027: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-zuzahlungsbefreiung",

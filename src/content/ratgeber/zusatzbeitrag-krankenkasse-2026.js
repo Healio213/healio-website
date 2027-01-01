@@ -14,8 +14,6 @@ export const article = {
   "metaDescription": "Zusatzbeitrag 2027: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
-  "updatedAt": "2026-10-08",
-  "updatedAtLabel": "8. Oktober 2026",
   "readingTimeMinutes": 7,
   "listTitle": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
   "listTeaser": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich. Arbeitnehmer und Arbeitgeber teilen ihn bei einer üblichen versicherungspflichtigen Beschäftigung zur Hälfte.",
