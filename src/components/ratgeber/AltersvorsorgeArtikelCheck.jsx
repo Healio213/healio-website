@@ -185,7 +185,7 @@ const AltersvorsorgeArtikelCheck = ({ article, search = '' }) => {
         </Link>
       </p>
       <p className="mt-2 text-base leading-7 text-slate-600">
-        Neue Produkte können ab 2027 angeboten werden. Ein konkreter Vertrag setzt ein tatsächlich
+        Neue Produkte können seit Januar 2027 angeboten werden. Ein konkreter Vertrag setzt ein tatsächlich
         verfügbares, geprüftes Angebot voraus. Healio vermittelt nur Versicherungsvarianten.
       </p>
       <Link

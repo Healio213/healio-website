@@ -8,16 +8,16 @@ export const article = {
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Krankenkassen Zusatzbeitrag Rentner 2026: Anteil | Healio",
-  "metaDescription": "Zusatzbeitrag für Rentner 2026: Anteil der Rentenversicherung, Wirkung ab März und eigene Beispiele. Gesetzliche Rente und weitere Einnahmen trennen.",
+  "metaTitle": "Krankenkassen Zusatzbeitrag Rentner 2027: Anteil | Healio",
+  "metaDescription": "Zusatzbeitrag für Rentner 2027: Anteil der Rentenversicherung, Wirkung ab März und eigene Beispiele. Gesetzliche Rente und weitere Einnahmen trennen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
-  "updatedAt": "2026-10-08",
-  "updatedAtLabel": "8. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
-  "listTitle": "Krankenkassen-Zusatzbeitrag für Rentner 2026: Wer zahlt was?",
+  "listTitle": "Krankenkassen-Zusatzbeitrag für Rentner 2027: Wer zahlt was?",
   "listTeaser": "Den Zusatzbeitrag aus einer gesetzlichen Rente tragen pflichtversicherte Rentner und die Rentenversicherung jeweils zur Hälfte. Änderungen des Zusatzbeitragssatzes wirken für diese Rentenbeiträge gesetzlich erst vom ersten Tag des zweiten folgenden Kalendermonats an.",
-  "headline": "Krankenkassen-Zusatzbeitrag für Rentner 2026: Wer zahlt was?",
+  "headline": "Krankenkassen-Zusatzbeitrag für Rentner 2027: Wer zahlt was?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -45,7 +45,7 @@ export const article = {
   "sections": [
     {
       "id": "regel",
-      "heading": "Welcher Zusatzbeitrag gilt für Rentner 2026?",
+      "heading": "Welcher Zusatzbeitrag gilt für Rentner 2027?",
       "blocks": [
         {
           "type": "paragraph",
@@ -53,7 +53,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Der amtliche durchschnittliche Zusatzbeitrag von 2,9 Prozent für 2026 ist nicht automatisch dein Kassensatz. Beim Vergleich brauchst du den tatsächlich geltenden Zusatzbeitrag deiner Kasse. Den findest du in der amtlichen Liste des GKV-Spitzenverbandes. Für die dort aufgeführten Kassen wird auch angegeben, ob sie bundesweit oder nur regional geöffnet sind."
+          "text": "Der amtliche durchschnittliche Zusatzbeitrag von 2,9 Prozent für 2027 ist nicht automatisch dein Kassensatz. Beim Vergleich brauchst du den tatsächlich geltenden Zusatzbeitrag deiner Kasse. Den findest du in der amtlichen Liste des GKV-Spitzenverbandes. Für die dort aufgeführten Kassen wird auch angegeben, ob sie bundesweit oder nur regional geöffnet sind."
         },
         {
           "type": "paragraph",
@@ -78,7 +78,7 @@ export const article = {
           "mobile": "cards",
           "caption": "Eigene Monatsrechnung bei angenommener Bruttorente von 2.000 EUR",
           "head": [
-            "Kassenbeispiel 2026",
+            "Kassenbeispiel 2027",
             "Zusatzbeitrag insgesamt",
             "Dein Anteil Zusatzbeitrag",
             "Dein gesamter KV-Anteil"
@@ -97,7 +97,7 @@ export const article = {
               "178,90 EUR"
             ]
           ],
-          "note": "Eigene Rechnung ohne Pflegeversicherung: 2.000 EUR × Kassensatz ÷ 100; davon jeweils die Hälfte für Rentner und Rentenversicherung. Gesamter eigener KV-Anteil = 2.000 EUR × (14,6 + Zusatzbeitrag) ÷ 100 ÷ 2. Kassensätze aus der amtlichen Liste, Abruf 07.10.2026. Annahme: nur gesetzliche Rente, Pflichtversicherung und der jeweilige Satz ist bereits für den Rentenbeitrag wirksam."
+          "note": "Eigene Rechnung ohne Pflegeversicherung: 2.000 EUR × Kassensatz ÷ 100; davon jeweils die Hälfte für Rentner und Rentenversicherung. Gesamter eigener KV-Anteil = 2.000 EUR × (14,6 + Zusatzbeitrag) ÷ 100 ÷ 2. Kassensätze aus der amtlichen Liste vom 01.01.2027. Annahme: nur gesetzliche Rente, Pflichtversicherung und der jeweilige Satz ist bereits für den Rentenbeitrag wirksam."
         },
         {
           "type": "paragraph",
@@ -111,7 +111,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Ändert eine Kasse ihren Zusatzbeitrag zum ersten Januar, wird der geänderte Satz für Beiträge aus gesetzlichen Renten grundsätzlich erst am ersten März berücksichtigt. Grundlage ist § 247 SGB V. Die Deutsche Rentenversicherung hat diesen Ablauf für die Erhöhungen zum Jahresbeginn 2026 ausdrücklich erläutert."
+          "text": "Ändert eine Kasse ihren Zusatzbeitrag zum ersten Januar, wird der geänderte Satz für Beiträge aus gesetzlichen Renten grundsätzlich erst am ersten März berücksichtigt. Grundlage ist § 247 SGB V. Hat deine Kasse zum 1. Januar 2027 erhöht, siehst du den höheren Abzug bei der gesetzlichen Rente also erst ab März 2027. Die Deutsche Rentenversicherung hat diesen Ablauf bereits zum Jahresbeginn 2026 ausdrücklich erläutert."
         },
         {
           "type": "table",
@@ -123,16 +123,16 @@ export const article = {
           ],
           "rows": [
             [
-              "1. Januar 2026",
-              "1. März 2026"
+              "1. Januar 2027",
+              "1. März 2027"
             ],
             [
-              "1. Juli 2026",
-              "1. September 2026"
+              "1. Juli 2027",
+              "1. September 2027"
             ],
             [
-              "1. Oktober 2026",
-              "1. Dezember 2026"
+              "1. Oktober 2027",
+              "1. Dezember 2027"
             ]
           ],
           "note": "Eigene Anwendung von § 247 SGB V: erster Tag des zweiten auf die Änderung folgenden Kalendermonats. Das Gesetz nimmt ausländische Renten ausdrücklich von dieser Verzögerungsregel aus. Keine Berechnung freiwilliger Mitgliedsbeiträge oder eines Kassenwechsels."
@@ -237,7 +237,7 @@ export const article = {
             },
             {
               "icon": "document",
-              "title": "Zusatzbeitrag 2026",
+              "title": "Zusatzbeitrag 2027",
               "text": "Kassensätze und Unterschiede verständlich erklärt.",
               "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
               "linkLabel": "Ratgeber lesen"
@@ -261,8 +261,8 @@ export const article = {
       "answer": "Aus einer gesetzlichen Rente bei Pflichtversicherung tragen Rentner und Rentenversicherung ihn zur Hälfte. Für weitere beitragspflichtige Einnahmen gilt diese Beteiligung nicht pauschal."
     },
     {
-      "question": "Wann wirkt eine Erhöhung zum ersten Januar 2026?",
-      "answer": "Für Beiträge aus gesetzlichen Renten grundsätzlich ab dem ersten März 2026. § 247 SGB V sieht den ersten Tag des zweiten folgenden Kalendermonats vor. Ausländische Renten sind von dieser Verzögerungsregel ausgenommen."
+      "question": "Wann wirkt eine Erhöhung zum ersten Januar 2027?",
+      "answer": "Für Beiträge aus gesetzlichen Renten grundsätzlich ab dem ersten März 2027. § 247 SGB V sieht den ersten Tag des zweiten folgenden Kalendermonats vor. Ausländische Renten sind von dieser Verzögerungsregel ausgenommen."
     },
     {
       "question": "Muss ich den Zuschuss der Rentenversicherung beantragen?",
@@ -289,16 +289,16 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Regeln, aktuelle Beitragsstände und Leistungsbedingungen sind unten verlinkt. Beispielbeträge sind eigene Rechnungen mit ausdrücklich genannten Annahmen.",
     "items": [
       {
-        "label": "Beiträge der gesetzlichen Krankenversicherung",
+        "label": "Durchschnittlicher Zusatzbeitragssatz 2027",
         "publisher": "Bundesministerium für Gesundheit",
-        "href": "https://www.bundesgesundheitsministerium.de/beitraege/seite",
-        "stand": "3. September 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt",
+        "stand": "Pressemitteilung vom 30.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 247: Beitragssatz aus der Rente",
@@ -325,15 +325,15 @@ export const article = {
         "label": "Aktuelle Krankenkassenliste und Öffnungsgebiete",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp",
-        "stand": "Listenstand 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Krankenkassenliste zum Download",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 175: Ausübung des Wahlrechts",

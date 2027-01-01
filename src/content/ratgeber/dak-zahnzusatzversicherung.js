@@ -4,8 +4,8 @@
  */
 
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "dak-zahnzusatzversicherung",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -25,8 +25,8 @@ export const article = {
     "icon": "document",
     "facts": [
       {
-        "value": "60 Prozent",
-        "label": "gesetzlicher Zuschuss zur Regelversorgung 2026"
+        "value": "50 Prozent",
+        "label": "gesetzlicher Zuschuss zur Regelversorgung 2027"
       }
     ],
     "text": "Eine DAK Zahnzusatzversicherung ist ein privater Vertrag, der deine gesetzliche Mitgliedschaft ergänzen kann. Die DAK zahlt bei notwendigem Zahnersatz den gesetzlichen Festzuschuss; ob eine Zusatzversicherung weitere Kosten übernimmt, hängt von ihrem eigenen Leistungsumfang ab.",
@@ -54,11 +54,11 @@ export const article = {
     },
     {
       "id": "gesetzlich",
-      "heading": "Wie hoch ist der gesetzliche Zuschuss der DAK 2026?",
+      "heading": "Wie hoch ist der gesetzliche Zuschuss der DAK 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§ 55 SGB V sieht für notwendigen Zahnersatz befundbezogene Festzuschüsse vor. Im Jahr 2026 beträgt der Grundzuschuss 60 Prozent des festgelegten Betrags für die Regelversorgung. Bei erfüllten Vorsorgenachweisen steigt er nach fünf Jahren auf 70 Prozent und nach zehn Jahren auf 75 Prozent. Die DAK erläutert diese Erhöhung über das Zahnbonusheft auf ihrer Leistungsseite. Maßgeblich sind die gesetzlichen Voraussetzungen und die Prüfung der Nachweise."
+          "text": "§ 55 SGB V sieht für notwendigen Zahnersatz befundbezogene Festzuschüsse vor. Im Jahr 2027 beträgt der Grundzuschuss 50 Prozent des festgelegten Betrags für die Regelversorgung. Bei erfüllten Vorsorgenachweisen steigt er nach fünf Jahren auf 60 Prozent und nach zehn Jahren auf 65 Prozent. Die DAK erläutert diese Erhöhung über das Zahnbonusheft auf ihrer Leistungsseite. Maßgeblich sind die gesetzlichen Voraussetzungen und die Prüfung der Nachweise."
         },
         {
           "type": "paragraph",
@@ -66,7 +66,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 gelten nach dem verkündeten Gesetz grundsätzlich 50 Prozent, mit dem passenden Vorsorgenachweis 60 oder 65 Prozent. Für Festzuschüsse, die vor diesem Datum bewilligt wurden, gelten die bisherigen Regeln der Absätze 1 und 2 weiter. Maßgeblich ist dafür das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung bleibt bestehen."
+          "text": "Bis Ende 2026 waren es grundsätzlich 60 Prozent, mit dem passenden Vorsorgenachweis 70 oder 75 Prozent. Hat deine Kasse den Festzuschuss noch vor dem 1. Januar 2027 bewilligt, gelten diese höheren Sätze für dich weiter. Maßgeblich ist das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung ist geblieben."
         }
       ]
     },
@@ -77,7 +77,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Eigenes Rechenbeispiel für 2026, keine Behandlungspreise",
+          "caption": "Eigenes Rechenbeispiel für 2027, keine Behandlungspreise",
           "head": [
             "Annahme oder Rechenschritt",
             "Betrag",
@@ -95,14 +95,14 @@ export const article = {
               "Hypothetische Rechnungsgröße, kein Praxispreis"
             ],
             [
-              "Grundzuschuss: 60 Prozent von 1.000 EUR",
-              "600 EUR",
+              "Grundzuschuss: 50 Prozent von 1.000 EUR",
+              "500 EUR",
               "Gesetzlichen Prozentsatz auf die angenommene Basis anwenden"
             ],
             [
               "Eigenanteil vor privater Erstattung",
-              "1.000 EUR",
-              "1.600 EUR Rechnung minus 600 EUR Zuschuss"
+              "1.100 EUR",
+              "1.600 EUR Rechnung minus 500 EUR Zuschuss"
             ],
             [
               "Eventuelle private Leistung",
@@ -110,7 +110,7 @@ export const article = {
               "Kein Tarifprozentsatz und keine konkrete Zusage eingerechnet"
             ]
           ],
-          "note": "Eigene Annahmen: 1.000 EUR Regelversorgungsbasis und 1.600 EUR Rechnung. § 55 SGB V belegt ausschließlich den Grundsatz und den 60-Prozent-Satz für 2026. Die daraus berechneten 600 EUR und 1.000 EUR sind Beispielwerte."
+          "note": "Eigene Annahmen: 1.000 EUR Regelversorgungsbasis und 1.600 EUR Rechnung. § 55 SGB V belegt ausschließlich den Grundsatz und den Satz von 50 Prozent für 2027. Die daraus berechneten 500 EUR und 1.100 EUR sind Beispielwerte."
         },
         {
           "type": "paragraph",
@@ -121,7 +121,7 @@ export const article = {
   "type": "costCard",
   "title": "Kosten und Erstattung getrennt prüfen",
   "icon": "dental",
-  "caption": "Eigenes Rechenbeispiel für 2026, keine Behandlungspreise",
+  "caption": "Eigenes Rechenbeispiel für 2027, keine Behandlungspreise",
   "head": [
     "Leistung",
     "Kasse zahlt",
@@ -131,12 +131,12 @@ export const article = {
   "rows": [
     [
       "Angenommene Rechnung von 1.600 EUR, kein Praxispreis",
-      "600 EUR im Beispiel; Grundzuschuss: 60 Prozent von 1.000 EUR",
-      "1.000 EUR im Beispiel; 1.600 EUR Rechnung minus 600 EUR Zuschuss",
+      "500 EUR im Beispiel; Grundzuschuss: 50 Prozent von 1.000 EUR",
+      "1.100 EUR im Beispiel; 1.600 EUR Rechnung minus 500 EUR Zuschuss",
       "Individuell prüfen; Kein Tarifprozentsatz und keine konkrete Zusage eingerechnet"
     ]
   ],
-  "note": "Eigene Annahmen: 1.000 EUR Regelversorgungsbasis und 1.600 EUR Rechnung. § 55 SGB V belegt ausschließlich den Grundsatz und den 60-Prozent-Satz für 2026. Die daraus berechneten 600 EUR und 1.000 EUR sind Beispielwerte."
+  "note": "Eigene Annahmen: 1.000 EUR Regelversorgungsbasis und 1.600 EUR Rechnung. § 55 SGB V belegt ausschließlich den Grundsatz und den Satz von 50 Prozent für 2027. Die daraus berechneten 500 EUR und 1.100 EUR sind Beispielwerte."
 },
 ]
     },
@@ -254,7 +254,7 @@ export const article = {
     },
     {
       "question": "Bezieht sich der DAK-Festzuschuss auf die ganze Rechnung?",
-      "answer": "Der Zuschuss bezieht sich auf die festgelegte Regelversorgung des Befunds. Eine aufwendigere gewählte Versorgung kann einen höheren Eigenanteil verursachen. 2026 gilt grundsätzlich ein 60-Prozent-Satz zur Regelversorgung."
+      "answer": "Der Zuschuss bezieht sich auf die festgelegte Regelversorgung des Befunds. Eine aufwendigere gewählte Versorgung kann einen höheren Eigenanteil verursachen. 2027 gelten grundsätzlich 50 Prozent der Regelversorgung."
     },
     {
       "question": "Wann sollte ich den Zusatzversicherer informieren?",
@@ -283,7 +283,7 @@ export const article = {
         "note": ""
       },
       {
-        "label": "Zahnbonus und Festzuschüsse 2026",
+        "label": "Zahnbonus und Festzuschüsse",
         "publisher": "DAK-Gesundheit",
         "href": "https://www.dak.de/dak/ihr-anliegen/zaehne/zahnersatz/weniger-fuer-zahnersatz-zahlen_15130",
         "accessedAt": "2026-10-07",
@@ -300,7 +300,7 @@ export const article = {
         "label": "§ 55: Befundbezogener Zahnersatz-Zuschuss",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -325,7 +325,7 @@ export const article = {
         "note": ""
       },
       {
-        "label": "Festzuschüsse ab 2027 und Übergang für vorherige Bewilligungen",
+        "label": "Festzuschüsse seit 2027 und Übergang für vorherige Bewilligungen",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "accessedAt": "2026-10-07",
@@ -333,5 +333,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

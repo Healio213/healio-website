@@ -14,6 +14,8 @@ export const article = {
   "metaDescription": "Zuzahlungsbefreiung für Rentner: Welche Einnahmen zählen, was bei Ehepaaren gilt, wie hoch die Grenze ist und wie der Antrag bei TK, Barmer und AOK läuft.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 9,
   "listTitle": "Zuzahlungsbefreiung für Rentner: Einnahmen, Ehepaare und Antrag",
   "listTeaser": "Welche Rente, Betriebsrente und Zinsen zählen, wie Ehepaare rechnen, was bei Grundsicherung im Alter gilt und wo du den Antrag stellst.",
@@ -30,8 +32,8 @@ export const article = {
         "label": "nach Freibeträgen; bei anerkannter schwerer chronischer Krankheit 1 %"
       },
       {
-        "value": "7.119 EUR",
-        "label": "Freibetrag 2026 für den Ehepartner im Haushalt"
+        "value": "7.434 EUR",
+        "label": "Freibetrag 2027 für den Ehepartner im Haushalt"
       },
       {
         "value": "Antrag bei der Kasse",
@@ -71,12 +73,12 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bei Ehepaaren rechnet die Kasse die Bruttoeinnahmen beider Partner zusammen, wenn sie im gemeinsamen Haushalt leben (§ 62 Abs. 2 SGB V). Der gemeinsame Haushalt gilt gesetzlich auch fort, wenn ein Ehepartner dauerhaft in einer vollstationären Pflegeeinrichtung lebt. Laut TK zählt das Einkommen des Partners auch mit, wenn dieser privat oder nicht krankenversichert ist. Die Befreiung von GKV-Zuzahlungen gilt jedoch nur für gesetzlich Versicherte; private Selbstbeteiligungen zählen nicht mit. Für einen berücksichtigten Partner beträgt der Freibetrag 2026 insgesamt 7.119 EUR. Danach werden die anerkannten gesetzlichen Zuzahlungen mit der gemeinsamen Belastungsgrenze verglichen."
+          "text": "Bei Ehepaaren rechnet die Kasse die Bruttoeinnahmen beider Partner zusammen, wenn sie im gemeinsamen Haushalt leben (§ 62 Abs. 2 SGB V). Der gemeinsame Haushalt gilt gesetzlich auch fort, wenn ein Ehepartner dauerhaft in einer vollstationären Pflegeeinrichtung lebt. Laut TK zählt das Einkommen des Partners auch mit, wenn dieser privat oder nicht krankenversichert ist. Die Befreiung von GKV-Zuzahlungen gilt jedoch nur für gesetzlich Versicherte; private Selbstbeteiligungen zählen nicht mit. Für einen berücksichtigten Partner beträgt der Freibetrag 2027 insgesamt 7.434 EUR. Danach werden die anerkannten gesetzlichen Zuzahlungen mit der gemeinsamen Belastungsgrenze verglichen."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Rechenbeispiele zur Belastungsgrenze für Rentner 2026",
+          "caption": "Rechenbeispiele zur Belastungsgrenze für Rentner 2027",
           "head": [
             "Haushalt",
             "Bruttoeinnahmen im Jahr",
@@ -95,16 +97,16 @@ export const article = {
             [
               "Rentnerpaar mit 1.800 EUR und 1.000 EUR Bruttorente im Monat",
               "33.600 EUR",
-              "26.481 EUR (minus 7.119 EUR)",
-              "529,62 EUR",
-              "264,81 EUR"
+              "26.166 EUR (minus 7.434 EUR)",
+              "523,32 EUR",
+              "261,66 EUR"
             ],
             [
               "Rentnerpaar mit 2.200 EUR und 1.100 EUR Bruttorente im Monat, 3.600 EUR Betriebsrente und 600 EUR Zinsen im Jahr",
               "43.800 EUR",
-              "36.681 EUR (minus 7.119 EUR)",
-              "733,62 EUR",
-              "366,81 EUR"
+              "36.366 EUR (minus 7.434 EUR)",
+              "727,32 EUR",
+              "363,66 EUR"
             ],
             [
               "Alleinstehende mit Grundsicherung im Alter",
@@ -114,7 +116,7 @@ export const article = {
               "67,56 EUR"
             ]
           ],
-          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 SGB V mit dem Freibetrag 2026 von 7.119 EUR (TK, Barmer, AOK) und dem Regelsatz von 563 EUR im Monat (RBSFV 2026). Die Beträge sind angenommen. Deine Grenze setzt allein deine Krankenkasse fest."
+          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 SGB V mit dem Freibetrag 2027 von 7.434 EUR (15 Prozent der Bezugsgröße von 49.560 EUR) und dem Regelsatz von 563 EUR im Monat. Die Beträge sind angenommen. Deine Grenze setzt allein deine Krankenkasse fest."
         }
       ]
     },
@@ -124,7 +126,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bekommst du Hilfe zum Lebensunterhalt oder Grundsicherung im Alter und bei Erwerbsminderung, oder übernimmt ein Sozialhilfeträger deine Heimkosten, zählt für die ganze Bedarfsgemeinschaft nur der Regelsatz der Regelbedarfsstufe 1 (§ 62 Abs. 2 SGB V). Seit dem 01.01.2026 sind das 563 EUR im Monat oder 6.756 EUR im Jahr. Freibeträge für Angehörige gibt es dann nicht. Die Grenze liegt bei 135,12 EUR im Jahr, bei schwerwiegender chronischer Krankheit bei 67,56 EUR, so nennt es auch die AOK für 2026."
+          "text": "Bekommst du Hilfe zum Lebensunterhalt oder Grundsicherung im Alter und bei Erwerbsminderung, oder übernimmt ein Sozialhilfeträger deine Heimkosten, zählt für die ganze Bedarfsgemeinschaft nur der Regelsatz der Regelbedarfsstufe 1 (§ 62 Abs. 2 SGB V). 2027 sind das weiter 563 EUR im Monat oder 6.756 EUR im Jahr. Freibeträge für Angehörige gibt es dann nicht. Die Grenze liegt bei 135,12 EUR im Jahr, bei schwerwiegender chronischer Krankheit bei 67,56 EUR."
         }
       ]
     },
@@ -208,11 +210,11 @@ export const article = {
     },
     {
       "id": "ab-2027",
-      "heading": "Was ändert sich 2027 bei den Zuzahlungen?",
+      "heading": "Was hat sich 2027 bei den Zuzahlungen geändert?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Zum 01.01.2027 steigen die Zuzahlungen nach Art. 1 Nr. 23 und Art. 8 Abs. 2 des GKV-Beitragssatzstabilisierungsgesetzes (BGBl. 2026 I Nr. 228). Für Arznei- und Verbandmittel betragen sie weiterhin 10 Prozent des Abgabepreises, dann mindestens 7,50 und höchstens 15 EUR statt 5 bis 10 EUR bis Ende 2026. Die Zuzahlungen dürfen nie höher als die Kosten des Mittels sein. Im Krankenhaus steigt der Tagesbetrag von 10 auf 15 EUR. Bei Heilmitteln bleiben 10 Prozent der Kosten bestehen; die zusätzliche Gebühr je Verordnung steigt von 10 auf 15 EUR. Die prozentualen Belastungsgrenzen von 2 und 1 Prozent bleiben bestehen. Dein persönlicher Eurobetrag kann sich trotzdem mit den Jahreseinnahmen und den Freibeträgen ändern. Rechne 2027 deshalb neu und übernimm nicht einfach den Befreiungsbetrag aus 2026."
+          "text": "Zum 01.01.2027 sind die Zuzahlungen durch das GKV-Beitragssatzstabilisierungsgesetz gestiegen (BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2). Für Arznei- und Verbandmittel betragen sie weiter 10 Prozent des Abgabepreises, jetzt mindestens 7,50 und höchstens 15 EUR statt 5 bis 10 EUR bis Ende 2026. Die Zuzahlungen dürfen nie höher als die Kosten des Mittels sein. Im Krankenhaus ist der Tagesbetrag von 10 auf 15 EUR gestiegen. Bei Heilmitteln zahlst du weiter 10 Prozent der Kosten; die zusätzliche Gebühr je Verordnung ist von 10 auf 15 EUR gestiegen. Die prozentualen Belastungsgrenzen von 2 und 1 Prozent sind gleich geblieben. Dein persönlicher Eurobetrag ändert sich trotzdem, wenn sich Jahreseinnahmen oder Freibeträge ändern. Rechne 2027 deshalb neu und übernimm nicht einfach den Befreiungsbetrag aus 2026."
         }
       ]
     },
@@ -303,11 +305,11 @@ export const article = {
     },
     {
       "question": "Wie rechnen Rentner-Ehepaare bei der Zuzahlungsbefreiung?",
-      "answer": "Die anrechenbaren Bruttoeinnahmen beider Partner werden grundsätzlich bei gemeinsamem Haushalt zusammengerechnet; ein dauerhaftes Pflegeheim beendet diesen Haushalt für § 62 nicht. Für einen berücksichtigten Partner gehen 2026 insgesamt 7.119 EUR ab. Danach gelten 2 Prozent, bei anerkannter schwerwiegender chronischer Krankheit 1 Prozent. Die Befreiung betrifft gesetzliche Zuzahlungen, keine private Selbstbeteiligung."
+      "answer": "Die anrechenbaren Bruttoeinnahmen beider Partner werden grundsätzlich bei gemeinsamem Haushalt zusammengerechnet; ein dauerhaftes Pflegeheim beendet diesen Haushalt für § 62 nicht. Für einen berücksichtigten Partner gehen 2027 insgesamt 7.434 EUR ab. Danach gelten 2 Prozent, bei anerkannter schwerwiegender chronischer Krankheit 1 Prozent. Die Befreiung betrifft gesetzliche Zuzahlungen, keine private Selbstbeteiligung."
     },
     {
       "question": "Wie hoch ist die Belastungsgrenze bei Grundsicherung im Alter?",
-      "answer": "Dann zählt nur der Regelsatz der Regelbedarfsstufe 1. 2026 sind das 563 EUR im Monat, also 6.756 EUR im Jahr. Die Grenze liegt damit bei 135,12 EUR, bei schwerwiegender chronischer Krankheit bei 67,56 EUR. Freibeträge für Angehörige gibt es nicht."
+      "answer": "Dann zählt nur der Regelsatz der Regelbedarfsstufe 1. 2027 sind das 563 EUR im Monat, also 6.756 EUR im Jahr. Die Grenze liegt damit bei 135,12 EUR, bei schwerwiegender chronischer Krankheit bei 67,56 EUR. Freibeträge für Angehörige gibt es nicht."
     },
     {
       "question": "Zählt die Betriebsrente bei der Zuzahlungsbefreiung mit?",
@@ -318,8 +320,8 @@ export const article = {
       "answer": "Bei TK und Barmer ja. Die AOK nennt sie als Tipp für Rentner mit gleichbleibendem Einkommen. Die Barmer weist darauf hin, dass sie sich später nicht rückgängig machen lässt. Rechne vorher, ob deine Zuzahlungen im Jahr die Grenze erreichen."
     },
     {
-      "question": "Was ändert sich 2027 bei den Zuzahlungen?",
-      "answer": "Ab 01.01.2027 gelten bei Arznei- und Verbandmitteln 10 Prozent des Abgabepreises, mindestens 7,50 und höchstens 15 EUR, nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag. Bei Heilmitteln kommen zu 10 Prozent der Kosten 15 EUR je Verordnung hinzu. Die Prozentgrenzen von 2 und 1 Prozent bleiben; die Eurogrenze wird mit Einkommen und Freibeträgen neu berechnet."
+      "question": "Was hat sich 2027 bei den Zuzahlungen geändert?",
+      "answer": "Seit dem 01.01.2027 gelten bei Arznei- und Verbandmitteln 10 Prozent des Abgabepreises, mindestens 7,50 und höchstens 15 EUR, nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag. Bei Heilmitteln kommen zu 10 Prozent der Kosten 15 EUR je Verordnung hinzu. Die Prozentgrenzen von 2 und 1 Prozent sind gleich geblieben; die Eurogrenze wird mit Einkommen und Freibeträgen neu berechnet."
     }
   ],
   "onward": {
@@ -367,8 +369,8 @@ export const article = {
         "label": "SGB V § 61",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltende Fassung, gelesen am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Chroniker-Richtlinie §§ 2 bis 4",
@@ -385,11 +387,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Rechengrößen 2026, Bezugsgröße § 1",
-        "publisher": "Gesetze im Internet",
-        "href": "https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html",
-        "stand": "24.11.2025",
-        "accessedAt": "07.10.2026"
+        "label": "Rechengrößen-Verordnung 2027: Bezugsgröße 49.560 EUR im Jahr",
+        "publisher": "Gesetze im Internet, BMJV",
+        "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html",
+        "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Regelbedarfsstufe 1 für 2026, § 2",
@@ -485,7 +487,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Zuzahlungen und Belastungsgrenze nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Zuzahlungen und Belastungsgrenze nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
 };
 
 export default article;

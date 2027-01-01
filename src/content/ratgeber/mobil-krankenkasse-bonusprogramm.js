@@ -244,7 +244,7 @@ export const article = {
   {
     "icon": "document",
     "tone": "mint",
-    "title": "Zusatzbeitrag der Krankenkasse 2026: Was zahlst du selbst?",
+    "title": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
     "text": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich. Arbeitnehmer und Arbeitgeber teilen ihn bei einer üblichen versicherungspflichtigen Beschäftigung zur Hälfte.",
     "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
     "linkLabel": "Ratgeber lesen"

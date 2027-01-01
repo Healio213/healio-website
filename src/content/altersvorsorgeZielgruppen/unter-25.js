@@ -47,7 +47,7 @@ export default {
     kleingedruckt: 'Gerechnet für alle, die zu Beginn des Beitragsjahres jünger als 25 und unmittelbar förderberechtigt sind. Der Startbonus kommt einmal dazu. Kosten, Steuerwirkung und Kursverlauf sind nicht berücksichtigt.',
   },
   vertiefung: {
-    ueberschrift: 'Was du vor dem Start wissen solltest',
+    ueberschrift: 'Was du vor dem Abschluss wissen solltest',
     intro: 'Der Bonus ist ein guter Anlass. Entscheiden solltest du aber mit Blick auf die ganze Laufzeit.',
     bloecke: [
       { titel: 'Das Geld ist für später', text: 'Was du einzahlst, ist grundsätzlich bis zur Rente gebunden. Ausgezahlt wird in der Regel ab einem Alter zwischen 65 und 70. Für Führerschein, Auto oder die erste Wohnung brauchst du ein anderes Polster.' },
@@ -97,7 +97,7 @@ export default {
       { icon: 'kleinstart', titel: 'Klein anfangen', text: 'Wir finden einen Beitrag, der auch mit Ausbildungsgehalt dauerhaft klappt, und sagen dir offen, wie lange das Geld gebunden ist.' },
     ],
     ablaufzeile: 'Zehn Minuten reichen meistens. Such dir im Kalender aus, wann es dir passt.',
-    startzeile: 'Abschließen kannst du ab 2027. Dein Bonusjahr richtet sich nach deinem Alter zu Beginn des jeweiligen Beitragsjahres.',
+    startzeile: 'Neue Verträge dürfen seit Januar 2027 angeboten werden. Dein Bonusjahr richtet sich nach deinem Alter zu Beginn des jeweiligen Beitragsjahres.',
     knopfTermin: 'Bonus prüfen lassen',
     knopfRueckruf: 'Ruf mich an',
   },

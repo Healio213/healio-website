@@ -125,7 +125,7 @@ export const RATGEBER_OVERVIEW = {
           "slug": "bonusheft-zahnarzt",
           "kind": "ratgeber",
           "listTitle": "Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse",
-          "listTeaser": "Fünf oder zehn Jahre lückenlos: was das Bonusheft beim Zahnersatz bringt, heute und ab 2027.",
+          "listTeaser": "Fünf oder zehn Jahre lückenlos: was das Bonusheft beim Zahnersatz 2027 bringt.",
           "readingTimeMinutes": 9
         },
         {
@@ -191,7 +191,7 @@ export const RATGEBER_OVERVIEW = {
           "slug": "physiotherapie-zuzahlung",
           "kind": "ratgeber",
           "listTitle": "Zuzahlung bei Physiotherapie: Tabelle, Rechenbeispiel und Erstattung",
-          "listTeaser": "10 Prozent der Kosten plus 10 EUR je Verordnung: Hier rechnest du die Zuzahlung nach, siehst die Belastungsgrenze und erfährst, was ein ambulanter Tarif erstattet.",
+          "listTeaser": "10 Prozent der Kosten plus 15 EUR je Verordnung: Hier rechnest du die Zuzahlung nach, siehst die Belastungsgrenze und erfährst, was ein ambulanter Tarif erstattet.",
           "readingTimeMinutes": 8
         }
       ]
@@ -235,7 +235,7 @@ export const RATGEBER_OVERVIEW = {
         {
           "slug": "reha-zuzahlung",
           "kind": "ratgeber",
-          "listTitle": "Zuzahlung Reha: 10 Euro am Tag, Befreiung und Höchstdauer",
+          "listTitle": "Zuzahlung Reha: 15 Euro am Tag, Befreiung und Höchstdauer",
           "listTeaser": "Was du bei der Reha zuzahlst, getrennt nach Rentenversicherung und Krankenkasse, wann die Zuzahlung entfällt und wie die Belastungsgrenze wirkt.",
           "readingTimeMinutes": 9
         },

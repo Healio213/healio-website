@@ -42,8 +42,8 @@ const SOURCE_URLS = {
 
 const NEXT_STEPS = {
   webinar: { label: 'Zuschuss-Fahrplan und Startinfos ansehen', heading: 'Die nächsten Fragen gemeinsam klären', anchor: 'webinar', text: 'Auf der nächsten Seite findest du den Zuschuss-Fahrplan zum Herunterladen. Du kannst dich für neue Details und den Start vormerken oder eine persönliche Frage stellen. Webinar-Einladungen folgen, sobald Termine feststehen.' },
-  check: { label: 'Zulage berechnen und Januarstart vorbereiten', heading: 'Deine Rechnung und den nächsten Schritt vorbereiten', anchor: 'rechner', text: 'Berechne zuerst deine mögliche Grund- und Kinderzulage ohne Anmeldung. Danach kannst du deine Rechnung mit dem Kurzformular für Januar vormerken. Im etwa 10-minütigen Vorabcheck klären wir Förderberechtigung, Kinderzuordnung und einen möglichen Riesterwechsel.' },
-  calculator: { label: 'Meinen Zuschuss berechnen', heading: 'Die Beispielrechnung für dich ausprobieren', anchor: 'rechner', text: 'Unser Rechner zeigt Grund- und Kinderzulage für unterschiedliche Eigenbeiträge ohne Anmeldung. Wenn du deinen Start vorbereiten möchtest, kannst du anschließend deine Rechnung mit dem Kurzformular für Januar vormerken. Deine persönlichen Fördervoraussetzungen prüfen wir im Vorabcheck.' },
+  check: { label: 'Zulage berechnen und Start vorbereiten', heading: 'Deine Rechnung und den nächsten Schritt vorbereiten', anchor: 'rechner', text: 'Berechne zuerst deine mögliche Grund- und Kinderzulage ohne Anmeldung. Danach kannst du deine Rechnung mit dem Kurzformular vormerken. Im etwa 10-minütigen Vorabcheck klären wir Förderberechtigung, Kinderzuordnung und einen möglichen Riesterwechsel.' },
+  calculator: { label: 'Meinen Zuschuss berechnen', heading: 'Die Beispielrechnung für dich ausprobieren', anchor: 'rechner', text: 'Unser Rechner zeigt Grund- und Kinderzulage für unterschiedliche Eigenbeiträge ohne Anmeldung. Wenn du deinen Start vorbereiten möchtest, kannst du anschließend deine Rechnung mit dem Kurzformular vormerken. Deine persönlichen Fördervoraussetzungen prüfen wir im Vorabcheck.' },
 };
 
 export function makeAltersvorsorgeArticle(raw) {

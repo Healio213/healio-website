@@ -18,12 +18,12 @@ import ProductTicker from '@/components/sections/ProductTicker';
 import FriendlyIcon from '@/components/ui/FriendlyIcon';
 import AppointmentBooking from '@/components/CalendlyEmbed';
 
-// Rahmenwerte 2026 (jaehrlich pruefen)
+// Rahmenwerte 2027 (jaehrlich pruefen)
 const AG_SATZ = 0.046; // Arbeitgeberbeitrag der Lebenshilfe: 4,6 % vom Brutto
 const AN_PFLICHT_SATZ = 0.023; // verpflichtender Eigenanteil: 2,3 % vom Brutto
-const SV_FREI_MONAT = 338; // 4 % der BBG (allg. Rentenversicherung) 2026 pro Monat
-const STEUERFREI_MONAT = 676; // 8 % der BBG nach § 3 Nr. 63 EStG pro Monat
-const JAHR = 2026;
+const SV_FREI_MONAT = 354; // 4 % der BBG (allg. Rentenversicherung) 2027 pro Monat
+const STEUERFREI_MONAT = 708; // 8 % der BBG nach § 3 Nr. 63 EStG pro Monat
+const JAHR = 2027;
 
 const euro = (wert) =>
   new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 }).format(Math.round(wert));

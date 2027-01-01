@@ -82,7 +82,7 @@ assert.match(workforce, /getPath\('potenzialanalyse'\)/);
 assert.match(workforce, /\?interest=kassenboost/);
 assert.doesNotMatch(workforce, /to=["']\/potenzialanalyse\?interest=kassenboost/);
 assert.doesNotMatch(workforce, /getPath\('partner'\)|to=["']\/partner/);
-assert.equal(de.bavLeverage.title, 'Rund 75 EUR Nettoeffekt. 676 EUR Vorsorge. 30 Jahre Zeit.');
+assert.equal(de.bavLeverage.title, 'Rund 75 EUR Nettoeffekt. 708 EUR Vorsorge. 30 Jahre Zeit.');
 assert.equal(
   [de.bavLeverage.titleLine1, de.bavLeverage.titleLine2, de.bavLeverage.titleLine3].join(' '),
   de.bavLeverage.title,
@@ -108,9 +108,9 @@ assert.match(solutions, /<details/);
 assert.match(responsibility, /<details/);
 assert.match(economics, /<details/);
 assert.match(workforce, /<details/);
-assert.match(de.bavLeverage.splitFree, /338 EUR/);
-assert.match(de.bavLeverage.splitLiable, /338 EUR/);
-assert.match(de.bavLeverage.employerCost, /rund 747 EUR/);
+assert.match(de.bavLeverage.splitFree, /354 EUR/);
+assert.match(de.bavLeverage.splitLiable, /354 EUR/);
+assert.match(de.bavLeverage.employerCost, /rund 783 EUR/);
 assert.equal(de.bavLeverage.standardFormula, '10 % − 2 Prozentpunkte = 8 % Modellrendite');
 assert.match(de.bavLeverage.historicalContext, /Juli 2011 bis Juli 2026/);
 assert.match(de.bavLeverage.historicalContext, /31\.07\.2026/);

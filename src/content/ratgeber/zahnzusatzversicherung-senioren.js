@@ -10,8 +10,8 @@
  * Keine Behandlungsempfehlung und keine pauschalen Senioren- oder Behandlungspreise.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "zahnzusatzversicherung-senioren",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -31,8 +31,8 @@ export const article = {
     "icon": "comparison",
     "facts": [
       {
-        "value": "60 Prozent",
-        "label": "GKV-Grundzuschuss zur Regelversorgung 2026."
+        "value": "50 Prozent",
+        "label": "GKV-Grundzuschuss zur Regelversorgung 2027."
       },
       {
         "value": "3 Leistungsstufen",
@@ -76,11 +76,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die GKV zahlt beim medizinisch notwendigen Zahnersatz einen befundbezogenen Festzuschuss. Nach dem am 7. Oktober 2026 geltenden § 55 SGB V umfasst der Grundzuschuss 60 Prozent der für die Regelversorgung festgesetzten Beträge. Das ist kein pauschaler Anteil an jeder gewählten privaten Rechnung."
+          "text": "Die GKV zahlt beim medizinisch notwendigen Zahnersatz einen befundbezogenen Festzuschuss. Nach § 55 SGB V umfasst der Grundzuschuss seit dem 1. Januar 2027 50 Prozent der für die Regelversorgung festgesetzten Beträge. Das ist kein pauschaler Anteil an jeder gewählten privaten Rechnung."
         },
         {
           "type": "paragraph",
-          "text": "Unter den gesetzlichen Bonusvoraussetzungen steigt der Zuschuss bei fünf Jahren nachgewiesener Kontrollen auf 70 Prozent und bei zehn Jahren auf 75 Prozent. Für Erwachsene zählt grundsätzlich die jährliche zahnärztliche Untersuchung. Der höhere Zuschuss knüpft an die gesetzlichen Nachweise an. Bitte die Praxis, deinen vorhandenen Vorsorgeverlauf beim Heil- und Kostenplan zu berücksichtigen."
+          "text": "Unter den gesetzlichen Bonusvoraussetzungen steigt der Zuschuss bei fünf Jahren nachgewiesener Kontrollen auf 60 Prozent und bei zehn Jahren auf 65 Prozent. Für Erwachsene zählt grundsätzlich die jährliche zahnärztliche Untersuchung. Der höhere Zuschuss knüpft an die gesetzlichen Nachweise an. Bitte die Praxis, deinen vorhandenen Vorsorgeverlauf beim Heil- und Kostenplan zu berücksichtigen."
         },
         {
           "type": "paragraph",
@@ -88,7 +88,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 ändern sich die regulären Festzuschussquoten auf 50, 60 und 65 Prozent. Für alle vor diesem Datum bewilligten Festzuschüsse bleiben die bisherigen Quoten und die bisherige Härtefallregel maßgeblich. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin. Die Aussage zur derzeitigen Kassenbeteiligung ist deshalb auf 2026 begrenzt."
+          "text": "Bis Ende 2026 lagen die regulären Festzuschussquoten bei 60, 70 und 75 Prozent. Für alle vor dem 1. Januar 2027 bewilligten Festzuschüsse gelten diese Quoten und die damalige Härtefallregel weiter. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin."
         }
       ]
     },
@@ -311,7 +311,7 @@ export const article = {
     },
     {
       "question": "Was zahlt die Kasse unabhängig von der Zusatzversicherung?",
-      "answer": "Beim medizinisch notwendigen Zahnersatz gilt 2026 ein befundbezogener Grundzuschuss von 60 Prozent der Regelversorgung. Unter den gesetzlichen Bonusvoraussetzungen sind 70 oder 75 Prozent möglich. Zusätzliche Kosten deiner gewählten Versorgung und eine mögliche Härtefallregel sind gesondert zu prüfen."
+      "answer": "Beim medizinisch notwendigen Zahnersatz gilt 2027 ein befundbezogener Grundzuschuss von 50 Prozent der Regelversorgung. Unter den gesetzlichen Bonusvoraussetzungen sind 60 oder 65 Prozent möglich. Zusätzliche Kosten deiner gewählten Versorgung und eine mögliche Härtefallregel sind gesondert zu prüfen."
     }
   ],
   "sources": {
@@ -362,9 +362,9 @@ export const article = {
       {
         "label": "Festzuschuss-Richtlinie",
         "publisher": "G-BA",
-        "href": "https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf",
+        "href": "https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf",
         "stand": "In Kraft seit 01.01.2026",
-        "accessedAt": "07.10.2026",
+        "accessedAt": "01.01.2027",
         "note": "Befunde und zugeordnete Regelversorgung; keine Euro-Pauschale übernommen."
       },
       {
@@ -400,7 +400,7 @@ export const article = {
         "note": "Kosteninformation in Textform unter den gesetzlichen Voraussetzungen."
       },
       {
-        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse ab 2027 und Übergangsregel",
+        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse seit 2027 und Übergangsregel",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz und für Verbraucherschutz",
         "stand": "BGBl. 2026 I Nr. 228, Artikel 1 Nummer 22 und Artikel 8 Absatz 2",

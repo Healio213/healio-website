@@ -104,8 +104,8 @@ export const article = {
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 9,
 
   listTitle: 'TK Bonusprogramm 2026: Punkte, Gesundheitsdividende, Nachweise und Fristen',
@@ -370,7 +370,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 2,69 Prozent bei der TK (Stand 05.10.2026), also 1,16 Prozentpunkte mehr, bei 4.000 EUR Bruttogehalt im Monat rund 278 EUR Arbeitnehmeranteil im Jahr; diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Fair gerechnet spricht für die TK nicht nur der niedrigere Zusatzbeitrag: Bei Zahnvorsorge und Impfungen bringt die Gesundheitsdividende der TK je Maßnahme sogar etwas mehr als die IKK classic (20 statt 15 EUR), bei Vorsorgeuntersuchungen (20 statt 30 EUR) und bei Sport (20 statt 75 EUR) liegt die IKK classic vorn.',
+          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 2,69 Prozent bei der TK (Stand 01.01.2027), also 1,16 Prozentpunkte mehr, bei 4.000 EUR Bruttogehalt im Monat rund 278 EUR Arbeitnehmeranteil im Jahr; diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Fair gerechnet spricht für die TK nicht nur der niedrigere Zusatzbeitrag: Bei Zahnvorsorge und Impfungen bringt die Gesundheitsdividende der TK je Maßnahme sogar etwas mehr als die IKK classic (20 statt 15 EUR), bei Vorsorgeuntersuchungen (20 statt 30 EUR) und bei Sport (20 statt 75 EUR) liegt die IKK classic vorn.',
         },
         {
           type: 'segments',

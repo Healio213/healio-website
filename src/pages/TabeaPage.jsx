@@ -23,10 +23,10 @@ import SEOHead from '@/components/SEOHead';
 // Noindex, nirgends verlinkt, nicht in der Sitemap. Texte bewusst in der Seite,
 // damit die globalen i18n-Dateien unberührt bleiben.
 
-// Rahmenwerte 2026 (jährlich prüfen)
+// Rahmenwerte 2027 (jährlich prüfen)
 // Kein Arbeitgeberbeitrag im Rechner: Mitarbeiter sind über die EZVK versorgt, dazu kommt ein freiwilliger Eigenbeitrag
 const BEITRAG_MIN = 25;
-const BEITRAG_MAX = 338; // 4 % der BBG (allg. Rentenversicherung) 2026 pro Monat
+const BEITRAG_MAX = 354; // 4 % der BBG (allg. Rentenversicherung) 2027 pro Monat
 const KASSENBOOST_URL = 'https://kassenboost.de';
 
 // Beispielwerte, vor Kundeneinsatz mit echten Tarifen abgleichen.

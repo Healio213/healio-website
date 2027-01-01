@@ -11,14 +11,14 @@
  */
 
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "barmer-zuzahlungsbefreiung",
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Barmer Zuzahlungsbefreiung: Antrag online und Formular | Healio",
-  "metaDescription": "Barmer Zuzahlungsbefreiung 2026: Antrag online in Meine Barmer, die PDF-Formulare, Vorauszahlung, Belege, Freibeträge und Beispiele zur Belastungsgrenze.",
+  "metaDescription": "Barmer Zuzahlungsbefreiung 2027: Antrag online in Meine Barmer, die PDF-Formulare, Vorauszahlung, Belege, Freibeträge und Beispiele zur Belastungsgrenze.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 8,
@@ -143,12 +143,12 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Einbezogen werden die berücksichtigten Angehörigen im gemeinsamen Haushalt: Ehegatte oder eingetragener Lebenspartner, auch bei privater Versicherung; Kinder bis zum Ende des Kalenderjahres, in dem sie 18 werden; ältere Kinder, wenn sie gesetzlich familienversichert sind. Der aktuelle Barmer-Antrag nennt außerdem Kinder bis zum 25. Geburtstag mit Grundsicherung oder Bürgergeld, sofern sie zur selben Bedarfsgemeinschaft gehören. Ein Ehegatte in dauerhafter vollstationärer Pflege wird nach § 62 Abs. 2 ebenfalls dem gemeinsamen Haushalt zugeordnet. Andere Mitbewohner zählen nicht automatisch dazu. Für 2026 gelten 7.119 EUR Freibetrag für den ersten Angehörigen und 9.756 EUR je zu berücksichtigendem Kind."
+          "text": "Einbezogen werden die berücksichtigten Angehörigen im gemeinsamen Haushalt: Ehegatte oder eingetragener Lebenspartner, auch bei privater Versicherung; Kinder bis zum Ende des Kalenderjahres, in dem sie 18 werden; ältere Kinder, wenn sie gesetzlich familienversichert sind. Der aktuelle Barmer-Antrag nennt außerdem Kinder bis zum 25. Geburtstag mit Grundsicherung oder Bürgergeld, sofern sie zur selben Bedarfsgemeinschaft gehören. Ein Ehegatte in dauerhafter vollstationärer Pflege wird nach § 62 Abs. 2 ebenfalls dem gemeinsamen Haushalt zugeordnet. Andere Mitbewohner zählen nicht automatisch dazu. Für 2027 gelten 7.434 EUR Freibetrag für den ersten Angehörigen und 9.756 EUR je zu berücksichtigendem Kind."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Rechenbeispiele zur Belastungsgrenze 2026",
+          "caption": "Rechenbeispiele zur Belastungsgrenze 2027",
           "head": [
             "Haushalt",
             "Bruttoeinnahmen im Jahr",
@@ -167,23 +167,23 @@ export const article = {
             [
               "Paar ohne Kinder",
               "40.000 EUR",
-              "32.881 EUR (minus 7.119 EUR)",
-              "657,62 EUR",
-              "328,81 EUR"
+              "32.566 EUR (minus 7.434 EUR)",
+              "651,32 EUR",
+              "325,66 EUR"
             ],
             [
               "Paar mit einem Kind",
-              "45.000 EUR",
-              "28.125 EUR (minus 7.119 EUR und 9.756 EUR)",
-              "562,50 EUR",
-              "281,25 EUR"
+              "45.500 EUR",
+              "28.310 EUR (minus 7.434 EUR und 9.756 EUR)",
+              "566,20 EUR",
+              "283,10 EUR"
             ]
           ],
-          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 SGB V mit den Freibeträgen 2026, die auch die Barmer nennt. Deine Grenze setzt allein die Barmer fest."
+          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 SGB V mit den Freibeträgen 2027 (Bezugsgröße 49.560 EUR). Deine Grenze setzt allein die Barmer fest."
         },
         {
           "type": "paragraph",
-          "text": "Für bestimmte Leistungsbezieher gilt eine Sonderberechnung ohne Angehörigenfreibeträge. Bei Hilfe zum Lebensunterhalt oder Grundsicherung im Alter und bei Erwerbsminderung nach SGB XII zählt für die ganze Bedarfsgemeinschaft die Regelbedarfsstufe 1; § 62 Abs. 2 nennt weitere gleichgestellte Fälle. Diese Stufe beträgt 2026 weiterhin 563 EUR monatlich. Für Leistungen nach SGB II verweist die Norm gesondert auf den Regelbedarf nach § 20 Abs. 2 Satz 1 SGB II. Lass von der Barmer prüfen, welcher Leistungsbezug und Zeitraum für deine Berechnung maßgeblich sind."
+          "text": "Für bestimmte Leistungsbezieher gilt eine Sonderberechnung ohne Angehörigenfreibeträge. Bei Hilfe zum Lebensunterhalt oder Grundsicherung im Alter und bei Erwerbsminderung nach SGB XII zählt für die ganze Bedarfsgemeinschaft die Regelbedarfsstufe 1; § 62 Abs. 2 nennt weitere gleichgestellte Fälle. Diese Stufe beträgt auch 2027 weiter 563 EUR monatlich. Für Leistungen nach SGB II verweist die Norm gesondert auf den Regelbedarf nach § 20 Abs. 2 Satz 1 SGB II. Lass von der Barmer prüfen, welcher Leistungsbezug und Zeitraum für deine Berechnung maßgeblich sind."
         }
       ]
     },
@@ -235,11 +235,11 @@ export const article = {
     },
     {
       "id": "ab-2027",
-      "heading": "Was ändert sich 2027 bei den Zuzahlungen?",
+      "heading": "Was hat sich 2027 bei den Zuzahlungen geändert?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die Zuzahlungen steigen zum 01.01.2027 nach Art. 1 Nr. 23 und Art. 8 Abs. 2 des GKV-Beitragssatzstabilisierungsgesetzes. Im Arzneimittel-Regelfall bleiben es 10 Prozent, statt mindestens 5 und höchstens 10 EUR dann mindestens 7,50 und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Die besondere Betragsregel nach § 130b Abs. 1c in Verbindung mit § 61 Satz 1 ist gesondert zu beachten. Im Krankenhaus gelten 15 statt 10 EUR je Kalendertag. Bei Heilmitteln gelten 10 Prozent der Kosten plus 15 statt 10 EUR je Verordnung. An § 62 und der prozentualen Belastungsgrenze ändert dieses Gesetz nichts."
+          "text": "Die Zuzahlungen sind zum 01.01.2027 durch Art. 1 Nr. 23 und Art. 8 Abs. 2 des GKV-Beitragssatzstabilisierungsgesetzes gestiegen. Im Arzneimittel-Regelfall bleiben es 10 Prozent, statt mindestens 5 und höchstens 10 EUR jetzt mindestens 7,50 und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Die besondere Betragsregel nach § 130b Abs. 1c in Verbindung mit § 61 Satz 1 ist gesondert zu beachten. Im Krankenhaus gelten 15 statt 10 EUR je Kalendertag. Bei Heilmitteln gelten 10 Prozent der Kosten plus 15 statt 10 EUR je Verordnung. Die prozentuale Belastungsgrenze in § 62 ist gleich geblieben."
         },
         {
           "type": "paragraph",
@@ -349,8 +349,8 @@ export const article = {
       "answer": "Muster 55 dient grundsätzlich als ärztlicher Nachweis für die 1-Prozent-Grenze. Laut Barmer brauchst du keinen erneuten ärztlichen Nachweis, wenn du in einem Besser-Leben-Programm eingeschrieben bist oder die Erkrankung schon nachgewiesen wurde. Der aktuelle Antrag nennt außerdem einen seit mindestens einem Jahr bestehenden Pflegegrad 3, 4 oder 5. Die Chroniker-Voraussetzungen müssen insgesamt erfüllt sein."
     },
     {
-      "question": "Was ändert sich 2027 bei den Zuzahlungen?",
-      "answer": "Ab 01.01.2027 beträgt die Arzneimittelzuzahlung im Regelfall 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag, bei Heilmitteln 10 Prozent der Kosten plus 15 EUR je Verordnung. § 62 mit der 2- beziehungsweise 1-Prozent-Grenze wird durch diese Gesetzesänderung nicht geändert."
+      "question": "Was hat sich 2027 bei den Zuzahlungen geändert?",
+      "answer": "Seit dem 01.01.2027 beträgt die Arzneimittelzuzahlung im Regelfall 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag, bei Heilmitteln 10 Prozent der Kosten plus 15 EUR je Verordnung. Die 2- beziehungsweise 1-Prozent-Grenze in § 62 ist gleich geblieben."
     }
   ],
   "onward": {
@@ -387,6 +387,7 @@ export const article = {
     "checkedAtLabel": "7. Oktober 2026",
     "intro": "Alle genannten gesetzlichen Regeln, Verfahrensangaben und Tarifgrenzen wurden am 7. Oktober 2026 direkt in den Originalquellen geprüft. Rechenbeispiele sind eigene Modelle.",
     "items": [
+      { "label": "Rechengrößen-Verordnung 2027: Bezugsgröße 49.560 EUR im Jahr", "publisher": "Gesetze im Internet, BMJV", "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html", "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027", "accessedAt": "01.01.2027" },
       {
         "label": "Barmer: Zuzahlungsbefreiung, Voraussetzungen und Freibeträge",
         "publisher": "BARMER",
@@ -447,8 +448,8 @@ export const article = {
         "label": "SGB V § 61: Zuzahlungen",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "am 07.10.2026 geltende Fassung",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "GKV-Beitragssatzstabilisierungsgesetz: Art. 1 Nr. 23, Seite 11; Art. 8 Abs. 2, Seite 45",
@@ -487,7 +488,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Barmer nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung der Barmer und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Barmer nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung der Barmer und die Bedingungen des Versicherers."
 };
 
 export default article;

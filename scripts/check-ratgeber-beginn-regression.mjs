@@ -25,7 +25,7 @@ assert.equal(gesundheitsfragen.updatedAt, '2026-10-27');
 for (const article of [ohneWartezeit, lohntSich]) {
   assert.equal(/(?:länger|laenger).*?wieder versichert|liegt das länger zurück, ist sie wieder versichert/i.test(JSON.stringify(article)), false, article.slug + ': ältere Empfehlung ist keine automatische Deckung');
   assert.match(JSON.stringify(article), /aktuell beabsichtigte oder laufende Behandlung nicht automatisch versichert/);
-  assert.equal(article.updatedAt, '2026-10-27');
+  assert.equal(article.updatedAt, '2027-01-01', article.slug + ': Festzuschuss 2027 eingearbeitet');
   assert.ok(article.sources.items.some((source) => source.href === 'https://www.ukv.de/v/krankenversicherung/krankenzusatzversicherung/zahnzusatzversicherung.html'));
 }
 for (const article of [vorsorge, frauen]) {
@@ -36,8 +36,8 @@ for (const article of [vorsorge, frauen]) {
   assert.match(text, /voraussichtlich ab 1\. August 2027/);
   assert.ok(article.sources.items.some((source) => source.href === 'https://www.g-ba.de/beschluesse/8061/'));
   assert.ok(article.sources.items.some((source) => source.href === 'https://www.g-ba.de/presse/pressemitteilungen-meldungen/1356/'));
-  assert.equal(article.updatedAt, '2026-10-27');
 }
+assert.equal(vorsorge.updatedAt, '2027-01-01', 'U10 und J1 zum Jahreswechsel aktualisiert');
 assert.equal(einzelzimmer.sections[0].blocks[0].text.includes('im nächstgelegenen Krankenhaus'), false, 'GKV-Klinikwahl nicht auf das nächste Krankenhaus begrenzen');
 assert.match(einzelzimmer.sections[0].blocks[0].text, /zugelassenen Krankenhäusern/);
 assert.match(einzelzimmer.sections[0].blocks[0].text, /Mehrkosten/);

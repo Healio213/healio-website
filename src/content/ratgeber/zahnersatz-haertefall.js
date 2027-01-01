@@ -37,17 +37,19 @@ export const article = {
   kind: 'ratgeber',
   group: 'zaehne',
 
-  metaTitle: 'Härtefall Zahnersatz: Einkommensgrenze 2026 und Antrag | Healio',
+  metaTitle: 'Härtefall Zahnersatz: Einkommensgrenze 2027 und Antrag | Healio',
   metaDescription:
-    'Härtefall beim Zahnersatz: Einkommensgrenze 2026, wer Anspruch hat, was doppelter Festzuschuss heißt, wie du den Antrag stellst und was sich 2027 ändert.',
+    'Härtefall beim Zahnersatz: Einkommensgrenze 2027, wer Anspruch hat, was doppelter Festzuschuss heißt, wie du den Antrag stellst und was sich geändert hat.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
   listTitle: 'Härtefall beim Zahnersatz: Einkommensgrenze, Antrag, Rechenbeispiel',
   listTeaser:
-    'Wann die Kasse die Regelversorgung ganz zahlt, wie hoch die Einkommensgrenze 2026 ist, was doppelter Festzuschuss heißt und wie der Antrag läuft.',
+    'Wann die Kasse die Regelversorgung ganz zahlt, wie hoch die Einkommensgrenze 2027 ist, was doppelter Festzuschuss heißt und wie der Antrag läuft.',
 
   headline: 'Härtefall beim Zahnersatz: Einkommensgrenze, Antrag und Rechenbeispiel',
 
@@ -59,15 +61,15 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'dental',
     facts: [
-      { value: '1.582,00 EUR', label: 'Einkommensgrenze 2026 je Monat für Alleinstehende (brutto)' },
-      { value: '2.175,25 EUR', label: 'Grenze mit einem Angehörigen, je weiterem plus 395,50 EUR' },
+      { value: '1.652,00 EUR', label: 'Einkommensgrenze 2027 je Monat für Alleinstehende (brutto)' },
+      { value: '2.271,50 EUR', label: 'Grenze mit einem Angehörigen, je weiterem plus 413,00 EUR' },
       { value: '100 Prozent', label: 'der Regelversorgung zahlt die Kasse im Härtefall' },
     ],
     text: 'Du stellst den Antrag, die Kasse prüft ihn vor der Behandlung. Höherwertigen Zahnersatz zahlst du auch im Härtefall zu.',
     path: { to: '/zahn#zahn-check', text: 'Zahnersatz geplant oder Zahn verloren?', label: 'Zahn-Check starten' },
   },
 
-  lead: 'Im Härtefall beim Zahnersatz bezahlt die Krankenkasse die Regelversorgung ganz, bei einem fehlenden Zahn mit Brücke 2026 also 921,60 EUR statt 552,96 EUR. Die Einkommensgrenze liegt 2026 bei 1.582,00 EUR brutto im Monat für Alleinstehende und steigt mit jedem Angehörigen im Haushalt. Unabhängig vom Einkommen haben auch Menschen Anspruch, die bestimmte Sozialleistungen beziehen. Für Zahnersatz, der über die Regelversorgung hinausgeht, zahlst du die Mehrkosten auch im Härtefall selbst.',
+  lead: 'Im Härtefall beim Zahnersatz bezahlt die Krankenkasse die Regelversorgung ganz, bei einem fehlenden Zahn mit Brücke 2027 also 953,10 EUR statt 476,55 EUR. Die Einkommensgrenze liegt 2027 bei 1.652,00 EUR brutto im Monat für Alleinstehende und steigt mit jedem Angehörigen im Haushalt. Unabhängig vom Einkommen haben auch Menschen Anspruch, die bestimmte Sozialleistungen beziehen. Für Zahnersatz, der über die Regelversorgung hinausgeht, zahlst du die Mehrkosten auch im Härtefall selbst.',
 
   sections: [
     {
@@ -86,25 +88,25 @@ export const article = {
     },
     {
       id: 'einkommensgrenze',
-      heading: 'Wie hoch ist die Einkommensgrenze beim Härtefall 2026?',
+      heading: 'Wie hoch ist die Einkommensgrenze beim Härtefall 2027?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Für 2026 liegt die Grenze der monatlichen Bruttoeinnahmen bei 1.582,00 EUR, mit einem Angehörigen bei 2.175,25 EUR und für jeden weiteren Angehörigen im Haushalt um 395,50 EUR höher. Angehörige im Sinne der Regelung sind laut Verbraucherzentrale Eheleute, eingetragene Lebenspartnerinnen und Lebenspartner sowie familienversicherte Kinder. Die Zahlen folgen aus dem Gesetz: 40 Prozent der Bezugsgröße von 3.955 EUR im Monat, für den ersten Angehörigen 15 Prozent und für jeden weiteren 10 Prozent der Bezugsgröße obendrauf.',
+          text: 'Für 2027 liegt die Grenze der monatlichen Bruttoeinnahmen bei 1.652,00 EUR, mit einem Angehörigen bei 2.271,50 EUR und für jeden weiteren Angehörigen im Haushalt um 413,00 EUR höher. Angehörige im Sinne der Regelung sind laut Verbraucherzentrale Eheleute, eingetragene Lebenspartnerinnen und Lebenspartner sowie familienversicherte Kinder. Die Zahlen folgen aus dem Gesetz: 40 Prozent der Bezugsgröße von 4.130 EUR im Monat, für den ersten Angehörigen 15 Prozent und für jeden weiteren 10 Prozent der Bezugsgröße obendrauf.',
         },
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Einkommensgrenzen für die Härtefallregelung beim Zahnersatz 2026, monatliche Bruttoeinnahmen des Haushalts',
-          head: ['Haushalt', 'Grenze je Monat 2026', 'Berechnung'],
+          caption: 'Einkommensgrenzen für die Härtefallregelung beim Zahnersatz 2027, monatliche Bruttoeinnahmen des Haushalts',
+          head: ['Haushalt', 'Grenze je Monat 2027', 'Berechnung'],
           rows: [
-            ['Ohne Angehörige', '1.582,00 EUR', '40 Prozent von 3.955 EUR'],
-            ['Mit 1 Angehörigen', '2.175,25 EUR', 'plus 15 Prozent von 3.955 EUR (593,25 EUR)'],
-            ['Mit 2 Angehörigen', '2.570,75 EUR', 'plus 10 Prozent von 3.955 EUR (395,50 EUR)'],
-            ['Mit 3 Angehörigen', '2.966,25 EUR', 'plus weitere 395,50 EUR'],
-            ['Jeder weitere Angehörige', 'plus 395,50 EUR', '10 Prozent von 3.955 EUR'],
+            ['Ohne Angehörige', '1.652,00 EUR', '40 Prozent von 4.130 EUR'],
+            ['Mit 1 Angehörigen', '2.271,50 EUR', 'plus 15 Prozent von 4.130 EUR (619,50 EUR)'],
+            ['Mit 2 Angehörigen', '2.684,50 EUR', 'plus 10 Prozent von 4.130 EUR (413,00 EUR)'],
+            ['Mit 3 Angehörigen', '3.097,50 EUR', 'plus weitere 413,00 EUR'],
+            ['Jeder weitere Angehörige', 'plus 413,00 EUR', '10 Prozent von 4.130 EUR'],
           ],
-          note: 'Quellen: SGB V § 55 Abs. 2 (Fassung bis 31.12.2026), Bezugsgröße 2026 laut Sozialversicherungsrechengrößen-Verordnung 2026 (3.955 EUR im Monat), KZV Land Brandenburg und Verbraucherzentrale für die Beträge. Die Spalte Berechnung ist eigene Rechnung aus Gesetz und Bezugsgröße.',
+          note: 'Quellen: SGB V § 55 Abs. 2 (Fassung ab 01.01.2027), Bezugsgröße 2027 laut Sozialversicherungsrechengrößen-Verordnung 2027 (4.130 EUR im Monat). Die Beträge sind eigene Rechnung aus Gesetz und Bezugsgröße.',
         },
         {
           type: 'paragraph',
@@ -118,7 +120,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Verbraucherzentrale spricht vom doppelten Festzuschuss und meint damit die volle Übernahme der Regelversorgung. Nach dem Gesetzestext zahlt die Kasse zusätzlich zum Festzuschuss einen Betrag von 40 Prozent der Regelversorgung, angepasst an die tatsächlichen Kosten und höchstens in Höhe der tatsächlich entstandenen Kosten. Der Festzuschuss beträgt 2026 60 Prozent, zusammen sind es 100 Prozent. Die Kasse zahlt also die Regelversorgung, aber nie mehr als deine Rechnung.',
+          text: 'Die Verbraucherzentrale spricht vom doppelten Festzuschuss und meint damit die volle Übernahme der Regelversorgung. Nach dem Gesetzestext zahlt die Kasse zusätzlich zum Festzuschuss einen Betrag von 50 Prozent der Regelversorgung, angepasst an die tatsächlichen Kosten und höchstens in Höhe der tatsächlich entstandenen Kosten. Der Festzuschuss beträgt seit 2027 50 Prozent, zusammen sind es 100 Prozent. Die Kasse zahlt also die Regelversorgung, aber nie mehr als deine Rechnung.',
         },
         {
           type: 'paragraph',
@@ -160,7 +162,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Dann gibt es die gleitende Härtefallregelung (§ 55 Abs. 3 SGB V). Die Kasse zahlt auf Antrag nach Vorlage der Rechnung einen zusätzlichen Betrag. Er ergibt sich so: Die Differenz zwischen deinen Bruttoeinnahmen und der Grenze wird mit drei multipliziert und vom Festzuschuss ohne Bonus abgezogen, bei einer Bewilligung bis Ende 2026 also von 60 Prozent der Regelversorgung. Bleibt ein positiver Betrag, zahlt ihn die Kasse zusätzlich. Insgesamt beteiligt sie sich höchstens in Höhe der Regelversorgung und nicht über deine tatsächlichen Kosten hinaus. Für diesen Antrag zählen nach der Verbraucherzentrale grundsätzlich die Bruttoeinnahmen in dem Monat vor der Eingliederung des Zahnersatzes.',
+          text: 'Dann gibt es die gleitende Härtefallregelung (§ 55 Abs. 3 SGB V). Die Kasse zahlt auf Antrag nach Vorlage der Rechnung einen zusätzlichen Betrag. Er ergibt sich so: Die Differenz zwischen deinen Bruttoeinnahmen und der Grenze wird mit drei multipliziert und vom Festzuschuss ohne Bonus abgezogen, bei einer Bewilligung ab 2027 also von 50 Prozent der Regelversorgung. Bleibt ein positiver Betrag, zahlt ihn die Kasse zusätzlich. Insgesamt beteiligt sie sich höchstens in Höhe der Regelversorgung und nicht über deine tatsächlichen Kosten hinaus. Für diesen Antrag zählen nach der Verbraucherzentrale grundsätzlich die Bruttoeinnahmen in dem Monat vor der Eingliederung des Zahnersatzes.',
         },
         {
           type: 'table',
@@ -168,14 +170,14 @@ export const article = {
           caption: 'Rechenbeispiel gleitende Härtefallregelung, Alleinstehende, Brücke für einen fehlenden Zahn, eigene Rechnung',
           head: ['Rechenschritt', 'Betrag'],
           rows: [
-            ['Bruttoeinnahmen im Monat (Annahme)', '1.650,00 EUR'],
-            ['Grenze 2026 für Alleinstehende', '1.582,00 EUR'],
+            ['Bruttoeinnahmen im Monat (Annahme)', '1.720,00 EUR'],
+            ['Grenze 2027 für Alleinstehende', '1.652,00 EUR'],
             ['Differenz', '68,00 EUR'],
             ['Dreifaches der Differenz', '204,00 EUR'],
-            ['Festzuschuss ohne Bonusheft, Befund 2.1', '552,96 EUR'],
-            ['Zusätzlicher Betrag der Kasse', '348,96 EUR'],
+            ['Festzuschuss ohne Bonusheft, Befund 2.1', '476,55 EUR'],
+            ['Zusätzlicher Betrag der Kasse', '272,55 EUR'],
           ],
-          note: 'Eigene Rechnung nach § 55 Abs. 3 SGB V und der Beschreibung der KZV Land Brandenburg. Die Einnahmen von 1.650 EUR sind eine Annahme. Der Festzuschuss von 552,96 EUR ist der Betrag 2026 für einen fehlenden Zahn ohne Bonusheft, die Regelversorgung liegt bei 921,60 EUR. Ob und wie viel du bekommst, entscheidet deine Kasse.',
+          note: 'Eigene Rechnung nach § 55 Abs. 3 SGB V und der Beschreibung der KZV Land Brandenburg. Die Einnahmen von 1.720 EUR sind eine Annahme. Der Festzuschuss von 476,55 EUR ist der Betrag 2027 für einen fehlenden Zahn ohne Bonusheft, die Regelversorgung liegt bei 953,10 EUR. Ob und wie viel du bekommst, entscheidet deine Kasse.',
         },
       ],
     },
@@ -192,31 +194,31 @@ export const article = {
           title: 'Beispiel: Krone, Brücke und Implantat mit und ohne Härtefall',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten. Im ersten Kalenderjahr begrenzt die Zahnstaffel die Erstattung auf bis zu 1.000 EUR. Der Vertrag besteht schon, bevor der Zahn fehlt und die Behandlung angeraten wird.',
-          caption: 'Eigenanteil mit und ohne Härtefall, Festzuschuss 2026',
+          caption: 'Eigenanteil mit und ohne Härtefall, Festzuschuss 2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Metallkrone, Regelversorgung 398,39 EUR, kein Härtefall', '239,03 EUR', '159,36 EUR', 'Der Tarif erstattet bis zu 159,36 EUR'],
-            ['Dieselbe Krone im Härtefall', '398,39 EUR', 'nichts dazu', 'Nichts zu erstatten'],
-            ['Metallbrücke, Regelversorgung 921,60 EUR, kein Härtefall', '552,96 EUR', '368,64 EUR', 'Der Tarif erstattet bis zu 368,64 EUR'],
-            ['Dieselbe Brücke im Härtefall', '921,60 EUR', 'nichts dazu', 'Nichts zu erstatten'],
-            ['Einzelzahn-Implantat mit Krone, 2.500 EUR, im Härtefall, erstes Kalenderjahr', '921,60 EUR', '1.578,40 EUR', '578,40 EUR bleiben, die Zahnstaffel greift'],
+            ['Metallkrone, Regelversorgung 412,03 EUR, kein Härtefall', '206,02 EUR', '206,01 EUR', 'Der Tarif erstattet bis zu 206,01 EUR'],
+            ['Dieselbe Krone im Härtefall', '412,03 EUR', 'nichts dazu', 'Nichts zu erstatten'],
+            ['Metallbrücke, Regelversorgung 953,10 EUR, kein Härtefall', '476,55 EUR', '476,55 EUR', 'Der Tarif erstattet bis zu 476,55 EUR'],
+            ['Dieselbe Brücke im Härtefall', '953,10 EUR', 'nichts dazu', 'Nichts zu erstatten'],
+            ['Einzelzahn-Implantat mit Krone, 2.500 EUR, im Härtefall, erstes Kalenderjahr', '953,10 EUR', '1.546,90 EUR', '546,90 EUR bleiben, die Zahnstaffel greift'],
           ],
-          note: 'Beispielrechnung, keine Preisangabe. Quellen: G-BA Festzuschuss-Richtlinie, Beträge ab 01.01.2026 (Befund 1.1 und 2.1, 100-Prozent-Spalte für den Härtefall), Verbraucherzentrale für die Implantat-Spanne von 1.500 bis 3.500 EUR (Stand 01.07.2024, Mitte gewählt, ohne Knochenaufbau). Die Beträge unter Du ohne Tarif und die Zeile mit Zahnstaffel sind eigene Rechnung. Annahmen: Die Rechnung entspricht genau der Regelversorgung, bei Vertragsbeginn war nichts angeraten oder geplant. Tarif nach den Unterlagen auf healio.de/zahn.',
+          note: 'Beispielrechnung, keine Preisangabe. Quellen: G-BA Festzuschuss-Richtlinie, Beträge ab 01.01.2027 (Befund 1.1 und 2.1, 100-Prozent-Spalte für den Härtefall), Verbraucherzentrale für die Implantat-Spanne von 1.500 bis 3.500 EUR (Stand 01.07.2024, Mitte gewählt, ohne Knochenaufbau). Die Beträge unter Du ohne Tarif und die Zeile mit Zahnstaffel sind eigene Rechnung. Annahmen: Die Rechnung entspricht genau der Regelversorgung, bei Vertragsbeginn war nichts angeraten oder geplant. Tarif nach den Unterlagen auf healio.de/zahn.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
     },
     {
       id: 'ab-2027',
-      heading: 'Was ändert sich beim Härtefall ab 2027?',
+      heading: 'Was hat sich beim Härtefall 2027 geändert?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Das GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228, Artikel 1 Nr. 22, in Kraft am 01.01.2027 nach Artikel 8 Abs. 2) senkt die Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, auf 50 Prozent der Regelversorgung. Mit lückenlosem Bonusheft sind es 60 oder 65 Prozent. Der Zusatzbetrag im Härtefall steigt dafür von 40 auf 50 Prozent. Damit zahlt die Kasse im Härtefall weiter 100 Prozent der Regelversorgung. Die Bonusstufen gelten für Versicherte mit Härtefallanspruch dann nicht mehr.',
+          text: 'Das GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228, Artikel 1 Nr. 22, in Kraft am 01.01.2027 nach Artikel 8 Abs. 2) hat die Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, auf 50 Prozent der Regelversorgung. Mit lückenlosem Bonusheft sind es 60 oder 65 Prozent. Der Zusatzbetrag im Härtefall ist dafür von 40 auf 50 Prozent gestiegen. Damit zahlt die Kasse im Härtefall weiter 100 Prozent der Regelversorgung. Die Bonusstufen gelten für Versicherte mit Härtefallanspruch nicht mehr.',
         },
         {
           type: 'paragraph',
-          text: 'Es zählt das Datum der Bewilligung, nicht der Behandlungsbeginn: Für alle vor dem 01.01.2027 bewilligten Festzuschüsse gilt die bisherige Fassung. An der Einkommensgrenze von 40 Prozent der Bezugsgröße ändert das Gesetz nichts, sie wird mit der Bezugsgröße des jeweiligen Jahres berechnet. Die Euro-Beträge der Regelversorgung für 2027 macht der G-BA bis zum 30. November bekannt (§ 56 Abs. 4 SGB V).',
+          text: 'Es zählt das Datum der Bewilligung, nicht der Behandlungsbeginn: Für alle vor dem 01.01.2027 bewilligten Festzuschüsse gilt die alte Fassung. An der Einkommensgrenze von 40 Prozent der Bezugsgröße hat das Gesetz nichts geändert, sie wird mit der Bezugsgröße des jeweiligen Jahres berechnet und ist 2027 von 1.582 auf 1.652 EUR gestiegen.',
         },
       ],
     },
@@ -310,14 +312,14 @@ export const article = {
         'Anspruch hat, wer unzumutbar belastet würde: bei Bruttoeinnahmen bis 40 Prozent der Bezugsgröße, bei bestimmten Sozialleistungen wie Bürgergeld, BAföG oder Grundsicherung und bei Heimunterbringung auf Kosten von Sozialhilfe oder Sozialer Entschädigung. Die Kasse prüft das auf deinen Antrag.',
     },
     {
-      question: 'Wie hoch ist die Einkommensgrenze beim Härtefall 2026?',
+      question: 'Wie hoch ist die Einkommensgrenze beim Härtefall 2027?',
       answer:
-        'Für Alleinstehende 1.582,00 EUR brutto im Monat, mit einem Angehörigen 2.175,25 EUR und für jeden weiteren Angehörigen im Haushalt 395,50 EUR mehr. Die Grenze entspricht 40 Prozent der Bezugsgröße 2026 von 3.955 EUR, plus 15 Prozent für den ersten und 10 Prozent für jeden weiteren Angehörigen.',
+        'Für Alleinstehende 1.652,00 EUR brutto im Monat, mit einem Angehörigen 2.271,50 EUR und für jeden weiteren Angehörigen im Haushalt 413,00 EUR mehr. Die Grenze entspricht 40 Prozent der Bezugsgröße 2027 von 4.130 EUR, plus 15 Prozent für den ersten und 10 Prozent für jeden weiteren Angehörigen.',
     },
     {
       question: 'Was bedeutet doppelter Festzuschuss?',
       answer:
-        'Gemeint ist die volle Übernahme der Regelversorgung. Zusätzlich zum Festzuschuss von 60 Prozent zahlt die Kasse 2026 einen Betrag von 40 Prozent, höchstens aber die tatsächlichen Kosten. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, sind es 50 plus 50 Prozent.',
+        'Gemeint ist die volle Übernahme der Regelversorgung. Zusätzlich zum Festzuschuss von 50 Prozent zahlt die Kasse seit 2027 einen Betrag von 50 Prozent, höchstens aber die tatsächlichen Kosten. Bei Bewilligungen bis Ende 2026 waren es 60 plus 40 Prozent.',
     },
     {
       question: 'Wie stelle ich den Härtefallantrag für den Zahnersatz?',
@@ -327,12 +329,12 @@ export const article = {
     {
       question: 'Zahlt die Kasse im Härtefall auch ein Implantat?',
       answer:
-        'Nur bis zur Regelversorgung. Festzuschuss und Zusatzbetrag ergeben zusammen 100 Prozent der Regelversorgung des Befunds, bei einem fehlenden Zahn 2026 921,60 EUR. Für das Implantat selbst zahlt die Kasse nur in seltenen Ausnahmefällen. Alles über die Regelversorgung hinaus zahlst du selbst.',
+        'Nur bis zur Regelversorgung. Festzuschuss und Zusatzbetrag ergeben zusammen 100 Prozent der Regelversorgung des Befunds, bei einem fehlenden Zahn 2027 also 953,10 EUR. Für das Implantat selbst zahlt die Kasse nur in seltenen Ausnahmefällen. Alles über die Regelversorgung hinaus zahlst du selbst.',
     },
     {
-      question: 'Was ändert sich 2027 beim Härtefall?',
+      question: 'Was hat sich 2027 beim Härtefall geändert?',
       answer:
-        'Der Zusatzbetrag steigt von 40 auf 50 Prozent, der Festzuschuss sinkt auf 50 Prozent, zusammen bleiben es 100 Prozent der Regelversorgung. Es zählt das Datum der Bewilligung. Die Einkommensgrenze bleibt bei 40 Prozent der Bezugsgröße.',
+        'Der Zusatzbetrag ist von 40 auf 50 Prozent gestiegen, der Festzuschuss auf 50 Prozent gesunken, zusammen bleiben es 100 Prozent der Regelversorgung. Es zählt das Datum der Bewilligung. Die Einkommensgrenze liegt weiter bei 40 Prozent der Bezugsgröße.',
     },
   ],
 
@@ -358,8 +360,8 @@ export const article = {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz, Absätze 2 und 3',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228, Artikel 1 Nr. 22 und Artikel 8 Abs. 2',
@@ -376,7 +378,7 @@ export const article = {
         accessedAt: '07.10.2026',
       },
       {
-        label: 'ZE-Härtefallregelung / Einkommensgrenzen 2026',
+        label: 'ZE-Härtefallregelung (Rechenweg der gleitenden Regelung)',
         publisher: 'Kassenzahnärztliche Vereinigung Land Brandenburg',
         href: 'https://www.kzvlb.de/fileadmin/user_upload/Seiteninhalte/Service/Downloadcenter/Uebersichten/2026/ZE-H%C3%A4rtefallregelung_2026.pdf',
         stand: '24.11.2025',
@@ -393,15 +395,15 @@ export const article = {
         label: 'Festzuschuss-Richtlinie, Teil A Nr. 4 und 5, Teil B Befunde 1.1 und 2.1',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
         href: 'https://www.g-ba.de/richtlinien/27/',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
-        label: 'Die Sozialversicherungsrechengrößen 2026 (Bezugsgröße 3.955 EUR im Monat)',
-        publisher: 'Deutsche Rentenversicherung Knappschaft-Bahn-See',
-        href: 'https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026.html',
-        stand: '02.01.2026',
-        accessedAt: '07.10.2026',
+        label: 'Sozialversicherungsrechengrößen-Verordnung 2027, § 1 (Bezugsgröße 4.130 EUR im Monat)',
+        publisher: 'Gesetze im Internet, BMJV',
+        href: 'https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html',
+        stand: '18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Brücke, Krone, Implantat: Welche Unterschiede gibt es beim Zahnersatz?',
@@ -420,7 +422,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Härtefallregelung nach den genannten Quellen vom 7. Oktober 2026. Ob ein Härtefall vorliegt, prüft deine Krankenkasse, maßgeblich sind immer ihr Bescheid und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Härtefallregelung nach den genannten Quellen mit dem dort genannten Stand. Ob ein Härtefall vorliegt, prüft deine Krankenkasse, maßgeblich sind immer ihr Bescheid und die Bedingungen des Versicherers.',
 };
 
 export default article;

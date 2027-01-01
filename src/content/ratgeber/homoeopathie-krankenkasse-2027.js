@@ -8,16 +8,18 @@ export const article = {
   slug: 'homoeopathie-krankenkasse-2027',
   kind: 'ratgeber',
   group: 'ambulant',
-  metaTitle: 'Homöopathie ab 2027: Krankenkasse und Zusatzschutz | Healio',
+  metaTitle: 'Homöopathie 2027: Krankenkasse und Zusatzschutz | Healio',
   metaDescription:
-    'Homöopathie ab 2027: keine Kassenleistung mehr. Was eine Zusatzversicherung bei Globuli, Bluttest und TCM erstattet. Mit Stufen, Rechnungstipps und FAQ.',
+    'Homöopathie 2027: keine Kassenleistung mehr. Was eine Zusatzversicherung bei Globuli, Bluttest und TCM erstattet. Mit Stufen, Rechnungstipps und FAQ.',
   publishedAt: '2026-10-11',
   publishedAtLabel: '11. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 7,
-  listTitle: 'Homöopathie ab 2027: Krankenkasse und Zusatzschutz',
+  listTitle: 'Homöopathie 2027: Krankenkasse und Zusatzschutz',
   listTeaser:
-    'Seit Juli 2026 gibt es Homöopathie nicht mehr auf Kassenrezept, ab Januar 2027 dürfen die Kassen sie auch freiwillig nicht mehr bezahlen. Hier erfährst du, was das für dich heißt, ob eine Zusatzversicherung homöopathische Mittel und Bluttests beim Heilpraktiker erstattet und worauf du bei der Rechnung achten musst.',
-  headline: 'Homöopathie ab 2027: Was die Krankenkasse nicht mehr zahlt und wie du die Kosten trotzdem auffängst',
+    'Seit Juli 2026 gibt es Homöopathie nicht mehr auf Kassenrezept, seit Januar 2027 dürfen die Kassen sie auch freiwillig nicht mehr bezahlen. Hier erfährst du, was das für dich heißt, ob eine Zusatzversicherung homöopathische Mittel und Bluttests beim Heilpraktiker erstattet und worauf du bei der Rechnung achten musst.',
+  headline: 'Homöopathie 2027: Was die Krankenkasse nicht mehr zahlt und wie du die Kosten trotzdem auffängst',
   author: 'frank-steinfurt',
   toc: 'auto',
   faqStyle: 'accordion',
@@ -30,7 +32,7 @@ export const article = {
       { value: '1. Januar 2027', label: 'Auch keine freiwillige Kassenleistung mehr.' },
       { value: 'Bis zu 1.000 EUR', label: 'Naturheilverfahren in 2 Jahren, Stufe 100.' },
     ],
-    text: 'Wer weiter homöopathisch behandelt werden möchte, zahlt künftig selbst oder sorgt mit einem Tarif für Naturheilverfahren vor.',
+    text: 'Wer weiter homöopathisch behandelt werden möchte, zahlt jetzt selbst oder sorgt mit einem Tarif für Naturheilverfahren vor.',
     path: {
       to: '/ambulant',
       text: 'Homöopathie selbst zahlen? Passende Stufe finden',
@@ -38,12 +40,12 @@ export const article = {
     },
   },
 
-  lead: 'Viele gesetzliche Krankenkassen haben bisher homöopathische Behandlungen und Mittel als Extra bezahlt. Damit ist bald Schluss. Mit dem GKV-Beitragssatzstabilisierungsgesetz hat der Gesetzgeber 2026 entschieden, dass homöopathische und anthroposophische Arzneimittel nicht mehr zur gesetzlichen Krankenversicherung gehören. Wer weiter homöopathisch behandelt werden möchte, zahlt künftig selbst. Oder er sorgt vor.',
+  lead: 'Viele gesetzliche Krankenkassen haben bis Ende 2026 homöopathische Behandlungen und Mittel als Extra bezahlt. Damit ist seit dem 1. Januar 2027 Schluss. Mit dem GKV-Beitragssatzstabilisierungsgesetz hat der Gesetzgeber 2026 entschieden, dass homöopathische und anthroposophische Arzneimittel nicht mehr zur gesetzlichen Krankenversicherung gehören. Wer weiter homöopathisch behandelt werden möchte, zahlt selbst. Oder er sorgt vor.',
 
   sections: [
     {
       id: 'aenderung',
-      heading: 'Was sich genau ändert',
+      heading: 'Was sich genau geändert hat',
       blocks: [
         {
           type: 'paragraph',
@@ -54,12 +56,12 @@ export const article = {
           type: 'list',
           items: [
             { lead: 'Seit 30. Juli 2026:', text: 'Ärztinnen und Ärzte dürfen homöopathische und anthroposophische Arzneimittel nur noch privat verordnen, nicht mehr zulasten der Krankenkasse.' },
-            { lead: 'Ab 1. Januar 2027:', text: 'Krankenkassen dürfen diese Mittel auch nicht mehr als freiwillige Zusatzleistung (Satzungsleistung) übernehmen.' },
+            { lead: 'Seit 1. Januar 2027:', text: 'Krankenkassen dürfen diese Mittel auch nicht mehr als freiwillige Zusatzleistung (Satzungsleistung) übernehmen.' },
           ],
         },
         {
           type: 'paragraph',
-          text: 'Bis Ende 2026 kann es also noch sein, dass deine Kasse eine Erstattung auf Privatrezept leistet, wenn ihre Satzung das vorsieht. Frag am besten direkt bei deiner Kasse nach und reiche offene Rechnungen rechtzeitig ein. Ab 2027 ist dieser Weg für alle gesetzlich Versicherten zu.',
+          text: 'Für Rechnungen aus dem Jahr 2026 kann es noch sein, dass deine Kasse eine Erstattung auf Privatrezept leistet, wenn ihre Satzung das damals vorsah. Frag am besten direkt bei deiner Kasse nach und reiche offene Rechnungen bald ein. Für Mittel, die du ab 2027 kaufst, ist dieser Weg für alle gesetzlich Versicherten zu.',
         },
       ],
     },
@@ -257,7 +259,7 @@ export const article = {
     {
       question: 'Zahlt die Krankenkasse 2027 noch Homöopathie?',
       answer:
-        'Nein. Ab dem 1. Januar 2027 dürfen gesetzliche Krankenkassen homöopathische und anthroposophische Arzneimittel nicht mehr übernehmen, auch nicht als freiwillige Satzungsleistung. Auf Kassenrezept gibt es sie schon seit dem 30. Juli 2026 nicht mehr.',
+        'Nein. Seit dem 1. Januar 2027 dürfen gesetzliche Krankenkassen homöopathische und anthroposophische Arzneimittel nicht mehr übernehmen, auch nicht als freiwillige Satzungsleistung. Auf Kassenrezept gibt es sie schon seit dem 30. Juli 2026 nicht mehr.',
     },
     {
       question: 'Welche Zusatzversicherung zahlt Homöopathie?',

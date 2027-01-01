@@ -55,6 +55,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 13,
 
   listTitle: 'AOK und Zähne: was die AOK beim Zahnersatz zahlt und welche Zusatzversicherung passt',
@@ -71,7 +73,7 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'dental',
     facts: [
-      { value: '60 Prozent', label: 'Festzuschuss ohne Bonusheft, bei Bewilligung bis Ende 2026' },
+      { value: '50 Prozent', label: 'Festzuschuss ohne Bonusheft, bei Bewilligung ab 2027' },
       { value: 'bis 60 EUR', label: 'je Zahnreinigung, zweimal im Jahr: AOK Hessen und Bremen' },
       { value: '2 von 11 AOKs', label: 'sehen den Bonus als Zuschuss für Zusatzversicherungen vor' },
     ],
@@ -79,7 +81,7 @@ export const article = {
     path: { to: '/zahn#zahn-check', text: 'Was ergänzt den Festzuschuss?', label: 'Zahn-Check starten' },
   },
 
-  lead: 'Beim Zahnersatz zahlt jede AOK denselben gesetzlichen Festzuschuss: 60 Prozent der Regelversorgung, mit Bonusheft 70 oder 75 Prozent, wenn der Zuschuss bis Ende 2026 bewilligt wird. Alles darüber hinaus regelt die einzelne AOK in ihrer Satzung, zum Beispiel den Zuschuss zur Zahnreinigung. Den Bonus als Zuschuss für eine Zahnzusatzversicherung sehen nur die AOK PLUS und die AOK Rheinland/Hamburg vor. Welche AOK für dich zuständig ist, hängt von deinem Wohnort ab.',
+  lead: 'Beim Zahnersatz zahlt jede AOK denselben gesetzlichen Festzuschuss: seit 2027 sind es 50 Prozent der Regelversorgung, mit Bonusheft 60 oder 65 Prozent. Alles darüber hinaus regelt die einzelne AOK in ihrer Satzung, zum Beispiel den Zuschuss zur Zahnreinigung. Den Bonus als Zuschuss für eine Zahnzusatzversicherung sehen nur die AOK PLUS und die AOK Rheinland/Hamburg vor. Welche AOK für dich zuständig ist, hängt von deinem Wohnort ab.',
 
   sections: [
     {
@@ -88,7 +90,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die AOK zahlt beim Zahnersatz einen befundbezogenen Festzuschuss, wie jede gesetzliche Kasse. Der Festzuschuss umfasst 60 Prozent der Regelversorgung. Mit regelmäßigen Kontrollen steigt er auf 70 Prozent, mit zehn Jahren ohne Lücke auf 75 Prozent. Für Zuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 Prozent. Was vorher bewilligt wurde, bleibt bei den alten Sätzen.',
+          text: 'Die AOK zahlt beim Zahnersatz einen befundbezogenen Festzuschuss, wie jede gesetzliche Kasse. Der Festzuschuss umfasst seit dem 1. Januar 2027 50 Prozent der Regelversorgung. Mit regelmäßigen Kontrollen steigt er auf 60 Prozent, mit zehn Jahren ohne Lücke auf 65 Prozent. Was bis zum 31.12.2026 bewilligt wurde, bleibt bei den alten Sätzen von 60, 70 und 75 Prozent.',
         },
         {
           type: 'table',
@@ -105,7 +107,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'In Euro heißt das für 2026: Für eine Metallkrone als Regelversorgung (Befund 1.1) setzt der G-BA 398,39 EUR an, der Festzuschuss beträgt 239,03 EUR ohne Bonusheft, 278,87 EUR mit fünf und 298,79 EUR mit zehn Jahren. Bei einer Brücke für eine Lücke mit einem fehlenden Zahn (Befund 2.1) sind es 921,60 EUR Regelversorgung und 552,96, 645,12 und 691,20 EUR Festzuschuss. Ein anderer Zahnersatz kostet mehr, dann trägst du die Mehrkosten selbst.',
+          text: 'In Euro heißt das für 2027: Für eine Metallkrone als Regelversorgung (Befund 1.1) setzt der G-BA 412,03 EUR an, der Festzuschuss beträgt 206,02 EUR ohne Bonusheft, 247,22 EUR mit fünf und 267,82 EUR mit zehn Jahren. Bei einer Brücke für eine Lücke mit einem fehlenden Zahn (Befund 2.1) sind es 953,10 EUR Regelversorgung und 476,55, 571,86 und 619,52 EUR Festzuschuss. Ein anderer Zahnersatz kostet mehr, dann trägst du die Mehrkosten selbst.',
         },
       ],
     },
@@ -115,7 +117,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Nein, für Rentner gilt derselbe Festzuschuss wie für alle Versicherten. Hilfreich kann die Härtefallregelung sein: Wer monatliche Bruttoeinnahmen von höchstens 40 Prozent der Bezugsgröße hat, erhält zusätzlich 40 Prozent und damit insgesamt 100 Prozent der Regelversorgung. 2026 liegt diese Grenze bei 1.582,00 EUR im Monat für Alleinstehende und bei 2.175,25 EUR mit einem Angehörigen, für jeden weiteren Angehörigen kommen 395,50 EUR dazu.',
+          text: 'Nein, für Rentner gilt derselbe Festzuschuss wie für alle Versicherten. Hilfreich kann die Härtefallregelung sein: Wer monatliche Bruttoeinnahmen von höchstens 40 Prozent der Bezugsgröße hat, erhält zusätzlich 50 Prozent und damit insgesamt 100 Prozent der Regelversorgung. 2027 liegt diese Grenze bei 1.652,00 EUR im Monat für Alleinstehende und bei 2.271,50 EUR mit einem Angehörigen, für jeden weiteren Angehörigen kommen 413,00 EUR dazu.',
         },
         {
           type: 'paragraph',
@@ -215,7 +217,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wenn du den Bonus gezielt für einen Zahntarif nutzen willst, lohnt auch der Blick über die AOK hinaus. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, ab 2027 bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen, in der Regel 400 bis 500 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, bei den AOKs zwischen 2,47 Prozent (AOK Rheinland-Pfalz/Saarland) und 3,50 Prozent (AOK Nordost), Stand 7. Oktober 2026. Du kannst jede Kasse frei wählen, rechne Zuschuss und Zusatzbeitrag also gegeneinander.',
+          text: 'Wenn du den Bonus gezielt für einen Zahntarif nutzen willst, lohnt auch der Blick über die AOK hinaus. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, ab 2027 bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen, in der Regel 400 bis 500 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, bei den AOKs zwischen 2,68 Prozent (AOK Rheinland-Pfalz/Saarland) und 3,50 Prozent (AOK Nordost), Stand 1. Januar 2027. Du kannst jede Kasse frei wählen, rechne Zuschuss und Zusatzbeitrag also gegeneinander.',
         },
         {
           type: 'segments',
@@ -242,15 +244,15 @@ export const article = {
           title: 'Brücke bei der AOK: Festzuschuss und Eigenanteil',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100 im ersten Kalenderjahr: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, auch wenn die Kasse nicht vorleistet. Die Zahnstaffel begrenzt die Erstattung im ersten Kalenderjahr auf bis zu 1.000 EUR. Der Zahn ging erst nach Vertragsbeginn verloren, bei Vertragsbeginn war nichts angeraten oder geplant, außer in der letzten Zeile.',
-          caption: 'Kostenkarte: Brücke als Regelversorgung (Befund 2.1), Festzuschuss bis 31.12.2026',
+          caption: 'Kostenkarte: Brücke als Regelversorgung (Befund 2.1), Festzuschuss bei Bewilligung ab 01.01.2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Ohne Bonusheft (60 Prozent)', '552,96 EUR', '368,64 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Bonusheft 5 Jahre (70 Prozent)', '645,12 EUR', '276,48 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Bonusheft 10 Jahre (75 Prozent)', '691,20 EUR', '230,40 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Brücke in den letzten 2 Jahren vor Abschluss angeraten, ohne Bonusheft', '552,96 EUR', '368,64 EUR', 'Nicht versichert, 368,64 EUR bleiben bei dir'],
+            ['Ohne Bonusheft (50 Prozent)', '476,55 EUR', '476,55 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Bonusheft 5 Jahre (60 Prozent)', '571,86 EUR', '381,24 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Bonusheft 10 Jahre (65 Prozent)', '619,52 EUR', '333,58 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Brücke in den letzten 2 Jahren vor Abschluss angeraten, ohne Bonusheft', '476,55 EUR', '476,55 EUR', 'Nicht versichert, 476,55 EUR bleiben bei dir'],
           ],
-          note: 'Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2026, Befund 2.1 (921,60 EUR); Eigenanteil ist eigene Rechnung. Die Verbraucherzentrale nennt dieselben Werte (Stand 26.01.2026). Annahmen: Die Rechnung entspricht genau der Regelversorgung, alle Kosten sind erstattungsfähig, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.',
+          note: 'Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2027, Befund 2.1 (953,10 EUR); Eigenanteil ist eigene Rechnung. Annahmen: Die Rechnung entspricht genau der Regelversorgung, alle Kosten sind erstattungsfähig, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen, wenn deine Kasse ihn als Zuschuss zu einer Zusatzversicherung vorsieht. Bei den AOKs sind das die AOK PLUS und die AOK Rheinland/Hamburg. Wie viel, hängt von deinen Aktivitäten ab.',
         },
       ],
@@ -342,12 +344,12 @@ export const article = {
     {
       question: 'Was zahlt die AOK beim Zahnersatz?',
       answer:
-        'Den gesetzlichen Festzuschuss: 60 Prozent der Regelversorgung, mit Bonusheft 70 oder 75 Prozent, wenn er bis Ende 2026 bewilligt wird. Für ab 2027 bewilligte Zuschüsse gelten 50, 60 und 65 Prozent. Bei einer Metallkrone sind das 2026 239,03, 278,87 und 298,79 EUR.',
+        'Den gesetzlichen Festzuschuss: seit 2027 sind das 50 Prozent der Regelversorgung, mit Bonusheft 60 oder 65 Prozent. Für bis Ende 2026 bewilligte Zuschüsse gelten noch 60, 70 und 75 Prozent. Bei einer Metallkrone sind das 2027 206,02, 247,22 und 267,82 EUR.',
     },
     {
       question: 'Zahlt die AOK Zahnersatz für Rentner?',
       answer:
-        'Rentner bekommen denselben Festzuschuss wie alle Versicherten. Bei geringem Einkommen kann die Härtefallregelung greifen: Dann zahlt die Kasse 100 Prozent der Regelversorgung. 2026 liegt die Grenze für Alleinstehende bei 1.582,00 EUR Bruttoeinnahmen im Monat, mit einem Angehörigen bei 2.175,25 EUR.',
+        'Rentner bekommen denselben Festzuschuss wie alle Versicherten. Bei geringem Einkommen kann die Härtefallregelung greifen: Dann zahlt die Kasse 100 Prozent der Regelversorgung. 2027 liegt die Grenze für Alleinstehende bei 1.652,00 EUR Bruttoeinnahmen im Monat, mit einem Angehörigen bei 2.271,50 EUR.',
     },
     {
       question: 'Zahlt die AOK eine Zahnzusatzversicherung?',
@@ -362,7 +364,7 @@ export const article = {
     {
       question: 'Gilt das Bonusheft vom Zahnarzt auch bei der AOK?',
       answer:
-        'Ja, das Bonusheft beim Zahnarzt gilt bei jeder gesetzlichen Kasse, auch bei der AOK. Mit lückenlosen Kontrollen steigt der Festzuschuss beim Zahnersatz von 60 auf 70 oder 75 Prozent, wenn er bis Ende 2026 bewilligt wird.',
+        'Ja, das Bonusheft beim Zahnarzt gilt bei jeder gesetzlichen Kasse, auch bei der AOK. Mit lückenlosen Kontrollen steigt der Festzuschuss beim Zahnersatz von 50 auf 60 oder 65 Prozent.',
     },
     {
       question: 'Bringt die Zahnvorsorge Punkte im AOK-Bonusprogramm?',
@@ -389,12 +391,13 @@ export const article = {
     checkedAtLabel: '7. Oktober 2026',
     intro: 'Festzuschuss und Härtefall stammen aus Gesetz und G-BA-Richtlinie, die Zuschüsse und Bonusregeln aus den Satzungen der AOKs.',
     items: [
+      { label: 'Sozialversicherungsrechengrößen-Verordnung 2027, § 1 (Bezugsgröße 4.130 EUR im Monat)', publisher: 'Gesetze im Internet, BMJV', href: 'https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html', stand: '18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027', accessedAt: '01.01.2027' },
       {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',
@@ -404,11 +407,11 @@ export const article = {
         accessedAt: '07.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, Befunde 1.1 und 2.1',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027, Befunde 1.1 und 2.1',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Härtefallregelung beim Zahnersatz: Wer hat Anspruch?',
@@ -416,7 +419,7 @@ export const article = {
         href: 'https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/aerztinnen-und-kliniken/haertefallregelung-beim-zahnersatz-wer-hat-anspruch-12887',
         stand: '27.01.2026',
         accessedAt: '07.10.2026',
-        note: 'Einkommensgrenzen für den Härtefall 2026',
+        note: 'Wer als Angehöriger zählt und wie die Härtefallregelung funktioniert',
       },
       {
         label: 'Festzuschuss und Eigenanteil (Patienteninformation)',
@@ -424,7 +427,7 @@ export const article = {
         href: 'https://www.kzbv.de/patienten/patient-und-krankenkasse/zahnersatz/festzuschuesse-zum-zahnersatz/',
         stand: '01.01.2026',
         accessedAt: '07.10.2026',
-        note: 'Einkommensgrenzen für den Härtefall 2026',
+        note: 'Wer als Angehöriger zählt und wie die Härtefallregelung funktioniert',
       },
       {
         label: 'Zahnersatz: Wie viel übernimmt die gesetzliche Krankenkasse?',
@@ -535,8 +538,8 @@ export const article = {
         label: 'Krankenkassenliste mit Zusatzbeiträgen',
         publisher: 'GKV-Spitzenverband',
         href: 'https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp',
-        stand: 'Listenstand 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Listenstand 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Bonusregeln der elf AOKs 2026, Belegketten für kassenboost.de',

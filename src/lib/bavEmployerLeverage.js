@@ -1,10 +1,10 @@
 import { futureValueOfMonthlyContributions } from './companyProjection.js';
 
-export const BAV_LIMITS_2026 = Object.freeze({
-  taxFreeMonthly: 676,
-  socialFreeMonthly: 338,
-  healthAndCareMonthly: 5812.5,
-  pensionAndUnemploymentMonthly: 8450,
+export const BAV_LIMITS_2027 = Object.freeze({
+  taxFreeMonthly: 708,
+  socialFreeMonthly: 354,
+  healthAndCareMonthly: 6375,
+  pensionAndUnemploymentMonthly: 8850,
   averageAdditionalHealthRate: 0.029,
 });
 
@@ -36,10 +36,10 @@ const contributionBaseWithinHeadroom = (amount, grossSalary, ceiling) => (
 
 export const calculateEmployerBavLeverage = ({
   monthlyContribution,
-  svFreeAmount = BAV_LIMITS_2026.socialFreeMonthly,
+  svFreeAmount = BAV_LIMITS_2027.socialFreeMonthly,
   employeeSocialRate = 0.2115,
 }) => {
-  assertFiniteRange('monthlyContribution', monthlyContribution, { max: BAV_LIMITS_2026.taxFreeMonthly });
+  assertFiniteRange('monthlyContribution', monthlyContribution, { max: BAV_LIMITS_2027.taxFreeMonthly });
   assertFiniteRange('svFreeAmount', svFreeAmount);
   assertFiniteRange('employeeSocialRate', employeeSocialRate, { max: 1 });
 
@@ -59,29 +59,29 @@ export const calculateEmployerPlan = ({
   averageMonthlyGross,
   monthlyContribution,
   annualRevenue,
-  averageAdditionalHealthRate = BAV_LIMITS_2026.averageAdditionalHealthRate,
+  averageAdditionalHealthRate = BAV_LIMITS_2027.averageAdditionalHealthRate,
 }) => {
   assertFiniteRange('employeeCount', employeeCount, { max: 5000 });
   assertFiniteRange('participationRate', participationRate, { max: 100 });
   assertFiniteRange('averageMonthlyGross', averageMonthlyGross);
-  assertFiniteRange('monthlyContribution', monthlyContribution, { max: BAV_LIMITS_2026.taxFreeMonthly });
+  assertFiniteRange('monthlyContribution', monthlyContribution, { max: BAV_LIMITS_2027.taxFreeMonthly });
   assertFiniteRange('annualRevenue', annualRevenue);
   assertFiniteRange('averageAdditionalHealthRate', averageAdditionalHealthRate, { max: 1 });
 
   const participantCount = Math.round(employeeCount * (participationRate / 100));
   const svLiableMonthlyPerParticipant = Math.max(
     0,
-    monthlyContribution - BAV_LIMITS_2026.socialFreeMonthly,
+    monthlyContribution - BAV_LIMITS_2027.socialFreeMonthly,
   );
   const assessmentBaseRvAvMonthly = contributionBaseWithinHeadroom(
     svLiableMonthlyPerParticipant,
     averageMonthlyGross,
-    BAV_LIMITS_2026.pensionAndUnemploymentMonthly,
+    BAV_LIMITS_2027.pensionAndUnemploymentMonthly,
   );
   const assessmentBaseKvPvMonthly = contributionBaseWithinHeadroom(
     svLiableMonthlyPerParticipant,
     averageMonthlyGross,
-    BAV_LIMITS_2026.healthAndCareMonthly,
+    BAV_LIMITS_2027.healthAndCareMonthly,
   );
   const additionalHealthShare = averageAdditionalHealthRate / 2;
 
@@ -149,7 +149,7 @@ export const calculateBavScenarios = ({
   annualRates,
   effectiveCostRate = 2,
 }) => {
-  assertFiniteRange('monthlyContribution', monthlyContribution, { max: BAV_LIMITS_2026.taxFreeMonthly });
+  assertFiniteRange('monthlyContribution', monthlyContribution, { max: BAV_LIMITS_2027.taxFreeMonthly });
   assertFiniteRange('years', years);
   assertFiniteRange('effectiveCostRate', effectiveCostRate, { max: 100 });
 

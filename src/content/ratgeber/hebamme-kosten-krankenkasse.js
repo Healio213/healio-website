@@ -55,6 +55,8 @@ export const article = {
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 10,
 
   listTitle: 'Hebamme: was die Krankenkasse zahlt und wo du selbst zahlst',
@@ -87,7 +89,7 @@ export const article = {
             },
             {
               lead: 'Die Rufbereitschaft ist der teure Posten.',
-              text: 'Eine Hamburger Beleghebammen-Praxis nimmt dafür 1.000 EUR, ab 1. November 2026 sind es 1.250 EUR. Manche Kassen geben bis zu 250 EUR dazu, zum Beispiel die IKK classic und die TK.',
+              text: 'Eine Hamburger Beleghebammen-Praxis nimmt dafür seit dem 1. November 2026 1.250 EUR. Manche Kassen geben bis zu 250 EUR dazu, zum Beispiel die IKK classic und die TK.',
             },
             {
               lead: 'Klinikschutz für die Geburt gehört vor die Schwangerschaft.',
@@ -294,7 +296,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Richtig ins Geld geht die Rufbereitschaft. Wer mit der eigenen Hebamme in der Klinik, zu Hause oder im Geburtshaus entbindet, bezahlt dafür, dass sie Tag und Nacht abrufbereit ist. Die Geburt selbst zahlt die Kasse, die Bereitschaft davor nicht. In Hamburg nimmt eine Beleghebammen-Praxis zum Beispiel 1.000 EUR, ab 1. November 2026 sind es 1.250 EUR. Dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft und fährt zur Geburt mit in die Klinik. Bist du bei der IKK classic versichert, gibt deine Kasse bis zu 250 EUR je Schwangerschaft dazu. Mit dem vollen Zuschuss bleiben bei dir 750 EUR, ab November 1.000 EUR. In seinem Rechenbeispiel für eine Geburtshausgeburt setzt der GKV-Spitzenverband 500 EUR Rufbereitschaft an. Entbindest du mit den Hebammen des Kreißsaals, fällt keine Rufbereitschaft an.',
+          text: 'Richtig ins Geld geht die Rufbereitschaft. Wer mit der eigenen Hebamme in der Klinik, zu Hause oder im Geburtshaus entbindet, bezahlt dafür, dass sie Tag und Nacht abrufbereit ist. Die Geburt selbst zahlt die Kasse, die Bereitschaft davor nicht. In Hamburg nimmt eine Beleghebammen-Praxis zum Beispiel seit dem 1. November 2026 1.250 EUR. Dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft und fährt zur Geburt mit in die Klinik. Bist du bei der IKK classic versichert, gibt deine Kasse bis zu 250 EUR je Schwangerschaft dazu. Mit dem vollen Zuschuss bleiben bei dir 750 EUR, ab November 1.000 EUR. In seinem Rechenbeispiel für eine Geburtshausgeburt setzt der GKV-Spitzenverband 500 EUR Rufbereitschaft an. Entbindest du mit den Hebammen des Kreißsaals, fällt keine Rufbereitschaft an.',
         },
       ],
     },
@@ -439,7 +441,7 @@ export const article = {
     {
       question: 'Was ist die Rufbereitschaftspauschale und wer zahlt sie?',
       answer:
-        'Mit der Pauschale bezahlst du, dass deine eigene Hebamme rund um die Uhr abrufbereit ist und zur Geburt kommt, bei einer Beleggeburt, einer Hausgeburt oder im Geburtshaus. Die Kasse zahlt sie nicht als Regelleistung. Manche Kassen geben als Satzungsleistung bis zu 250 EUR dazu, etwa die IKK classic und die TK. Eine Hamburger Beleghebammen-Praxis nimmt 1.000 EUR, ab 1. November 2026 1.250 EUR.',
+        'Mit der Pauschale bezahlst du, dass deine eigene Hebamme rund um die Uhr abrufbereit ist und zur Geburt kommt, bei einer Beleggeburt, einer Hausgeburt oder im Geburtshaus. Die Kasse zahlt sie nicht als Regelleistung. Manche Kassen geben als Satzungsleistung bis zu 250 EUR dazu, etwa die IKK classic und die TK. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR.',
     },
     {
       question: 'Wie oft kommt die Hebamme nach der Geburt?',

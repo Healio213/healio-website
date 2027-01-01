@@ -18,6 +18,8 @@ export const article = {
   "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die persönliche Informationspflicht ist entfallen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Beitragserhöhung: Sonderkündigung und Wechsel prüfen",
   "listTeaser": "Erhöhungsmonat, Kündigungsfrist und tatsächlichen Wechselbeginn auseinanderhalten. So prüfst du Beitrag und passende Kassenextras.",
@@ -98,40 +100,40 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Angenommener Fristablauf bei einer Erhöhung ab November",
+          "caption": "Fristablauf bei einer Erhöhung zum 1. Januar 2027",
           "head": [
             "Schritt",
-            "Angenommenes Datum",
+            "Datum",
             "Bedeutung"
           ],
           "rows": [
             [
               "Höherer Satz gilt erstmals",
-              "1. November 2026",
+              "1. Januar 2027",
               "Erhöhungsmonat bestimmt die Sonderkündigungsfrist."
             ],
             [
               "Neue Kasse wählen und Sonderkündigungsrecht nutzen",
-              "Bis 30. November 2026",
+              "Bis 31. Januar 2027",
               "Fristgerechte Erklärung bei der neuen Kasse."
             ],
             [
               "Zwei volle folgende Kalendermonate",
-              "Dezember 2026 und Januar 2027",
+              "Februar und März 2027",
               "Mitgliedschaft bei der bisherigen Kasse läuft noch."
             ],
             [
               "Ende der bisherigen Mitgliedschaft",
-              "31. Januar 2027",
+              "31. März 2027",
               "Grundsätzlicher Ablauf nach § 175."
             ],
             [
               "Beginn bei der neuen Kasse",
-              "1. Februar 2027",
+              "1. April 2027",
               "Konkreten Termin bestätigen lassen."
             ]
           ],
-          "note": "Fiktives Ablaufbeispiel, keine angekündigte Beitragserhöhung einer bestimmten Kasse. Vorausgesetzt sind eine fristgerechte Wahl und keine entgegenstehende besondere Wahltarifbindung."
+          "note": "Ablaufbeispiel für alle Kassen, die zum Jahreswechsel erhöht haben. Vorausgesetzt sind eine fristgerechte Wahl und keine entgegenstehende besondere Wahltarifbindung."
         },
         {
           "type": "paragraph",
@@ -267,7 +269,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "Zusatzbeiträge 2026",
+              "title": "Zusatzbeiträge 2027",
               "text": "Aktuelle Sätze und eigenen Beitrag vergleichen.",
               "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
               "icon": "comparison",
@@ -404,7 +406,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };
 
 export default article;

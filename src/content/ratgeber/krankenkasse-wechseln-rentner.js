@@ -175,7 +175,7 @@ export const article = {
               "text": ". Aus welchen Teilen sich der Beitrag zusammensetzt, zeigt der Ratgeber "
             },
             {
-              "text": "Krankenversicherung Beitrag 2026",
+              "text": "Krankenversicherung Beitrag 2027",
               "to": "/ratgeber/krankenversicherung-beitrag-2026"
             },
             {
@@ -268,7 +268,7 @@ export const article = {
             {
               "icon": "calculator",
               "tone": "lavender",
-              "title": "Krankenversicherung Beitrag 2026",
+              "title": "Krankenversicherung Beitrag 2027",
               "text": "Beitragssatz, Zusatzbeitrag und Beitragsbemessungsgrenze.",
               "to": "/ratgeber/krankenversicherung-beitrag-2026",
               "linkLabel": "Ratgeber lesen"

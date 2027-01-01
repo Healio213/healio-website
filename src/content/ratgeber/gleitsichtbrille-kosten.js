@@ -33,8 +33,8 @@
  */
 
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   slug: 'gleitsichtbrille-kosten',
   kind: 'ratgeber',
   group: 'brille',
@@ -113,7 +113,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Besteht der Anspruch und sind Fern- und Nahkorrektur nötig, können nach der Richtlinie wahlweise Mehrstärkengläser verordnet werden, wenn das ständige Tragen der Brille es erforderlich macht (§ 14 Abs. 1). Die Kasse übernimmt dann die mit ihr vertraglich vereinbarten Preise, bei Versicherten ab 18 Jahren abzüglich der gesetzlichen Zuzahlung. Die beträgt 2026 10 Prozent, mindestens 5 und höchstens 10 EUR, aber nie mehr als die Kosten. Ab dem 1. Januar 2027 sind es mindestens 7,50 und höchstens 15 EUR, so steht es im GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228). Die Festbeträge für Sehhilfen hat der GKV-Spitzenverband zum 1. März 2025 aufgehoben, die Verträge mit den Optikern bestehen weiter und sind nicht öffentlich.',
+          text: 'Besteht der Anspruch und sind Fern- und Nahkorrektur nötig, können nach der Richtlinie wahlweise Mehrstärkengläser verordnet werden, wenn das ständige Tragen der Brille es erforderlich macht (§ 14 Abs. 1). Die Kasse übernimmt dann die mit ihr vertraglich vereinbarten Preise, bei Versicherten ab 18 Jahren abzüglich der gesetzlichen Zuzahlung. Die beträgt seit dem 1. Januar 2027 10 Prozent, mindestens 7,50 und höchstens 15 EUR, aber nie mehr als die Kosten (§ 61 SGB V). Bis Ende 2026 waren es mindestens 5 und höchstens 10 EUR. Die Festbeträge für Sehhilfen hat der GKV-Spitzenverband zum 1. März 2025 aufgehoben, die Verträge mit den Optikern bestehen weiter und sind nicht öffentlich.',
         },
         {
           type: 'segments',
@@ -171,11 +171,11 @@ export const article = {
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
             ['Brille für 680 EUR, Erwachsene ohne Kassenanspruch', 'nichts', '680 EUR', 'Ambulant 100 erstattet bis zu 500 EUR, du zahlst 180 EUR'],
-            ['Brille mit Kassenanspruch (Fernwert ab 6,25 Dioptrien)', 'die Gläser nach dem Vertrag deiner Kasse, nicht die Fassung', 'Fassung, Zuzahlung von 5 bis 10 EUR (ab 2027 7,50 bis 15 EUR) und Aufpreise für Entspiegelung', 'Der Tarif erstattet Rechnungsteile für Sehhilfen bis zur Grenze des Topfs'],
+            ['Brille mit Kassenanspruch (Fernwert ab 6,25 Dioptrien)', 'die Gläser nach dem Vertrag deiner Kasse, nicht die Fassung', 'Fassung, Zuzahlung von 7,50 bis 15 EUR und Aufpreise für Entspiegelung', 'Der Tarif erstattet Rechnungsteile für Sehhilfen bis zur Grenze des Topfs'],
             ['Beitrag Ambulant 100 in 24 Monaten, 31,64 EUR im Monat', 'entfällt', 'entfällt', '759,36 EUR'],
             ['Insgesamt in zwei Jahren, Brille ohne Kassenanspruch', 'nichts', '680 EUR', '939,36 EUR'],
           ],
-          note: 'Eigene Rechnung, keine Preisangabe: Beitrag mal 24 Monate plus Eigenanteil. Die 680 EUR sind eine Annahme für das Beispiel. Beitrag laut healio.de/ambulant (SDK-Beiträge, Stand 29.09.2026). Zuzahlung nach § 61 SGB V, Stand 2026. Die Erstattung in der zweiten Zeile hängt von den Rechnungsposten und den Tarifbedingungen ab. Zusammen mit Krankenkasse und anderen Versicherungen wird nie mehr als der Rechnungsbetrag erstattet.',
+          note: 'Eigene Rechnung, keine Preisangabe: Beitrag mal 24 Monate plus Eigenanteil. Die 680 EUR sind eine Annahme für das Beispiel. Beitrag laut healio.de/ambulant (SDK-Beiträge, Stand 29.09.2026). Zuzahlung nach § 61 SGB V, Stand 2027. Die Erstattung in der zweiten Zeile hängt von den Rechnungsposten und den Tarifbedingungen ab. Zusammen mit Krankenkasse und anderen Versicherungen wird nie mehr als der Rechnungsbetrag erstattet.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -389,7 +389,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

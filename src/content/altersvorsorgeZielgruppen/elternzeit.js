@@ -97,7 +97,7 @@ export default {
       { icon: 'auszeit', titel: 'Beitrag für die Auszeit', text: 'Wir planen einen kleinen Beitrag für die Elternzeit und wie du ihn später anhebst.' },
     ],
     ablaufzeile: 'Den Termin wählst du so, dass er in euren Tag mit Baby passt.',
-    startzeile: 'Die neuen Verträge starten 2027. Gefördert wird danach jedes Jahr, in dem Beiträge fließen, auch während der Elternzeit.',
+    startzeile: 'Neue Verträge dürfen seit Januar 2027 angeboten werden. Gefördert wird jedes Jahr, in dem Beiträge fließen, auch während der Elternzeit.',
     knopfTermin: 'Auszeit-Rechnung vorab schicken',
     knopfRueckruf: 'Lieber zurückrufen lassen',
   },

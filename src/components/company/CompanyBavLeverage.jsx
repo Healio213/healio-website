@@ -12,7 +12,7 @@ import {
 
 const MSCI_WORLD_USD_NET_FACTSHEET = 'https://www.msci.com/documents/10199/255599/msci-world-index-usd-net.pdf';
 const PUBLIC_MODEL = Object.freeze({
-  monthlyContribution: 676,
+  monthlyContribution: 708,
   years: 30,
   grossAnnualRate: 10,
   effectiveCostRate: 2,

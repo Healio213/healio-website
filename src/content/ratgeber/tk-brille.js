@@ -14,6 +14,8 @@ export const article = {
   "metaDescription": "Was die TK für Brillengläser übernimmt: Voraussetzungen, Vertragsoptiker, eigene Kosten und Gesundheitsdividende verständlich erklärt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "TK und Brille: Was zahlt die Techniker?",
   "listTeaser": "Kassenanteil, eigene Brillenkosten und TK-Gesundheitsdividende getrennt prüfen.",
@@ -133,7 +135,7 @@ export const article = {
             ],
             [
               "Gesetzliche Zuzahlung ab 18 Jahren",
-              "2026: grundsätzlich 10 Prozent, mindestens 5 EUR, höchstens 10 EUR je abgegebenem Hilfsmittel",
+              "2027: grundsätzlich 10 Prozent, mindestens 7,50 EUR, höchstens 15 EUR je abgegebenem Hilfsmittel",
               "Nie mehr als dessen Kosten; konkrete Abrechnung erklären lassen"
             ],
             [
@@ -147,7 +149,7 @@ export const article = {
               "Versicherte Rechnung, Tarifbedingungen und persönlichen Beitrag prüfen"
             ]
           ],
-          "note": "Grundlagen: § 33 und § 61 SGB V, TK-Satzung Anlage 2 und 4 sowie Healio /ambulant. Die Tabelle nennt Leistungsgrenzen und Zahlwege, keine Marktpreise für eine Brille. Der TK-Vertragsbetrag hängt von der konkreten Versorgung ab. Ab 1. Januar 2027 bleiben es 10 Prozent; die Grenze liegt dann bei mindestens 7,50 EUR und höchstens 15 EUR. Nie mehr als die Kosten des Hilfsmittels."
+          "note": "Grundlagen: § 33 und § 61 SGB V, TK-Satzung Anlage 2 und 4 sowie Healio /ambulant. Die Tabelle nennt Leistungsgrenzen und Zahlwege, keine Marktpreise für eine Brille. Der TK-Vertragsbetrag hängt von der konkreten Versorgung ab. Die Zuzahlung ist nie höher als die Kosten des Hilfsmittels. Bis Ende 2026 waren es mindestens 5 EUR und höchstens 10 EUR."
         },
         {
           "type": "paragraph",
@@ -323,8 +325,8 @@ export const article = {
         "label": "SGB V § 61: gesetzliche Zuzahlung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Neue Brille: Vertragsbeträge statt alter Festbeträge",
@@ -348,7 +350,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Zuzahlungsänderung ab Januar 2027, Art. 1 Nr. 23 und Art. 8 Abs. 2",
+        "label": "Zuzahlungsänderung zum Januar 2027, Art. 1 Nr. 23 und Art. 8 Abs. 2",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "Gesetz vom 24. Juli 2026, Änderung ab 1. Januar 2027",

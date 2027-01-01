@@ -38,10 +38,12 @@ export const article = {
 
   metaTitle: 'Zahnprothese Kosten: Festzuschuss und Eigenanteil | Healio',
   metaDescription:
-    'Was eine Zahnprothese kostet, wie viel Festzuschuss die Kasse 2026 für Teilprothese, Vollprothese und Teleskop zahlt und was bei dir bleibt.',
+    'Was eine Zahnprothese kostet, wie viel Festzuschuss die Kasse 2027 für Teilprothese, Vollprothese und Teleskop zahlt und was bei dir bleibt.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
   listTitle: 'Zahnprothese: Arten, Kosten und Eigenanteil',
@@ -58,15 +60,15 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'dental',
     facts: [
-      { value: '952,15 EUR', label: 'Regelversorgung 2026 einer Teilprothese je Kiefer' },
-      { value: '571,29 EUR', label: 'Festzuschuss dafür 2026, ohne Bonusheft' },
-      { value: '380,86 EUR', label: 'bleiben bei der Regelversorgung ohne Bonusheft (eigene Rechnung)' },
+      { value: '984,65 EUR', label: 'Regelversorgung 2027 einer Teilprothese je Kiefer' },
+      { value: '492,33 EUR', label: 'Festzuschuss dafür 2027, ohne Bonusheft' },
+      { value: '492,32 EUR', label: 'bleiben bei der Regelversorgung ohne Bonusheft (eigene Rechnung)' },
     ],
     text: 'Die Kasse zahlt bei einer Zahnprothese einen festen Betrag für den Befund, getrennt für Ober- und Unterkiefer. Was die gewählte Prothese darüber hinaus kostet, trägst du selbst.',
     path: { to: '/zahn#zahn-check', text: 'Prothese geplant oder Zähne fehlen?', label: 'Zahn-Check starten' },
   },
 
-  lead: 'Eine Zahnprothese ist herausnehmbarer Zahnersatz, und die gesetzliche Krankenkasse beteiligt sich mit einem Festzuschuss je Kiefer. Für eine Teilprothese setzt der Gemeinsame Bundesausschuss (G-BA) die Regelversorgung 2026 mit 952,15 EUR an, davon zahlt die Kasse ohne Bonusheft 571,29 EUR, wenn sie den Festzuschuss bis Ende 2026 bewilligt. Eine Prothese mit Teleskopen oder auf Implantaten kostet mehr, der Zuschuss bleibt gleich.',
+  lead: 'Eine Zahnprothese ist herausnehmbarer Zahnersatz, und die gesetzliche Krankenkasse beteiligt sich mit einem Festzuschuss je Kiefer. Für eine Teilprothese setzt der Gemeinsame Bundesausschuss (G-BA) die Regelversorgung 2027 mit 984,65 EUR an, davon zahlt die Kasse ohne Bonusheft 492,33 EUR, wenn sie den Festzuschuss ab dem 1. Januar 2027 bewilligt. Eine Prothese mit Teleskopen oder auf Implantaten kostet mehr, der Zuschuss bleibt gleich.',
 
   sections: [
     {
@@ -75,7 +77,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Das hängt von der Art der Prothese ab. Der G-BA nennt für die Regelversorgung 2026 Beträge je Befund. Eine Teilprothese für Lücken, die nicht zu den Brücken-Befunden passen, oder für eine Freiendsituation ist mit 952,15 EUR je Kiefer angesetzt (Befund 3.1). Eine Vollprothese für den zahnlosen Oberkiefer kostet in der Regelversorgung 960,74 EUR (Befund 4.2), für den zahnlosen Unterkiefer 1.029,54 EUR (Befund 4.4). In den Beträgen stecken die zahnärztlichen und die zahntechnischen Leistungen.',
+          text: 'Das hängt von der Art der Prothese ab. Der G-BA nennt für die Regelversorgung 2027 Beträge je Befund. Eine Teilprothese für Lücken, die nicht zu den Brücken-Befunden passen, oder für eine Freiendsituation ist mit 984,65 EUR je Kiefer angesetzt (Befund 3.1). Eine Vollprothese für den zahnlosen Oberkiefer kostet in der Regelversorgung 993,52 EUR (Befund 4.2), für den zahnlosen Unterkiefer 1.064,68 EUR (Befund 4.4). In den Beträgen stecken die zahnärztlichen und die zahntechnischen Leistungen.',
         },
         {
           type: 'paragraph',
@@ -94,20 +96,20 @@ export const article = {
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Regelversorgung und Festzuschuss 2026 für Prothesen, Festzuschuss-Richtlinie des G-BA',
+          caption: 'Regelversorgung und Festzuschuss 2027 für Prothesen, Festzuschuss-Richtlinie des G-BA',
           head: ['Befund', 'Regelversorgung', 'Festzuschuss ohne Bonusheft', 'Festzuschuss mit 10 Jahren Bonusheft'],
           rows: [
-            ['Lücken, die nicht zu den Brücken-Befunden passen, oder Freiendsituation (Zahnreihe endet hinten frei), je Kiefer, Befund 3.1', '952,15 EUR', '571,29 EUR', '714,11 EUR'],
-            ['Restzahnbestand bis zu 3 Zähnen im Oberkiefer, Befund 4.1', '994,80 EUR', '596,88 EUR', '746,10 EUR'],
-            ['Zahnloser Oberkiefer, Befund 4.2', '960,74 EUR', '576,44 EUR', '720,56 EUR'],
-            ['Restzahnbestand bis zu 3 Zähnen im Unterkiefer, Befund 4.3', '1.027,99 EUR', '616,79 EUR', '770,99 EUR'],
-            ['Zahnloser Unterkiefer, Befund 4.4', '1.029,54 EUR', '617,72 EUR', '772,16 EUR'],
+            ['Lücken, die nicht zu den Brücken-Befunden passen, oder Freiendsituation (Zahnreihe endet hinten frei), je Kiefer, Befund 3.1', '984,65 EUR', '492,33 EUR', '640,02 EUR'],
+            ['Restzahnbestand bis zu 3 Zähnen im Oberkiefer, Befund 4.1', '1.028,74 EUR', '514,37 EUR', '668,68 EUR'],
+            ['Zahnloser Oberkiefer, Befund 4.2', '993,52 EUR', '496,76 EUR', '645,79 EUR'],
+            ['Restzahnbestand bis zu 3 Zähnen im Unterkiefer, Befund 4.3', '1.063,08 EUR', '531,54 EUR', '691,00 EUR'],
+            ['Zahnloser Unterkiefer, Befund 4.4', '1.064,68 EUR', '532,34 EUR', '692,04 EUR'],
           ],
-          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Teil B, Beträge gültig ab 1. Januar 2026. Die Regelversorgung ist die 100-Prozent-Spalte der Richtlinie. Ohne Begleitleistungen wie Betäubung oder Röntgen, die als Kassenleistung gesondert abgerechnet werden.',
+          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Teil B, Beträge gültig ab 1. Januar 2027. Die Regelversorgung ist die 100-Prozent-Spalte der Richtlinie. Ohne Begleitleistungen wie Betäubung oder Röntgen, die als Kassenleistung gesondert abgerechnet werden.',
         },
         {
           type: 'paragraph',
-          text: 'Mit lückenlosem Bonusheft steigt der Festzuschuss von 60 auf 70 Prozent nach fünf und auf 75 Prozent nach zehn Jahren. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50 Prozent, mit Bonusheft 60 oder 65 Prozent. Maßgeblich ist laut Gesetzestext das Datum der Bewilligung, nicht der Beginn der Behandlung. Bei unzumutbarer Belastung zahlt die Kasse die Regelversorgung ganz, also 100 Prozent. Die Euro-Beträge für 2027 setzt der G-BA noch fest.',
+          text: 'Mit lückenlosem Bonusheft steigt der Festzuschuss von 50 auf 60 Prozent nach fünf und auf 65 Prozent nach zehn Jahren. Für Festzuschüsse, die bis zum 31.12.2026 bewilligt wurden, gelten noch 60, 70 und 75 Prozent. Maßgeblich ist laut Gesetzestext das Datum der Bewilligung, nicht der Beginn der Behandlung. Bei unzumutbarer Belastung zahlt die Kasse die Regelversorgung ganz, also 100 Prozent.',
         },
       ],
     },
@@ -158,7 +160,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Beim Befund 3.2 beträgt die Regelversorgung 667,91 EUR je Eckzahn oder erstem Prämolar. Der Festzuschuss liegt bei 400,75 EUR ohne Bonusheft und bei 500,93 EUR mit zehn Jahren Bonusheft. Wählst du eine Teleskopprothese, obwohl die Richtlinie für deinen Befund eine andere Prothese vorsieht, ist das nach der KZBV eine andersartige Versorgung. Die Kasse zahlt den Festzuschuss des Befunds, die Praxis rechnet die Leistung nach der Gebührenordnung für Zahnärzte ab, und die Mehrkosten trägst du.',
+          text: 'Beim Befund 3.2 beträgt die Regelversorgung 690,75 EUR je Eckzahn oder erstem Prämolar. Der Festzuschuss liegt bei 345,38 EUR ohne Bonusheft und bei 448,99 EUR mit zehn Jahren Bonusheft. Wählst du eine Teleskopprothese, obwohl die Richtlinie für deinen Befund eine andere Prothese vorsieht, ist das nach der KZBV eine andersartige Versorgung. Die Kasse zahlt den Festzuschuss des Befunds, die Praxis rechnet die Leistung nach der Gebührenordnung für Zahnärzte ab, und die Mehrkosten trägst du.',
         },
       ],
     },
@@ -168,23 +170,23 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Das Beispiel rechnet mit der Regelversorgung einer Teilprothese, 952,15 EUR, und in der vierten Zeile mit einem zahnlosen Oberkiefer. Die letzte Zeile zeigt, was passiert, wenn bei Vertragsabschluss schon vier oder mehr Zähne fehlen.',
+          text: 'Das Beispiel rechnet mit der Regelversorgung einer Teilprothese, 984,65 EUR, und in der vierten Zeile mit einem zahnlosen Oberkiefer. Die letzte Zeile zeigt, was passiert, wenn bei Vertragsabschluss schon vier oder mehr Zähne fehlen.',
         },
         {
           type: 'costCard',
           title: 'Beispiel: Teilprothese in der Regelversorgung',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten. Im ersten Kalenderjahr begrenzt die Zahnstaffel die Erstattung auf bis zu 1.000 EUR, die Beträge der Karte liegen darunter. Der Vertrag besteht schon, bevor die Zähne verloren gehen und bevor die Prothese angeraten wird, außer in der letzten Zeile.',
-          caption: 'Eigenanteil bei einer Zahnprothese, Festzuschuss bis 31.12.2026',
+          caption: 'Eigenanteil bei einer Zahnprothese, Festzuschuss bei Bewilligung ab 01.01.2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Teilprothese 952,15 EUR, ohne Bonusheft', '571,29 EUR', '380,86 EUR', 'Der Tarif erstattet bis zu 380,86 EUR'],
-            ['Teilprothese 952,15 EUR, Bonusheft 5 Jahre', '666,51 EUR', '285,64 EUR', 'Der Tarif erstattet bis zu 285,64 EUR'],
-            ['Teilprothese 952,15 EUR, Bonusheft 10 Jahre', '714,11 EUR', '238,04 EUR', 'Der Tarif erstattet bis zu 238,04 EUR'],
-            ['Zahnloser Oberkiefer 960,74 EUR, ohne Bonusheft', '576,44 EUR', '384,30 EUR', 'Der Tarif erstattet bis zu 384,30 EUR'],
-            ['Teilprothese wie oben, bei Abschluss fehlten schon 4 oder mehr Zähne', '571,29 EUR', '380,86 EUR', 'Ab 4 fehlenden Zähnen ist keine Aufnahme möglich, der Rest bleibt bei dir'],
+            ['Teilprothese 984,65 EUR, ohne Bonusheft', '492,33 EUR', '492,32 EUR', 'Der Tarif erstattet bis zu 492,32 EUR'],
+            ['Teilprothese 984,65 EUR, Bonusheft 5 Jahre', '590,79 EUR', '393,86 EUR', 'Der Tarif erstattet bis zu 393,86 EUR'],
+            ['Teilprothese 984,65 EUR, Bonusheft 10 Jahre', '640,02 EUR', '344,63 EUR', 'Der Tarif erstattet bis zu 344,63 EUR'],
+            ['Zahnloser Oberkiefer 993,52 EUR, ohne Bonusheft', '496,76 EUR', '496,76 EUR', 'Der Tarif erstattet bis zu 496,76 EUR'],
+            ['Teilprothese wie oben, bei Abschluss fehlten schon 4 oder mehr Zähne', '492,33 EUR', '492,32 EUR', 'Ab 4 fehlenden Zähnen ist keine Aufnahme möglich, der Rest bleibt bei dir'],
           ],
-          note: 'Beispielrechnung, keine Preisangabe. Quellen: G-BA Festzuschuss-Richtlinie, Beträge ab 01.01.2026 (Befund 3.1 und 4.2). Der Betrag unter Du ohne Tarif ist eigene Rechnung aus Regelversorgung minus Festzuschuss. Annahmen: Die Rechnung entspricht genau der Regelversorgung, bei Vertragsbeginn war nichts angeraten oder geplant, es wurde im selben Jahr nichts anderes erstattet, kein Härtefall. Was erstattungsfähig ist, steht in den Tarifbedingungen. Tarif nach den Unterlagen auf healio.de/zahn.',
+          note: 'Beispielrechnung, keine Preisangabe. Quellen: G-BA Festzuschuss-Richtlinie, Beträge ab 01.01.2027 (Befund 3.1 und 4.2). Der Betrag unter Du ohne Tarif ist eigene Rechnung aus Regelversorgung minus Festzuschuss. Annahmen: Die Rechnung entspricht genau der Regelversorgung, bei Vertragsbeginn war nichts angeraten oder geplant, es wurde im selben Jahr nichts anderes erstattet, kein Härtefall. Was erstattungsfähig ist, steht in den Tarifbedingungen. Tarif nach den Unterlagen auf healio.de/zahn.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -200,16 +202,16 @@ export const article = {
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Festzuschuss 2026 für Wiederherstellung und Unterfütterung von Prothesen, Festzuschuss-Richtlinie des G-BA',
+          caption: 'Festzuschuss 2027 für Wiederherstellung und Unterfütterung von Prothesen, Festzuschuss-Richtlinie des G-BA',
           head: ['Maßnahme', 'Regelversorgung', 'Festzuschuss ohne Bonusheft', 'Festzuschuss mit 10 Jahren Bonusheft'],
           rows: [
-            ['Wiederherstellung ohne Abformung, je Prothese, Befund 6.1', '96,73 EUR', '58,04 EUR', '72,55 EUR'],
-            ['Wiederherstellung mit Abformung im Kunststoffbereich, je Prothese, Befund 6.2', '158,36 EUR', '95,02 EUR', '118,77 EUR'],
-            ['Wiederherstellung im gegossenen Metallbereich, je Prothese, Befund 6.3', '223,52 EUR', '134,11 EUR', '167,64 EUR'],
-            ['Verändertes Prothesenlager bei Teil-Zahnersatz (Unterfütterung), je Prothese, Befund 6.6', '180,13 EUR', '108,08 EUR', '135,10 EUR'],
-            ['Verändertes Prothesenlager bei totalem Zahnersatz, je Kiefer, Befund 6.7', '216,92 EUR', '130,15 EUR', '162,69 EUR'],
+            ['Wiederherstellung ohne Abformung, je Prothese, Befund 6.1', '100,02 EUR', '50,01 EUR', '65,01 EUR'],
+            ['Wiederherstellung mit Abformung im Kunststoffbereich, je Prothese, Befund 6.2', '163,76 EUR', '81,88 EUR', '106,44 EUR'],
+            ['Wiederherstellung im gegossenen Metallbereich, je Prothese, Befund 6.3', '231,15 EUR', '115,58 EUR', '150,25 EUR'],
+            ['Verändertes Prothesenlager bei Teil-Zahnersatz (Unterfütterung), je Prothese, Befund 6.6', '186,30 EUR', '93,15 EUR', '121,10 EUR'],
+            ['Verändertes Prothesenlager bei totalem Zahnersatz, je Kiefer, Befund 6.7', '224,34 EUR', '112,17 EUR', '145,82 EUR'],
           ],
-          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Teil B Befund 6.1 bis 6.3, 6.6 und 6.7, Beträge gültig ab 1. Januar 2026. Die Befunde beschreiben die Regelversorgung, weitere Befunde 6.x gibt es für Erweiterungen.',
+          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Teil B Befund 6.1 bis 6.3, 6.6 und 6.7, Beträge gültig ab 1. Januar 2027. Die Befunde beschreiben die Regelversorgung, weitere Befunde 6.x gibt es für Erweiterungen.',
         },
       ],
     },
@@ -310,22 +312,22 @@ export const article = {
     {
       question: 'Was kostet eine Zahnprothese?',
       answer:
-        'Der G-BA setzt für die Regelversorgung 2026 eine Teilprothese mit 952,15 EUR je Kiefer an, eine Vollprothese für den zahnlosen Oberkiefer mit 960,74 EUR und für den zahnlosen Unterkiefer mit 1.029,54 EUR. Teleskop-, Geschiebe- und implantatgestützte Prothesen kosten mehr, den Betrag nennt dein Heil- und Kostenplan.',
+        'Der G-BA setzt für die Regelversorgung 2027 eine Teilprothese mit 984,65 EUR je Kiefer an, eine Vollprothese für den zahnlosen Oberkiefer mit 993,52 EUR und für den zahnlosen Unterkiefer mit 1.064,68 EUR. Teleskop-, Geschiebe- und implantatgestützte Prothesen kosten mehr, den Betrag nennt dein Heil- und Kostenplan.',
     },
     {
       question: 'Was zahlt die Krankenkasse bei einer Teilprothese?',
       answer:
-        'Einen Festzuschuss. Beim Befund 3.1 sind das 2026 ohne Bonusheft 571,29 EUR je Kiefer, mit fünf Jahren Bonusheft 666,51 EUR und mit zehn Jahren 714,11 EUR, wenn die Kasse bis Ende 2026 bewilligt. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50 Prozent, mit Bonusheft 60 oder 65 Prozent.',
+        'Einen Festzuschuss. Beim Befund 3.1 sind das 2027 ohne Bonusheft 492,33 EUR je Kiefer, mit fünf Jahren Bonusheft 590,79 EUR und mit zehn Jahren 640,02 EUR. Das entspricht 50, 60 und 65 Prozent der Regelversorgung. Für Festzuschüsse, die bis zum 31.12.2026 bewilligt wurden, gelten noch 60, 70 und 75 Prozent.',
     },
     {
       question: 'Was kostet eine Zahnprothese im Oberkiefer?',
       answer:
-        'Für einen zahnlosen Oberkiefer setzt der G-BA 2026 die Regelversorgung mit 960,74 EUR an. Der Festzuschuss beträgt ohne Bonusheft 576,44 EUR und mit zehn Jahren Bonusheft 720,56 EUR. Bei der Regelversorgung bleiben dir ohne Bonusheft 384,30 EUR.',
+        'Für einen zahnlosen Oberkiefer setzt der G-BA 2027 die Regelversorgung mit 993,52 EUR an. Der Festzuschuss beträgt ohne Bonusheft 496,76 EUR und mit zehn Jahren Bonusheft 645,79 EUR. Bei der Regelversorgung bleiben dir ohne Bonusheft 496,76 EUR.',
     },
     {
       question: 'Zahlt die Kasse Teleskopzahnersatz?',
       answer:
-        'Nur als Festzuschuss. In den Fällen des Befunds 3.2 gehören Teleskopkronen zur Regelversorgung, dort sind es 2026 ohne Bonusheft 400,75 EUR je Eckzahn oder erstem Prämolar. Wählst du Teleskope in einem anderen Fall, bekommst du den Festzuschuss des Befunds und trägst die Mehrkosten selbst.',
+        'Nur als Festzuschuss. In den Fällen des Befunds 3.2 gehören Teleskopkronen zur Regelversorgung, dort sind es 2027 ohne Bonusheft 345,38 EUR je Eckzahn oder erstem Prämolar. Wählst du Teleskope in einem anderen Fall, bekommst du den Festzuschuss des Befunds und trägst die Mehrkosten selbst.',
     },
     {
       question: 'Zahlt eine Zahnzusatzversicherung die Prothese?',
@@ -356,8 +358,8 @@ export const article = {
         label: 'Festzuschuss-Richtlinie, Teil B Befunde 3.1, 3.2, 4.1 bis 4.4, 6.1 bis 6.3, 6.6 und 6.7, Teil A Nr. 6 bis 9',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
         href: 'https://www.g-ba.de/richtlinien/27/',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Zahnersatz-Richtlinie, Nr. 35 (Kombinationsversorgung, Teleskopkronen)',
@@ -370,8 +372,8 @@ export const article = {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 56 Festsetzung der Regelversorgungen',

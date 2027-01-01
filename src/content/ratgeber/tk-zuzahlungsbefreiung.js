@@ -16,9 +16,11 @@ export const article = {
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "TK Zuzahlungsbefreiung: Antrag, Grenze und Ablauf | Healio",
-  "metaDescription": "TK Zuzahlungsbefreiung: passenden Antrag anfordern, Belege einreichen oder vorauszahlen. Freibeträge 2026 und Beispiele für die Belastungsgrenze.",
+  "metaDescription": "TK Zuzahlungsbefreiung: passenden Antrag anfordern, Belege einreichen oder vorauszahlen. Freibeträge 2027 und Beispiele für die Belastungsgrenze.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "TK Zuzahlungsbefreiung: Antrag, Belege und Belastungsgrenze",
   "listTeaser": "Wie du bei der Techniker Krankenkasse die Zuzahlungsbefreiung bekommst, warum es kein einheitliches Formular gibt und was Vorauszahlung und Belege bedeuten.",
@@ -158,6 +160,11 @@ export const article = {
           ],
           "rows": [
             [
+              "2027",
+              "7.434 EUR",
+              "9.756 EUR"
+            ],
+            [
               "2026",
               "7.119 EUR",
               "9.756 EUR"
@@ -183,12 +190,12 @@ export const article = {
               "8.548 EUR"
             ]
           ],
-          "note": "Quelle: TK, Übersicht Freibeträge, Stand der Seite 01.07.2026. Wer das ganze Jahr Hilfe zum Lebensunterhalt, Grundsicherung im Alter und bei Erwerbsminderung oder Grundsicherung bekommen hat oder dessen Heimkosten ein Sozialhilfeträger übernimmt, rechnet laut TK ohne Freibeträge."
+          "note": "Quellen: für 2022 bis 2026 TK, Übersicht Freibeträge, für 2027 eigene Rechnung nach § 62 SGB V mit der Bezugsgröße von 49.560 EUR und dem Kinderfreibetrag. Wer das ganze Jahr Hilfe zum Lebensunterhalt, Grundsicherung im Alter und bei Erwerbsminderung oder Grundsicherung bekommen hat oder dessen Heimkosten ein Sozialhilfeträger übernimmt, rechnet laut TK ohne Freibeträge."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Rechenbeispiele zur Belastungsgrenze 2026",
+          "caption": "Rechenbeispiele zur Belastungsgrenze 2027",
           "head": [
             "Haushalt",
             "Bruttoeinnahmen im Jahr",
@@ -207,19 +214,19 @@ export const article = {
             [
               "Paar mit zwei Kindern",
               "70.000 EUR",
-              "43.369 EUR (minus 7.119 EUR und 2 mal 9.756 EUR)",
-              "867,38 EUR",
-              "433,69 EUR"
+              "43.054 EUR (minus 7.434 EUR und 2 mal 9.756 EUR)",
+              "861,08 EUR",
+              "430,54 EUR"
             ],
             [
               "Paar, eine Person chronisch krank",
               "60.000 EUR",
-              "52.881 EUR (minus 7.119 EUR)",
-              "1.057,62 EUR",
-              "528,81 EUR"
+              "52.566 EUR (minus 7.434 EUR)",
+              "1.051,32 EUR",
+              "525,66 EUR"
             ]
           ],
-          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 SGB V mit den Freibeträgen 2026 der TK. Bei der Zeile mit chronischer Krankheit gilt die 1-Prozent-Grenze für den ganzen Haushalt, wenn die Voraussetzungen erfüllt sind. Die TK setzt deine Grenze selbst fest."
+          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 SGB V mit den Freibeträgen 2027. Bei der Zeile mit chronischer Krankheit gilt die 1-Prozent-Grenze für den ganzen Haushalt, wenn die Voraussetzungen erfüllt sind. Die TK setzt deine Grenze selbst fest."
         }
       ]
     },
@@ -260,11 +267,11 @@ export const article = {
     },
     {
       "id": "ab-2027",
-      "heading": "Was ändert sich 2027 bei den Zuzahlungen?",
+      "heading": "Was hat sich 2027 bei den Zuzahlungen geändert?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Zum 01.01.2027 werden die Zuzahlungen nach Art. 1 Nr. 23 und Art. 8 Abs. 2 des GKV-Beitragssatzstabilisierungsgesetzes angehoben. Im Arzneimittel-Regelfall sind es 2026 10 Prozent des Abgabepreises, mindestens 5 EUR und höchstens 10 EUR; 2027 mindestens 7,50 EUR und höchstens 15 EUR. Du zahlst nie mehr als die Kosten des Mittels. Im Krankenhaus steigen 10 EUR je Kalendertag auf 15 EUR. Bei Heilmitteln steigen 10 EUR je Verordnung auf 15 EUR, die 10 Prozent der Kosten bleiben bestehen. Die besondere Arzneimittelregel nach § 130b Abs. 1c in Verbindung mit § 61 Satz 1 bleibt zu beachten. Das Änderungsgesetz ändert § 62 und damit die prozentuale Belastungsgrenze nicht."
+          "text": "Zum 01.01.2027 sind die Zuzahlungen durch Art. 1 Nr. 23 und Art. 8 Abs. 2 des GKV-Beitragssatzstabilisierungsgesetzes gestiegen. Im Arzneimittel-Regelfall zahlst du weiter 10 Prozent des Abgabepreises, jetzt mindestens 7,50 EUR und höchstens 15 EUR. Bis Ende 2026 waren es mindestens 5 EUR und höchstens 10 EUR. Du zahlst nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 statt 10 EUR je Kalendertag. Bei Heilmitteln sind es 15 statt 10 EUR je Verordnung, dazu weiter 10 Prozent der Kosten. Die besondere Arzneimittelregel nach § 130b Abs. 1c in Verbindung mit § 61 Satz 1 bleibt zu beachten. Die prozentuale Belastungsgrenze in § 62 ist gleich geblieben."
         }
       ]
     },
@@ -354,16 +361,16 @@ export const article = {
       "answer": "Die TK schreibt, dass du den Antrag bis zu vier Jahre rückwirkend stellen kannst. Du brauchst dafür die Belege der Zuzahlungen und deine Einkommensnachweise für das jeweilige Jahr."
     },
     {
-      "question": "Wie hoch sind die Freibeträge bei der TK 2026?",
-      "answer": "Für Ehe- oder Lebenspartner 7.119 EUR und je Kind 9.756 EUR. Die Beträge werden von den jährlichen Bruttoeinnahmen deines Haushalts abgezogen, danach rechnet die TK 2 Prozent oder bei chronischer Krankheit 1 Prozent."
+      "question": "Wie hoch sind die Freibeträge bei der TK 2027?",
+      "answer": "Für Ehe- oder Lebenspartner 7.434 EUR und je Kind 9.756 EUR. Die Beträge werden von den jährlichen Bruttoeinnahmen deines Haushalts abgezogen, danach rechnet die TK 2 Prozent oder bei chronischer Krankheit 1 Prozent."
     },
     {
       "question": "Wie lange gilt der Befreiungsausweis der TK?",
       "answer": "Für das Kalenderjahr, für das du die Befreiung bekommen hast. Danach musst du neu beantragen. Geht der Ausweis verloren, kannst du online einen Ersatz anfordern."
     },
     {
-      "question": "Was ändert sich 2027 bei den Zuzahlungen?",
-      "answer": "Ab 01.01.2027 beträgt die Arzneimittelzuzahlung im Regelfall 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag, bei Heilmitteln 10 Prozent der Kosten plus 15 EUR je Verordnung. § 62 mit der 2- beziehungsweise 1-Prozent-Grenze wird durch diese Gesetzesänderung nicht geändert."
+      "question": "Was hat sich 2027 bei den Zuzahlungen geändert?",
+      "answer": "Seit dem 01.01.2027 beträgt die Arzneimittelzuzahlung im Regelfall 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag, bei Heilmitteln 10 Prozent der Kosten plus 15 EUR je Verordnung. Die 2- beziehungsweise 1-Prozent-Grenze in § 62 ist gleich geblieben."
     }
   ],
   "onward": {
@@ -400,6 +407,7 @@ export const article = {
     "checkedAtLabel": "7. Oktober 2026",
     "intro": "Alle genannten gesetzlichen Regeln, Verfahrensangaben und Tarifgrenzen wurden am 7. Oktober 2026 direkt in den Originalquellen geprüft. Rechenbeispiele sind eigene Modelle.",
     "items": [
+      { "label": "Rechengrößen-Verordnung 2027: Bezugsgröße 49.560 EUR im Jahr", "publisher": "Gesetze im Internet, BMJV", "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html", "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027", "accessedAt": "01.01.2027" },
       {
         "label": "TK: persönlicher Antrag und Vorauszahlung",
         "publisher": "Techniker Krankenkasse",
@@ -453,8 +461,8 @@ export const article = {
         "label": "SGB V § 61: Zuzahlungen",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "am 07.10.2026 geltende Fassung",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "GKV-Beitragssatzstabilisierungsgesetz: Art. 1 Nr. 23, Seite 11; Art. 8 Abs. 2, Seite 45",
@@ -493,7 +501,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur TK nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung der TK und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur TK nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung der TK und die Bedingungen des Versicherers."
 };
 
 export default article;

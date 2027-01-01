@@ -8,13 +8,15 @@ export const article = {
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Krankenkasse für Studenten: Beiträge 2026 | Healio",
-  "metaDescription": "Welche Krankenkasse passt zu Studenten? Beiträge 2026 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
+  "metaTitle": "Krankenkasse für Studenten: Beiträge 2027 | Healio",
+  "metaDescription": "Welche Krankenkasse passt zu Studenten? Beiträge 2027 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Krankenkasse für Studenten: Was zählt bei der Wahl?",
-  "listTeaser": "Welche Krankenkasse passt zu Studenten? Beiträge 2026 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
+  "listTeaser": "Welche Krankenkasse passt zu Studenten? Beiträge 2027 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
   "headline": "Krankenkasse für Studenten: Was zählt bei der Wahl?",
   "author": "frank-steinfurt",
   "toc": "auto",
@@ -73,13 +75,13 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für die Pflegeversicherung kommen im hier betrachteten Standardfall 30,78 EUR hinzu. Für kinderlose Studenten ab Vollendung des 23. Lebensjahres sind es 35,91 EUR. Bei mehreren berücksichtigungsfähigen Kindern kann der Beitrag niedriger sein. Für den Vergleich brauchst du daher eine Tabelle, die zu deinem Alter und deiner Elternschaft passt, einschließlich der Pflegeversicherung."
+          "text": "Für die Pflegeversicherung kommen im hier betrachteten Standardfall 30,78 EUR hinzu. Für kinderlose Studenten ab Vollendung des 23. Lebensjahres sind es seit Januar 2027 38,48 EUR statt 35,91 EUR, weil der Zuschlag für Kinderlose von 0,6 auf 0,9 Prozentpunkte gestiegen ist. Bei mehreren berücksichtigungsfähigen Kindern kann der Beitrag niedriger sein. Für den Vergleich brauchst du daher eine Tabelle, die zu deinem Alter und deiner Elternschaft passt, einschließlich der Pflegeversicherung."
         }
       ]
     },
     {
       "id": "kosten",
-      "heading": "Was kosten ausgewählte Krankenkassen für Studenten 2026?",
+      "heading": "Was kosten ausgewählte Krankenkassen für Studenten 2027?",
       "blocks": [
         {
           "type": "paragraph",
@@ -88,7 +90,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Monatliche Beiträge laut veröffentlichten Kassentabellen, geprüft am 7. Oktober 2026",
+          "caption": "Monatliche Beiträge für Studenten ab 1. Januar 2027",
           "head": [
             "Krankenkasse und Situation",
             "Krankenversicherung",
@@ -98,15 +100,15 @@ export const article = {
           "rows": [
             [
               "BKK firmus, unter 23 oder mit einem Kind",
-              "106,02 EUR",
+              "108,58 EUR",
               "30,78 EUR",
-              "136,80 EUR"
+              "139,36 EUR"
             ],
             [
               "BKK firmus, kinderlos ab 23",
-              "106,02 EUR",
-              "35,91 EUR",
-              "141,93 EUR"
+              "108,58 EUR",
+              "38,48 EUR",
+              "147,06 EUR"
             ],
             [
               "TK, unter 23 oder mit einem Kind",
@@ -117,15 +119,15 @@ export const article = {
             [
               "TK, kinderlos ab 23",
               "110,38 EUR",
-              "35,91 EUR",
-              "146,29 EUR"
+              "38,48 EUR",
+              "148,86 EUR"
             ]
           ],
-          "note": "Studentische Pflichtversicherung. Eigene Summen aus veröffentlichten Einzelbeträgen. Mehrere Kinder können den Pflegebeitrag verändern. Zusatzbeitrag BKK firmus 2,18 Prozent, TK 2,69 Prozent. Keine Übertragung auf freiwillige Mitgliedschaft oder Arbeitnehmerstatus."
+          "note": "Studentische Pflichtversicherung. Eigene Rechnung: 855 EUR × 10,22 Prozent plus 855 EUR × Zusatzbeitrag, dazu 3,6 oder 4,5 Prozent Pflegebeitrag. Die Summen der TK entsprechen ihrer veröffentlichten Tabelle. Mehrere Kinder können den Pflegebeitrag verändern. Zusatzbeitrag BKK firmus 2,48 Prozent, TK 2,69 Prozent. Keine Übertragung auf freiwillige Mitgliedschaft oder Arbeitnehmerstatus."
         },
         {
           "type": "paragraph",
-          "text": "Bei identischem Pflegebeitrag beträgt der Unterschied dieser Auswahl 4,36 EUR im Monat. Auf zwölf unveränderte Monatsbeiträge gerechnet sind das 52,32 EUR. Das ist eine eigene Vergleichsrechnung. Nutze den Betrag als Größenordnung und prüfe daneben Leistungen, die du tatsächlich einsetzen möchtest. Ein passender Service oder ein für dich nutzbarer Zuschuss kann für deine Entscheidung ebenfalls eine Rolle spielen."
+          "text": "Bei identischem Pflegebeitrag beträgt der Unterschied dieser Auswahl 1,80 EUR im Monat. Auf zwölf unveränderte Monatsbeiträge gerechnet sind das 21,60 EUR. Das ist eine eigene Vergleichsrechnung. Nutze den Betrag als Größenordnung und prüfe daneben Leistungen, die du tatsächlich einsetzen möchtest. Ein passender Service oder ein für dich nutzbarer Zuschuss kann für deine Entscheidung ebenfalls eine Rolle spielen."
         }
       ]
     },
@@ -249,8 +251,8 @@ export const article = {
       "answer": "Wenn die Voraussetzungen der Familienversicherung erfüllt sind, fällt dafür kein eigener Mitgliedsbeitrag an. Nach deren Ende brauchst du eine passende eigene Mitgliedschaft. Häufig gilt die studentische Pflichtversicherung, bei bestimmten Tätigkeiten oder Lebenslagen eine andere Regel."
     },
     {
-      "question": "Wie hoch ist der TK-Beitrag für Studenten 2026?",
-      "answer": "In der studentischen Pflichtversicherung beträgt der Krankenversicherungsbeitrag 110,38 EUR. Mit Pflegeversicherung sind es 141,16 EUR unter 23 oder mit einem Kind und 146,29 EUR für Kinderlose ab 23. Bei mehreren Kindern können andere Pflegebeiträge gelten."
+      "question": "Wie hoch ist der TK-Beitrag für Studenten 2027?",
+      "answer": "In der studentischen Pflichtversicherung beträgt der Krankenversicherungsbeitrag 110,38 EUR. Mit Pflegeversicherung sind es 141,16 EUR unter 23 oder mit einem Kind und 148,86 EUR für Kinderlose ab 23. Bei mehreren Kindern können andere Pflegebeiträge gelten."
     },
     {
       "question": "Brauche ich BAföG für den Studierendenbeitrag?",
@@ -274,10 +276,11 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Beträge und Regeln wurden anhand der folgenden Originalquellen geprüft. Eigene Rechnungen sind im Text ausdrücklich gekennzeichnet.",
     "items": [
+      { "label": "SGB XI § 55: Beitragssatz der Pflegeversicherung und Zuschlag für Kinderlose", "publisher": "Gesetze im Internet, BMJV", "href": "https://www.gesetze-im-internet.de/sgb_11/__55.html", "stand": "Fassung ab 01.01.2027", "accessedAt": "01.01.2027" },
       {
         "label": "Familienversicherung",
         "publisher": "Gesetze im Internet",
@@ -321,11 +324,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Studentenbeiträge 2026",
+        "label": "TK-Beiträge für Studierende 2027",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/vertriebspartner/faq/beitragsuebersicht/studenten-und-fachschueler/was-muessen-studierende-beachten-2065514",
-        "stand": "Beiträge ab 1. Januar 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/techniker/leistungen-und-mitgliedschaft/informationen-versicherte/veraenderung-berufliche-situation/versichert-als-studierende/beitrag-studierende-2131472",
+        "stand": "Beiträge ab 01.01.2027, Seitenstand 18.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Beitragstabelle einschließlich Studenten",
@@ -359,8 +362,8 @@ export const article = {
         "label": "Krankenkassenliste und Wählbarkeit",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp?filter=3",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

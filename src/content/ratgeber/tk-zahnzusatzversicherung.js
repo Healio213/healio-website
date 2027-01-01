@@ -5,8 +5,8 @@
  * Tarifdetails auf den aktuellen gemeinsamen Stand von Live-Seite und lokaler Produktquelle begrenzt.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "tk-zahnzusatzversicherung",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -18,7 +18,7 @@ export const article = {
   "listTitle": "TK und Zahnzusatzversicherung: Was gehört zu welchem Vertrag?",
   "listTeaser": "So trennst du TK-Festzuschuss, Gesundheitsdividende und private Tarifleistung, bevor du einen Eigenanteil planst.",
   "headline": "TK Zahnzusatzversicherung: Was zahlt die Techniker beim Zahnersatz?",
-  "lead": "Die TK zahlt beim Zahnersatz einen gesetzlichen Festzuschuss; eine private Zahnzusatzversicherung ist ein eigener Vertrag. Der Festzuschuss beträgt 2026 grundsätzlich 60 Prozent der festgesetzten Kosten der Regelversorgung und kann mit dem passenden Bonusheft auf 70 oder 75 Prozent steigen.",
+  "lead": "Die TK zahlt beim Zahnersatz einen gesetzlichen Festzuschuss; eine private Zahnzusatzversicherung ist ein eigener Vertrag. Der Festzuschuss beträgt 2027 grundsätzlich 50 Prozent der festgesetzten Kosten der Regelversorgung und kann mit dem passenden Bonusheft auf 60 oder 65 Prozent steigen.",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -27,11 +27,11 @@ export const article = {
     "icon": "dental",
     "facts": [
       {
-        "value": "60 Prozent",
-        "label": "Festzuschuss auf Grundlage der Regelversorgung im Jahr 2026"
+        "value": "50 Prozent",
+        "label": "Festzuschuss auf Grundlage der Regelversorgung im Jahr 2027"
       },
       {
-        "value": "70 oder 75 Prozent",
+        "value": "60 oder 65 Prozent",
         "label": "höherer Festzuschuss mit fünf oder zehn Jahren Vorsorge"
       }
     ],
@@ -71,7 +71,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Gesetzlicher Festzuschuss im Jahr 2026",
+          "caption": "Gesetzlicher Festzuschuss im Jahr 2027",
           "head": [
             "Nachweis oder Situation",
             "Grundlage des TK-Zuschusses",
@@ -80,17 +80,17 @@ export const article = {
           "rows": [
             [
               "Ohne erhöhten Vorsorgebonus",
-              "60 Prozent der festgesetzten Kosten der Regelversorgung",
+              "50 Prozent der festgesetzten Kosten der Regelversorgung",
               "Restbetrag des konkreten Behandlungsplans"
             ],
             [
               "Regelmäßige Vorsorge in den letzten fünf Jahren",
-              "70 Prozent der festgesetzten Kosten der Regelversorgung",
+              "60 Prozent der festgesetzten Kosten der Regelversorgung",
               "Differenz zwischen Rechnung und bewilligtem Zuschuss"
             ],
             [
               "Regelmäßige Vorsorge in den letzten zehn Jahren",
-              "75 Prozent der festgesetzten Kosten der Regelversorgung",
+              "65 Prozent der festgesetzten Kosten der Regelversorgung",
               "Private Mehrkosten bleiben bei der Rechnung zu berücksichtigen"
             ],
             [
@@ -99,7 +99,7 @@ export const article = {
               "Über die Regelversorgung hinausgehende Mehrkosten"
             ]
           ],
-          "note": "Quelle: § 55 Absätze 1, 2, 4 und 5 SGB V sowie die TK-Zahnersatzinformation, Abruf 07.10.2026. Prozentsätze beziehen sich auf die festgesetzte Regelversorgung, nicht auf jeden privaten Rechnungsbetrag. Keine Behandlungspreise oder persönliche Kostenzusage."
+          "note": "Quelle: § 55 Absätze 1, 2, 4 und 5 SGB V in der Fassung ab 01.01.2027. Prozentsätze beziehen sich auf die festgesetzte Regelversorgung, nicht auf jeden privaten Rechnungsbetrag. Keine Behandlungspreise oder persönliche Kostenzusage."
         },
         {
           "type": "paragraph",
@@ -122,14 +122,14 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 gelten nach dem verkündeten Gesetz grundsätzlich 50 Prozent, mit dem passenden Vorsorgenachweis 60 oder 65 Prozent. Für Festzuschüsse, die vor diesem Datum bewilligt wurden, gelten die bisherigen Regeln der Absätze 1 und 2 weiter. Maßgeblich ist dafür das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung bleibt bestehen."
+          "text": "Bis Ende 2026 waren es grundsätzlich 60 Prozent, mit dem passenden Vorsorgenachweis 70 oder 75 Prozent. Hat deine Kasse den Festzuschuss noch vor dem 1. Januar 2027 bewilligt, gelten diese höheren Sätze für dich weiter. Maßgeblich ist das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung ist geblieben."
         }
       ,
 {
   "type": "costCard",
   "title": "Kosten und Erstattung getrennt prüfen",
   "icon": "dental",
-  "caption": "Gesetzlicher Festzuschuss im Jahr 2026",
+  "caption": "Gesetzlicher Festzuschuss im Jahr 2027",
   "head": [
     "Leistung",
     "Kasse zahlt",
@@ -139,24 +139,24 @@ export const article = {
   "rows": [
     [
       "Ohne erhöhten Vorsorgebonus",
-      "60 Prozent der festgesetzten Kosten der Regelversorgung",
+      "50 Prozent der festgesetzten Kosten der Regelversorgung",
       "Restbetrag des konkreten Behandlungsplans",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
     [
       "Regelmäßige Vorsorge in den letzten fünf Jahren",
-      "70 Prozent der festgesetzten Kosten der Regelversorgung",
+      "60 Prozent der festgesetzten Kosten der Regelversorgung",
       "Differenz zwischen Rechnung und bewilligtem Zuschuss",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
     [
       "Regelmäßige Vorsorge in den letzten zehn Jahren",
-      "75 Prozent der festgesetzten Kosten der Regelversorgung",
+      "65 Prozent der festgesetzten Kosten der Regelversorgung",
       "Private Mehrkosten bleiben bei der Rechnung zu berücksichtigen",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ]
   ],
-  "note": "Quelle: § 55 Absätze 1, 2, 4 und 5 SGB V sowie die TK-Zahnersatzinformation, Abruf 07.10.2026. Prozentsätze beziehen sich auf die festgesetzte Regelversorgung, nicht auf jeden privaten Rechnungsbetrag. Keine Behandlungspreise oder persönliche Kostenzusage."
+  "note": "Quelle: § 55 Absätze 1, 2, 4 und 5 SGB V in der Fassung ab 01.01.2027. Prozentsätze beziehen sich auf die festgesetzte Regelversorgung, nicht auf jeden privaten Rechnungsbetrag. Keine Behandlungspreise oder persönliche Kostenzusage."
 },
 ]
     },
@@ -341,7 +341,7 @@ export const article = {
         "label": "§ 55 SGB V: Festzuschuss, Bonus und Härtefall",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "§ 194 SGB V: Vermittlung ergänzender privater Verträge",
@@ -386,7 +386,7 @@ export const article = {
         "accessedAt": "2026-10-07"
       },
       {
-        "label": "Festzuschüsse ab 2027 und Übergang für vorherige Bewilligungen",
+        "label": "Festzuschüsse seit 2027 und Übergang für vorherige Bewilligungen",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "accessedAt": "2026-10-07",
@@ -394,5 +394,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

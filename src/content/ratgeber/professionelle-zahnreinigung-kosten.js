@@ -37,6 +37,8 @@ export const article = {
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
   listTitle: 'Professionelle Zahnreinigung: Kosten und was deine Kasse dazugibt',
@@ -255,7 +257,7 @@ export const article = {
           type: 'honest',
           heading: 'Ehrlich gesagt',
           items: [
-            { lead: 'Die Tabellen sind eine Momentaufnahme.', text: 'Stand der Satzungen ist Oktober 2026, Kassen können ihre Satzung ändern. Das Gesetz lässt Zuschüsse zur Zahnbehandlung auch ab 2027 zu, ob deine Kasse ihren behält, ist offen.' },
+            { lead: 'Die Tabellen sind eine Momentaufnahme.', text: 'Stand der Satzungen ist Oktober 2026, Kassen können ihre Satzung ändern. Das Gesetz lässt Zuschüsse zur Zahnbehandlung auch 2027 zu.' },
             { lead: 'Maßgeblich ist die Satzung deiner Kasse.', text: 'Prüfe dort Alter, Einreichfrist und geteilte Töpfe.' },
             { lead: 'Ein Zahntarif ist für künftige Kosten da.', text: 'Gab es in den letzten 2 Jahren einen Heil- und Kostenplan oder wurde die Behandlung angeraten, ist genau diese Behandlung nicht versichert. Liegt das länger als 2 Jahre zurück, ist sie wieder versichert.' },
           ],

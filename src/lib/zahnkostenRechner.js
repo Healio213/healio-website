@@ -3,7 +3,8 @@
  * 06.10.2026).
  *
  * Belege: Healio/Ratgeber/zahn-ratgeber-belege/BELEGE-WELLE1.md (abgerufen
- * 06.10.2026). Tarifwerte wortgleich mit src/components/sections/dental/
+ * 06.10.2026); Beträge 2027 in Healio/Ratgeber-Reform-2027/JAHRESWERTE-2027.md
+ * (01.01.2027). Tarifwerte wortgleich mit src/components/sections/dental/
  * dentalContent.js (UKV ZahnPRIVAT 75 und 100, Zahnstaffel). Festzuschuss in
  * Prozent nach § 55 Abs. 1 SGB V bis 31.12.2026 und in der Fassung des
  * GKV-Beitragssatzstabilisierungsgesetzes (BGBl. 2026 I Nr. 228) ab
@@ -13,48 +14,49 @@
  * Zusage. Es kennt keine Person, speichert nichts und sendet nichts.
  */
 
-// Euro-Betrag der Regelversorgung (100 Prozent) je Befund, Festzuschüsse 2026
-// laut KZBV-Tabelle. Ab 2027 setzt die Selbstverwaltung neue Euro-Beträge
-// fest; der Rechner nimmt für 2027 die Beträge 2026 mit den neuen
-// Prozentsätzen und sagt das in den Annahmen.
+// Euro-Betrag der Regelversorgung (100 Prozent) je Befund laut
+// Festzuschuss-Richtlinie des G-BA. Für Bewilligungen ab 01.01.2027 gelten
+// die Beträge 2027 mit 50/60/65 Prozent, für ältere Bewilligungen weiter die
+// Beträge 2026 mit 60/70/75 Prozent.
 export const FESTZUSCHUSS_STAND = Object.freeze({
-  quelle: 'Festzuschuss-Richtlinie des G-BA, Beträge gültig ab 1. Januar 2026 (BAnz AT 04.02.2026 B3)',
+  2026: 'Festzuschuss-Richtlinie des G-BA, Beträge gültig ab 1. Januar 2026 (BAnz AT 04.02.2026 B3)',
+  2027: 'Festzuschuss-Richtlinie des G-BA, Beträge gültig ab 1. Januar 2027',
   url: 'https://www.g-ba.de/richtlinien/27/',
 });
 
 // regelversorgung100: zahnärztlicher plus zahntechnischer Betrag der
-// Regelversorgung 2026 (100-Prozent-Spalte der Festzuschuss-Richtlinie).
-// Befund 1.1: 201,93 + 196,46 = 398,39 EUR; Befund 2.1: 452,17 + 469,43 =
-// 921,60 EUR. Die Festzuschüsse 60/70/75 % (239,03 / 278,87 / 298,79 EUR und
-// 552,96 / 645,12 / 691,20 EUR) ergeben sich daraus und stimmen mit der
-// Tabelle überein (BELEGE-WELLE1.md B4).
+// Regelversorgung (100-Prozent-Spalte der Festzuschuss-Richtlinie).
+// 2026: Befund 1.1 398,39 EUR, Befund 2.1 921,60 EUR (60/70/75 %: 239,03 /
+// 278,87 / 298,79 EUR und 552,96 / 645,12 / 691,20 EUR).
+// 2027: Befund 1.1 412,03 EUR, Befund 2.1 953,10 EUR (50/60/65 %: 206,02 /
+// 247,22 / 267,82 EUR und 476,55 / 571,86 / 619,52 EUR).
 export const ZAHN_BEHANDLUNGEN = Object.freeze([
   {
     id: 'krone-metall',
     label: 'Krone auf einem Backenzahn',
     kurz: 'eine Krone auf einem Backenzahn',
     befund: '1.1',
-    regelversorgung100: 398.39,
-    beispielKosten: 398.39,
-    kostenQuelle: 'Ohne eigenen Betrag rechnet das Beispiel mit der Regelversorgung, einer Krone aus Metall, in Höhe der Beträge 2026 der Festzuschuss-Richtlinie (398,39 EUR, ohne Begleitleistungen wie Röntgen oder Betäubung).',
+    regelversorgung100: { 2026: 398.39, 2027: 412.03 },
+    beispielKosten: { 2026: 398.39, 2027: 412.03 },
+    kostenQuelle: (jahr) => `Ohne eigenen Betrag rechnet das Beispiel mit der Regelversorgung, einer Krone aus Metall, in Höhe der Beträge ${jahr} der Festzuschuss-Richtlinie (${jahr === '2026' ? '398,39' : '412,03'} EUR, ohne Begleitleistungen wie Röntgen oder Betäubung).`,
   },
   {
     id: 'bruecke',
     label: 'Brücke für einen fehlenden Zahn',
     kurz: 'eine Brücke für einen fehlenden Zahn',
     befund: '2.1',
-    regelversorgung100: 921.6,
-    beispielKosten: 921.6,
-    kostenQuelle: 'Ohne eigenen Betrag rechnet das Beispiel mit der Regelversorgung, einer Brücke aus Metall, in Höhe der Beträge 2026 der Festzuschuss-Richtlinie (921,60 EUR, ohne Begleitleistungen).',
+    regelversorgung100: { 2026: 921.6, 2027: 953.1 },
+    beispielKosten: { 2026: 921.6, 2027: 953.1 },
+    kostenQuelle: (jahr) => `Ohne eigenen Betrag rechnet das Beispiel mit der Regelversorgung, einer Brücke aus Metall, in Höhe der Beträge ${jahr} der Festzuschuss-Richtlinie (${jahr === '2026' ? '921,60' : '953,10'} EUR, ohne Begleitleistungen).`,
   },
   {
     id: 'implantat',
     label: 'Implantat mit Krone',
     kurz: 'ein Einzelzahnimplantat mit Krone',
     befund: '2.1',
-    regelversorgung100: 921.6,
-    beispielKosten: 2500,
-    kostenQuelle: 'Ohne eigenen Betrag rechnet das Beispiel mit 2.500 EUR, der Mitte der Spanne der Verbraucherzentrale (Einzelzahnimplantat inklusive Zahnersatz in der Regel 1.500 bis 3.500 EUR, Stand 01.07.2024). Die Kasse zahlt den Festzuschuss der Brücke, die als Regelversorgung gilt.',
+    regelversorgung100: { 2026: 921.6, 2027: 953.1 },
+    beispielKosten: { 2026: 2500, 2027: 2500 },
+    kostenQuelle: () => 'Ohne eigenen Betrag rechnet das Beispiel mit 2.500 EUR, der Mitte der Spanne der Verbraucherzentrale (Einzelzahnimplantat inklusive Zahnersatz in der Regel 1.500 bis 3.500 EUR, Stand 01.07.2024). Die Kasse zahlt den Festzuschuss der Brücke, die als Regelversorgung gilt.',
   },
 ]);
 
@@ -64,9 +66,10 @@ export const ZAHN_BONUSHEFT = Object.freeze([
   { id: 'zehn', label: '10 Jahre lückenlos', p2026: 0.75, p2027: 0.65 },
 ]);
 
+// Der erste Eintrag ist die Vorauswahl im Rechner.
 export const ZAHN_ZEITPUNKT = Object.freeze([
-  { id: '2026', label: 'Kasse bewilligt bis 31.12.2026' },
   { id: '2027', label: 'Kasse bewilligt ab 01.01.2027' },
+  { id: '2026', label: 'Kasse hat bis 31.12.2026 bewilligt' },
 ]);
 
 // Zahnstaffel laut dentalContent.js: im ersten Kalenderjahr bis 1.000 EUR
@@ -115,8 +118,8 @@ export const berechneZahnkosten = ({ behandlung, bonusheft, zeitpunkt, vertragsj
   const jahr = byId(ZAHN_VERTRAGSJAHR, vertragsjahr);
 
   const prozent = zeit.id === '2027' ? heft.p2027 : heft.p2026;
-  const kosten = eigenerBetrag || b.beispielKosten;
-  const kasse = roundEuro(Math.min(kosten, b.regelversorgung100 * prozent));
+  const kosten = eigenerBetrag || b.beispielKosten[zeit.id];
+  const kasse = roundEuro(Math.min(kosten, b.regelversorgung100[zeit.id] * prozent));
   const ohneTarif = roundEuro(kosten - kasse);
 
   const tarife = {};
@@ -149,7 +152,7 @@ const prozentText = (value) => `${Math.round(value * 100)} Prozent`;
 export const RECHNER_TEXTE = Object.freeze({
   frageBehandlung: 'Welche Behandlung steht im Beispiel an?',
   frageBonusheft: 'Wie lange ist dein Bonusheft lückenlos?',
-  frageZeitpunkt: 'Wann bewilligt die Kasse den Heil- und Kostenplan?',
+  frageZeitpunkt: 'Wann bewilligt die Kasse deinen Heil- und Kostenplan?',
   frageVertragsjahr: 'In welchem Jahr deines Zahntarifs?',
   frageEigenerBetrag: 'Eigener Betrag aus deinem Heil- und Kostenplan (freiwillig)',
   hinweisEigenerBetrag: 'Gesamtkosten in Euro, zum Beispiel 1.200. Leer lassen für das Beispiel.',
@@ -166,8 +169,8 @@ export const RECHNER_TEXTE = Object.freeze({
   annahmen: (e) => [
     e.eigenerBetrag
       ? 'Die Kosten sind dein eigener Betrag. Für den Festzuschuss nimmt das Beispiel den Befund der gewählten Behandlung an; welcher Befund bei dir gilt, steht im Heil- und Kostenplan.'
-      : `Die Kosten sind ein Beispiel. ${e.behandlung.kostenQuelle} Deine Rechnung hängt von Praxis, Material, Labor und Gebührensatz ab.`,
-    `Festzuschuss: ${FESTZUSCHUSS_STAND.quelle} für Befund ${e.behandlung.befund}. Bis 31.12.2026 zahlt die Kasse 60, 70 oder 75 Prozent der Regelversorgung, ab 01.01.2027 50, 60 oder 65 Prozent (§ 55 SGB V, BGBl. 2026 I Nr. 228). Für 2027 rechnet das Beispiel mit den Euro-Beträgen von 2026.`,
+      : `Die Kosten sind ein Beispiel. ${e.behandlung.kostenQuelle(e.zeitpunkt.id)} Deine Rechnung hängt von Praxis, Material, Labor und Gebührensatz ab.`,
+    `Festzuschuss: ${FESTZUSCHUSS_STAND[e.zeitpunkt.id]} für Befund ${e.behandlung.befund}. Bewilligt die Kasse ab dem 01.01.2027, zahlt sie 50, 60 oder 65 Prozent der Regelversorgung (§ 55 SGB V). Hat sie bis zum 31.12.2026 bewilligt, bleibt es bei 60, 70 oder 75 Prozent.`,
     'Tarif: In UKV ZahnPRIVAT 100 zahlen Kasse und Tarif zusammen 100 % der erstattungsfähigen Kosten, in ZahnPRIVAT 75 zusammen 75 %. Das Beispiel nimmt an, dass die ganze Rechnung erstattungsfähig ist.',
     'Zahnstaffel: Im ersten Kalenderjahr erstattet der Tarif bis 1.000 EUR, danach steigen die Grenzen, ab dem vierten Kalenderjahr gelten allein die Erstattungssätze. Das Beispiel nimmt an, dass im selben Jahr nichts anderes erstattet wurde.',
     'Die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, und es fehlte kein Zahn. Gab es in den letzten 2 Jahren einen Heil- und Kostenplan oder wurde die Behandlung angeraten, ist genau diese Behandlung nicht versichert.',

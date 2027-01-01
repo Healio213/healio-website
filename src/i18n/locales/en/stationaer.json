@@ -125,15 +125,15 @@
             "value": "EUR 574.00"
           },
           {
-            "label": "Statutory co-payment (5 × EUR 10)",
-            "value": "EUR 50.00"
+            "label": "Statutory co-payment (5 × EUR 15)",
+            "value": "EUR 75.00"
           }
         ],
         "withoutLabel": "Your payment without supplementary cover",
-        "withoutValue": "EUR 624.00",
+        "withoutValue": "EUR 649.00",
         "withLabel": "Remaining with Klinik 1-Bett",
         "withValue": "EUR 0.00",
-        "note": "In this model, the room costs are reimbursed and EUR 10 hospital daily allowance is paid for each inpatient day."
+        "note": "In this model, the room costs and the statutory co-payment of EUR 15 per calendar day (as of 2027) are reimbursed."
       },
       "familyRoom": {
         "eyebrow": "Family example",
@@ -226,7 +226,7 @@
       },
       "tagegeld": {
         "title": "Up to EUR 100 per day",
-        "desc": "SP1 includes a EUR 10 hospital daily allowance. If private-doctor care and a comfort room are waived, an additional replacement allowance of up to EUR 100 per day may be paid."
+        "desc": "SP1 covers the statutory hospital co-payment and pays a EUR 10 daily allowance on days without a co-payment. If private-doctor care and a comfort room are waived, an additional replacement allowance of up to EUR 100 per day may be paid."
       },
       "ambulanteOps": {
         "title": "Outpatient surgery",
@@ -270,7 +270,7 @@
       },
       {
         "q": "What is the difference between Klinik 1-Bett and Klinik 2-Bett?",
-        "a": "Klinik 1-Bett (SP1) offers accommodation in a private or twin room and a hospital daily allowance of 10 € per day. Klinik 2-Bett (SP2) offers the twin room and an upgrade option to the private-room plan from your 30th birthday, every 5 years until age 65. Both plans include chief physician treatment without GOÄ cap, free hospital choice and rooming-in."
+        "a": "Klinik 1-Bett (SP1) offers accommodation in a private or twin room and covers the statutory hospital co-payment, with a daily allowance of 10 € on days without a co-payment. Klinik 2-Bett (SP2) offers the twin room and an upgrade option to the private-room plan from your 30th birthday, every 5 years until age 65. Both plans include chief physician treatment without GOÄ cap, free hospital choice and rooming-in."
       },
       {
         "q": "What is the Klinik bei Unfall plan?",
@@ -403,7 +403,7 @@
           "features": [
             "Private or twin room",
             "Private medical treatment",
-            "Statutory co-payment of EUR 10 per hospital day covered, EUR 10 daily allowance on days without a co-payment",
+            "Statutory co-payment per hospital day covered (2027: EUR 15), EUR 10 daily allowance on days without a co-payment",
             "Family room for covered childbirth; existing-pregnancy exclusion applies"
           ],
           "result": "SP1: more privacy for illness and accidents"

@@ -4,13 +4,13 @@
  * Bewusste Grenzen: Kein Systemwechsel GKV/PKV behandelt. Beschäftigungswechsel nur für die beschriebene neue Versicherungspflicht; keine pauschale Sofortwechselzusage. Keine Beitragsprognose 2027. Informationspflicht nach aktueller Rechtslage statt älterer Briefregel dargestellt.
  */
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "krankenkasse-wechseln",
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Krankenkasse wechseln: Frist und Ablauf 2026 | Healio",
+  "metaTitle": "Krankenkasse wechseln: Frist und Ablauf 2027 | Healio",
   "metaDescription": "Krankenkasse wechseln: zwölf Monate Bindung, zwei volle Monate Frist und Sonderkündigungsrecht. Was du bei Arbeitgeber und Wahltarif beachtest.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
@@ -67,7 +67,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die bisherige Mitgliedschaft endet grundsätzlich am Ende des übernächsten Kalendermonats, gerechnet ab dem Monat deiner Wahl. Bei einer Wahl im Oktober liegen November und Dezember dazwischen. Der reguläre Beginn bei der neuen Kasse ist dann der erste Januar, sofern keine längere Bindung entgegensteht."
+          "text": "Die bisherige Mitgliedschaft endet grundsätzlich am Ende des übernächsten Kalendermonats, gerechnet ab dem Monat deiner Wahl. Bei einer Wahl im Januar liegen Februar und März dazwischen. Der reguläre Beginn bei der neuen Kasse ist dann der erste April, sofern keine längere Bindung entgegensteht."
         },
         {
           "type": "table",
@@ -80,19 +80,19 @@ export const article = {
           ],
           "rows": [
             [
-              "Oktober 2026",
-              "November und Dezember 2026",
-              "1. Januar 2027"
+              "Januar 2027",
+              "Februar und März 2027",
+              "1. April 2027"
             ],
             [
-              "November 2026",
-              "Dezember 2026 und Januar 2027",
-              "1. Februar 2027"
+              "Februar 2027",
+              "März und April 2027",
+              "1. Mai 2027"
             ],
             [
-              "Dezember 2026",
-              "Januar und Februar 2027",
-              "1. März 2027"
+              "März 2027",
+              "April und Mai 2027",
+              "1. Juni 2027"
             ]
           ],
           "note": "Eigene Anwendung von § 175 Absatz 4 SGB V. Annahmen: Bindungsfrist erfüllt, keine entgegenstehende Wahltarifbindung und Wahlentscheidung im genannten Monat. Der bestätigte Termin der beteiligten Kassen ist maßgeblich."
@@ -144,7 +144,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ein reines Kalenderbeispiel: Steigt ein Kassensatz zum ersten Oktober und wählst du im Oktober eine neue Kasse, beginnt diese regulär am ersten Januar. Bis Ende Dezember zahlst du den Beitrag der bisherigen Kasse. Das Sonderrecht verschiebt also die Bindung, führt aber nicht zu einem sofortigen Wechsel."
+          "text": "Ein reines Kalenderbeispiel: Steigt ein Kassensatz zum ersten Januar und wählst du im Januar eine neue Kasse, beginnt diese regulär am ersten April. Bis Ende März zahlst du den Beitrag der bisherigen Kasse. Das Sonderrecht verschiebt also die Bindung, führt aber nicht zu einem sofortigen Wechsel."
         },
         {
           "type": "paragraph",
@@ -201,8 +201,8 @@ export const article = {
               "text": "Bindungsfrist, Wahltarif und Eingang der Wahlentscheidung können den Termin beeinflussen. Plane mit der Bestätigung der Kasse."
             },
             {
-              "lead": "Ein Beitragssatz gilt nicht automatisch für das nächste Jahr.",
-              "text": "Die Beispiele nennen Termine, keine Prognose für Beiträge 2027."
+              "lead": "Ein Beitragssatz kann sich wieder ändern.",
+              "text": "Die Beispiele nennen Termine, keine Prognose für künftige Beiträge."
             },
             {
               "lead": "Eine laufende Zusatzleistung muss geprüft werden.",
@@ -235,7 +235,7 @@ export const article = {
   },
   {
     "icon": "document",
-    "title": "Zusatzbeitrag 2026",
+    "title": "Zusatzbeitrag 2027",
     "text": "Kassensatz, eigener Anteil und Vergleich.",
     "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
     "linkLabel": "Ratgeber lesen"
@@ -267,8 +267,8 @@ export const article = {
       "answer": "Regulär gilt eine Bindung von zwölf Monaten. Für Wahltarife können längere Fristen gelten. Eine Beitragserhöhung eröffnet grundsätzlich ein Sonderkündigungsrecht; der Krankengeld-Wahltarif hat eine besondere Ausnahme."
     },
     {
-      "question": "Wann beginnt die neue Krankenkasse bei einer Anmeldung im Oktober?",
-      "answer": "Bei einem regulären Wechsel nach erfüllter Bindung grundsätzlich am ersten Januar. November und Dezember sind die zwei vollen folgenden Monate. Lass dir den Termin von der neuen Kasse bestätigen."
+      "question": "Wann beginnt die neue Krankenkasse bei einer Anmeldung im Januar?",
+      "answer": "Bei einem regulären Wechsel nach erfüllter Bindung grundsätzlich am ersten April. Februar und März sind die zwei vollen folgenden Monate. Lass dir den Termin von der neuen Kasse bestätigen."
     },
     {
       "question": "Brauche ich einen Kündigungsbrief?",

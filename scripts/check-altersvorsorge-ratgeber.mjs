@@ -30,6 +30,12 @@ const revisedSlugs = new Set([
   'altersvorsorgedepot-steuern', 'altersvorsorgedepot-oder-ruerup',
   'altersvorsorgedepot-teilzeit-elternzeit',
 ]);
+// Zum Jahreswechsel überarbeitet: Das Altersvorsorgedepot ist seit dem 1. Januar 2027 gestartet.
+const jahreswechselSlugs = new Set(['altersvorsorgedepot-ab-wann', 'altersvorsorgedepot-was-ist-das']);
+const aenderungsdatum = (slug, stand) => {
+  if (jahreswechselSlugs.has(slug)) return '2027-01-01';
+  return revisedSlugs.has(slug) ? '2026-10-27' : stand.publishedAt;
+};
 assert.deepEqual(altersvorsorgeArticles.map((article) => article.slug).sort(), [...expectedSlugs].sort());
 assert.deepEqual(await validateRatgeberSources(), [], 'Register und Inhaltsdateien passen nicht zusammen');
 assert.deepEqual(RATGEBER_GROUPS.find((group) => group.id === 'altersvorsorge')?.slugs, expectedSlugs, 'Die Gruppe muss alle 27 Artikel enthalten');
@@ -54,7 +60,7 @@ for (const article of altersvorsorgeArticles) {
   assert.ok(article.sections.some((section) => section.blocks.some((block) => block.type === 'table')), `${article.slug}: Praktische Tabelle fehlt`);
   assert.ok(!/\b(kostenlos|gratis|umsonst|ohne Kosten)\b|EUR sichern|sicher abholen|Platz sichern|Versorgungswerk|[\u2013\u2014]/i.test(text), `${article.slug}: Textregel verletzt`);
   assert.equal(article.publishedAt, stand.publishedAt, `${article.slug}: Veröffentlichungsdatum passt nicht zur Freigaberunde`);
-  assert.equal(article.updatedAt, revisedSlugs.has(article.slug) ? '2026-10-27' : stand.publishedAt, `${article.slug}: Nur redaktionell überarbeitete Artikel erhalten ein neues Änderungsdatum`);
+  assert.equal(article.updatedAt, aenderungsdatum(article.slug, stand), `${article.slug}: Nur redaktionell überarbeitete Artikel erhalten ein neues Änderungsdatum`);
   assert.equal(article.contentStatus, 'published');
   assert.ok(altersvorsorgeClusters.some((cluster) => cluster.id === article.cluster));
   assert.equal(article.sources.checkedAt, stand.checkedAt, `${article.slug}: Quellenstand darf nicht mit Veröffentlichung verwechselt werden`);

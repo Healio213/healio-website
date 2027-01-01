@@ -34,7 +34,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Krankenkasse Bonusprogramm: Überblick und Zuschuss | Healio",
     "metaDescription": "Bonusprogramm der Krankenkasse: Maßnahmen, Nachweise und Fristen vergleichen. Welche zweckgebundenen Zuschüsse deinen Zusatzschutz mittragen können.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "ikk-classic-bonusprogramm-2026",
@@ -46,7 +46,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "IKK classic Bonusprogramm 2026: Bonussystem, Bonusheft | Healio",
     "metaDescription": "IKK Bonussystem 2026 mit Bonusheft der IKK classic: Antrag per App oder Papier, alle Positionen mit Beträgen, Frist 31.03.2027 und wie der Zuschuss den Beitrag senkt.",
     "publishedAt": "2026-09-22",
-    "updatedAt": "2026-10-14"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "mkk-bonusprogramm-2026",
@@ -58,7 +58,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "mkk Bonusprogramm 2026: Beträge, Zuschuss, Formulare | Healio",
     "metaDescription": "mkk Bonus 2026 laut Satzung: 5 EUR je Vorsorge, 70 EUR Geld oder bis zu 100 EUR Zuschuss zur Zusatzversicherung, Nachweise und Frist 30.04.2027.",
     "publishedAt": "2026-10-05",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-bonusprogramm-2026",
@@ -70,7 +70,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "AOK Bonusprogramm 2026: alle 11 AOKs im Vergleich | Healio",
     "metaDescription": "AOK Bonus 2026: Jede der elf AOKs hat ein eigenes Programm. Beträge, Bonusheft, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann.",
     "publishedAt": "2026-10-05",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-bonusprogramm-2026",
@@ -82,7 +82,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "TK Bonusprogramm 2026: Punkte, Gesundheitsdividende | Healio",
     "metaDescription": "TK Bonus 2026 laut Satzung: 100 Punkte sind 1 EUR, die Gesundheitsdividende doppelt so viel. Wofür du sie einlöst, Fristen und der Weg zur Zusatzversicherung.",
     "publishedAt": "2026-10-05",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "barmer-bonusprogramm-2026",
@@ -94,7 +94,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "BARMER Bonusprogramm 2026: Punkte, Maßnahmen, Frist | Healio",
     "metaDescription": "BARMER Bonus 2026 laut Satzung: Punkte je Maßnahme, je nach Aktivität bis zu 100 EUR Geld oder 200 EUR Zuschuss, auch für die Zusatzversicherung, Fristen.",
     "publishedAt": "2026-10-05",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenkassen-bonus-zusatzversicherung",
@@ -104,17 +104,17 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Warum ein Blick in die Satzung der eigenen Krankenkasse oft mehr bringt als jeder Tarifwechsel.",
     "metaTitle": "Krankenkassen-Bonus nutzen und Zusatzschutz finanzieren | Healio",
     "metaDescription": "Wie das Bonusprogramm der eigenen gesetzlichen Krankenkasse den größten Teil einer ambulanten Zusatzversicherung trägt. Erst prüfen, dann entscheiden.",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zusatzbeitrag-krankenkasse-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "Zusatzbeitrag der Krankenkasse 2026: Was zahlst du selbst?",
+    "listTitle": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
     "listTeaser": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich. Arbeitnehmer und Arbeitgeber teilen ihn bei einer üblichen versicherungspflichtigen Beschäftigung zur Hälfte.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Zusatzbeitrag Krankenkasse 2026: Höhe und Vergleich | Healio",
-    "metaDescription": "Zusatzbeitrag 2026: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",
+    "metaTitle": "Zusatzbeitrag Krankenkasse 2027: Höhe und Vergleich | Healio",
+    "metaDescription": "Zusatzbeitrag 2027: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2026-10-08"
   },
@@ -125,10 +125,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Krankenkasse wechseln: Welche Frist gilt und wie geht es?",
     "listTeaser": "Zum Wechsel zwischen gesetzlichen Krankenkassen wählst du die neue Kasse, die die Abmeldung bei der bisherigen übernimmt. Regulär gelten zwölf Monate Bindung und ein Ende der Mitgliedschaft nach den zwei folgenden vollen Kalendermonaten.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Krankenkasse wechseln: Frist und Ablauf 2026 | Healio",
+    "metaTitle": "Krankenkasse wechseln: Frist und Ablauf 2027 | Healio",
     "metaDescription": "Krankenkasse wechseln: zwölf Monate Bindung, zwei volle Monate Frist und Sonderkündigungsrecht. Was du bei Arbeitgeber und Wahltarif beachtest.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-zuzahlungsbefreiung",
@@ -137,22 +137,22 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Zuzahlungsbefreiung AOK: Wie stellst du den richtigen Antrag?",
     "listTeaser": "Die AOK befreit dich auf Antrag von weiteren gesetzlichen Zuzahlungen, sobald deine jährliche Belastungsgrenze erreicht ist. Diese liegt grundsätzlich bei zwei Prozent der Bruttoeinnahmen zum Lebensunterhalt, bei anerkannter schwerwiegender chronischer Erkrankung unter den gesetzlichen Voraussetzungen bei einem Prozent.",
     "readingTimeMinutes": 7,
-    "metaTitle": "AOK Zuzahlungsbefreiung 2026: Antrag und Grenze | Healio",
-    "metaDescription": "AOK Zuzahlungsbefreiung 2026: Grenze 2 Prozent deiner Bruttoeinnahmen, chronisch Kranke 1 Prozent. So findest du den Antrag deiner AOK und die Belege.",
+    "metaTitle": "AOK Zuzahlungsbefreiung 2027: Antrag und Grenze | Healio",
+    "metaDescription": "AOK Zuzahlungsbefreiung 2027: Grenze 2 Prozent deiner Bruttoeinnahmen, chronisch Kranke 1 Prozent. So findest du den Antrag deiner AOK und die Belege.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zusatzbeitrag-rentner",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "Krankenkassen-Zusatzbeitrag für Rentner 2026: Wer zahlt was?",
+    "listTitle": "Krankenkassen-Zusatzbeitrag für Rentner 2027: Wer zahlt was?",
     "listTeaser": "Den Zusatzbeitrag aus einer gesetzlichen Rente tragen pflichtversicherte Rentner und die Rentenversicherung jeweils zur Hälfte. Änderungen des Zusatzbeitragssatzes wirken für diese Rentenbeiträge gesetzlich erst vom ersten Tag des zweiten folgenden Kalendermonats an.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Krankenkassen Zusatzbeitrag Rentner 2026: Anteil | Healio",
-    "metaDescription": "Zusatzbeitrag für Rentner 2026: Anteil der Rentenversicherung, Wirkung ab März und eigene Beispiele. Gesetzliche Rente und weitere Einnahmen trennen.",
+    "metaTitle": "Krankenkassen Zusatzbeitrag Rentner 2027: Anteil | Healio",
+    "metaDescription": "Zusatzbeitrag für Rentner 2027: Anteil der Rentenversicherung, Wirkung ab März und eigene Beispiele. Gesetzliche Rente und weitere Einnahmen trennen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "praeventionskurs-krankenkasse",
@@ -169,23 +169,25 @@ export const RATGEBER_ENTRIES = [
     "slug": "guenstigste-krankenkasse",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "Günstigste Krankenkasse 2026: Welche passt zu dir?",
-    "listTeaser": "Günstigste Krankenkasse 2026 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
+    "listTitle": "Günstigste Krankenkasse 2027: Welche passt zu dir?",
+    "listTeaser": "Günstigste Krankenkasse 2027 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Günstigste Krankenkasse 2026: richtig vergleichen | Healio",
-    "metaDescription": "Günstigste Krankenkasse 2026 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Günstigste Krankenkasse 2027: richtig vergleichen | Healio",
+    "metaDescription": "Günstigste Krankenkasse 2027 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "mindestbeitrag-krankenkasse",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "Krankenkasse Mindestbeitrag 2026: Was zahlst du ohne Einkommen?",
-    "listTeaser": "Krankenkasse Mindestbeitrag 2026: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
+    "listTitle": "Krankenkasse Mindestbeitrag 2027: Was zahlst du ohne Einkommen?",
+    "listTeaser": "Krankenkasse Mindestbeitrag 2027: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Krankenkasse Mindestbeitrag 2026: ohne Einkommen | Healio",
-    "metaDescription": "Krankenkasse Mindestbeitrag 2026: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Krankenkasse Mindestbeitrag 2027: ohne Einkommen | Healio",
+    "metaDescription": "Krankenkasse Mindestbeitrag 2027: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "dak-zuzahlungsbefreiung",
@@ -203,11 +205,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "kasse-bonus",
     "listTitle": "Krankenkasse für Studenten: Was zählt bei der Wahl?",
-    "listTeaser": "Welche Krankenkasse passt zu Studenten? Beiträge 2026 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
+    "listTeaser": "Welche Krankenkasse passt zu Studenten? Beiträge 2027 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Krankenkasse für Studenten: Beiträge 2026 | Healio",
-    "metaDescription": "Welche Krankenkasse passt zu Studenten? Beiträge 2026 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Krankenkasse für Studenten: Beiträge 2027 | Healio",
+    "metaDescription": "Welche Krankenkasse passt zu Studenten? Beiträge 2027 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "dak-bonusprogramm-2026",
@@ -252,7 +255,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Zuzahlungsbefreiung IKK: Formular und Antrag | Healio",
     "metaDescription": "Zuzahlungsbefreiung bei der IKK classic: der offizielle Antrag, nötige Nachweise, jährliche Belastungsgrenze und die Alternative zur Belegsammlung.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zuzahlung-medikamente",
@@ -261,9 +265,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Zuzahlung von Medikamenten: was du zahlst und zurückbekommen kannst",
     "listTeaser": "Die gesetzliche Zuzahlung, private Aufzahlungen und die Belastungsgrenze sind verschiedene Beträge. So liest du deine Apothekenquittung.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Zuzahlung Medikamente 2026 und 2027: Regeln | Healio",
-    "metaDescription": "Medikamenten-Zuzahlung 2026 und ab 2027: gesetzliche Grenzen, Ausnahmen und Jahresbefreiung. So trennst du Zuzahlungen von privaten Mehrkosten.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Zuzahlung Medikamente 2027: 7,50 bis 15 EUR | Healio",
+    "metaDescription": "Medikamenten-Zuzahlung 2027: gesetzliche Grenzen mit Beispielen, Ausnahmen und Jahresbefreiung. So trennst du Zuzahlungen von privaten Mehrkosten.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenkasse-wechseln-nachteile",
@@ -274,7 +279,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Krankenkasse wechseln Nachteile: was zählt | Healio",
     "metaDescription": "Krankenkasse wechseln: Welche Nachteile bei Bonus, Extras, Wahltarifen und Hilfsmitteln möglich sind und was bei Krankheit oder Beitragsschulden gilt.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zuzahlungsbefreiung-schwerbehinderung",
@@ -341,7 +347,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "Krankenkasse: Erhöhung des Zusatzbeitrags | Healio",
     "metaDescription": "Krankenkasse erhöht den Zusatzbeitrag? Prüfe Sonderkündigung, Monatsfrist und Wechselbeginn. Die persönliche Informationspflicht ist entfallen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "mobil-krankenkasse-bonusprogramm",
@@ -360,21 +367,22 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "kasse-bonus",
     "listTitle": "Zuzahlungsbefreiung: Belastungsgrenze, Belege und Antrag",
-    "listTeaser": "Wie hoch deine Belastungsgrenze ist, was als Zuzahlung zählt, wie du den Antrag stellst und was sich 2027 ändert, mit Rechenbeispielen und den Regeln im Gesetzestext.",
+    "listTeaser": "Wie hoch deine Belastungsgrenze ist, was als Zuzahlung zählt, wie du den Antrag stellst und was seit Januar 2027 gilt, mit Rechenbeispielen und den Regeln im Gesetzestext.",
     "readingTimeMinutes": 9,
     "metaTitle": "Zuzahlungsbefreiung Krankenkasse: Grenze und Antrag | Healio",
-    "metaDescription": "Zuzahlungsbefreiung: 2- oder 1-Prozent-Grenze, Freibeträge 2026, Antrag und Beispiele. Welche Zuzahlungen ab 2027 steigen und was der Tarif trägt.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "Zuzahlungsbefreiung: 2- oder 1-Prozent-Grenze, Freibeträge 2027, Antrag und Beispiele. Welche Zuzahlungen seit Januar höher sind und was der Tarif trägt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenversicherung-beitrag-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "Krankenkassenbeitrag 2026: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
+    "listTitle": "Krankenkassenbeitrag 2027: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
     "listTeaser": "Aus welchen Teilen dein Beitrag besteht, was die Kassen als Zusatzbeitrag verlangen, bis zu welchem Einkommen du zahlst und wie du den Unterschied in Euro ausrechnest.",
     "readingTimeMinutes": 9,
-    "metaTitle": "Krankenversicherung Beitrag 2026: Satz und Zusatzbeitrag | Healio",
-    "metaDescription": "Krankenversicherung Beitrag 2026: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",
+    "metaTitle": "Krankenversicherung Beitrag 2027: Satz und Zusatzbeitrag | Healio",
+    "metaDescription": "Krankenversicherung Beitrag 2027: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2026-10-27"
   },
@@ -386,8 +394,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Wie du bei der Techniker Krankenkasse die Zuzahlungsbefreiung bekommst, warum es kein einheitliches Formular gibt und was Vorauszahlung und Belege bedeuten.",
     "readingTimeMinutes": 8,
     "metaTitle": "TK Zuzahlungsbefreiung: Antrag, Grenze und Ablauf | Healio",
-    "metaDescription": "TK Zuzahlungsbefreiung: passenden Antrag anfordern, Belege einreichen oder vorauszahlen. Freibeträge 2026 und Beispiele für die Belastungsgrenze.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "TK Zuzahlungsbefreiung: passenden Antrag anfordern, Belege einreichen oder vorauszahlen. Freibeträge 2027 und Beispiele für die Belastungsgrenze.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "barmer-zuzahlungsbefreiung",
@@ -397,9 +406,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Wie du bei der Barmer die Zuzahlungsbefreiung online beantragst, welche Formulare es gibt und worauf du bei Vorauszahlung und Belegen achtest.",
     "readingTimeMinutes": 8,
     "metaTitle": "Barmer Zuzahlungsbefreiung: Antrag online und Formular | Healio",
-    "metaDescription": "Barmer Zuzahlungsbefreiung 2026: Antrag online in Meine Barmer, die PDF-Formulare, Vorauszahlung, Belege, Freibeträge und Beispiele zur Belastungsgrenze.",
+    "metaDescription": "Barmer Zuzahlungsbefreiung 2027: Antrag online in Meine Barmer, die PDF-Formulare, Vorauszahlung, Belege, Freibeträge und Beispiele zur Belastungsgrenze.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zuzahlungsbefreiung-rentner",
@@ -410,7 +419,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Zuzahlungsbefreiung Rentner: Einkommen, Ehepaare, Antrag | Healio",
     "metaDescription": "Zuzahlungsbefreiung für Rentner: Welche Einnahmen zählen, was bei Ehepaaren gilt, wie hoch die Grenze ist und wie der Antrag bei TK, Barmer und AOK läuft.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "bkk-firmus-bonusprogramm-2026",
@@ -422,7 +432,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "BKK firmus Bonusprogramm 2026: Beträge, Bonusheft, Frist | Healio",
     "metaDescription": "BKK firmus Bonusprogramm 2026: 30 EUR für Verhalten, 5 EUR je Vorsorge, Familienbonus und Fristen. Mit Nachweisen und einer ehrlichen Gegenrechnung.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenkasse-wechseln-rentner",
@@ -451,11 +461,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "kasse-bonus",
     "listTitle": "Krankenkasse 2027: alle Änderungen der Reform auf einen Blick",
-    "listTeaser": "Zuzahlungen, Zahnersatz, Homöopathie, Krankengeld und Familienversicherung: was sich 2027 und 2028 ändert, mit Rechenbeispielen und einer Liste für die letzten Wochen 2026.",
+    "listTeaser": "Zuzahlungen, Zahnersatz, Homöopathie, Krankengeld und Familienversicherung: was seit Januar 2027 gilt und was 2028 kommt, mit Rechenbeispielen und einer Liste, was du jetzt erledigen kannst.",
     "readingTimeMinutes": 12,
     "metaTitle": "Krankenkasse 2027: Alle Änderungen der Reform | Healio",
     "metaDescription": "Krankenkasse 2027: höhere Zuzahlungen, weniger Zuschuss beim Zahnersatz, keine Homöopathie mehr. Alle Änderungen mit Stichtagen und was du jetzt tun kannst.",
-    "publishedAt": "2026-11-04"
+    "publishedAt": "2026-11-04",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnersatz-kosten",
@@ -465,9 +476,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Alle Zahnkosten auf einer Seite: Festzuschuss, Bonusheft, typische Eigenanteile und der Weg zu jedem Zahn-Ratgeber.",
     "readingTimeMinutes": 13,
     "metaTitle": "Zahnersatz Kosten: was die Kasse zahlt, was du zahlst | Healio",
-    "metaDescription": "Zahnersatz, Krone, Implantat, Zahnreinigung: was die Krankenkasse 2026 zahlt, was ab 2027 gilt, wie das Bonusheft hilft und wo dein Eigenanteil bleibt.",
+    "metaDescription": "Zahnersatz, Krone, Implantat, Zahnreinigung: was die Krankenkasse 2027 zahlt, was sich geändert hat, wie das Bonusheft hilft und wo dein Eigenanteil bleibt.",
     "publishedAt": "2026-10-06",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "professionelle-zahnreinigung-kosten",
@@ -478,7 +489,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 11,
     "metaTitle": "Professionelle Zahnreinigung: Kosten und Kassenzuschuss | Healio",
     "metaDescription": "Was eine professionelle Zahnreinigung kostet und welche Krankenkasse wie viel dazugibt: AOK, TK, BARMER, DAK, IKK classic und weitere, mit Satzungsfundstelle.",
-    "publishedAt": "2026-10-06"
+    "publishedAt": "2026-10-06",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnimplantat-kosten",
@@ -489,7 +501,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 10,
     "metaTitle": "Zahnimplantat Kosten: Kassenanteil und Eigenanteil | Healio",
     "metaDescription": "Was ein Zahnimplantat kostet, welchen Festzuschuss die Kasse zahlt, was mit Bonusheft gilt und was eine Zahnzusatzversicherung im ersten Jahr erstattet.",
-    "publishedAt": "2026-10-06"
+    "publishedAt": "2026-10-06",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "wurzelbehandlung-kosten",
@@ -510,19 +523,21 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Welche Krone die Kasse als Regelversorgung sieht, was die anderen kosten und wie Bonusheft und Tarif den Eigenanteil senken.",
     "readingTimeMinutes": 10,
     "metaTitle": "Zahnkrone Kosten: Arten, Festzuschuss, Eigenanteil | Healio",
-    "metaDescription": "Metall, verblendet oder Vollkeramik: was eine Zahnkrone kostet, welchen Festzuschuss die Kasse 2026 und ab 2027 zahlt und was am Ende für dich bleibt.",
-    "publishedAt": "2026-10-06"
+    "metaDescription": "Metall, verblendet oder Vollkeramik: was eine Zahnkrone kostet, welchen Festzuschuss die Kasse 2027 zahlt und was am Ende für dich bleibt.",
+    "publishedAt": "2026-10-06",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "bonusheft-zahnarzt",
     "kind": "ratgeber",
     "group": "zaehne",
     "listTitle": "Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse",
-    "listTeaser": "Fünf oder zehn Jahre lückenlos: was das Bonusheft beim Zahnersatz bringt, heute und ab 2027.",
+    "listTeaser": "Fünf oder zehn Jahre lückenlos: was das Bonusheft beim Zahnersatz 2027 bringt.",
     "readingTimeMinutes": 9,
     "metaTitle": "Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse | Healio",
-    "metaDescription": "Bonusheft beim Zahnarzt: 70 oder 75 statt 60 Prozent Festzuschuss, ab 2027 60 oder 65 statt 50. Regeln, verlorenes Heft und der Unterschied zum Kassenbonus.",
-    "publishedAt": "2026-10-06"
+    "metaDescription": "Bonusheft beim Zahnarzt: seit 2027 60 oder 65 statt 50 Prozent Festzuschuss. Regeln, verlorenes Heft und der Unterschied zum Kassenbonus.",
+    "publishedAt": "2026-10-06",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-ohne-wartezeit",
@@ -534,7 +549,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Zahnzusatzversicherung ohne Wartezeit: was gilt | Healio",
     "metaDescription": "Zahnzusatzversicherung ohne Wartezeit: was ab dem ersten Tag versichert ist, wo die Zahnstaffel greift und warum Angeratenes nur ein Sofortbaustein abdeckt.",
     "publishedAt": "2026-10-06",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-fehlender-zahn",
@@ -558,7 +573,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Lohnt sich eine Zahnzusatzversicherung? Die Rechnung | Healio",
     "metaDescription": "Lohnt sich eine Zahnzusatzversicherung? Rechenbeispiele zu Krone, Brücke und Implantat, Prüfpunkte, Zahnstaffel, Zwei-Jahres-Regel und die zwei Wege bei Healio.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "ukv-zahnzusatzversicherung",
@@ -570,7 +585,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "UKV Zahnzusatzversicherung: ZahnPRIVAT im Überblick | Healio",
     "metaDescription": "UKV Zahnzusatzversicherung: ZahnPRIVAT 75, 90 und 100 ohne Wartezeit, mit Zahnstaffel, Zuschlag bei 1 bis 3 fehlenden Zähnen und klaren Grenzen bei Angeratenem.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-10"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "bayerische-zahnzusatzversicherung",
@@ -581,7 +596,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Bayerische Zahnzusatzversicherung mit ZAHN Sofort | Healio",
     "metaDescription": "Bayerische Zahnzusatzversicherung: ZAHN Sofort für schon empfohlene oder begonnene Behandlungen, bis zu 750 EUR je Kalenderjahr, insgesamt bis zu 1.500 EUR.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-zahnzusatzversicherung",
@@ -592,7 +608,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 13,
     "metaTitle": "AOK Zahnzusatzversicherung: was die AOK beim Zahn zahlt | Healio",
     "metaDescription": "AOK Zahnzusatzversicherung: Was die AOK beim Zahnersatz zahlt, welche Zuschüsse es zur Zahnreinigung gibt und welche AOK den Bonus für einen Zahntarif nutzt.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "dak-zahnreinigung",
@@ -603,7 +620,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Zahnreinigung DAK: bis zu 60 EUR im Jahr | Healio",
     "metaDescription": "Zahnreinigung DAK: Die DAK-Gesundheit gibt laut Satzung bis zu 60 EUR im Kalenderjahr dazu. Mit Frist, Bonus-Zuschuss und dem, was ein Zahntarif übernimmt.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnbruecke-kosten",
@@ -613,8 +631,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Was die Regelversorgung bei einem, zwei, drei oder vier fehlenden Zähnen kostet, wie viel die Kasse davon trägt und was bei dir bleibt.",
     "readingTimeMinutes": 12,
     "metaTitle": "Zahnbrücke Kosten: Festzuschuss und Eigenanteil | Healio",
-    "metaDescription": "Was eine Zahnbrücke kostet, wie viel Festzuschuss die Kasse 2026 zahlt, was das Bonusheft bringt und was bei dir bleibt. Mit Rechenbeispiel und Rechner.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "Was eine Zahnbrücke kostet, wie viel Festzuschuss die Kasse 2027 zahlt, was das Bonusheft bringt und was bei dir bleibt. Mit Rechenbeispiel und Rechner.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnprothese-kosten",
@@ -624,8 +643,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Was Teilprothese, Vollprothese und Teleskop kosten, wie viel die Kasse je Kiefer als Festzuschuss zahlt und was für dich übrig bleibt.",
     "readingTimeMinutes": 11,
     "metaTitle": "Zahnprothese Kosten: Festzuschuss und Eigenanteil | Healio",
-    "metaDescription": "Was eine Zahnprothese kostet, wie viel Festzuschuss die Kasse 2026 für Teilprothese, Vollprothese und Teleskop zahlt und was bei dir bleibt.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "Was eine Zahnprothese kostet, wie viel Festzuschuss die Kasse 2027 für Teilprothese, Vollprothese und Teleskop zahlt und was bei dir bleibt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnfuellung-kosten",
@@ -657,19 +677,21 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Krone, Brücke, Implantat und Prothese nebeneinander: Regelversorgung, Festzuschuss, Material und der Eigenanteil, der bei dir bleibt.",
     "readingTimeMinutes": 11,
     "metaTitle": "Zahnersatz Möglichkeiten: Arten und Kosten im Vergleich | Healio",
-    "metaDescription": "Krone, Brücke, Implantat oder Prothese: Welche Möglichkeiten es beim Zahnersatz gibt, was die Kasse 2026 als Festzuschuss zahlt und was bei dir bleibt.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "Krone, Brücke, Implantat oder Prothese: Welche Möglichkeiten es beim Zahnersatz gibt, was die Kasse 2027 als Festzuschuss zahlt und was bei dir bleibt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnersatz-haertefall",
     "kind": "ratgeber",
     "group": "zaehne",
     "listTitle": "Härtefall beim Zahnersatz: Einkommensgrenze, Antrag, Rechenbeispiel",
-    "listTeaser": "Wann die Kasse die Regelversorgung ganz zahlt, wie hoch die Einkommensgrenze 2026 ist, was doppelter Festzuschuss heißt und wie der Antrag läuft.",
+    "listTeaser": "Wann die Kasse die Regelversorgung ganz zahlt, wie hoch die Einkommensgrenze 2027 ist, was doppelter Festzuschuss heißt und wie der Antrag läuft.",
     "readingTimeMinutes": 11,
-    "metaTitle": "Härtefall Zahnersatz: Einkommensgrenze 2026 und Antrag | Healio",
-    "metaDescription": "Härtefall beim Zahnersatz: Einkommensgrenze 2026, wer Anspruch hat, was doppelter Festzuschuss heißt, wie du den Antrag stellst und was sich 2027 ändert.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Härtefall Zahnersatz: Einkommensgrenze 2027 und Antrag | Healio",
+    "metaDescription": "Härtefall beim Zahnersatz: Einkommensgrenze 2027, wer Anspruch hat, was doppelter Festzuschuss heißt, wie du den Antrag stellst und was sich geändert hat.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-vergleich",
@@ -681,7 +703,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Zahnzusatzversicherung: Vergleich der Kriterien | Healio",
     "metaDescription": "Zahnzusatzversicherung vergleichen: Erstattungsbasis, Zahnstaffel, Wartezeit und Beitrag verstehen. Mit Checkliste für deinen Tarifvergleich.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-zahnreinigung",
@@ -729,7 +751,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "TK Zahnzusatzversicherung: Zahnersatz richtig einordnen | Healio",
     "metaDescription": "TK Zahnzusatzversicherung erklärt: Festzuschuss für Zahnersatz, Bonusheft, Gesundheitsdividende und die Grenzen eines privaten Zusatzvertrags.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-kosten",
@@ -811,9 +833,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Eine Barmer Zahnzusatzversicherung ist privater Zusatzschutz und gehört nicht automatisch zu deiner gesetzlichen Mitgliedschaft. Was die Barmer beim Zahnersatz zahlt, welchen Partnertarif sie vermittelt und wie du freie Tarife nach Leistung und Beitrag vergleichst.",
     "readingTimeMinutes": 14,
     "metaTitle": "Barmer Zahnzusatzversicherung: Beiträge nach Alter | Healio",
-    "metaDescription": "Barmer Zahnzusatzversicherung: 60 bis 75 Prozent Festzuschuss von der Kasse. Partnertarif oder freie Wahl, Tarife bis 100 Prozent im Vergleich.",
+    "metaDescription": "Barmer Zahnzusatzversicherung: 50 bis 65 Prozent Festzuschuss von der Kasse. Partnertarif oder freie Wahl, Tarife bis 100 Prozent im Vergleich.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnkrone-rausgefallen",
@@ -825,7 +847,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Zahnkrone rausgefallen: Klärung und Kosten | Healio",
     "metaDescription": "Zahnkrone rausgefallen? Wer die Ursache klärt, wann Gewährleistung gilt und wie du Reparatur, neuen Zahnersatz und Kostenerstattung trennst.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "dak-zahnzusatzversicherung",
@@ -837,7 +859,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "DAK Zahnzusatzversicherung: Kosten richtig trennen | Healio",
     "metaDescription": "DAK Zahnzusatzversicherung: Gesetzlichen Festzuschuss, Kostenplan und privaten Vertrag getrennt prüfen. Mit Beispielrechnung für deinen Eigenanteil.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "ikk-zahnreinigung",
@@ -849,7 +871,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "IKK Zahnreinigung: Zuschuss und Kosten 2026 | Healio",
     "metaDescription": "IKK Zahnreinigung: Bis zu 40 EUR Zuschuss nach Satzung, DentNet als eigener Weg und die Gegenrechnung mit Zusatzbeitrag und privaten Tarifleistungen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnersatz-guenstig",
@@ -859,9 +881,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Günstiger Zahnersatz beginnt mit einer nachvollziehbaren Planung der Regelversorgung und der vollständigen Prüfung deines Kassenzuschusses. Bonusheft und Härtefallregelung können deinen Eigenanteil senken; den tatsächlichen Praxispreis erfährst du aus dem Heil- und Kostenplan.",
     "readingTimeMinutes": 7,
     "metaTitle": "Zahnersatz günstig: Zuschüsse und Eigenanteil | Healio",
-    "metaDescription": "Günstigen Zahnersatz planen: Regelversorgung, Bonusheft und Härtefall 2026 prüfen. Mit Festzuschussbeispiel und Hinweisen zum Auslandszahnersatz.",
+    "metaDescription": "Günstigen Zahnersatz planen: Regelversorgung, Bonusheft und Härtefall 2027 prüfen. Mit Festzuschussbeispiel und Hinweisen zum Auslandszahnersatz.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "heil-und-kostenplan",
@@ -873,7 +895,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Heil- und Kostenplan: Kosten, Kürzel, Fristen | Healio",
     "metaDescription": "Heil- und Kostenplan für Zahnersatz verstehen: Befund, Honorar, Labor, Eigenanteil und Genehmigung. Mit Fristen und Checkliste vor der Behandlung.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-senioren",
@@ -885,7 +907,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Beste Zahnzusatzversicherung ab 50: Kriterien | Healio",
     "metaDescription": "Zahnzusatzversicherung für Senioren: Prüfe ab 50 oder 60 Bedarf, Annahme, bestehende Behandlungen und persönlichen Beitrag. Keine pauschale Tarifwahl.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "implantat-oder-bruecke",
@@ -895,9 +917,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Beide Lösungen ersetzen einen Zahn. Nachbarzähne, Eingriff und Eigenanteil unterscheiden sich.",
     "readingTimeMinutes": 6,
     "metaTitle": "Implantat oder Brücke: Kosten und Kassenanteil | Healio",
-    "metaDescription": "Implantat oder Brücke? Vergleiche Aufbau, Risiken, belegte Kosten und den Festzuschuss 2026. Zwei Beispiele helfen dir, den Eigenanteil einzuordnen.",
+    "metaDescription": "Implantat oder Brücke? Vergleiche Aufbau, Risiken, belegte Kosten und den Festzuschuss 2027. Zwei Beispiele helfen dir, den Eigenanteil einzuordnen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "ikk-zahnzusatzversicherung",
@@ -907,9 +929,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Die IKK classic übernimmt gesetzliche Zahnleistungen und kann nach ihrer Satzung einen zweckgebundenen Bonuszuschuss zu Beiträgen einer privaten Zahnzusatzversicherung gewähren. Der private Zahnvertrag bleibt eigenständig: Sein Leistungsumfang folgt dem Tarif, nicht der IKK-Mitgliedschaft oder deinem Bonus.",
     "readingTimeMinutes": 8,
     "metaTitle": "IKK Zahnzusatzversicherung: Leistung und Bonus | Healio",
-    "metaDescription": "IKK classic und Zahnzusatzversicherung: Festzuschuss, zweckgebundenen Bonus und privaten Tarif trennen. Mit Beitragsgegenrechnung und Fristen 2026.",
+    "metaDescription": "IKK classic und Zahnzusatzversicherung: Festzuschuss, zweckgebundenen Bonus und privaten Tarif trennen. Mit Beitragsgegenrechnung und Fristen 2027.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-kinder",
@@ -1018,10 +1040,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Heilpraktiker Kosten: was es kostet und wer zahlt",
     "listTeaser": "Heilpraktiker, Osteopathie, Akupunktur, Chiropraktik und Physiotherapie auf einer Seite: was die Kasse zahlt, was bei dir bleibt und was ein Zusatztarif erstattet.",
     "readingTimeMinutes": 12,
-    "metaTitle": "Heilpraktiker Kosten 2026: Preise je Sitzung, wer zahlt | Healio",
-    "metaDescription": "Heilpraktiker Kosten 2026: Rahmen je Sitzung laut GebüH, welche Krankenkasse etwas dazugibt und was ein ambulanter Tarif bei Heilpraktikerrechnungen erstattet.",
+    "metaTitle": "Heilpraktiker Kosten 2027: Preise je Sitzung, wer zahlt | Healio",
+    "metaDescription": "Heilpraktiker Kosten 2027: Rahmen je Sitzung laut GebüH, welche Krankenkasse etwas dazugibt und was ein ambulanter Tarif bei Heilpraktikerrechnungen erstattet.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "heilpraktiker-zusatzversicherung",
@@ -1045,7 +1067,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Ambulante Zusatzversicherung: Leistungen und Grenzen | Healio",
     "metaDescription": "Ambulante Zusatzversicherung erklärt: vier Töpfe mit bis zu 3.000 EUR in zwei Jahren, Beiträge nach Alter, wer sie braucht und was sie nicht leistet.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-14"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "akupunktur-kosten",
@@ -1085,12 +1107,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "ambulant",
     "listTitle": "Zuzahlung bei Physiotherapie: Tabelle, Rechenbeispiel und Erstattung",
-    "listTeaser": "10 Prozent der Kosten plus 10 EUR je Verordnung: Hier rechnest du die Zuzahlung nach, siehst die Belastungsgrenze und erfährst, was ein ambulanter Tarif erstattet.",
+    "listTeaser": "10 Prozent der Kosten plus 15 EUR je Verordnung: Hier rechnest du die Zuzahlung nach, siehst die Belastungsgrenze und erfährst, was ein ambulanter Tarif erstattet.",
     "readingTimeMinutes": 8,
-    "metaTitle": "Zuzahlung Physiotherapie 2026: Tabelle, Rechenbeispiel | Healio",
-    "metaDescription": "Zuzahlung bei Physiotherapie: 10 Prozent der Kosten plus 10 EUR je Verordnung, Tabelle mit Rechenbeispielen, Belastungsgrenze und was ein ambulanter Tarif erstattet.",
+    "metaTitle": "Zuzahlung Physiotherapie 2027: Tabelle, Rechenbeispiel | Healio",
+    "metaDescription": "Zuzahlung bei Physiotherapie: 10 Prozent der Kosten plus 15 EUR je Verordnung, Tabelle mit Rechenbeispielen, Belastungsgrenze und was ein ambulanter Tarif erstattet.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "gebuehrenordnung-heilpraktiker",
@@ -1142,11 +1164,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "ambulant",
     "listTitle": "Physiotherapie: Kosten mit und ohne Rezept",
-    "listTeaser": "Was du mit Kassenrezept selbst zahlst, welche Behandlungspreise 2026 gelten und was du bei einer Privatbehandlung vorher klären solltest.",
+    "listTeaser": "Was du mit Kassenrezept selbst zahlst, welche Behandlungspreise 2027 gelten und was du bei einer Privatbehandlung vorher klären solltest.",
     "readingTimeMinutes": 7,
     "metaTitle": "Physiotherapie: Kosten mit und ohne Rezept | Healio",
-    "metaDescription": "Physiotherapiekosten 2026: belegte Kassenpreise für Krankengymnastik, manuelle Therapie und Lymphdrainage. Zuzahlung und Privatkosten unterscheiden.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "Physiotherapiekosten 2027: belegte Kassenpreise für Krankengymnastik, manuelle Therapie und Lymphdrainage. Zuzahlung und Privatkosten unterscheiden.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "akupunktur-krankenkasse",
@@ -1185,12 +1208,13 @@ export const RATGEBER_ENTRIES = [
     "slug": "homoeopathie-krankenkasse-2027",
     "kind": "ratgeber",
     "group": "ambulant",
-    "listTitle": "Homöopathie ab 2027: Krankenkasse und Zusatzschutz",
-    "listTeaser": "Seit Juli 2026 gibt es Homöopathie nicht mehr auf Kassenrezept, ab Januar 2027 dürfen die Kassen sie auch freiwillig nicht mehr bezahlen. Hier erfährst du, was das für dich heißt, ob eine Zusatzversicherung homöopathische Mittel und Bluttests beim Heilpraktiker erstattet und worauf du bei der Rechnung achten musst.",
+    "listTitle": "Homöopathie 2027: Krankenkasse und Zusatzschutz",
+    "listTeaser": "Seit Juli 2026 gibt es Homöopathie nicht mehr auf Kassenrezept, seit Januar 2027 dürfen die Kassen sie auch freiwillig nicht mehr bezahlen. Hier erfährst du, was das für dich heißt, ob eine Zusatzversicherung homöopathische Mittel und Bluttests beim Heilpraktiker erstattet und worauf du bei der Rechnung achten musst.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Homöopathie ab 2027: Krankenkasse und Zusatzschutz | Healio",
-    "metaDescription": "Homöopathie ab 2027: keine Kassenleistung mehr. Was eine Zusatzversicherung bei Globuli, Bluttest und TCM erstattet. Mit Stufen, Rechnungstipps und FAQ.",
-    "publishedAt": "2026-10-11"
+    "metaTitle": "Homöopathie 2027: Krankenkasse und Zusatzschutz | Healio",
+    "metaDescription": "Homöopathie 2027: keine Kassenleistung mehr. Was eine Zusatzversicherung bei Globuli, Bluttest und TCM erstattet. Mit Stufen, Rechnungstipps und FAQ.",
+    "publishedAt": "2026-10-11",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-heilpraktiker",
@@ -1246,7 +1270,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "TK und Heilpraktiker: Was wird bezahlt? | Healio",
     "metaDescription": "TK und Heilpraktiker: Arzneimittel, Osteopathie, Gesundheitsdividende und private Zusatzversicherung anhand der aktuellen Leistungsregeln prüfen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "mobil-krankenkasse-osteopathie",
@@ -1292,7 +1317,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Stationäre Zusatzversicherung: Krankenhaus-Ratgeber | Healio",
     "metaDescription": "Was die Kasse im Krankenhaus zahlt, was Wahlleistungen kosten und was eine stationäre Zusatzversicherung ergänzt, mit Wegweiser zu allen Krankenhaus-Ratgebern.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "einzelzimmer-krankenhaus-kosten",
@@ -1303,7 +1328,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Einzelzimmer Krankenhaus Kosten: Preis je Tag, wer zahlt | Healio",
     "metaDescription": "Was kostet ein Einzelzimmer im Krankenhaus pro Tag? Beispiele aus sechs Preislisten, wer das Zimmer zahlt und wann sich eine Zusatzversicherung lohnt.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zusatzversicherung-einzelzimmer",
@@ -1315,7 +1341,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Zusatzversicherung Krankenhaus Einzelzimmer: Leistungen | Healio",
     "metaDescription": "Zusatzversicherung fürs Einzelzimmer im Krankenhaus: Was SDK SP1, SP2 und SPU leisten, was sie im Monat kosten und worauf du bei Wartezeit und Klinikwahl achtest.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenhaustagegeld",
@@ -1326,18 +1352,20 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "Krankenhaustagegeld: wie hoch, wie lange, auch bei Reha? | Healio",
     "metaDescription": "Krankenhaustagegeld einfach erklärt: wie hoch der Tagessatz ist, wie lange er gezahlt wird, was bei Reha gilt und was ein Klinik-Tarif der SDK dazu leistet.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "reha-zuzahlung",
     "kind": "ratgeber",
     "group": "krankenhaus",
-    "listTitle": "Zuzahlung Reha: 10 Euro am Tag, Befreiung und Höchstdauer",
+    "listTitle": "Zuzahlung Reha: 15 Euro am Tag, Befreiung und Höchstdauer",
     "listTeaser": "Was du bei der Reha zuzahlst, getrennt nach Rentenversicherung und Krankenkasse, wann die Zuzahlung entfällt und wie die Belastungsgrenze wirkt.",
     "readingTimeMinutes": 9,
-    "metaTitle": "Zuzahlung Reha: 10 Euro am Tag, Befreiung und Dauer | Healio",
-    "metaDescription": "Zuzahlung bei der Reha: 10 EUR je Tag, wie lange du zahlst, wann sie entfällt und was bei Rentenversicherung und Krankenkasse unterschiedlich gilt.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Zuzahlung Reha 2027: 15 Euro am Tag, Befreiung und Dauer | Healio",
+    "metaDescription": "Zuzahlung bei der Reha: 15 EUR je Tag seit 2027, wie lange du zahlst, wann sie entfällt und was bei Rentenversicherung und Krankenkasse unterschiedlich gilt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenhauszusatzversicherung-vergleich",
@@ -1370,7 +1398,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Krankenhauszusatzversicherung: Kosten und Nutzen | Healio",
     "metaDescription": "Was kostet eine Krankenhauszusatzversicherung? SDK-Beispiele für 30-Jährige, Jahreskosten und Unterschiede zwischen Krankheitsschutz und Unfalltarif.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenhauszusatzversicherung-ohne-wartezeit",
@@ -1403,7 +1432,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "AOK: Einzelzimmer und Krankenhauszusatzversicherung | Healio",
     "metaDescription": "AOK, Einzelzimmer und Krankenhauszuzahlung: Was die Kasse trägt, welche Kosten privat entstehen und wie du den passenden Klinikschutz prüfst.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-krankenhauszusatzversicherung",
@@ -1413,8 +1443,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Als TK-Mitglied erhältst du die gesetzlich vorgesehene Krankenhausversorgung; eine Krankenhauszusatzversicherung kann privat vereinbarte Wahlleistungen ergänzen. Welcher Vertrag passt, hängt von deinem Wunsch nach Zimmer und Wahlarzt, den versicherten Anlässen, deinem Beitrag und den Annahmebedingungen ab.",
     "readingTimeMinutes": 6,
     "metaTitle": "TK und Krankenhauszusatzversicherung: Was passt? | Healio",
-    "metaDescription": "TK-Kassenleistung und Krankenhauszusatzversicherung unterscheiden: Zimmer, Wahlarzt, Privatklinik, Zuzahlung 2026 und Vertragsprüfung verständlich erklärt.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "TK-Kassenleistung und Krankenhauszusatzversicherung unterscheiden: Zimmer, Wahlarzt, Privatklinik, Zuzahlung 2027 und Vertragsprüfung verständlich erklärt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenhauszusatzversicherung-vorerkrankung",
@@ -1425,7 +1456,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 5,
     "metaTitle": "Krankenhauszusatz mit Vorerkrankung: Antrag | Healio",
     "metaDescription": "Krankenhauszusatz trotz Vorerkrankung? Erfahre, was Gesundheitsfragen, Vertragsbeginn und Kosten bedeuten und welche Grenzen du vor dem Antrag prüfst.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenhauszusatzversicherung-kinder",
@@ -1448,7 +1480,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Krankenhauszusatzversicherung ab 65: noch möglich | Healio",
     "metaDescription": "Krankenhauszusatzversicherung ab 65 und 70: kein Höchstalter, nur zwei Gesundheitsfragen bei der Bayerischen. Komfort mit 66 bis 70: 54,40 EUR im Monat.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zusatzversicherung-kinder",
@@ -1505,7 +1537,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 11,
     "metaTitle": "Babybonus Krankenkasse 2026: wer zahlt was | Healio",
     "metaDescription": "Babybonus der Krankenkassen 2026: Was IKK classic, TK, Barmer, DAK, mkk und AOKs zahlen, mit Fundstelle in der Satzung, Musterrechnung und Rechenweg.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "hebamme-rufbereitschaft",
@@ -1517,7 +1550,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Hebamme Rufbereitschaft: welche Kasse zahlt wie viel | Healio",
     "metaDescription": "Rufbereitschaftspauschale der Hebamme: warum die Kasse sie nicht regulär zahlt und welche Kassen laut Satzung bis 500 EUR erstatten. Mit Tabelle.",
     "publishedAt": "2026-10-08",
-    "updatedAt": "2026-11-10"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "schwanger-zusatzversicherung",
@@ -1552,7 +1585,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 10,
     "metaTitle": "Hebamme Kosten: was die Krankenkasse zahlt | Healio",
     "metaDescription": "Vorsorge, Wochenbett, Rückbildung: was die Hebamme macht, was die Krankenkasse zahlt und wo du selbst zahlst, etwa bei der Rufbereitschaft. Mit Rechnung.",
-    "publishedAt": "2026-10-05"
+    "publishedAt": "2026-10-05",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "geburtsvorbereitungskurs",
@@ -1569,13 +1603,13 @@ export const RATGEBER_ENTRIES = [
     "slug": "familienversicherung-krankenkasse",
     "kind": "ratgeber",
     "group": "familie",
-    "listTitle": "Familienversicherung 2026: Wer kann mitversichert sein?",
+    "listTitle": "Familienversicherung 2027: Wer kann mitversichert sein?",
     "listTeaser": "Einkommensgrenzen, Kinder und Antrag bei der Krankenkasse verständlich prüfen.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Familienversicherung 2026: Einkommen und Antrag | Healio",
-    "metaDescription": "Familienversicherung 2026: Einkommensgrenzen, Altersregeln für Kinder und Antrag bei der Krankenkasse. Voraussetzungen und Beiträge klar erklärt.",
+    "metaTitle": "Familienversicherung 2027: Einkommen und Antrag | Healio",
+    "metaDescription": "Familienversicherung 2027: Einkommensgrenzen, Altersregeln für Kinder und Antrag bei der Krankenkasse. Voraussetzungen und Beiträge klar erklärt.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-babybonus",
@@ -1632,7 +1666,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Vorsorgeuntersuchung: Alter, Abstand, Kassenleistung | Healio",
     "metaDescription": "Vorsorgeuntersuchung: Alle Untersuchungen für Kinder, Frauen und Männer mit Alter, Abstand und Quelle. Dazu, was privat bleibt und wie Vorsorge im Bonus zählt.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "vorsorgeuntersuchung-frauen",
@@ -1677,7 +1711,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "TK Reiseimpfungen: Kostenerstattung und Einreichen | Healio",
     "metaDescription": "TK Reiseimpfungen: Die Techniker erstattet STIKO-empfohlene Impfungen für private Reisen. Mit Zuzahlung, Liste der Impfungen und Weg zum Einreichen der Rechnung.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "check-up-35",
@@ -1699,7 +1734,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Reiseimpfungen: Krankenkasse, Kosten und Belege | Healio",
     "metaDescription": "Reiseimpfungen und Krankenkasse: Satzungsregeln von TK, BARMER und DAK, Kostenpositionen und Belege vor dem Termin verständlich prüfen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-hautkrebsscreening",
@@ -1717,11 +1753,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "vorsorge",
     "listTitle": "Vorsorgeuntersuchungen bei Kindern: Termine und Kassenleistung",
-    "listTeaser": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen am 7. Oktober 2026 von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
+    "listTeaser": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
     "readingTimeMinutes": 7,
     "metaTitle": "Vorsorgeuntersuchungen Kinder: U1 bis J2 | Healio",
     "metaDescription": "Vorsorgeuntersuchungen für Kinder: Termine von U1 bis J1, zusätzliche U10, U11 und J2, Kassenbedingungen und den neuen U10-Beschluss verstehen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-reiseimpfung",
@@ -1755,7 +1792,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Zahlt die Krankenkasse eine Brille? Dioptrien und Kinder | Healio",
     "metaDescription": "Zahlt die Krankenkasse eine Brille? Bei Kindern meist ja, bei Erwachsenen nur ab 6,25 Dioptrien. Mit Richtlinie, Kinderbrille, Gestell und Satzungsbeispielen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "brillenversicherung",
@@ -1779,7 +1816,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Gleitsichtbrille Kosten: Preis, Kassenanteil, Erstattung | Healio",
     "metaDescription": "Gleitsichtbrille Kosten: wovon der Preis abhängt, was die Krankenkasse bei Gleitsichtgläsern zahlt und was ein ambulanter Tarif mit Sehhilfen-Topf erstattet.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "augenlasern-kosten",
@@ -1813,7 +1850,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "TK und Brille: Zuschuss, Bonus und Eigenanteil | Healio",
     "metaDescription": "Was die TK für Brillengläser übernimmt: Voraussetzungen, Vertragsoptiker, eigene Kosten und Gesundheitsdividende verständlich erklärt.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-brille",
@@ -1824,7 +1862,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "AOK und Brille: Zuschuss und Kassenleistung | Healio",
     "metaDescription": "Was die AOK für Brillengläser zahlt: Voraussetzungen für Kinder und Erwachsene, regionale Zuschüsse, Zuzahlung und Kosten vor dem Kauf.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "kontaktlinsen-krankenkasse",
@@ -1835,7 +1874,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "Kontaktlinsen: Was zahlt die Krankenkasse? | Healio",
     "metaDescription": "Kontaktlinsen und Krankenkasse: Dioptrien, medizinische Voraussetzungen, Rezept und Zuschuss unterscheiden. Mit Kostenwegen und Tarifgrenzen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "brille-verloren-versicherung",
@@ -1857,7 +1897,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "Brillenkosten: Gläser, Fassung und Erstattung | Healio",
     "metaDescription": "Brillenkosten einordnen: Gläser und Fassung getrennt prüfen, Kassenvertrag, Zuzahlung, Neuverglasung und private Erstattung vor dem Kauf klären.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahn-und-brillenversicherung",
@@ -1892,7 +1933,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Was ist das Altersvorsorgedepot? Konzept ab 2027",
     "metaDescription": "Das Altersvorsorgedepot verständlich erklärt: Förderung, Anlage ohne Garantie, Geldbindung und Unterschiede zum gewöhnlichen ETF-Depot.",
     "publishedAt": "2026-10-09",
-    "updatedAt": "2026-10-09"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "altersvorsorgedepot-ab-wann",
@@ -1903,9 +1944,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Startdatum, Vorbereitung und die verschiedenen Fristen verständlich auseinanderhalten.",
     "readingTimeMinutes": 4,
     "metaTitle": "Altersvorsorgedepot: Ab wann geht es los?",
-    "metaDescription": "Produktstart am 1. Januar 2027: Was du vorher vorbereiten kannst und warum Beitragsjahr, Startdatum und Zulagenantragsfrist verschieden sind.",
+    "metaDescription": "Produktstart war am 1. Januar 2027: Was du vor dem Abschluss vorbereiten kannst und warum Beitragsjahr, Startdatum und Zulagenantragsfrist verschieden sind.",
     "publishedAt": "2026-10-09",
-    "updatedAt": "2026-10-09"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "altersvorsorgedepot-foerderung",

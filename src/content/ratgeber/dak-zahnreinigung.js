@@ -44,6 +44,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'DAK und Zahnreinigung: was die DAK erstattet',
@@ -176,7 +178,7 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Der Zusatzbeitrag der DAK liegt bei 3,20 Prozent (Krankenkassenliste des GKV-Spitzenverbands, Stand 7. Oktober 2026). Wie die Bonusprogramme der Kassen im Vergleich abschneiden, siehst du auf ' },
+            { text: 'Der Zusatzbeitrag der DAK liegt bei 3,20 Prozent (Krankenkassenliste des GKV-Spitzenverbands, Stand 1. Januar 2027). Wie die Bonusprogramme der Kassen im Vergleich abschneiden, siehst du auf ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: ', quellenbelegt anhand der Satzungen.' },
           ],
@@ -373,8 +375,8 @@ export const article = {
         label: 'Krankenkassenliste mit Zusatzbeiträgen',
         publisher: 'GKV-Spitzenverband',
         href: 'https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp',
-        stand: 'Listenstand 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Listenstand 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Tarifunterlagen UKV ZahnPRIVAT, wie auf healio.de/zahn',

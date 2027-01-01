@@ -4,13 +4,13 @@
  */
 
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "ikk-zahnzusatzversicherung",
   "kind": "ratgeber",
   "group": "zaehne",
   "metaTitle": "IKK Zahnzusatzversicherung: Leistung und Bonus | Healio",
-  "metaDescription": "IKK classic und Zahnzusatzversicherung: Festzuschuss, zweckgebundenen Bonus und privaten Tarif trennen. Mit Beitragsgegenrechnung und Fristen 2026.",
+  "metaDescription": "IKK classic und Zahnzusatzversicherung: Festzuschuss, zweckgebundenen Bonus und privaten Tarif trennen. Mit Beitragsgegenrechnung und Fristen 2027.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 8,
@@ -25,8 +25,8 @@ export const article = {
     "icon": "dental",
     "facts": [
       {
-        "value": "60, 70 oder 75 %",
-        "label": "Zahnersatz-Festzuschuss 2026 auf die Regelversorgungsbasis"
+        "value": "50, 60 oder 65 %",
+        "label": "Zahnersatz-Festzuschuss 2027 auf die Regelversorgungsbasis"
       },
       {
         "value": "15 EUR",
@@ -62,19 +62,19 @@ export const article = {
     },
     {
       "id": "festzuschuss",
-      "heading": "Was zahlt die IKK classic 2026 für Zahnersatz?",
+      "heading": "Was zahlt die IKK classic 2027 für Zahnersatz?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bei medizinisch notwendigem Zahnersatz richtet sich der gesetzliche Festzuschuss nach § 55 SGB V. Im Jahr 2026 beträgt die Grundquote 60 Prozent der festgesetzten Regelversorgungsbasis. Mit den vorgeschriebenen Vorsorgenachweisen erhöht sich die Quote auf 70 Prozent nach fünf Jahren beziehungsweise 75 Prozent nach zehn Kalenderjahren. Regelmäßige Zahnpflege und die gesetzlichen Nachweisvoraussetzungen gehören dazu. Für Erwachsene nach Vollendung des 18. Lebensjahres ist grundsätzlich eine Untersuchung in jedem Kalenderjahr vorgesehen."
+          "text": "Bei medizinisch notwendigem Zahnersatz richtet sich der gesetzliche Festzuschuss nach § 55 SGB V. Im Jahr 2027 beträgt die Grundquote 50 Prozent der festgesetzten Regelversorgungsbasis. Mit den vorgeschriebenen Vorsorgenachweisen erhöht sich die Quote auf 60 Prozent nach fünf Jahren beziehungsweise 65 Prozent nach zehn Kalenderjahren. Regelmäßige Zahnpflege und die gesetzlichen Nachweisvoraussetzungen gehören dazu. Für Erwachsene nach Vollendung des 18. Lebensjahres ist grundsätzlich eine Untersuchung in jedem Kalenderjahr vorgesehen."
         },
         {
           "type": "paragraph",
-          "text": "Die Prozentzahl bezieht sich auf die gesetzliche Berechnungsbasis für deinen Befund. Das sind keine 75 Prozent jeder beliebigen Rechnung für ein Implantat oder eine hochwertige Krone. Wenn du eine Versorgung mit zusätzlichen privaten Kosten wählst, kann dein eigener Anteil höher ausfallen. Lass im Heil- und Kostenplan den gesetzlichen Zuschuss und die gesamte geplante Rechnung getrennt erklären. Für Härtefälle gelten eigene Regeln; diese sind kein pauschaler Anspruch auf jede gewünschte Ausführung."
+          "text": "Die Prozentzahl bezieht sich auf die gesetzliche Berechnungsbasis für deinen Befund. Das sind keine 65 Prozent jeder beliebigen Rechnung für ein Implantat oder eine hochwertige Krone. Wenn du eine Versorgung mit zusätzlichen privaten Kosten wählst, kann dein eigener Anteil höher ausfallen. Lass im Heil- und Kostenplan den gesetzlichen Zuschuss und die gesamte geplante Rechnung getrennt erklären. Für Härtefälle gelten eigene Regeln; diese sind kein pauschaler Anspruch auf jede gewünschte Ausführung."
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 ändern sich die regulären Festzuschussquoten auf 50, 60 und 65 Prozent. Für alle vor diesem Datum bewilligten Festzuschüsse bleiben die bisherigen Quoten und die bisherige Härtefallregel maßgeblich. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin. Die dargestellten regulären Quoten gelten für 2026."
+          "text": "Bis Ende 2026 lagen die regulären Festzuschussquoten bei 60, 70 und 75 Prozent. Für alle vor dem 1. Januar 2027 bewilligten Festzuschüsse gelten diese Quoten und die damalige Härtefallregel weiter. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin."
         }
       ]
     },
@@ -120,13 +120,13 @@ export const article = {
           "caption": "Gesetzliche Leistung, Bonuszweck und privater Vertrag",
           "head": [
             "Kostenweg",
-            "Belegter Rahmen 2026",
+            "Belegter Rahmen 2027",
             "Für deine Rechnung wichtig"
           ],
           "rows": [
             [
               "Gesetzlicher Zahnersatz",
-              "60, 70 oder 75 Prozent der Regelversorgungsbasis",
+              "50, 60 oder 65 Prozent der Regelversorgungsbasis",
               "Befund und Vorsorgenachweise bestimmen die Quote, nicht der Preis deiner Wunschausführung"
             ],
             [
@@ -171,7 +171,7 @@ export const article = {
   "rows": [
     [
       "Gesetzlicher Zahnersatz",
-      "60, 70 oder 75 Prozent der Regelversorgungsbasis; Befund und Vorsorgenachweise bestimmen die Quote, nicht der Preis deiner Wunschausführung",
+      "50, 60 oder 65 Prozent der Regelversorgungsbasis; Befund und Vorsorgenachweise bestimmen die Quote, nicht der Preis deiner Wunschausführung",
       "Individuelle Rechnung abzüglich der tatsächlich bestätigten Kassenleistung.",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
@@ -192,11 +192,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Vergleiche zuerst den Beitrag und dann die Leistungen, die du tatsächlich nutzen kannst. Die aktuelle IKK-Satzung und die am 7. Oktober 2026 abgerufene GKV-Kassenliste nennen 3,85 Prozent Zusatzbeitrag. Die Liste nennt für die Techniker Krankenkasse 2,69 Prozent. Bei gewöhnlicher versicherungspflichtiger Beschäftigung tragen Arbeitnehmer und Arbeitgeber die Beiträge aus dem Arbeitsentgelt grundsätzlich zur Hälfte. Sonderfälle wie der Übergangsbereich brauchen eine eigene Berechnung."
+          "text": "Vergleiche zuerst den Beitrag und dann die Leistungen, die du tatsächlich nutzen kannst. Die aktuelle IKK-Satzung und die GKV-Kassenliste vom 1. Januar 2027 nennen 3,85 Prozent Zusatzbeitrag. Die Liste nennt für die Techniker Krankenkasse 2,69 Prozent. Bei gewöhnlicher versicherungspflichtiger Beschäftigung tragen Arbeitnehmer und Arbeitgeber die Beiträge aus dem Arbeitsentgelt grundsätzlich zur Hälfte. Sonderfälle wie der Übergangsbereich brauchen eine eigene Berechnung."
         },
         {
           "type": "paragraph",
-          "text": "Ein ausdrücklich angenommenes Beispiel: Bei 3.000 EUR beitragspflichtigem Monatsentgelt beträgt die Differenz zwischen 3,85 und 2,69 Prozent insgesamt 1,16 Prozentpunkte. Die Arbeitnehmerhälfte daraus beträgt 17,40 EUR im Monat. Bei zwölf unveränderten Monaten sind es 208,80 EUR. Diese Hochrechnung verwendet die beim Abruf geltenden Sätze. Der Betrag ist keine Behauptung über die tatsächlich abgerechneten Beiträge aller Monate 2026."
+          "text": "Ein ausdrücklich angenommenes Beispiel: Bei 3.000 EUR beitragspflichtigem Monatsentgelt beträgt die Differenz zwischen 3,85 und 2,69 Prozent insgesamt 1,16 Prozentpunkte. Die Arbeitnehmerhälfte daraus beträgt 17,40 EUR im Monat. Bei zwölf unveränderten Monaten sind es 208,80 EUR. Diese Hochrechnung verwendet die beim Abruf geltenden Sätze. Der Betrag ist keine Behauptung über die tatsächlich abgerechneten Beiträge aller Monate 2027."
         },
         {
           "type": "paragraph",
@@ -329,8 +329,8 @@ export const article = {
         "label": "Aktuelle Zusatzbeiträge",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "stand": "Kassenliste vom 07.10.2026",
-        "accessedAt": "2026-10-07"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Private Zahnverträge und Erstattungsbasis",
@@ -347,7 +347,7 @@ export const article = {
         "accessedAt": "2026-10-07"
       },
       {
-        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse ab 2027 und Übergangsregel",
+        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse seit 2027 und Übergangsregel",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz und für Verbraucherschutz",
         "stand": "BGBl. 2026 I Nr. 228, Artikel 1 Nummer 22 und Artikel 8 Absatz 2",

@@ -15,6 +15,8 @@ export const article = {
   "metaDescription": "Krankenhauszusatz trotz Vorerkrankung? Erfahre, was Gesundheitsfragen, Vertragsbeginn und Kosten bedeuten und welche Grenzen du vor dem Antrag prüfst.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 5,
   "listTitle": "Krankenhauszusatzversicherung mit Vorerkrankung",
   "listTeaser": "Gesundheitsfragen, mögliche Vertragsgrenzen und Kosten vor dem Antrag einordnen.",
@@ -35,8 +37,8 @@ export const article = {
         "label": "Beim Antrag für SP1 und SP2"
       },
       {
-        "value": "10 EUR pro Tag",
-        "label": "Gesetzliche Krankenhauszuzahlung für Erwachsene 2026"
+        "value": "15 EUR pro Tag",
+        "label": "Gesetzliche Krankenhauszuzahlung für Erwachsene 2027"
       }
     ],
     "text": "Ob du eine Krankenhauszusatzversicherung mit Vorerkrankung abschließen kannst, entscheidet die individuelle Antragsprüfung. Entscheidend sind die tatsächlich gestellten Gesundheitsfragen, die angebotenen Bedingungen und der Zeitpunkt des Versicherungsfalls.",
@@ -145,8 +147,8 @@ export const article = {
               "Keine allgemeine Höhe für eine Diagnose ableitbar"
             ],
             [
-              "Gesetzliche Zuzahlung 2026",
-              "10 EUR je Tag, höchstens 28 Tage im Kalenderjahr",
+              "Gesetzliche Zuzahlung 2027",
+              "15 EUR je Tag, höchstens 28 Tage im Kalenderjahr",
               "Ab 18 Jahren; Befreiung und Anrechnung gesondert prüfen"
             ],
             [
@@ -155,7 +157,7 @@ export const article = {
               "Zimmer und ärztliche Leistungen getrennt prüfen"
             ]
           ],
-          "note": "Produktpreise sind Beispiele für das genannte Alter und ersetzen kein persönliches Angebot. Die gesetzliche Zuzahlung ist ein eigener Kostenweg nach §§ 39 und 61 SGB V im Rechtsstand 2026."
+          "note": "Produktpreise sind Beispiele für das genannte Alter und ersetzen kein persönliches Angebot. Die gesetzliche Zuzahlung ist ein eigener Kostenweg nach §§ 39 und 61 SGB V im Rechtsstand 2027."
         }
       ]
     },
@@ -165,11 +167,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die gesetzliche Krankenhausversorgung und zusätzliche private Wahlleistungen sind zu trennen. Nach § 39 SGB V betrifft die gesetzliche Zuzahlung Erwachsene und höchstens 28 Tage im Kalenderjahr; § 61 nennt im geltenden Rechtsstand 2026 den Tagesbetrag von 10 EUR. Eine Zuzahlungsbefreiung betrifft die gesetzlichen Eigenanteile. Daraus folgt keine Übernahme frei vereinbarter Zimmer- oder Arztrechnungen."
+          "text": "Die gesetzliche Krankenhausversorgung und zusätzliche private Wahlleistungen sind zu trennen. Nach § 39 SGB V betrifft die gesetzliche Zuzahlung Erwachsene und höchstens 28 Tage im Kalenderjahr; § 61 nennt seit dem 1. Januar 2027 den Tagesbetrag von 15 EUR. Eine Zuzahlungsbefreiung betrifft die gesetzlichen Eigenanteile. Daraus folgt keine Übernahme frei vereinbarter Zimmer- oder Arztrechnungen."
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 steigt die gesetzliche Tageszuzahlung nach der bereits verkündeten Änderung auf 15 EUR. Die hier genannten 10 EUR betreffen 2026. Prüfe den Zeitpunkt des Aufenthalts und anschließend getrennt, welche gesetzlichen oder privaten Kosten dein vorhandener Vertrag tatsächlich erfasst."
+          "text": "Für Aufenthalte bis Ende 2026 galten noch 10 EUR am Tag. Prüfe den Zeitpunkt des Aufenthalts und anschließend getrennt, welche gesetzlichen oder privaten Kosten dein vorhandener Vertrag tatsächlich erfasst."
         },
         {
           "type": "paragraph",
@@ -308,15 +310,15 @@ export const article = {
         "label": "Krankenhausbehandlung und Zuzahlung",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__39.html",
-        "stand": "Geltende Fassung 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Gesetzlicher Tagesbetrag, § 61 SGB V",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltende Fassung 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Gesetzliche Zuzahlungsbefreiung",
@@ -333,7 +335,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Verkündete Zuzahlungsänderung ab 2027",
+        "label": "Zuzahlungsänderung zum 01.01.2027",
         "publisher": "Bundesgesetzblatt, recht.bund.de",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2",
@@ -341,5 +343,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

@@ -8,13 +8,13 @@
  * Eigene Modellwerte nicht als Preiszusage. Belege: implantat-oder-bruecke.belege.md.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "implantat-oder-bruecke",
   "kind": "ratgeber",
   "group": "zaehne",
   "metaTitle": "Implantat oder Brücke: Kosten und Kassenanteil | Healio",
-  "metaDescription": "Implantat oder Brücke? Vergleiche Aufbau, Risiken, belegte Kosten und den Festzuschuss 2026. Zwei Beispiele helfen dir, den Eigenanteil einzuordnen.",
+  "metaDescription": "Implantat oder Brücke? Vergleiche Aufbau, Risiken, belegte Kosten und den Festzuschuss 2027. Zwei Beispiele helfen dir, den Eigenanteil einzuordnen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 6,
@@ -29,12 +29,12 @@ export const article = {
     "icon": "dental",
     "facts": [
       {
-        "value": "60 Prozent",
-        "label": "Festzuschuss der Regelversorgung ohne Vorsorgebonus 2026"
+        "value": "50 Prozent",
+        "label": "Festzuschuss der Regelversorgung ohne Vorsorgebonus 2027"
       },
       {
-        "value": "552,96 EUR",
-        "label": "Festzuschuss 2026 beim Beispiel einer Einzelzahnlücke"
+        "value": "476,55 EUR",
+        "label": "Festzuschuss 2027 beim Beispiel einer Einzelzahnlücke"
       },
       {
         "value": "1.500 bis 3.500 EUR",
@@ -92,11 +92,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Für medizinisch notwendigen Zahnersatz gilt das Festzuschusssystem nach § 55 SGB V. Maßgeblich ist der Befund mit seiner zugeordneten Regelversorgung. Ohne anerkannten Vorsorgebonus beträgt der Zuschuss 2026 grundsätzlich 60 Prozent der festgelegten Regelversorgungsbeträge. Bei erfüllten Vorsorgevoraussetzungen können 70 beziehungsweise 75 Prozent gelten."
+          "text": "Für medizinisch notwendigen Zahnersatz gilt das Festzuschusssystem nach § 55 SGB V. Maßgeblich ist der Befund mit seiner zugeordneten Regelversorgung. Ohne anerkannten Vorsorgebonus beträgt der Zuschuss 2027 grundsätzlich 50 Prozent der festgelegten Regelversorgungsbeträge. Bei erfüllten Vorsorgevoraussetzungen können 60 beziehungsweise 65 Prozent gelten."
         },
         {
           "type": "paragraph",
-          "text": "Diese Prozentsätze beziehen sich auf die Regelversorgung. Diese Quoten bedeuten keinen Anspruch auf 60, 70 oder 75 Prozent jeder privaten Rechnung. Wählst du zum gleichen Befund ein Implantat mit Krone statt der vorgesehenen Brücke, bleibt der befundbezogene Festzuschuss grundsätzlich erhalten. Die zusätzliche private Rechnung trägt dadurch nicht automatisch denselben Erstattungssatz."
+          "text": "Diese Prozentsätze beziehen sich auf die Regelversorgung. Diese Quoten bedeuten keinen Anspruch auf 50, 60 oder 65 Prozent jeder privaten Rechnung. Wählst du zum gleichen Befund ein Implantat mit Krone statt der vorgesehenen Brücke, bleibt der befundbezogene Festzuschuss grundsätzlich erhalten. Die zusätzliche private Rechnung trägt dadurch nicht automatisch denselben Erstattungssatz."
         },
         {
           "type": "paragraph",
@@ -108,7 +108,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 ändern sich die regulären Festzuschussquoten auf 50, 60 und 65 Prozent. Für alle vor diesem Datum bewilligten Festzuschüsse bleiben die bisherigen Quoten und die bisherige Härtefallregel maßgeblich. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin. Die hier gezeigten Eurobeträge betreffen 2026; daraus folgt kein bereits feststehender Eurobetrag für 2027."
+          "text": "Bis Ende 2026 lagen die regulären Festzuschussquoten bei 60, 70 und 75 Prozent. Für alle vor dem 1. Januar 2027 bewilligten Festzuschüsse gelten diese Quoten und die damalige Härtefallregel weiter. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin. Die hier gezeigten Eurobeträge gelten für 2027."
         }
       ]
     },
@@ -118,7 +118,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Für das Beispiel einer zahnbegrenzten Einzelzahnlücke nach Befund 2.1 nennt die G-BA-Richtlinie 2026 insgesamt 921,60 EUR für die Regelversorgung. Ohne Vorsorgebonus beträgt der Festzuschuss 552,96 EUR. Das ist ein konkretes Richtlinienbeispiel ohne zusätzliche Begleitleistungen, kein bundesweiter Endpreis für jede Brücke."
+          "text": "Für das Beispiel einer zahnbegrenzten Einzelzahnlücke nach Befund 2.1 nennt die G-BA-Richtlinie 2027 insgesamt 953,10 EUR für die Regelversorgung. Ohne Vorsorgebonus beträgt der Festzuschuss 476,55 EUR. Das ist ein konkretes Richtlinienbeispiel ohne zusätzliche Begleitleistungen, kein bundesweiter Endpreis für jede Brücke."
         },
         {
           "type": "paragraph",
@@ -127,7 +127,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Kosten und Zuschuss beim Beispiel einer Einzelzahnlücke 2026",
+          "caption": "Kosten und Zuschuss beim Beispiel einer Einzelzahnlücke 2027",
           "head": [
             "Position",
             "Belegter Betrag oder Kostenweg",
@@ -136,22 +136,22 @@ export const article = {
           "rows": [
             [
               "Regelversorgung, Befund 2.1",
-              "921,60 EUR",
+              "953,10 EUR",
               "Richtlinienbetrag ohne zusätzliche Begleitleistungen"
             ],
             [
               "Festzuschuss ohne Vorsorgebonus",
-              "552,96 EUR",
-              "60 Prozent der Regelversorgung, keine Implantatquote"
+              "476,55 EUR",
+              "50 Prozent der Regelversorgung, keine Implantatquote"
             ],
             [
               "Festzuschuss mit erfüllter fünfjähriger Vorsorge",
-              "645,12 EUR",
+              "571,86 EUR",
               "Voraussetzungen des Vorsorgenachweises beachten"
             ],
             [
               "Festzuschuss mit erfüllter zehnjähriger Vorsorge",
-              "691,20 EUR",
+              "619,52 EUR",
               "Voraussetzungen des Vorsorgenachweises beachten"
             ],
             [
@@ -165,18 +165,18 @@ export const article = {
               "Nicht pauschal in der Orientierung enthalten"
             ]
           ],
-          "note": "G-BA-Festzuschuss-Richtlinie, Beträge ab 1. Januar 2026, Befund 2.1. Keine feste Implantatrechnung angenommen. Der Regelversorgungsbetrag ist kein Preis aller Brückenmaterialien."
+          "note": "G-BA-Festzuschuss-Richtlinie, Beträge ab 1. Januar 2027, Befund 2.1. Keine feste Implantatrechnung angenommen. Der Regelversorgungsbetrag ist kein Preis aller Brückenmaterialien."
         },
         {
           "type": "paragraph",
-          "text": "Für deinen Eigenanteil ziehst du den tatsächlich bewilligten Kassenbetrag von den vollständigen Behandlungskosten ab. Bei der genannten Regelversorgung ergibt 921,60 minus 552,96 einen rechnerischen Rest von 368,64 EUR ohne weitere Kosten. Für das Implantat brauchst du zuerst deinen eigenen vollständigen Kostenvoranschlag. Ein einzelner Preis für die künstliche Wurzel reicht nicht."
+          "text": "Für deinen Eigenanteil ziehst du den tatsächlich bewilligten Kassenbetrag von den vollständigen Behandlungskosten ab. Bei der genannten Regelversorgung ergibt 953,10 minus 476,55 einen rechnerischen Rest von 476,55 EUR ohne weitere Kosten. Für das Implantat brauchst du zuerst deinen eigenen vollständigen Kostenvoranschlag. Ein einzelner Preis für die künstliche Wurzel reicht nicht."
         }
       ,
 {
   "type": "costCard",
   "title": "Kosten und Erstattung getrennt prüfen",
   "icon": "dental",
-  "caption": "Kosten und Zuschuss beim Beispiel einer Einzelzahnlücke 2026",
+  "caption": "Kosten und Zuschuss beim Beispiel einer Einzelzahnlücke 2027",
   "head": [
     "Leistung",
     "Kasse zahlt",
@@ -186,24 +186,24 @@ export const article = {
   "rows": [
     [
       "Festzuschuss ohne Vorsorgebonus",
-      "552,96 EUR; 60 Prozent der Regelversorgung, keine Implantatquote",
+      "476,55 EUR; 50 Prozent der Regelversorgung, keine Implantatquote",
       "Individuelle Rechnung abzüglich der tatsächlich bestätigten Kassenleistung.",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
     [
       "Festzuschuss mit erfüllter fünfjähriger Vorsorge",
-      "645,12 EUR; Voraussetzungen des Vorsorgenachweises beachten",
+      "571,86 EUR; Voraussetzungen des Vorsorgenachweises beachten",
       "Individuelle Rechnung abzüglich der tatsächlich bestätigten Kassenleistung.",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
     [
       "Festzuschuss mit erfüllter zehnjähriger Vorsorge",
-      "691,20 EUR; Voraussetzungen des Vorsorgenachweises beachten",
+      "619,52 EUR; Voraussetzungen des Vorsorgenachweises beachten",
       "Individuelle Rechnung abzüglich der tatsächlich bestätigten Kassenleistung.",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ]
   ],
-  "note": "G-BA-Festzuschuss-Richtlinie, Beträge ab 1. Januar 2026, Befund 2.1. Keine feste Implantatrechnung angenommen. Der Regelversorgungsbetrag ist kein Preis aller Brückenmaterialien."
+  "note": "G-BA-Festzuschuss-Richtlinie, Beträge ab 1. Januar 2027, Befund 2.1. Keine feste Implantatrechnung angenommen. Der Regelversorgungsbetrag ist kein Preis aller Brückenmaterialien."
 },
 ]
     },
@@ -213,7 +213,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Vergleiche für denselben Befund zuerst die vollständigen Behandlungskosten und anschließend den bestätigten Festzuschuss. Beim einzelnen Befund 2.1 ergibt die gesetzliche Rechengröße 2026 ohne Vorsorgebonus eine Differenz von 368,64 EUR: 921,60 EUR abzüglich 552,96 EUR. Diese Rechnung enthält keine zusätzlichen Begleitleistungen und bildet keinen individuellen Praxispreis ab."
+          "text": "Vergleiche für denselben Befund zuerst die vollständigen Behandlungskosten und anschließend den bestätigten Festzuschuss. Beim einzelnen Befund 2.1 ergibt die gesetzliche Rechengröße 2027 ohne Vorsorgebonus eine Differenz von 476,55 EUR: 953,10 EUR abzüglich 476,55 EUR. Diese Rechnung enthält keine zusätzlichen Begleitleistungen und bildet keinen individuellen Praxispreis ab."
         },
         {
           "type": "paragraph",
@@ -320,8 +320,8 @@ export const article = {
       "answer": "Ein Implantat kann gesunde Nachbarzähne schonen, braucht aber einen chirurgischen Eingriff. Eine übliche Brücke nutzt geeignete Nachbarzähne als Pfeiler. Welche Lösung passt, hängt von Untersuchung, Risiken und Kosten ab. Ein allgemeiner Sieger wird daraus nicht abgeleitet."
     },
     {
-      "question": "Zahlt die Kasse 60 Prozent meiner Implantatrechnung?",
-      "answer": "Die 60 Prozent beziehen sich 2026 auf die befundbezogene Regelversorgung. Das ist keine pauschale Quote deiner privaten Implantatrechnung. Beim genannten Befund 2.1 beträgt der Festzuschuss ohne Vorsorgebonus 552,96 EUR."
+      "question": "Zahlt die Kasse 50 Prozent meiner Implantatrechnung?",
+      "answer": "Die 50 Prozent beziehen sich 2027 auf die befundbezogene Regelversorgung. Das ist keine pauschale Quote deiner privaten Implantatrechnung. Beim genannten Befund 2.1 beträgt der Festzuschuss ohne Vorsorgebonus 476,55 EUR."
     },
     {
       "question": "Was ist im Implantatpreis enthalten?",
@@ -342,11 +342,11 @@ export const article = {
     "intro": "Befundbezogener Zuschuss, Kostenorientierung und Unterschiede der Versorgung wurden anhand dieser Quellen geprüft.",
     "items": [
       {
-        "label": "Festzuschüsse 2026, Befund 2.1",
+        "label": "Festzuschüsse 2027, Befund 2.1",
         "publisher": "Gemeinsamer Bundesausschuss",
-        "href": "https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf",
-        "stand": "Beträge ab 1. Januar 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf",
+        "stand": "Beträge ab 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zahnersatzanspruch, § 55 SGB V",
@@ -398,7 +398,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse ab 2027 und Übergangsregel",
+        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse seit 2027 und Übergangsregel",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz und für Verbraucherschutz",
         "stand": "BGBl. 2026 I Nr. 228, Artikel 1 Nummer 22 und Artikel 8 Absatz 2",
@@ -406,5 +406,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

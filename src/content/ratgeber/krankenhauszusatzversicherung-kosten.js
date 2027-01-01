@@ -11,6 +11,8 @@ export const article = {
   "metaDescription": "Was kostet eine Krankenhauszusatzversicherung? SDK-Beispiele für 30-Jährige, Jahreskosten und Unterschiede zwischen Krankheitsschutz und Unfalltarif.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Krankenhauszusatzversicherung: Was kostet sie?",
   "listTeaser": "Was kostet eine Krankenhauszusatzversicherung? SDK-Beispiele für 30-Jährige, Jahreskosten und Unterschiede zwischen Krankheitsschutz und Unfalltarif.",
@@ -110,7 +112,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Im Jahr 2026 leisten gesetzlich Versicherte ab 18 Jahren bei vollstationärer Behandlung grundsätzlich eine Zuzahlung von 10 EUR je Kalendertag, innerhalb eines Kalenderjahres für längstens 28 Tage. Ab 1. Januar 2027 beträgt die gesetzliche Zuzahlung 15 EUR je Kalendertag; die jährliche Grenze von 28 Tagen bleibt bestehen. Ob eine Befreiung oder Ausnahme besteht, ist gesondert zu prüfen. Diese gesetzliche Zuzahlung ist eine andere Kostenposition als der laufende Beitrag eines Zusatzvertrages oder ein privat gewünschtes Zimmer."
+          "text": "Seit dem 1. Januar 2027 leisten gesetzlich Versicherte ab 18 Jahren bei vollstationärer Behandlung grundsätzlich eine Zuzahlung von 15 EUR je Kalendertag, innerhalb eines Kalenderjahres für längstens 28 Tage. Bis Ende 2026 waren es 10 EUR je Kalendertag. Ob eine Befreiung oder Ausnahme besteht, ist gesondert zu prüfen. Diese gesetzliche Zuzahlung ist eine andere Kostenposition als der laufende Beitrag eines Zusatzvertrages oder ein privat gewünschtes Zimmer."
         },
         {
           "type": "paragraph",
@@ -288,18 +290,18 @@ export const article = {
         "label": "Krankenhausbehandlung und Zuzahlungsdauer",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__39.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zuzahlung je Kalendertag",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Zuzahlung ab 2027: BGBl. 2026 I Nr. 228",
+        "label": "Zuzahlung seit 2027: BGBl. 2026 I Nr. 228",
         "publisher": "Bundesgesetzblatt",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "29. Juli 2026, Artikel 1 Nr. 23 und Artikel 8 Abs. 2",

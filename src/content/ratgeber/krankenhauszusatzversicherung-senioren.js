@@ -36,8 +36,8 @@ export const article = {
   "metaDescription": "Krankenhauszusatzversicherung ab 65 und 70: kein Höchstalter, nur zwei Gesundheitsfragen bei der Bayerischen. Komfort mit 66 bis 70: 54,40 EUR im Monat.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
-  "updatedAt": "2026-10-21",
-  "updatedAtLabel": "21. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 13,
   "listTitle": "Krankenhauszusatzversicherung ab 65 und 70 prüfen",
   "listTeaser": "Auch mit 70 kannst du noch eine Krankenhauszusatzversicherung abschließen. Die Bayerische nimmt ohne Höchsteintrittsalter auf und stellt zwei Gesundheitsfragen. Hier stehen die Beiträge je Altersgruppe und die Grenzen.",
@@ -85,7 +85,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für den Einstiegsbeitrag zählt dein Eintrittsalter. Beide Versicherer rechnen das Jahr des Versicherungsbeginns minus dein Geburtsjahr, dein Geburtstag spielt keine Rolle. Wer 1956 geboren ist, zählt bei Beginn im Jahr 2026 als 70 und bei Beginn im Januar 2027 schon als 71. Bei der Bayerischen ist das genau die Grenze zwischen zwei Altersgruppen. Ein Beginn noch im laufenden Jahr hält dich dort die ersten zwei Versicherungsjahre in der günstigeren Gruppe, danach zahlst du auch bei ihr den Beitrag deiner Altersgruppe. Bei der SDK bleibt das Eintrittsalter für den Beitrag maßgeblich."
+          "text": "Für den Einstiegsbeitrag zählt dein Eintrittsalter. Beide Versicherer rechnen das Jahr des Versicherungsbeginns minus dein Geburtsjahr, dein Geburtstag spielt keine Rolle. Wer 1957 geboren ist, zählt bei Beginn im Jahr 2027 als 70 und bei Beginn im Januar 2028 schon als 71. Bei der Bayerischen ist das genau die Grenze zwischen zwei Altersgruppen. Ein Beginn noch im laufenden Jahr hält dich dort die ersten zwei Versicherungsjahre in der günstigeren Gruppe, danach zahlst du auch bei ihr den Beitrag deiner Altersgruppe. Bei der SDK bleibt das Eintrittsalter für den Beitrag maßgeblich."
         },
         {
           "type": "paragraph",
@@ -255,14 +255,9 @@ export const article = {
               "Aufnahmevoraussetzungen und Krankenhauszulassung"
             ],
             [
-              "Vollstationäre Zuzahlung 2026",
-              "10 EUR je Kalendertag ab 18 Jahren, längstens 28 Tage im Kalenderjahr",
+              "Vollstationäre Zuzahlung 2027",
+              "15 EUR je Kalendertag ab 18 Jahren, längstens 28 Tage im Kalenderjahr",
               "Befreiung und anrechenbare Zahlungen bei der Kasse klären"
-            ],
-            [
-              "Gesetzliche Tageszuzahlung ab Januar 2027",
-              "15 EUR nach verkündeter Neufassung des § 61 SGB V",
-              "Behandlungszeitpunkt und getrennte private Regel prüfen"
             ],
             [
               "Zusätzlich vereinbartes Zimmer",
@@ -280,11 +275,11 @@ export const article = {
               "Annahme, Leistungsumfang und Entwicklung des Beitrags"
             ]
           ],
-          "note": "Rechtsstand 07.10.2026: SGB V §§ 39/61; Änderung ab 2027 nach BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2; Wahlleistungen nach § 17 KHEntgG. Beiträge der Bayerischen nach Produktsteckbrief B 275010 (08.2025) in der Tabelle oben. Den Zimmerpreis fragst du beim Krankenhaus an."
+          "note": "Rechtsstand 01.01.2027: SGB V §§ 39/61, geändert durch BGBl. 2026 I Nr. 228, bis Ende 2026 waren es 10 EUR; Wahlleistungen nach § 17 KHEntgG. Beiträge der Bayerischen nach Produktsteckbrief B 275010 (08.2025) in der Tabelle oben. Den Zimmerpreis fragst du beim Krankenhaus an."
         },
         {
           "type": "paragraph",
-          "text": "Die gesetzliche Tageszuzahlung ist kein Preis für ein Einzelzimmer. Auch ein vertragliches Tagegeld oder eine Zuzahlungserstattung ist eine eigene Leistung mit eigenen Bedingungen. Im SDK-Tarif SP1 ist die gesetzliche Zuzahlung bei vollstationärer Behandlung mitversichert, für Tage ohne Zuzahlung gibt es 10 EUR Krankenhaustagegeld. Die verkündete Erhöhung ab Januar 2027 ändert private Leistungen nicht automatisch. Prüfe, welche Kostenposition dein Zusatzvertrag tatsächlich umfasst und welcher Anteil bei dir bleibt."
+          "text": "Die gesetzliche Tageszuzahlung ist kein Preis für ein Einzelzimmer. Auch ein vertragliches Tagegeld oder eine Zuzahlungserstattung ist eine eigene Leistung mit eigenen Bedingungen. Im SDK-Tarif SP1 ist die gesetzliche Zuzahlung bei vollstationärer Behandlung mitversichert, für Tage ohne Zuzahlung gibt es 10 EUR Krankenhaustagegeld. Die Erhöhung auf 15 EUR im Januar 2027 ändert private Leistungen nicht automatisch. Prüfe, welche Kostenposition dein Zusatzvertrag tatsächlich umfasst und welcher Anteil bei dir bleibt."
         },
         {
           "type": "paragraph",
@@ -642,18 +637,18 @@ export const article = {
         "label": "SGB V § 39: gesetzliche Krankenhausbehandlung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__39.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 61: Tageszuzahlung 2026",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltende Fassung am 07.10.2026, Beträge 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Verkündete Zuzahlungsänderung ab 2027",
+        "label": "Zuzahlungsänderung zum 01.01.2027",
         "publisher": "Bundesgesetzblatt, recht.bund.de",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2",

@@ -38,8 +38,8 @@
  */
 
 export const article = {
-  updatedAt: "2026-10-27",
-  updatedAtLabel: "27. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   slug: 'vorsorgeuntersuchung',
   kind: 'ratgeber',
   group: 'vorsorge',
@@ -95,7 +95,7 @@ export const article = {
             ['Früherkennungsuntersuchungen U1 bis U9, zehn Untersuchungen in den ersten sechs Lebensjahren (U2, U3 und U7a gehören dazu)', 'von der Geburt bis zum Alter von rund fünf Jahren, die U9 im 60. bis 64. Lebensmonat', 'je Untersuchung in festen Zeiträumen, zum Beispiel U2 am 3. bis 10. Lebenstag, U6 im 10. bis 12. Lebensmonat', 'G-BA, Kinder-Richtlinie, § 2, in Kraft seit 01.01.2026'],
             ['Jugendgesundheitsuntersuchung J1', 'zwischen dem vollendeten 13. und 14. Lebensjahr', 'einmalig, mit zwölf Monaten Toleranz davor und danach', 'G-BA, Jugendgesundheitsuntersuchungs-Richtlinie, Nr. 2'],
           ],
-          note: 'Die geltende Kinder-Richtlinie nennt U1 bis U9. Eine neue U10 für Kinder von 9 bis 10 Jahren hat der G-BA am 20.08.2026 beschlossen. In Kraft ist sie noch nicht, anbieten können die Praxen sie erst, wenn auch die ärztliche Vergütung festgelegt ist. U10, U11 und J2 zahlen einige Kassen bisher über ihre Satzung, die IKK classic zum Beispiel einmalig 61 EUR je Untersuchung (Satzung Stand 01.08.2026, §§ 34o bis 34r, ausgewertet im August 2026).',
+          note: 'Die geltende Kinder-Richtlinie nennt U1 bis U9. Eine neue U10 für Kinder von 9 bis 10 Jahren hat der G-BA am 20.08.2026 beschlossen. Der Beschluss ist seit 18.12.2026 in Kraft, anbieten können die Praxen sie frühestens sechs Monate später und wenn auch die ärztliche Vergütung festgelegt ist. U10, U11 und J2 zahlen einige Kassen bisher über ihre Satzung, die IKK classic zum Beispiel einmalig 61 EUR je Untersuchung (Satzung Stand 01.08.2026, §§ 34o bis 34r, ausgewertet im August 2026).',
         },
         {
           type: 'table',
@@ -357,7 +357,7 @@ export const article = {
         "icon": "prevention",
         "tone": "mint",
         "title": "Vorsorgeuntersuchungen bei Kindern: Termine und Kassenleistung",
-        "text": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen am 7. Oktober 2026 von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
+        "text": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
         "to": "/ratgeber/vorsorgeuntersuchungen-kinder",
         "linkLabel": "Ratgeber lesen"
       },
@@ -590,7 +590,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Dieser Ratgeber ersetzt keine ärztliche Beratung. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Dieser Ratgeber ersetzt keine ärztliche Beratung. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

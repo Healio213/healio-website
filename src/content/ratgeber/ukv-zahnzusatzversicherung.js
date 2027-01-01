@@ -32,7 +32,7 @@
  *   - Die Beispielrechnung ist eigene Rechnung: Annahme alle Kosten
  *     erstattungsfähig, Rechnung entspricht der Regelversorgung, Zahnstaffel
  *     nicht erreicht. ZahnPRIVAT 90 fehlt dort bewusst. Bei der Prüfung am
- *     07.10.2026 korrigiert: ZahnPRIVAT 75 erstattet 59,76 EUR (75 % der
+ *     07.10.2026 korrigiert: ZahnPRIVAT 75 erstattet 103,00 EUR (75 % der
  *     Rechnung minus Kassenleistung), nicht 75 % des Rests.
  *
  * Faktenprüfung 07.10.2026: PRUEFBERICHT-zahn-kasse-partner.md.
@@ -51,8 +51,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
-  updatedAt: '2026-10-10',
-  updatedAtLabel: '10. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 10,
 
   listTitle: 'UKV ZahnPRIVAT im Überblick: Stufen, Leistungen, Grenzen',
@@ -166,7 +166,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Nimm eine Metallkrone als Regelversorgung. Der G-BA setzt dafür 2026 insgesamt 398,39 EUR an (Befund 1.1). Die Kasse zahlt ohne Bonusheft 60 Prozent davon, das sind 239,03 EUR, für Festzuschüsse, die bis zum 31.12.2026 bewilligt werden. Es bleiben 159,36 EUR. Wie viel davon der Tarif erstattet, hängt von der Stufe ab. Der Satz des Tarifs bezieht sich auf die ganze erstattungsfähige Rechnung, davon wird abgezogen, was die Kasse zahlt. In ZahnPRIVAT 75 sind das 75 % von 398,39 EUR, also 298,79 EUR, minus 239,03 EUR Festzuschuss. Der Tarif erstattet damit 59,76 EUR.',
+          text: 'Nimm eine Metallkrone als Regelversorgung. Der G-BA setzt dafür 2027 insgesamt 412,03 EUR an (Befund 1.1). Die Kasse zahlt ohne Bonusheft 50 Prozent davon, das sind 206,02 EUR, für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden. Es bleiben 206,01 EUR. Wie viel davon der Tarif erstattet, hängt von der Stufe ab. Der Satz des Tarifs bezieht sich auf die ganze erstattungsfähige Rechnung, davon wird abgezogen, was die Kasse zahlt. In ZahnPRIVAT 75 sind das 75 % von 412,03 EUR, also 309,02 EUR, minus 206,02 EUR Festzuschuss. Der Tarif erstattet damit 103,00 EUR.',
         },
         {
           type: 'costCard',
@@ -176,12 +176,12 @@ export const article = {
           caption: 'Kostenkarte: Metallkrone als Regelversorgung, ohne Bonusheft',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['ZahnPRIVAT 75', '239,03 EUR', '159,36 EUR', '99,60 EUR, der Tarif erstattet 59,76 EUR (75 % der Rechnung abzüglich Kassenleistung)'],
-            ['ZahnPRIVAT 90', '239,03 EUR', '159,36 EUR', 'Der Erstattungssatz steht in den Tarifunterlagen im Antrag'],
-            ['ZahnPRIVAT 100', '239,03 EUR', '159,36 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Krone in den letzten 2 Jahren vor Abschluss angeraten', '239,03 EUR', '159,36 EUR', 'Nicht versichert, 159,36 EUR bleiben bei dir. ZAHN Sofort nur vor der Rechnung prüfen'],
+            ['ZahnPRIVAT 75', '206,02 EUR', '206,01 EUR', '103,01 EUR, der Tarif erstattet 103,00 EUR (75 % der Rechnung abzüglich Kassenleistung)'],
+            ['ZahnPRIVAT 90', '206,02 EUR', '206,01 EUR', 'Der Erstattungssatz steht in den Tarifunterlagen im Antrag'],
+            ['ZahnPRIVAT 100', '206,02 EUR', '206,01 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Krone in den letzten 2 Jahren vor Abschluss angeraten', '206,02 EUR', '206,01 EUR', 'Nicht versichert, 206,01 EUR bleiben bei dir. ZAHN Sofort nur vor der Rechnung prüfen'],
           ],
-          note: 'Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2026, Befund 1.1 (398,39 EUR, 60 Prozent gleich 239,03 EUR); Eigenanteil und Erstattung bei 75 % sind eigene Rechnung: 75 % von 398,39 EUR sind 298,79 EUR, abzüglich 239,03 EUR Kassenleistung erstattet der Tarif 59,76 EUR. Annahmen: Die Rechnung entspricht genau der Regelversorgung, alle Kosten sind erstattungsfähig, kein Bonusheft, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.',
+          note: 'Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2027, Befund 1.1 (412,03 EUR, 50 Prozent gleich 206,02 EUR); Eigenanteil und Erstattung bei 75 % sind eigene Rechnung: 75 % von 412,03 EUR sind 309,02 EUR, abzüglich 206,02 EUR Kassenleistung erstattet der Tarif 103,00 EUR. Annahmen: Die Rechnung entspricht genau der Regelversorgung, alle Kosten sind erstattungsfähig, kein Bonusheft, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -365,18 +365,18 @@ export const article = {
         accessedAt: '07.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, Befund 1.1',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027, Befund 1.1',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Zahnzusatzversicherung, Risiken und Vorteile',

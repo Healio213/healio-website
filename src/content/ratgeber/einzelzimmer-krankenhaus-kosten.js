@@ -45,6 +45,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Einzelzimmer im Krankenhaus: Kosten pro Tag und wer zahlt',
@@ -127,7 +129,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Unabhängig vom Zimmer bleibt die gesetzliche Zuzahlung: 10 EUR je Kalendertag für längstens 28 Tage im Kalenderjahr, wenn du das 18. Lebensjahr vollendet hast (§ 39 Abs. 4 SGB V). Ab dem 01.01.2027 sind es 15 EUR je Kalendertag (§ 61 SGB V in der neuen Fassung).',
+          text: 'Unabhängig vom Zimmer bleibt die gesetzliche Zuzahlung: 15 EUR je Kalendertag für längstens 28 Tage im Kalenderjahr, wenn du das 18. Lebensjahr vollendet hast (§ 39 Abs. 4 und § 61 SGB V). Bis Ende 2026 waren es 10 EUR.',
         },
       ],
     },
@@ -186,7 +188,7 @@ export const article = {
           caption: 'Kostenkarte: Einbettzimmer mit und ohne Tarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Einbettzimmer ist medizinisch erforderlich', 'das Zimmer als allgemeine Krankenhausleistung', 'nur die gesetzliche Zuzahlung, 10 EUR je Tag', 'SP1 übernimmt die gesetzliche Zuzahlung von 10 EUR je Kliniktag nach der Produktseite'],
+            ['Einbettzimmer ist medizinisch erforderlich', 'das Zimmer als allgemeine Krankenhausleistung', 'nur die gesetzliche Zuzahlung, 15 EUR je Tag', 'SP1 übernimmt die gesetzliche Zuzahlung, 2027 also 15 EUR je Kliniktag'],
             ['5 Berechnungstage, Haus mit 70,64 EUR', 'die Behandlung, das Zimmer nicht', '353,20 EUR für das Zimmer', 'SP1: Ein- oder Zweibettzimmer nach Tarifbedingungen'],
             ['5 Berechnungstage, Haus mit 199 EUR', 'die Behandlung, das Zimmer nicht', '995 EUR für das Zimmer', 'SP1: Ein- oder Zweibettzimmer nach Tarifbedingungen'],
             ['Aufenthalt steht schon fest, Tarif noch nicht abgeschlossen', 'die Behandlung', 'das Zimmer selbst', 'Bereits eingetretene Versicherungsfälle sind nicht versichert'],
@@ -367,8 +369,8 @@ export const article = {
         label: 'SGB V § 39 Krankenhausbehandlung, Absatz 4',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__39.html',
-        stand: 'Fassung vor dem 01.01.2027',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 (§ 61 SGB V neu) und Art. 8 Abs. 2',

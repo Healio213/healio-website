@@ -5,22 +5,22 @@
  */
 
 export const article = {
-  updatedAt: "2026-10-27",
-  updatedAtLabel: "27. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "krankenversicherung-beitrag-2026",
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Krankenversicherung Beitrag 2026: Satz und Zusatzbeitrag | Healio",
-  "metaDescription": "Krankenversicherung Beitrag 2026: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",
+  "metaTitle": "Krankenversicherung Beitrag 2027: Satz und Zusatzbeitrag | Healio",
+  "metaDescription": "Krankenversicherung Beitrag 2027: 14,6 Prozent plus Zusatzbeitrag, Beitragsbemessungsgrenze und Rechenbeispiele für deinen Anteil.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "updatedAt": "2026-10-27",
   "updatedAtLabel": "27. Oktober 2026",
   "readingTimeMinutes": 9,
-  "listTitle": "Krankenkassenbeitrag 2026: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
+  "listTitle": "Krankenkassenbeitrag 2027: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
   "listTeaser": "Aus welchen Teilen dein Beitrag besteht, was die Kassen als Zusatzbeitrag verlangen, bis zu welchem Einkommen du zahlst und wie du den Unterschied in Euro ausrechnest.",
-  "headline": "Krankenversicherung Beitrag 2026: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
+  "headline": "Krankenversicherung Beitrag 2027: Beitragssatz, Zusatzbeitrag und Rechenbeispiel",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -34,11 +34,11 @@ export const article = {
       },
       {
         "value": "2,9 Prozent",
-        "label": "durchschnittlicher Zusatzbeitrag 2026 laut BMG"
+        "label": "durchschnittlicher Zusatzbeitrag 2027 laut BMG"
       },
       {
-        "value": "5.812,50 EUR",
-        "label": "Beitragsbemessungsgrenze im Monat 2026"
+        "value": "6.375 EUR",
+        "label": "Beitragsbemessungsgrenze im Monat 2027"
       }
     ],
     "text": "Dein Beitrag besteht aus dem allgemeinen Satz und dem Zusatzbeitrag deiner Kasse. Bei pflichtversicherten Beschäftigten ist die hälftige Beteiligung der Regelfall; Sonderregeln können abweichen. Einkommen zählt nur bis zur Beitragsbemessungsgrenze.",
@@ -48,11 +48,11 @@ export const article = {
       "label": "Kassenbonus prüfen"
     }
   },
-  "lead": "Der reguläre Beitrag zur gesetzlichen Krankenversicherung setzt sich 2026 aus 14,6 Prozent und dem Zusatzbeitrag deiner Krankenkasse zusammen. Der amtliche durchschnittliche Zusatzbeitrag liegt bei 2,9 Prozent; bundesweit oder regional geöffnete Kassen verlangen am 07.10.2026 zwischen 2,18 und 4,39 Prozent. Hier siehst du die Unterschiede und deinen Anteil in Euro.",
+  "lead": "Der reguläre Beitrag zur gesetzlichen Krankenversicherung setzt sich 2027 aus 14,6 Prozent und dem Zusatzbeitrag deiner Krankenkasse zusammen. Der amtliche durchschnittliche Zusatzbeitrag liegt bei 2,9 Prozent; bundesweit oder regional geöffnete Kassen verlangen am 01.01.2027 zwischen 2,48 und 4,35 Prozent. Hier siehst du die Unterschiede und deinen Anteil in Euro.",
   "sections": [
     {
       "id": "zusammensetzung",
-      "heading": "Wie setzt sich der Krankenkassenbeitrag 2026 zusammen?",
+      "heading": "Wie setzt sich der Krankenkassenbeitrag 2027 zusammen?",
       "blocks": [
         {
           "type": "paragraph",
@@ -66,15 +66,15 @@ export const article = {
     },
     {
       "id": "durchschnitt",
-      "heading": "Wie hoch ist der durchschnittliche Zusatzbeitrag 2026?",
+      "heading": "Wie hoch ist der durchschnittliche Zusatzbeitrag 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Das Bundesministerium für Gesundheit hat den durchschnittlichen Zusatzbeitragssatz für 2026 am 07.11.2025 auf 2,9 Prozent festgelegt. Er ist keine Obergrenze und kein Preis einer Kasse, sondern eine Rechengröße. Maßgebend ist er nach der Bekanntmachung für die Zusatzbeiträge der Bürgergeldbeziehenden und weiterer Personenkreise, für die § 242 Abs. 3 SGB V den Durchschnittssatz vorsieht."
+          "text": "Das Bundesministerium für Gesundheit hat den durchschnittlichen Zusatzbeitragssatz für 2027 am 30.10.2026 auf 2,9 Prozent festgelegt, so hoch wie 2026. Er ist keine Obergrenze und kein Preis einer Kasse, sondern eine Rechengröße. Maßgebend ist er für die Zusatzbeiträge der Bürgergeldbeziehenden und weiterer Personenkreise, für die § 242 Abs. 3 SGB V den Durchschnittssatz vorsieht."
         },
         {
           "type": "paragraph",
-          "text": "Die Liste des GKV-Spitzenverbands zeigt die aktuellen Sätze und die regionale Öffnung; § 242 Abs. 5 verpflichtet ihn zur Veröffentlichung. Am 07.10.2026 reichen die Sätze der bundesweit oder regional geöffneten Kassen von 2,18 bis 4,39 Prozent. Der Median der 34 bundesweit geöffneten Kassen beträgt 3,625 Prozent, der aller 71 bundesweit oder regional geöffneten Kassen 3,40 Prozent. Das sind eigene Rechnungen unmittelbar aus dieser Liste. Regional geöffnete Kassen kannst du nur bei erfülltem Wahlrecht nutzen."
+          "text": "Die Liste des GKV-Spitzenverbands zeigt die aktuellen Sätze und die regionale Öffnung; § 242 Abs. 5 verpflichtet ihn zur Veröffentlichung. Am 01.01.2027 reichen die Sätze der bundesweit oder regional geöffneten Kassen von 2,48 bis 4,35 Prozent. Der Median der 33 bundesweit geöffneten Kassen beträgt 3,40 Prozent, der aller 70 bundesweit oder regional geöffneten Kassen 3,39 Prozent. Das sind eigene Rechnungen unmittelbar aus dieser Liste. Regional geöffnete Kassen kannst du nur bei erfülltem Wahlrecht nutzen."
         }
       ]
     },
@@ -89,7 +89,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Zusatzbeitrag ausgewählter Krankenkassen, Stand 07.10.2026",
+          "caption": "Zusatzbeitrag ausgewählter Krankenkassen, Stand 01.01.2027",
           "head": [
             "Krankenkasse",
             "Zusatzbeitrag",
@@ -99,9 +99,9 @@ export const article = {
           "rows": [
             [
               "BKK firmus",
-              "2,18 Prozent",
+              "2,48 Prozent",
               "zehn Bundesländern",
-              "457,80 EUR"
+              "520,80 EUR"
             ],
             [
               "Handelskrankenkasse (hkk)",
@@ -141,9 +141,9 @@ export const article = {
             ],
             [
               "AOK Rheinland-Pfalz/Saarland",
-              "2,47 Prozent",
+              "2,68 Prozent",
               "Rheinland-Pfalz, Saarland",
-              "518,70 EUR"
+              "562,80 EUR"
             ],
             [
               "AOK Nordost",
@@ -152,7 +152,7 @@ export const article = {
               "735,00 EUR"
             ]
           ],
-          "note": "Quelle: Krankenkassenliste des GKV-Spitzenverbands vom 07.10.2026. Eigene Rechnung für regulär pflichtversicherte Beschäftigte: 42.000 EUR beitragspflichtiges Jahresentgelt mal Zusatzbeitragssatz als Dezimalzahl, geteilt durch zwei. Die elf AOKs haben eigene Sätze zwischen 2,47 und 3,50 Prozent. Bonus, Leistungen und Pflegeversicherung sind nicht enthalten. Bei regionalen Kassen entscheiden Wohn- oder Beschäftigungsort und das gesetzliche Wahlrecht."
+          "note": "Quelle: Krankenkassenliste des GKV-Spitzenverbands vom 01.01.2027. Eigene Rechnung für regulär pflichtversicherte Beschäftigte: 42.000 EUR beitragspflichtiges Jahresentgelt mal Zusatzbeitragssatz als Dezimalzahl, geteilt durch zwei. Die elf AOKs haben eigene Sätze zwischen 2,68 und 3,50 Prozent. Bonus, Leistungen und Pflegeversicherung sind nicht enthalten. Bei regionalen Kassen entscheiden Wohn- oder Beschäftigungsort und das gesetzliche Wahlrecht."
         }
       ]
     },
@@ -194,10 +194,10 @@ export const article = {
               "65,25 EUR"
             ],
             [
-              "5.812,50 EUR (Beitragsbemessungsgrenze)",
-              "1.017,19 EUR",
-              "508,59 EUR",
-              "84,28 EUR"
+              "6.375 EUR (Beitragsbemessungsgrenze)",
+              "1.115,63 EUR",
+              "557,81 EUR",
+              "92,44 EUR"
             ]
           ],
           "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung mit dem Satz 14,6 Prozent (§ 241 SGB V) und dem durchschnittlichen Zusatzbeitragssatz 2,9 Prozent als Rechengröße, ohne Pflegeversicherung. Dein tatsächlicher Beitrag hängt von deiner Kasse und deinem beitragspflichtigen Entgelt ab."
@@ -214,7 +214,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Beiträge fallen nur bis zur Beitragsbemessungsgrenze an. Die Grenze beträgt 2026 in der Kranken- und Pflegeversicherung 69.750 EUR im Jahr oder 5.812,50 EUR im Monat. Davon zu unterscheiden ist die allgemeine Jahresarbeitsentgeltgrenze von 77.400 EUR im Jahr oder 6.450 EUR im Monat. Die Jahresarbeitsentgeltgrenze ist für die Versicherungspflicht von Beschäftigten maßgeblich. Beide Werte stehen in § 2 der Sozialversicherungsrechengrößen-Verordnung 2026. Für bestimmte Alt-PKV-Fälle gilt eine besondere Jahresarbeitsentgeltgrenze. Einkommen über der Beitragsbemessungsgrenze erhöht den Krankenversicherungsbeitrag nicht."
+          "text": "Beiträge fallen nur bis zur Beitragsbemessungsgrenze an. Die Grenze beträgt 2027 in der Kranken- und Pflegeversicherung 76.500 EUR im Jahr oder 6.375 EUR im Monat. Davon zu unterscheiden ist die allgemeine Jahresarbeitsentgeltgrenze von 84.150 EUR im Jahr oder 7.012,50 EUR im Monat. Diese Grenze entscheidet, ob du als Angestellter versicherungspflichtig bist. Warst du am 31. Dezember 2026 schon wegen deines Gehalts versicherungsfrei und privat vollversichert, gilt für dich eine niedrigere Grenze von 80.550 EUR im Jahr. Wer das schon am 31. Dezember 2002 war, für den sind es 72.900 EUR. Alle Werte stehen in der Sozialversicherungsrechengrößen-Verordnung 2027. Einkommen über der Beitragsbemessungsgrenze erhöht den Krankenversicherungsbeitrag nicht."
         }
       ]
     },
@@ -248,7 +248,7 @@ export const article = {
               "text": ". Die Zusatzbeiträge der Kassen im Überblick findest du im Ratgeber "
             },
             {
-              "text": "Zusatzbeitrag der Krankenkassen 2026",
+              "text": "Zusatzbeitrag der Krankenkassen 2027",
               "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026"
             },
             {
@@ -260,15 +260,15 @@ export const article = {
     },
     {
       "id": "ausblick",
-      "heading": "Was ändert sich 2027 und 2028 beim Beitrag?",
+      "heading": "Was hat sich 2027 geändert und was kommt 2028?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Das GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228) ändert die Berechnung für 2027: Nach § 223 Abs. 4 SGB V entspricht die Beitragsbemessungsgrenze 2027 der besonderen Jahresarbeitsentgeltgrenze dieses Jahres zuzüglich 3.600 EUR. Das sind rechnerisch 300 EUR monatlich über dieser Ausgangsgröße; auch die Deutsche Rentenversicherung erläutert den zusätzlichen Anstieg gegenüber der normalen Lohnanpassung. Maßgeblich für den Jahresbetrag ist die Rechengrößen-Verordnung für 2027. Die Werte aus 2026 kannst du deshalb nicht einfach weiterverwenden."
+          "text": "Seit dem 1. Januar 2027 ist die Beitragsbemessungsgrenze deutlich höher: 6.375 statt 5.812,50 EUR im Monat. Das GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228) hat sie um 300 EUR im Monat stärker angehoben, als es die normale Lohnanpassung getan hätte (§ 223 Abs. 4 SGB V). Verdienst du mindestens 6.375 EUR, steigt dein eigener Anteil bei 2,9 Prozent Zusatzbeitrag von 508,59 auf 557,81 EUR im Monat. Verdienst du weniger als 5.812,50 EUR, ändert die neue Grenze für dich nichts. In der Pflegeversicherung zahlen Kinderlose ab 23 Jahren seit Januar 0,9 statt 0,6 Prozentpunkte Zuschlag."
         },
         {
           "type": "paragraph",
-          "text": "Ab 01.01.2028 sieht der neue § 242b für nach § 10 familienversicherte Ehegatten und Lebenspartner einen vom Mitglied allein getragenen Zuschlag von 2,5 Prozentpunkten vor. Die Ausnahmen beziehen sich auf die konkrete Familie: etwa ein Kind unter 12 Jahren im Haushalt des familienversicherten Partners, dessen häusliche nicht erwerbsmäßige Angehörigenpflege ab Pflegegrad 2 für mindestens zehn Stunden wöchentlich an mindestens zwei Tagen oder dessen Erreichen der Regelaltersgrenze. Auch ein amtlich festgestellter Behinderungsgrad von mindestens 60 beim familienversicherten Partner ist eine Ausnahme. Weitere Voraussetzungen und Ausnahmen stehen im Gesetz. Auf gesetzliche Renten sowie die dort genannten landwirtschaftlichen Versorgungsbezüge wird der Zuschlag bis einschließlich 30.06.2028 nicht erhoben. Für deinen Beitrag 2026 hat diese Zukunftsregel keine Wirkung."
+          "text": "Ab 01.01.2028 sieht der neue § 242b für nach § 10 familienversicherte Ehegatten und Lebenspartner einen vom Mitglied allein getragenen Zuschlag von 2,5 Prozentpunkten vor. Die Ausnahmen beziehen sich auf die konkrete Familie: etwa ein Kind unter 12 Jahren im Haushalt des familienversicherten Partners, dessen häusliche nicht erwerbsmäßige Angehörigenpflege ab Pflegegrad 2 für mindestens zehn Stunden wöchentlich an mindestens zwei Tagen oder dessen Erreichen der Regelaltersgrenze. Auch ein amtlich festgestellter Behinderungsgrad von mindestens 60 beim familienversicherten Partner ist eine Ausnahme. Weitere Voraussetzungen und Ausnahmen stehen im Gesetz. Auf gesetzliche Renten sowie die dort genannten landwirtschaftlichen Versorgungsbezüge wird der Zuschlag bis einschließlich 30.06.2028 nicht erhoben. Für deinen Beitrag 2027 hat diese Regel noch keine Wirkung."
         }
       ]
     },
@@ -313,7 +313,7 @@ export const article = {
   {
     "icon": "money",
     "tone": "mint",
-    "title": "Zusatzbeitrag der Krankenkasse 2026: Was zahlst du selbst?",
+    "title": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
     "text": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich. Arbeitnehmer und Arbeitgeber teilen ihn bei einer üblichen versicherungspflichtigen Beschäftigung zur Hälfte.",
     "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
     "linkLabel": "Ratgeber lesen"
@@ -321,7 +321,7 @@ export const article = {
   {
     "icon": "comparison",
     "tone": "sky",
-    "title": "Zusatzbeitrag der Krankenkassen 2026",
+    "title": "Zusatzbeitrag der Krankenkassen 2027",
     "text": "Wer ihn zahlt, wie er sich ändert und wie hoch er ist.",
     "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
     "linkLabel": "Ratgeber lesen"
@@ -350,16 +350,16 @@ export const article = {
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. SDK Ambulant 100 (AP1) bietet bis zu 3.000 EUR in zwei Jahren für erstattungsfähige Leistungen in getrennten Bereichen. Dazu gehören Naturheilverfahren, Sehhilfen, Vorsorge sowie Hilfsmittel und bestimmte gesetzliche Zuzahlungen. Tarifbedingungen und Nachweise begrenzen die Erstattung. Ein zweckgebundener Kassenbonus kann nach Satzung beim Beitrag helfen, höchstens bis zu anerkannten eigenen Kosten. KassenBoost vergleicht Beitrag, Bonus und Leistungen getrennt anhand belegter Daten und Satzungen.",
   "faqs": [
     {
-      "question": "Wie hoch ist der Krankenkassenbeitrag 2026?",
+      "question": "Wie hoch ist der Krankenkassenbeitrag 2027?",
       "answer": "Der allgemeine Satz beträgt 14,6 Prozent plus Zusatzbeitrag deiner Kasse. Mit dem amtlichen Durchschnittssatz von 2,9 Prozent wären es rechnerisch 17,5 Prozent. Bei regulärer hälftiger Beitragstragung übernimmt der Arbeitgeber die Hälfte. Für besondere Versicherungsgruppen und den Übergangsbereich gelten eigene Regeln."
     },
     {
-      "question": "Wie hoch ist der durchschnittliche Zusatzbeitrag 2026?",
-      "answer": "Das Bundesministerium für Gesundheit hat ihn auf 2,9 Prozent festgelegt. Er ist eine Rechengröße. Die einzelnen Kassen verlangen nach der Liste des GKV-Spitzenverbands vom 07.10.2026 zwischen 2,18 und 4,39 Prozent."
+      "question": "Wie hoch ist der durchschnittliche Zusatzbeitrag 2027?",
+      "answer": "Das Bundesministerium für Gesundheit hat ihn auf 2,9 Prozent festgelegt. Er ist eine Rechengröße. Die einzelnen Kassen verlangen nach der Liste des GKV-Spitzenverbands vom 01.01.2027 zwischen 2,48 und 4,35 Prozent."
     },
     {
       "question": "Bis zu welchem Einkommen zahle ich Krankenkassenbeitrag?",
-      "answer": "Bis zur Beitragsbemessungsgrenze, 2026 sind das 5.812,50 EUR im Monat oder 69.750 EUR im Jahr. Verdienst darüber erhöht den Beitrag nicht."
+      "answer": "Bis zur Beitragsbemessungsgrenze, 2027 sind das 6.375 EUR im Monat oder 76.500 EUR im Jahr. Verdienst darüber erhöht den Beitrag nicht."
     },
     {
       "question": "Zahlt der Arbeitgeber die Hälfte des Zusatzbeitrags?",
@@ -370,8 +370,8 @@ export const article = {
       "answer": "Bei regulärer hälftiger Beitragstragung: beitragspflichtiges Jahresentgelt bis zur Beitragsbemessungsgrenze mal Differenz der Zusatzbeiträge in Prozentpunkten, geteilt durch 200. Bei 42.000 EUR und 0,5 Prozentpunkten Unterschied sind das 105 EUR im Jahr für dich."
     },
     {
-      "question": "Was ändert sich 2027 beim Krankenkassenbeitrag?",
-      "answer": "Die Beitragsbemessungsgrenze 2027 wird zusätzlich angehoben: besondere Jahresarbeitsentgeltgrenze 2027 plus 3.600 EUR (§ 223 Abs. 4). Den maßgeblichen Jahresbetrag regelt die Verordnung für 2027. Ab 2028 ist außerdem ein Zuschlag für familienversicherte Ehegatten und Lebenspartner mit Ausnahmen vorgesehen; für bestimmte Renten gilt zunächst eine Übergangsregel."
+      "question": "Was hat sich 2027 beim Krankenkassenbeitrag geändert?",
+      "answer": "Die Beitragsbemessungsgrenze ist von 5.812,50 auf 6.375 EUR im Monat gestiegen (§ 223 Abs. 4 SGB V). Wer mehr als 5.812,50 EUR verdient, zahlt deshalb mehr. Der allgemeine Satz von 14,6 Prozent und der amtliche Durchschnitt beim Zusatzbeitrag von 2,9 Prozent sind gleich geblieben. Ab 2028 ist außerdem ein Zuschlag für familienversicherte Ehegatten und Lebenspartner mit Ausnahmen vorgesehen; für bestimmte Renten gilt zunächst eine Übergangsregel."
     }
   ],
   "onward": {
@@ -404,8 +404,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Beitragssätze, Beitragsbemessungsgrenze und Zusatzbeiträge stammen aus Gesetz, amtlicher Bekanntmachung und der Krankenkassenliste.",
     "items": [
       {
@@ -468,29 +468,29 @@ export const article = {
         "label": "SGB V § 223",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__223.html",
-        "stand": "Geltende Fassung, gelesen am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Durchschnittlicher Zusatzbeitrag 2026: amtliche Bekanntmachung",
-        "publisher": "Bundesministerium für Gesundheit im Bundesanzeiger",
-        "href": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf",
-        "stand": "07.11.2025, veröffentlicht 10.11.2025",
-        "accessedAt": "07.10.2026"
+        "label": "Durchschnittlicher Zusatzbeitragssatz 2027",
+        "publisher": "Bundesministerium für Gesundheit",
+        "href": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt",
+        "stand": "Pressemitteilung vom 30.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Krankenkassenliste: Beitragssätze und Öffnungsgebiete",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "stand": "07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Sozialversicherungsrechengrößen-Verordnung 2026, § 2",
-        "publisher": "Gesetze im Internet",
-        "href": "https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html",
-        "stand": "24.11.2025",
-        "accessedAt": "07.10.2026"
+        "label": "Sozialversicherungsrechengrößen-Verordnung 2027",
+        "publisher": "Gesetze im Internet, BMJV",
+        "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html",
+        "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Beitragsbeteiligung und Zuschuss für Rentner",
@@ -507,11 +507,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Rechengrößen 2027: zusätzliche Erhöhung um 300 EUR monatlich",
-        "publisher": "Deutsche Rentenversicherung",
-        "href": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260922-sv-rechengroessen-vo-2027",
-        "stand": "24.09.2026",
-        "accessedAt": "07.10.2026"
+        "label": "SGB XI § 55: Beitragssatz der Pflegeversicherung und Zuschlag für Kinderlose",
+        "publisher": "Gesetze im Internet, BMJV",
+        "href": "https://www.gesetze-im-internet.de/sgb_11/__55.html",
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Kassenwahl: Beitrag, Wahltarife, Zusatzleistungen und Bonus",
@@ -551,7 +551,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Beiträgen nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Beitragsbescheid, die Satzung deiner Kasse und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Beiträgen nach den genannten Quellen, Stand 1. Januar 2027, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Beitragsbescheid, die Satzung deiner Kasse und die Bedingungen des Versicherers."
 };
 
 export default article;

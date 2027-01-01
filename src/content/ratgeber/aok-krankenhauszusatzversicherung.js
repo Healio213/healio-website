@@ -14,6 +14,8 @@ export const article = {
   "metaDescription": "AOK, Einzelzimmer und Krankenhauszuzahlung: Was die Kasse trägt, welche Kosten privat entstehen und wie du den passenden Klinikschutz prüfst.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "AOK und Krankenhaus: Was kostet das Einzelzimmer?",
   "listTeaser": "AOK, Einzelzimmer und Krankenhauszuzahlung: Was die Kasse trägt, welche Kosten privat entstehen und wie du den passenden Klinikschutz prüfst.",
@@ -27,7 +29,7 @@ export const article = {
     "facts": [
       {
         "value": "10 EUR",
-        "label": "Gesetzliche Tageszuzahlung 2026 ab 18 Jahren, mit Ausnahmen"
+        "label": "Gesetzliche Tageszuzahlung 2027 ab 18 Jahren, mit Ausnahmen"
       },
       {
         "value": "28 Tage",
@@ -45,7 +47,7 @@ export const article = {
       "label": "Klinikschutz bei Healio öffnen"
     }
   },
-  "lead": "Bei der AOK sind 2026 grundsätzlich 10 EUR je Kalendertag die gesetzliche Zuzahlung zur vollstationären Krankenhausbehandlung für Erwachsene, kein Einzelzimmerpreis. Ein freiwillig gewünschtes Einzelzimmer ist eine zusätzliche Wahlleistung; ist es medizinisch erforderlich, gehört es zur notwendigen Versorgung der Krankenkasse.",
+  "lead": "Bei der AOK sind 2027 grundsätzlich 15 EUR je Kalendertag die gesetzliche Zuzahlung zur vollstationären Krankenhausbehandlung für Erwachsene, kein Einzelzimmerpreis. Ein freiwillig gewünschtes Einzelzimmer ist eine zusätzliche Wahlleistung; ist es medizinisch erforderlich, gehört es zur notwendigen Versorgung der Krankenkasse.",
   "sections": [
     {
       "id": "kassenversorgung",
@@ -67,19 +69,19 @@ export const article = {
     },
     {
       "id": "zuzahlung",
-      "heading": "Sind 10 EUR am Tag bei der AOK der Preis für ein Einzelzimmer?",
+      "heading": "Sind 15 EUR am Tag bei der AOK der Preis für ein Einzelzimmer?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Nein. Gesetzlich Versicherte ab 18 Jahren zahlen bei einer vollstationären Krankenhausbehandlung im Jahr 2026 grundsätzlich 10 EUR je Kalendertag, innerhalb eines Kalenderjahres für längstens 28 Tage. Die gesetzliche Zuzahlung entsteht auch ohne vereinbarte Zimmerwahl. Für ein freiwillig gewähltes Einzelzimmer kann daneben ein gesondertes Entgelt anfallen."
+          "text": "Nein. Gesetzlich Versicherte ab 18 Jahren zahlen bei einer vollstationären Krankenhausbehandlung im Jahr 2027 grundsätzlich 15 EUR je Kalendertag, innerhalb eines Kalenderjahres für längstens 28 Tage. Die gesetzliche Zuzahlung entsteht auch ohne vereinbarte Zimmerwahl. Für ein freiwillig gewähltes Einzelzimmer kann daneben ein gesondertes Entgelt anfallen."
         },
         {
           "type": "paragraph",
-          "text": "Die rechnerische Jahresgrenze dieses Krankenhaus-Zuzahlungswegs beträgt 2026 rechnerisch 280 EUR aus 28 × 10 EUR. Das ist keine Obergrenze für private Wahlleistungsrechnungen oder den gesamten Krankenhausaufenthalt. Bereits im Kalenderjahr geleistete einschlägige Zuzahlungen können angerechnet werden. Lass dir bei mehreren Aufenthalten erläutern, welche Tage und Zahlungen berücksichtigt wurden."
+          "text": "Die rechnerische Jahresgrenze dieses Krankenhaus-Zuzahlungswegs beträgt 2027 rechnerisch 420 EUR aus 28 × 15 EUR. Das ist keine Obergrenze für private Wahlleistungsrechnungen oder den gesamten Krankenhausaufenthalt. Bereits im Kalenderjahr geleistete einschlägige Zuzahlungen können angerechnet werden. Lass dir bei mehreren Aufenthalten erläutern, welche Tage und Zahlungen berücksichtigt wurden."
         },
         {
           "type": "paragraph",
-          "text": "Eine eigene Rechenhilfe: Bei sieben zuzahlungspflichtigen Kalendertagen entstehen 2026 rechnerisch 70 EUR gesetzliche Zuzahlung aus 7 × 10 EUR, wenn noch kein anzurechnender Zeitraum und keine Befreiung vorliegen. Ein privater Zimmeraufschlag gehört nicht in diese Rechnung. Die Klinik muss dir den konkreten Preis der gewünschten Unterkunft gesondert nennen."
+          "text": "Eine eigene Rechenhilfe: Bei sieben zuzahlungspflichtigen Kalendertagen entstehen 2027 rechnerisch 105 EUR gesetzliche Zuzahlung aus 7 × 15 EUR, wenn noch kein anzurechnender Zeitraum und keine Befreiung vorliegen. Ein privater Zimmeraufschlag gehört nicht in diese Rechnung. Die Klinik muss dir den konkreten Preis der gewünschten Unterkunft gesondert nennen."
         },
         {
           "type": "paragraph",
@@ -87,7 +89,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 beträgt die gesetzliche Tageszuzahlung nach der bereits verkündeten Änderung 15 EUR. Bei der unveränderten Grenze von 28 Tagen ergibt das rechnerisch bis zu 420 EUR für diesen Zuzahlungsweg, sofern keine Befreiung oder Anrechnung greift. Der Behandlungszeitpunkt bestimmt den gesetzlichen Betrag; private Zimmerentgelte und private Vertragsleistungen bleiben gesondert zu prüfen."
+          "text": "Bis Ende 2026 waren es 10 EUR am Tag und höchstens 280 EUR im Jahr. Die Grenze von 28 Tagen ist gleich geblieben. Der Behandlungszeitpunkt bestimmt den gesetzlichen Betrag; private Zimmerentgelte und private Vertragsleistungen bleiben gesondert zu prüfen."
         }
       ]
     },
@@ -102,7 +104,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Gesetzliche Zuzahlung und private Kosten getrennt prüfen (gesetzliche Beträge 2026)",
+          "caption": "Gesetzliche Zuzahlung und private Kosten getrennt prüfen (gesetzliche Beträge 2027)",
           "head": [
             "Kostenposition",
             "Betrag oder Rechenweg",
@@ -111,12 +113,12 @@ export const article = {
           "rows": [
             [
               "Gesetzliche Zuzahlung bei Vollstationär",
-              "10 EUR je Kalendertag, längstens 28 Tage im Kalenderjahr",
+              "15 EUR je Kalendertag, längstens 28 Tage im Kalenderjahr",
               "Ab 18 Jahren; Befreiung, Ausnahmen und angerechnete Zahlungen prüfen"
             ],
             [
               "Eigene Rechnung zur Jahresgrenze",
-              "280 EUR aus 28 × 10 EUR",
+              "420 EUR aus 28 × 15 EUR",
               "Betrifft den gesetzlichen Krankenhaus-Zuzahlungsweg, keine Zimmerrechnung"
             ],
             [
@@ -284,7 +286,7 @@ export const article = {
       ]
     }
   ],
-  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die AOK-Krankenhauszuzahlung von im Jahr 2026 grundsätzlich 10 EUR je Kalendertag ist keine Gebühr für ein Einzelzimmer. Ein medizinisch erforderliches Einzelzimmer gehört zur notwendigen Versorgung; ein freiwilliger Zimmerwunsch braucht eine gesonderte Kostenprüfung. AOK-Mitgliedschaft und privater Ergänzungsvertrag sind unterschiedliche Rechtsverhältnisse.",
+  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die AOK-Krankenhauszuzahlung von im Jahr 2027 grundsätzlich 15 EUR je Kalendertag ist keine Gebühr für ein Einzelzimmer. Ein medizinisch erforderliches Einzelzimmer gehört zur notwendigen Versorgung; ein freiwilliger Zimmerwunsch braucht eine gesonderte Kostenprüfung. AOK-Mitgliedschaft und privater Ergänzungsvertrag sind unterschiedliche Rechtsverhältnisse.",
   "faqs": [
     {
       "question": "Zahlt die AOK mein Einzelzimmer im Krankenhaus?",
@@ -292,7 +294,7 @@ export const article = {
     },
     {
       "question": "Ist der Einzelzimmeraufschlag mit der gesetzlichen Tageszuzahlung abgegolten?",
-      "answer": "Nein. Im Jahr 2026 sind 10 EUR je Kalendertag die gesetzliche Zuzahlung für vollstationär behandelte Versicherte ab 18 Jahren, mit Ausnahmen und Jahresgrenze. Eine freiwillige Unterkunftsleistung hat einen eigenen Preis, den die Klinik vorher erklären muss."
+      "answer": "Nein. Im Jahr 2027 sind 15 EUR je Kalendertag die gesetzliche Zuzahlung für vollstationär behandelte Versicherte ab 18 Jahren, mit Ausnahmen und Jahresgrenze. Eine freiwillige Unterkunftsleistung hat einen eigenen Preis, den die Klinik vorher erklären muss."
     },
     {
       "question": "Muss ich für eine Krankenhauszusatzversicherung die AOK wechseln?",
@@ -352,15 +354,15 @@ export const article = {
         "label": "Gesetzliche Behandlung und Zuzahlungsdauer",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__39.html",
-        "stand": "Geltender Text, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Gesetzlicher Zuzahlungsbetrag",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltender Text, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Wahlleistungsvereinbarung und zulässige Textform",
@@ -412,7 +414,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Verkündete Zuzahlungsänderung ab 2027",
+        "label": "Zuzahlungsänderung zum 01.01.2027",
         "publisher": "Bundesgesetzblatt, recht.bund.de",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2",

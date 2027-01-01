@@ -5,17 +5,19 @@ export const article = makeAltersvorsorgeArticle({
     cluster: 'grundlagen',
     audience: 'standard',
     nextStep: 'webinar',
+    updatedAt: '2027-01-01',
+    updatedAtLabel: '1. Januar 2027',
     metaTitle: 'Altersvorsorgedepot: Ab wann geht es los?',
-    metaDescription: 'Produktstart am 1. Januar 2027: Was du vorher vorbereiten kannst und warum Beitragsjahr, Startdatum und Zulagenantragsfrist verschieden sind.',
+    metaDescription: 'Produktstart war am 1. Januar 2027: Was du vor dem Abschluss vorbereiten kannst und warum Beitragsjahr, Startdatum und Zulagenantragsfrist verschieden sind.',
     headline: 'Altersvorsorgedepot: Ab wann kannst du anfangen?',
-    lead: 'Neue Altersvorsorgeprodukte können ab 1. Januar 2027 angeboten werden. Das Reformgesetz ist bereits beschlossen und in Kraft. Vor dem Produktstart kannst du deine Vorsorge prüfen und Informationen vormerken. Für die Förderung 2027 zählt der im Jahr 2027 geleistete Eigenbeitrag; ein Abschluss im Januar ist dafür keine allgemeine Voraussetzung.',
+    lead: 'Seit dem 1. Januar 2027 können neue Altersvorsorgeprodukte angeboten werden, das Reformgesetz ist in Kraft. Vor einem Abschluss kannst du deine Vorsorge prüfen und Informationen vormerken. Für die Förderung 2027 zählt der im Jahr 2027 geleistete Eigenbeitrag; ein Abschluss im Januar ist dafür keine allgemeine Voraussetzung.',
     listTeaser: 'Startdatum, Vorbereitung und die verschiedenen Fristen verständlich auseinanderhalten.',
     sections: [
       {
         id: 'gesetz-und-produktstart',
         heading: 'Das Gesetz steht, die konkreten Angebote müssen folgen',
         blocks: [
-          { type: 'paragraph', text: 'Der Bundestag beschloss die Reform am 27. März 2026, der Bundesrat stimmte am 8. Mai zu. Ende Mai trat die Reform in Kraft. Die neue Produktwelt startet zum 1. Januar 2027. Deshalb solltest du zwei Aussagen unterscheiden: Die gesetzliche Grundlage steht bereits fest. Welche konkreten Verträge ein bestimmter Anbieter zum Start bereithält, ist eine eigene Frage.' },
+          { type: 'paragraph', text: 'Der Bundestag beschloss die Reform am 27. März 2026, der Bundesrat stimmte am 8. Mai zu. Ende Mai trat die Reform in Kraft. Seit dem 1. Januar 2027 dürfen Anbieter die neuen Produkte verkaufen. Trotzdem solltest du zwei Aussagen unterscheiden: Die gesetzliche Grundlage steht fest. Welche konkreten Verträge ein bestimmter Anbieter schon bereithält, ist eine eigene Frage.' },
           { type: 'paragraph', text: 'Ein Termin im Kalender sagt noch nichts über die Qualität eines Angebots aus. Vor einem Abschluss brauchst du die tatsächlichen Produktinformationen, Kosten, Anlagemöglichkeiten und Auszahlungsregeln. Ankündigungen oder eine Warteliste liefern diese Prüfung nicht. Ebenso wenig entsteht durch eine Webinar-Anmeldung ein Vorsorgevertrag oder eine staatliche Zulage.' },
         ],
       },
@@ -41,7 +43,7 @@ export const article = makeAltersvorsorgeArticle({
       },
       {
         id: 'vorbereitung-2026',
-        heading: 'Was du bis zum Start sinnvoll vorbereiten kannst',
+        heading: 'Was du vor dem Abschluss sinnvoll vorbereiten kannst',
         blocks: [
           { type: 'list', items: [
             { lead: 'Bestehende Vorsorge erfassen:', text: 'Notiere Riester-Verträge, andere Rentenverträge und frei verfügbares Sparvermögen getrennt.' },
@@ -57,13 +59,13 @@ export const article = makeAltersvorsorgeArticle({
         id: 'entscheidung-ohne-stichtagsdruck',
         heading: 'Den Abschluss an Informationen knüpfen, nicht an eine Warteliste',
         blocks: [
-          { type: 'paragraph', text: 'Nutze die Zeit vor dem Start, um Begriffe und persönliche Ziele zu klären. Danach kannst du ein konkretes Angebot mit derselben Checkliste prüfen. Besonders hilfreich ist eine Gegenüberstellung des laufenden Eigenbeitrags, der erwarteten Zulage, der ausgewiesenen Kosten und der späteren Leistung unter verschiedenen Annahmen.' },
-          { type: 'paragraph', text: 'Für Riester gibt es keine allgemeine Pflicht, bis Ende 2027 zu wechseln. Eine sachliche Zeitplanung berücksichtigt stattdessen Beitragszahlungen, Bearbeitungszeiten und die individuelle Vertragssituation. Wenn du Informationen vormerkst, achte darauf, wofür du deine Einwilligung erteilst. Eine Nachricht zum Produktstart und eine verbindliche Entscheidung über deine Altersvorsorge sind unterschiedliche Schritte.' },
+          { type: 'paragraph', text: 'Nutze die Zeit vor dem Abschluss, um Begriffe und persönliche Ziele zu klären. Danach kannst du ein konkretes Angebot mit derselben Checkliste prüfen. Besonders hilfreich ist eine Gegenüberstellung des laufenden Eigenbeitrags, der erwarteten Zulage, der ausgewiesenen Kosten und der späteren Leistung unter verschiedenen Annahmen.' },
+          { type: 'paragraph', text: 'Für Riester gibt es keine allgemeine Pflicht, bis Ende 2027 zu wechseln. Eine sachliche Zeitplanung berücksichtigt stattdessen Beitragszahlungen, Bearbeitungszeiten und die individuelle Vertragssituation. Wenn du Informationen vormerkst, achte darauf, wofür du deine Einwilligung erteilst. Eine Nachricht zu neuen Produkten und eine verbindliche Entscheidung über deine Altersvorsorge sind unterschiedliche Schritte.' },
         ],
       },
     ],
     faqs: [
-      { question: 'Kann ich das neue Depot schon 2026 abschließen?', answer: 'Die neuen Produkte können erst ab 1. Januar 2027 angeboten werden. Vorher lassen sich Informationen sammeln und Interessen vormerken. Das ist noch kein Abschluss eines neuen geförderten Vertrags.' },
+      { question: 'Kann ich das neue Depot schon abschließen?', answer: 'Ja, sobald ein Anbieter einen passenden Vertrag bereithält. Angeboten werden dürfen die neuen Produkte seit dem 1. Januar 2027. Eine Vormerkung für Informationen ist noch kein Abschluss eines neuen geförderten Vertrags.' },
       { question: 'Verliere ich die Förderung, wenn ich erst im Sommer starte?', answer: 'Nicht allein wegen des Startmonats. Die neue Zulage richtet sich nach den im Beitragsjahr geleisteten Eigenbeiträgen. Berechtigung, Mindestbeitrag und weitere Voraussetzungen müssen erfüllt sein.' },
       { question: 'Reicht es, Ende 2029 Geld für 2027 einzuzahlen?', answer: 'Nein. Die Antragsfrist für die Zulage 2027 und die Einzahlung im Beitragsjahr 2027 sind getrennt. Ein späterer Antrag ersetzt keine rechtzeitige Beitragszahlung.' },
     ],

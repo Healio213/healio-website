@@ -81,8 +81,8 @@ export const article = {
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 18,
 
   listTitle: 'AOK Bonusprogramm 2026: alle elf AOKs mit Beträgen, Bonusheft und Fristen',
@@ -381,7 +381,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Einen allgemeinen Präventionskurs bonifiziert die AOK Bayern nicht, nur den Rauchentwöhnungs- und den Erste-Hilfe-Kurs. Nachweise für 2026 reichst du bis 31.03.2027 ein. Für zwei Zahnarzttermine, Check-up, eine Impfung und eine Mitgliedschaft kommen 25 EUR zusammen; wie viel es bei dir wird, hängt von deinen Maßnahmen ab. Professionelle Zahnreinigung oder Homöopathie zahlt die AOK Bayern als eigene Satzungsleistungen mit eigenen Grenzen, das ist kein Bonus.',
+          text: 'Einen allgemeinen Präventionskurs bonifiziert die AOK Bayern nicht, nur den Rauchentwöhnungs- und den Erste-Hilfe-Kurs. Nachweise für 2026 reichst du bis 31.03.2027 ein. Für zwei Zahnarzttermine, Check-up, eine Impfung und eine Mitgliedschaft kommen 25 EUR zusammen; wie viel es bei dir wird, hängt von deinen Maßnahmen ab. Professionelle Zahnreinigung zahlt die AOK Bayern als eigene Satzungsleistung mit eigenen Grenzen, das ist kein Bonus.',
         },
       ],
     },
@@ -572,7 +572,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Den Zuschuss gibt es unter anderem für alternative Heilmethoden wie Ayurveda, Chiropraktik, Homöopathie oder Osteopathie, für Brillen alle drei Jahre, Gesundheits-Apps, Sport- und Fitnessbeiträge, Wearables, Zahnleistungen und Beiträge zu bestimmten privaten Zusatzversicherungen. Grundsätzlich gilt er nur, soweit die AOK nicht schon nach anderen Vorschriften zahlt.',
+          text: 'Den Zuschuss gibt es unter anderem für alternative Heilmethoden wie Ayurveda, Chiropraktik oder Osteopathie, für Brillen alle drei Jahre, Gesundheits-Apps, Sport- und Fitnessbeiträge, Wearables, Zahnleistungen und Beiträge zu bestimmten privaten Zusatzversicherungen. Grundsätzlich gilt er nur, soweit die AOK nicht schon nach anderen Vorschriften zahlt.',
         },
         {
           type: 'paragraph',
@@ -625,7 +625,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, bei den AOKs zwischen 2,47 Prozent (AOK Rheinland-Pfalz/Saarland) und 3,50 Prozent (AOK Nordost), Stand 05.10.2026. Wechselst du, zahlst du je nach AOK 0,35 bis 1,38 Prozentpunkte mehr, und diesen Mehrbeitrag musst du gegen den Zuschuss rechnen.',
+          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, bei den AOKs zwischen 2,68 Prozent (AOK Rheinland-Pfalz/Saarland) und 3,50 Prozent (AOK Nordost), Stand 01.01.2027. Wechselst du, zahlst du je nach AOK 0,35 bis 1,17 Prozentpunkte mehr, und diesen Mehrbeitrag musst du gegen den Zuschuss rechnen.',
         },
         {
           type: 'segments',

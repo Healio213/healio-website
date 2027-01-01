@@ -11,6 +11,8 @@ export const article = {
   "metaDescription": "TK und Heilpraktiker: Arzneimittel, Osteopathie, Gesundheitsdividende und private Zusatzversicherung anhand der aktuellen Leistungsregeln prüfen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "TK und Heilpraktiker: Kostenübernahme getrennt prüfen",
   "listTeaser": "Die TK übernimmt Heilpraktikerkosten nicht pauschal; du musst die konkrete Behandlung mit einer Satzungsleistung oder dem zweckgebundenen Bonuskatalog abgleichen. Für weitere versicherte Naturheilverfahren kommt ein eigenständiger privater Zusatzvertrag infrage, dessen Leistungen und Behandleranforderungen du gesondert prüfst.",
@@ -68,7 +70,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Nach § 27a der TK-Satzung können nicht verschreibungspflichtige, apothekenpflichtige Arzneimittel der Homöopathie, Phytotherapie und Anthroposophie erstattet werden. Die Einnahme muss medizinisch notwendig sein. Das Arzneimittel muss von einem Arzt auf Privatrezept verordnet und in einer Apotheke oder über den zulässigen Versandhandel bezogen werden. Eine Verordnung allein durch einen Heilpraktiker erfüllt diese ausdrückliche Arztvoraussetzung nicht."
+          "text": "Nach § 27a der TK-Satzung können nicht verschreibungspflichtige, apothekenpflichtige Arzneimittel der Phytotherapie erstattet werden, also pflanzliche Mittel. Homöopathische und anthroposophische Arzneimittel darf seit dem 1. Januar 2027 keine gesetzliche Krankenkasse mehr bezahlen, auch nicht als Satzungsleistung (§ 11 Absatz 6 SGB V). Die Einnahme muss medizinisch notwendig sein. Das Arzneimittel muss von einem Arzt auf Privatrezept verordnet und in einer Apotheke oder über den zulässigen Versandhandel bezogen werden. Eine Verordnung allein durch einen Heilpraktiker erfüllt diese ausdrückliche Arztvoraussetzung nicht."
         },
         {
           "type": "paragraph",

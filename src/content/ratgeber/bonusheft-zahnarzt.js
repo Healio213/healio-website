@@ -24,15 +24,17 @@ export const article = {
 
   metaTitle: 'Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse | Healio',
   metaDescription:
-    'Bonusheft beim Zahnarzt: 70 oder 75 statt 60 Prozent Festzuschuss, ab 2027 60 oder 65 statt 50. Regeln, verlorenes Heft und der Unterschied zum Kassenbonus.',
+    'Bonusheft beim Zahnarzt: seit 2027 60 oder 65 statt 50 Prozent Festzuschuss. Regeln, verlorenes Heft und der Unterschied zum Kassenbonus.',
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse',
   listTeaser:
-    'Fünf oder zehn Jahre lückenlos: was das Bonusheft beim Zahnersatz bringt, heute und ab 2027.',
+    'Fünf oder zehn Jahre lückenlos: was das Bonusheft beim Zahnersatz 2027 bringt.',
 
   headline: 'Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse',
 
@@ -44,16 +46,16 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'document',
     facts: [
-      { value: '70 oder 75 Prozent', label: 'Festzuschuss mit 5 oder 10 Jahren Bonusheft statt 60' },
-      { value: '60 oder 65 Prozent', label: 'statt 50, wenn die Kasse ab 01.01.2027 bewilligt' },
-      { value: '59,76 EUR', label: 'mehr für eine Metallkrone mit 10 Jahren Bonusheft (2026)' },
+      { value: '60 oder 65 Prozent', label: 'Festzuschuss mit 5 oder 10 Jahren Bonusheft statt 50' },
+      { value: '70 oder 75 Prozent', label: 'statt 60, wenn die Kasse bis 31.12.2026 bewilligt hat' },
+      { value: '61,80 EUR', label: 'mehr für eine Metallkrone mit 10 Jahren Bonusheft (2027)' },
     ],
     text: 'Das Bonusheft belegt deine Kontrollen beim Zahnarzt. Je länger es lückenlos ist, desto höher ist der Festzuschuss beim Zahnersatz.',
     path: { to: '/zahn#zahn-check', text: 'Was bleibt nach dem Festzuschuss?', label: 'Zahn-Check starten' },
   },
 
   lead:
-    'Das Bonusheft beim Zahnarzt erhöht deinen Festzuschuss beim Zahnersatz. Mit fünf Jahren lückenlosen Kontrollen zahlt die Kasse 70 statt 60 Prozent der Regelversorgung, mit zehn Jahren 75 Prozent. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 60 und 65 statt 50 Prozent. Unten stehen die Regeln, was bei einem verlorenen Heft hilft und worin sich das Heft vom Bonusprogramm deiner Kasse unterscheidet.',
+    'Das Bonusheft beim Zahnarzt erhöht deinen Festzuschuss beim Zahnersatz. Mit fünf Jahren lückenlosen Kontrollen zahlt die Kasse seit 2027 60 statt 50 Prozent der Regelversorgung, mit zehn Jahren 65 Prozent. Für Festzuschüsse, die bis zum 31.12.2026 bewilligt wurden, gelten noch 70 und 75 statt 60 Prozent. Unten stehen die Regeln, was bei einem verlorenen Heft hilft und worin sich das Heft vom Bonusprogramm deiner Kasse unterscheidet.',
 
   sections: [
     {
@@ -75,11 +77,11 @@ export const article = {
             ['Bonus 2', 'Kontrollen in den letzten 10 Kalenderjahren ohne Unterbrechung', '75 Prozent', '65 Prozent'],
             ['Härtefall', 'Unzumutbare Belastung, zum Beispiel bei geringem Einkommen', '100 Prozent (40 Prozent Zusatzbetrag)', '100 Prozent (50 Prozent Zusatzbetrag)'],
           ],
-          note: 'Quelle: § 55 SGB V in der Fassung bis 31.12.2026 und nach dem GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228). Für alle vor dem 01.01.2027 bewilligten Festzuschüsse gelten die bisherigen Sätze.',
+          note: 'Quelle: § 55 SGB V in der Fassung bis 31.12.2026 und nach dem GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228). Für alle vor dem 01.01.2027 bewilligten Festzuschüsse gelten die alten Sätze weiter.',
         },
         {
           type: 'paragraph',
-          text: 'Nach dem Gesetz entfällt die Erhöhung auf 70 Prozent nur, wenn dein Gebisszustand regelmäßige Zahnpflege nicht erkennen lässt und du in den letzten fünf Jahren vor Behandlungsbeginn die Untersuchungen nicht regelmäßig wahrgenommen hast. Für die 75 Prozent musst du in den letzten zehn Kalenderjahren vor Behandlungsbeginn die Untersuchungen ohne Unterbrechung in Anspruch genommen haben.',
+          text: 'Nach dem Gesetz entfällt die Erhöhung auf 60 Prozent nur, wenn dein Gebisszustand regelmäßige Zahnpflege nicht erkennen lässt und du in den letzten fünf Jahren vor Behandlungsbeginn die Untersuchungen nicht regelmäßig wahrgenommen hast. Für die 65 Prozent musst du in den letzten zehn Kalenderjahren vor Behandlungsbeginn die Untersuchungen ohne Unterbrechung in Anspruch genommen haben.',
         },
       ],
     },
@@ -104,7 +106,7 @@ export const article = {
             },
             {
               lead: 'Eine einmalige Unterbrechung kann unschädlich sein.',
-              text: 'In begründeten Ausnahmefällen kann deine Kasse den Festzuschuss auf 75 Prozent erhöhen, wenn du deine Zähne regelmäßig gepflegt und in den letzten zehn Jahren die Untersuchungen nur mit einer einmaligen Unterbrechung wahrgenommen hast. Das ist eine Kann-Regel, die Entscheidung trifft deine Kasse, und du musst die Lücke begründen. Ab 2027 heißt es dort entsprechend 65 Prozent.',
+              text: 'In begründeten Ausnahmefällen kann deine Kasse den Festzuschuss auf 65 Prozent erhöhen, wenn du deine Zähne regelmäßig gepflegt und in den letzten zehn Jahren die Untersuchungen nur mit einer einmaligen Unterbrechung wahrgenommen hast. Das ist eine Kann-Regel, die Entscheidung trifft deine Kasse, und du musst die Lücke begründen.',
             },
           ],
         },
@@ -130,21 +132,21 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Nimm eine Krone auf einem hinteren Backenzahn, Regelversorgung aus Metall nach Befund 1.1 (398,39 EUR). Zwischen einem Heft ohne und einem Heft mit zehn Jahren liegen 59,76 EUR. Bei einer Brücke für eine Lücke mit einem fehlenden Zahn nach Befund 2.1 sind es 138,24 EUR (691,20 statt 552,96 EUR). Beides ist eine eigene Rechnung aus den Werten der Festzuschuss-Richtlinie des G-BA für 2026.',
+          text: 'Nimm eine Krone auf einem hinteren Backenzahn, Regelversorgung aus Metall nach Befund 1.1 (412,03 EUR). Zwischen einem Heft ohne und einem Heft mit zehn Jahren liegen 61,80 EUR. Bei einer Brücke für eine Lücke mit einem fehlenden Zahn nach Befund 2.1 sind es 142,97 EUR (619,52 statt 476,55 EUR). Beides ist eine eigene Rechnung aus den Werten der Festzuschuss-Richtlinie des G-BA für 2027.',
         },
         {
           type: 'costCard',
           title: 'Beispiel: dieselbe Krone mit und ohne Bonusheft',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit der Regelversorgung 2026 (398,39 EUR) und einer UKV ZahnPRIVAT 100 im ersten Kalenderjahr: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, die Zahnstaffel begrenzt die Erstattung im ersten Kalenderjahr auf bis zu 1.000 EUR.',
-          caption: 'Eigenanteil bei einer Metallkrone nach Befund 1.1, Festzuschuss bis 31.12.2026',
+          tariffLabel: 'Gerechnet mit der Regelversorgung 2027 (412,03 EUR) und einer UKV ZahnPRIVAT 100 im ersten Kalenderjahr: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, die Zahnstaffel begrenzt die Erstattung im ersten Kalenderjahr auf bis zu 1.000 EUR.',
+          caption: 'Eigenanteil bei einer Metallkrone nach Befund 1.1, Festzuschuss bei Bewilligung ab 01.01.2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Ohne Bonusheft (60 Prozent)', '239,03 EUR', '159,36 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['Bonusheft 5 Jahre (70 Prozent)', '278,87 EUR', '119,52 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['Bonusheft 10 Jahre (75 Prozent)', '298,79 EUR', '99,60 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Ohne Bonusheft (50 Prozent)', '206,02 EUR', '206,01 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Bonusheft 5 Jahre (60 Prozent)', '247,22 EUR', '164,81 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Bonusheft 10 Jahre (65 Prozent)', '267,82 EUR', '144,21 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
           ],
-          note: 'Beispielrechnung. Quelle: Festzuschuss-Richtlinie des G-BA, Beträge ab 01.01.2026 (Regelversorgung ohne Begleitleistungen). Annahmen: Die Rechnung entspricht genau der Regelversorgung, die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, es fehlte kein Zahn, kein Härtefall. Verbindlich sind der Bescheid deiner Kasse und die Tarifbedingungen.',
+          note: 'Beispielrechnung. Quelle: Festzuschuss-Richtlinie des G-BA, Beträge ab 01.01.2027 (Regelversorgung ohne Begleitleistungen). Annahmen: Die Rechnung entspricht genau der Regelversorgung, die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, es fehlte kein Zahn, kein Härtefall. Verbindlich sind der Bescheid deiner Kasse und die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -213,8 +215,8 @@ export const article = {
               text: 'Für Zahnreinigung, Füllungen oder eine Wurzelbehandlung bringt es keinen höheren Zuschuss. Bei Kronen, Brücken und der Versorgung auf einem Implantat erhöht es den Festzuschuss.',
             },
             {
-              lead: 'Ab 2027 sinken die Sätze.',
-              text: 'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 Prozent. Maßgeblich ist das Datum der Bewilligung durch die Kasse. Die Euro-Beträge für 2027 setzt der G-BA neu fest.',
+              lead: 'Seit 2027 sind die Sätze niedriger.',
+              text: 'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 Prozent statt vorher 60, 70 und 75 Prozent. Maßgeblich ist das Datum der Bewilligung durch die Kasse.',
             },
             {
               lead: 'Ein Zahntarif ersetzt das Bonusheft nicht.',
@@ -240,7 +242,7 @@ export const article = {
     {
       question: 'Wie viel mehr zahlt die Kasse mit Bonusheft?',
       answer:
-        'Bis 31.12.2026 bewilligte Festzuschüsse betragen 60 Prozent der Regelversorgung, mit lückenlosem Bonusheft über 5 Jahre 70 und über 10 Jahre 75 Prozent. Bei einer Metallkrone nach Befund 1.1 sind das 2026 239,03, 278,87 und 298,79 EUR.',
+        'Seit dem 1. Januar 2027 beträgt der Festzuschuss 50 Prozent der Regelversorgung, mit lückenlosem Bonusheft über 5 Jahre 60 und über 10 Jahre 65 Prozent. Bei einer Metallkrone nach Befund 1.1 sind das 2027 206,02, 247,22 und 267,82 EUR.',
     },
     {
       question: 'Wie oft muss ich zum Zahnarzt, damit das Bonusheft zählt?',
@@ -250,7 +252,7 @@ export const article = {
     {
       question: 'Was passiert, wenn ich ein Jahr vergessen habe?',
       answer:
-        'Das Jahr 2020 zählt nicht gegen dich. Bei einer sonstigen einmaligen Unterbrechung innerhalb von zehn Jahren kann deine Kasse in einem begründeten Ausnahmefall trotzdem 75 Prozent zahlen. Das ist eine Kann-Regel, und du musst die Lücke begründen.',
+        'Das Jahr 2020 zählt nicht gegen dich. Bei einer sonstigen einmaligen Unterbrechung innerhalb von zehn Jahren kann deine Kasse in einem begründeten Ausnahmefall trotzdem 65 Prozent zahlen. Das ist eine Kann-Regel, und du musst die Lücke begründen.',
     },
     {
       question: 'Mein Bonusheft ist verloren. Was nun?',
@@ -258,9 +260,9 @@ export const article = {
         'Nach der KZBV kann dein Zahnarzt ein neues Heft ausfüllen und fehlende Stempel nachtragen, wenn die Untersuchung in der Patientenkartei dokumentiert ist. Nach einem Praxiswechsel legst du das alte Heft zusammen mit dem zweiten Heft vor.',
     },
     {
-      question: 'Was ändert sich beim Bonusheft 2027?',
+      question: 'Was hat sich beim Bonusheft 2027 geändert?',
       answer:
-        'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50 Prozent, mit Bonusheft 60 oder 65 Prozent. Für vor dem 01.01.2027 bewilligte Festzuschüsse gelten die bisherigen 60, 70 und 75 Prozent. Der Härtefall bleibt bei 100 Prozent der Regelversorgung.',
+        'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50 Prozent, mit Bonusheft 60 oder 65 Prozent. Für vor dem 01.01.2027 bewilligte Festzuschüsse gelten weiter 60, 70 und 75 Prozent. Der Härtefall bleibt bei 100 Prozent der Regelversorgung.',
     },
     {
       question: 'Ist das Bonusheft dasselbe wie das Bonusprogramm meiner Kasse?',
@@ -289,8 +291,8 @@ export const article = {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '06.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',
@@ -314,11 +316,11 @@ export const article = {
         accessedAt: '06.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '06.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Bonusprogramm der IKK classic',

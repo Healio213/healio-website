@@ -62,6 +62,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
   listTitle: 'Babybonus Krankenkasse 2026: wer zahlt was',
@@ -144,7 +146,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR Zuschuss, und mit wenigen weiteren Maßnahmen ist der Höchstbetrag erreicht. In der Regel sind 400 bis 500 EUR zu erwarten, das ist unsere Einschätzung aus der Beratung und ausdrücklich keine Belegzahl. Dagegen steht der Zusatzbeitrag von 3,85 Prozent, den die IKK classic 2026 verlangt, und wer wechselt, rechnet beides gegeneinander.',
+          text: 'Bei der IKK classic sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR Zuschuss, und mit wenigen weiteren Maßnahmen ist der Höchstbetrag erreicht. In der Regel sind 400 bis 500 EUR zu erwarten, das ist unsere Einschätzung aus der Beratung und ausdrücklich keine Belegzahl. Dagegen steht der Zusatzbeitrag von 3,85 Prozent, den die IKK classic 2027 verlangt, und wer wechselt, rechnet beides gegeneinander.',
         },
         {
           type: 'paragraph',
@@ -196,7 +198,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Entscheidend ist die Gegenrechnung mit dem Zusatzbeitrag. Er beträgt laut amtlicher Liste des GKV-Spitzenverbands, Stand 05.10.2026, bei der TK 2,69 Prozent, bei der AOK Hessen 2,98 Prozent, bei der AOK PLUS 3,10 Prozent, bei der DAK 3,20 Prozent, bei der Barmer und der AOK Rheinland/Hamburg 3,29 Prozent, bei der mkk 3,50 Prozent und bei der IKK classic 3,85 Prozent.',
+          text: 'Entscheidend ist die Gegenrechnung mit dem Zusatzbeitrag. Er beträgt laut amtlicher Liste des GKV-Spitzenverbands, Stand 01.01.2027, bei der TK 2,69 Prozent, bei der AOK Hessen 3,18 Prozent, bei der DAK 3,20 Prozent, bei der Barmer und der AOK Rheinland/Hamburg 3,29 Prozent, bei der AOK PLUS 3,38 Prozent, bei der mkk 3,50 Prozent und bei der IKK classic 3,85 Prozent.',
         },
         {
           type: 'paragraph',
@@ -418,8 +420,8 @@ export const article = {
         label: 'Krankenkassenliste mit Zusatzbeiträgen',
         publisher: 'GKV-Spitzenverband',
         href: 'https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp',
-        stand: '05.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Listenstand 01.01.2027',
+        accessedAt: '01.01.2027',
         note: 'Abzug der Liste in KassenBoost, Stand der Seite 05.10.2026',
       },
       {
@@ -441,7 +443,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den Satzungen, ausgewertet im August 2026, und den genannten Quellen vom 7. Oktober 2026, Satzungen ändern sich. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den Satzungen, ausgewertet im August 2026, und den genannten Quellen mit dem dort genannten Stand, Satzungen ändern sich. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

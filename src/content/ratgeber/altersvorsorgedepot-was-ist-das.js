@@ -5,10 +5,12 @@ export const article = makeAltersvorsorgeArticle({
     cluster: 'grundlagen',
     audience: 'standard',
     nextStep: 'webinar',
+    updatedAt: '2027-01-01',
+    updatedAtLabel: '1. Januar 2027',
     metaTitle: 'Was ist das Altersvorsorgedepot? Konzept ab 2027',
     metaDescription: 'Das Altersvorsorgedepot verständlich erklärt: Förderung, Anlage ohne Garantie, Geldbindung und Unterschiede zum gewöhnlichen ETF-Depot.',
     headline: 'Was ist das Altersvorsorgedepot und wie funktioniert es?',
-    lead: 'Das Altersvorsorgedepot ist ein neuer Rahmen für staatlich gefördertes Sparen für die Rente. Ab 1. Januar 2027 können Anbieter solche Verträge anbieten. Du legst darin Geld in zugelassene Anlagen an und kannst bei erfüllten Voraussetzungen Zulagen erhalten. Das Depot hat keine Beitragsgarantie; dein Geld bleibt grundsätzlich für die Altersvorsorge gebunden.',
+    lead: 'Das Altersvorsorgedepot ist ein neuer Rahmen für staatlich gefördertes Sparen für die Rente. Seit dem 1. Januar 2027 können Anbieter solche Verträge anbieten. Du legst darin Geld in zugelassene Anlagen an und kannst bei erfüllten Voraussetzungen Zulagen erhalten. Das Depot hat keine Beitragsgarantie; dein Geld bleibt grundsätzlich für die Altersvorsorge gebunden.',
     listTeaser: 'Das Konzept, die drei Produktwege und der Unterschied zu einem gewöhnlichen Wertpapierdepot.',
     sections: [
       {
@@ -57,7 +59,7 @@ export const article = makeAltersvorsorgeArticle({
             { lead: 'Vertrag:', text: 'Welche Kosten, Anlagen, Garantien und Möglichkeiten zum Ruhenlassen enthält das Angebot?' },
             { lead: 'Auszahlung:', text: 'Brauche ich eine lebenslange Zahlung oder passt ein zeitlich begrenzter Plan zu meinen übrigen Alterseinkünften?' },
           ] },
-          { type: 'paragraph', text: 'Mit diesen Antworten kannst du Angebote vergleichen, ohne dich allein von einer hohen Zulagenzahl leiten zu lassen. Bis zum Produktstart lassen sich Unterlagen ordnen und Grundlagen klären. Eine Vormerkung für Informationen oder ein Webinar ersetzt weder die Prüfung deiner Förderberechtigung noch einen späteren Vertragsabschluss.' },
+          { type: 'paragraph', text: 'Mit diesen Antworten kannst du Angebote vergleichen, ohne dich allein von einer hohen Zulagenzahl leiten zu lassen. Vor einem Abschluss lassen sich Unterlagen ordnen und Grundlagen klären. Eine Vormerkung für Informationen oder ein Webinar ersetzt weder die Prüfung deiner Förderberechtigung noch einen späteren Vertragsabschluss.' },
         ],
       },
     ],

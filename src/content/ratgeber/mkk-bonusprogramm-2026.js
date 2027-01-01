@@ -57,8 +57,8 @@ export const article = {
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 8,
 
   listTitle: 'mkk Bonusprogramm 2026: alle Maßnahmen, Zuschuss zur Zusatzversicherung und Fristen',
@@ -310,7 +310,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,50 Prozent bei der mkk (Stand 05.10.2026), also 0,35 Prozentpunkte mehr, und diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Die mkk zahlt den Zuschuss nur beim Vollständigkeitsbonus, mit höchstens 100 EUR statt 70 EUR Geld, während die IKK classic beim Zuschuss jede Bonusmaßnahme verdreifacht; ein höherer Faktor ist aber nicht dasselbe wie ein höherer Euro-Betrag.',
+          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,50 Prozent bei der mkk (Stand 01.01.2027), also 0,35 Prozentpunkte mehr, und diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Die mkk zahlt den Zuschuss nur beim Vollständigkeitsbonus, mit höchstens 100 EUR statt 70 EUR Geld, während die IKK classic beim Zuschuss jede Bonusmaßnahme verdreifacht; ein höherer Faktor ist aber nicht dasselbe wie ein höherer Euro-Betrag.',
         },
         {
           type: 'segments',

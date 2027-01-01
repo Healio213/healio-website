@@ -99,7 +99,7 @@ export default {
       { icon: 'abstimmen', titel: 'Zwei Verträge abstimmen', text: 'Wir planen beide Beiträge so, dass die Zulage des mitgeförderten Partners nicht liegen bleibt.' },
     ],
     ablaufzeile: 'Sucht euch einen Termin aus, an dem ihr beide könnt.',
-    startzeile: 'Neue Verträge für beide Partner gibt es ab 1. Januar 2027. Gerechnet wird je Beitragsjahr.',
+    startzeile: 'Neue Verträge für beide Partner dürfen seit dem 1. Januar 2027 angeboten werden. Gerechnet wird je Beitragsjahr.',
     knopfTermin: 'Paarrechnung vorab schicken',
     knopfRueckruf: 'Rückruf für uns beide',
   },

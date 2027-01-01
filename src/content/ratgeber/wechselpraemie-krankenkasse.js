@@ -229,7 +229,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "Zusatzbeiträge 2026",
+              "title": "Zusatzbeiträge 2027",
               "text": "Aktuelle Beiträge und eigenen Anteil vergleichen.",
               "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
               "icon": "comparison",

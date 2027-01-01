@@ -25,10 +25,12 @@ export const article = {
 
   metaTitle: 'Zahnkrone Kosten: Arten, Festzuschuss, Eigenanteil | Healio',
   metaDescription:
-    'Metall, verblendet oder Vollkeramik: was eine Zahnkrone kostet, welchen Festzuschuss die Kasse 2026 und ab 2027 zahlt und was am Ende für dich bleibt.',
+    'Metall, verblendet oder Vollkeramik: was eine Zahnkrone kostet, welchen Festzuschuss die Kasse 2027 zahlt und was am Ende für dich bleibt.',
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 10,
 
   listTitle: 'Zahnkrone: Arten, Kosten und Festzuschuss',
@@ -45,16 +47,16 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'dental',
     facts: [
-      { value: '398,39 EUR', label: 'Regelversorgung Metallkrone 2026 laut G-BA' },
-      { value: '239,03 EUR', label: 'Festzuschuss dafür ohne Bonusheft (60 Prozent)' },
-      { value: '298,79 EUR', label: 'mit 10 Jahren lückenlosem Bonusheft (75 Prozent)' },
+      { value: '412,03 EUR', label: 'Regelversorgung Metallkrone 2027 laut G-BA' },
+      { value: '206,02 EUR', label: 'Festzuschuss dafür ohne Bonusheft (50 Prozent)' },
+      { value: '267,82 EUR', label: 'mit 10 Jahren lückenlosem Bonusheft (65 Prozent)' },
     ],
     text: 'Was über die Regelversorgung hinausgeht, etwa eine Vollkeramikkrone, zahlst du selbst. Den Betrag nennt dein Heil- und Kostenplan.',
     path: { to: '/zahn#zahn-check', text: 'Krone angeraten oder geplant?', label: 'Zahn-Check starten' },
   },
 
   lead:
-    'Eine Zahnkrone gehört zum Zahnersatz, deshalb gibt die Kasse dafür einen Festzuschuss. Er richtet sich nach der Regelversorgung für deinen Befund, bei einem hinteren Backenzahn einer Metallkrone aus Nichtedelmetall, und nicht nach der Krone, die du wählst. Wie viel das 2026 ist, was eine Verblend- oder Vollkeramikkrone für dich ändert und was ein Zahntarif übernimmt, steht unten.',
+    'Eine Zahnkrone gehört zum Zahnersatz, deshalb gibt die Kasse dafür einen Festzuschuss. Er richtet sich nach der Regelversorgung für deinen Befund, bei einem hinteren Backenzahn einer Metallkrone aus Nichtedelmetall, und nicht nach der Krone, die du wählst. Wie viel das 2027 ist, was eine Verblend- oder Vollkeramikkrone für dich ändert und was ein Zahntarif übernimmt, steht unten.',
 
   sections: [
     {
@@ -74,7 +76,7 @@ export const article = {
             [
               'Metallische Vollkrone',
               'Nichtedelmetall, Regelversorgung, im Seitenzahnbereich üblich',
-              '398,39 EUR laut G-BA 2026, rund 366 EUR laut Verbraucherzentrale 2024',
+              '412,03 EUR laut G-BA 2027, rund 366 EUR laut Verbraucherzentrale 2024',
               'Befund 1.1',
             ],
             [
@@ -92,7 +94,7 @@ export const article = {
             [
               'Teilkrone',
               'Metall, bei großen Substanzdefekten mit erhaltener Zahnsubstanz außen oder innen',
-              'Metallische Teilkrone als Regelversorgung 457,27 EUR laut G-BA 2026, andere Materialien laut Heil- und Kostenplan',
+              'Metallische Teilkrone als Regelversorgung 472,92 EUR laut G-BA 2027, andere Materialien laut Heil- und Kostenplan',
               'Befund 1.2',
             ],
           ],
@@ -111,18 +113,18 @@ export const article = {
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Festzuschuss 2026 für Kronen in Euro je Zahn, Festzuschuss-Richtlinie des G-BA, gültig ab 01.01.2026',
-          head: ['Befund', 'Ohne Bonusheft (60 Prozent)', 'Bonusheft 5 Jahre (70 Prozent)', 'Bonusheft 10 Jahre (75 Prozent)'],
+          caption: 'Festzuschuss 2027 für Kronen in Euro je Zahn, Festzuschuss-Richtlinie des G-BA, gültig ab 01.01.2027',
+          head: ['Befund', 'Ohne Bonusheft (50 Prozent)', 'Bonusheft 5 Jahre (60 Prozent)', 'Bonusheft 10 Jahre (65 Prozent)'],
           rows: [
-            ['1.1 Metallische Vollkrone', '239,03 EUR', '278,87 EUR', '298,79 EUR'],
-            ['1.2 Teilkrone', '274,36 EUR', '320,09 EUR', '342,95 EUR'],
-            ['1.3 Verblendung (Zähne 15 bis 25 und 34 bis 44)', '80,66 EUR', '94,11 EUR', '100,83 EUR'],
+            ['1.1 Metallische Vollkrone', '206,02 EUR', '247,22 EUR', '267,82 EUR'],
+            ['1.2 Teilkrone', '236,46 EUR', '283,75 EUR', '307,40 EUR'],
+            ['1.3 Verblendung (Zähne 15 bis 25 und 34 bis 44)', '69,52 EUR', '83,42 EUR', '90,37 EUR'],
           ],
-          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, gegengeprüft mit dem Festzuschuss-Kompendium der KZBV. Ohne Begleitleistungen wie Betäubung oder Röntgen, die gesondert abgerechnet werden.',
+          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027. Ohne Begleitleistungen wie Betäubung oder Röntgen, die gesondert abgerechnet werden.',
         },
         {
           type: 'paragraph',
-          text: 'Im Härtefall zahlt die Kasse zusätzlich 40 Prozent der Regelversorgung, höchstens die tatsächlichen Kosten. Bei Befund 1.1 sind das zusammen 398,39 EUR. Ob du darunter fällst, hängt unter anderem von deinem Einkommen oder dem Bezug bestimmter Sozialleistungen ab.',
+          text: 'Im Härtefall zahlt die Kasse zusätzlich 50 Prozent der Regelversorgung, höchstens die tatsächlichen Kosten. Bei Befund 1.1 sind das zusammen 412,03 EUR. Ob du darunter fällst, hängt unter anderem von deinem Einkommen oder dem Bezug bestimmter Sozialleistungen ab.',
         },
       ],
     },
@@ -136,7 +138,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Ein Beispiel für 2026 ohne Bonusheft: Im Verblendbereich ist die Verblendkrone Regelversorgung, der Festzuschuss besteht dort aus Befund 1.1 und Befund 1.3, also 239,03 EUR plus 80,66 EUR gleich 319,69 EUR (eigene Rechnung aus den Werten der Tabelle). Was dein Zahnarzt für die Krone ansetzt, abzüglich dieses Betrags, ist dein Eigenanteil.',
+          text: 'Ein Beispiel für 2027 ohne Bonusheft: Im Verblendbereich ist die Verblendkrone Regelversorgung, der Festzuschuss besteht dort aus Befund 1.1 und Befund 1.3, also 206,02 EUR plus 69,52 EUR gleich 275,54 EUR (eigene Rechnung aus den Werten der Tabelle). Was dein Zahnarzt für die Krone ansetzt, abzüglich dieses Betrags, ist dein Eigenanteil.',
         },
         {
           type: 'segments',
@@ -155,7 +157,7 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Mit lückenlosem Bonusheft steigt der Festzuschuss. Bei einer Metallkrone sind das 39,84 EUR mehr nach fünf Jahren (278,87 statt 239,03 EUR) und 59,76 EUR mehr nach zehn Jahren (298,79 EUR), eigene Rechnung aus den Werten der Tabelle. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 Prozent. Die Regeln für das Heft stehen im Ratgeber ' },
+            { text: 'Mit lückenlosem Bonusheft steigt der Festzuschuss. Bei einer Metallkrone sind das 41,20 EUR mehr nach fünf Jahren (247,22 statt 206,02 EUR) und 61,80 EUR mehr nach zehn Jahren (267,82 EUR), eigene Rechnung aus den Werten der Tabelle. Für Festzuschüsse, die bis zum 31.12.2026 bewilligt wurden, gelten noch 60, 70 und 75 Prozent. Die Regeln für das Heft stehen im Ratgeber ' },
             { text: 'Bonusheft beim Zahnarzt', to: '/ratgeber/bonusheft-zahnarzt' },
             { text: '.' },
           ],
@@ -175,14 +177,14 @@ export const article = {
           title: 'Beispiel: Zahnkrone mit und ohne Tarif',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100 im ersten Kalenderjahr: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, die Zahnstaffel begrenzt die Erstattung im ersten Kalenderjahr auf bis zu 1.000 EUR.',
-          caption: 'Eigenanteil bei einer Krone, Festzuschuss bis 31.12.2026',
+          caption: 'Eigenanteil bei einer Krone, Festzuschuss bei Bewilligung ab 01.01.2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Metallkrone, 398,39 EUR, ohne Bonusheft', '239,03 EUR', '159,36 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['Metallkrone, 398,39 EUR, Bonusheft 10 Jahre', '298,79 EUR', '99,60 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['Verblendkrone im Verblendbereich, Kosten laut deinem Plan, ohne Bonusheft', '319,69 EUR', 'Plankosten minus 319,69 EUR', 'Tarif erstattet den erstattungsfähigen Rest, im ersten Kalenderjahr bis 1.000 EUR'],
+            ['Metallkrone, 412,03 EUR, ohne Bonusheft', '206,02 EUR', '206,01 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Metallkrone, 412,03 EUR, Bonusheft 10 Jahre', '267,82 EUR', '144,21 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Verblendkrone im Verblendbereich, Kosten laut deinem Plan, ohne Bonusheft', '275,54 EUR', 'Plankosten minus 275,54 EUR', 'Tarif erstattet den erstattungsfähigen Rest, im ersten Kalenderjahr bis 1.000 EUR'],
           ],
-          note: 'Beispielrechnung, Festzuschuss 2026 nach der Festzuschuss-Richtlinie des G-BA (Regelversorgung 398,39 EUR ohne Begleitleistungen, Verblendkrone als Summe der Befunde 1.1 und 1.3, eigene Rechnung). Annahmen: Die Rechnung der Metallkrone entspricht genau der Regelversorgung, die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, es fehlte kein Zahn, kein Härtefall. Verbindlich sind der Bescheid deiner Kasse und die Tarifbedingungen.',
+          note: 'Beispielrechnung, Festzuschuss 2027 nach der Festzuschuss-Richtlinie des G-BA (Regelversorgung 412,03 EUR ohne Begleitleistungen, Verblendkrone als Summe der Befunde 1.1 und 1.3, eigene Rechnung). Annahmen: Die Rechnung der Metallkrone entspricht genau der Regelversorgung, die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, es fehlte kein Zahn, kein Härtefall. Verbindlich sind der Bescheid deiner Kasse und die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -278,12 +280,12 @@ export const article = {
     {
       question: 'Was kostet eine Zahnkrone?',
       answer:
-        'Die Regelversorgung, eine Metallkrone aus Nichtedelmetall, hat 2026 laut G-BA einen Betrag von 398,39 EUR, ohne Begleitleistungen wie Betäubung oder Röntgen. Die Verbraucherzentrale nannte 2024 rund 366 EUR. Für Verblend- und Vollkeramikkronen nennt der Heil- und Kostenplan deiner Praxis den Betrag, er hängt von Material, Labor und Gebührensatz ab.',
+        'Die Regelversorgung, eine Metallkrone aus Nichtedelmetall, hat 2027 laut G-BA einen Betrag von 412,03 EUR, ohne Begleitleistungen wie Betäubung oder Röntgen. Die Verbraucherzentrale nannte 2024 rund 366 EUR. Für Verblend- und Vollkeramikkronen nennt der Heil- und Kostenplan deiner Praxis den Betrag, er hängt von Material, Labor und Gebührensatz ab.',
     },
     {
       question: 'Wie viel zahlt die Krankenkasse für eine Krone?',
       answer:
-        'Bei Bewilligung bis Ende 2026 zahlt die Kasse einen Festzuschuss von 60 Prozent der Regelversorgung, mit lückenlosem Bonusheft 70 oder 75 Prozent. Für eine Metallkrone nach Befund 1.1 sind das 2026 zwischen 239,03 und 298,79 EUR. Im Verblendbereich kommt für die Verblendung der Befund 1.3 dazu.',
+        'Seit dem 1. Januar 2027 zahlt die Kasse einen Festzuschuss von 50 Prozent der Regelversorgung, mit lückenlosem Bonusheft 60 oder 65 Prozent. Für eine Metallkrone nach Befund 1.1 sind das 2027 zwischen 206,02 und 267,82 EUR. Im Verblendbereich kommt für die Verblendung der Befund 1.3 dazu.',
     },
     {
       question: 'Warum zahlt die Kasse bei Vollkeramik nicht mehr?',
@@ -293,12 +295,12 @@ export const article = {
     {
       question: 'Was ist der Unterschied zwischen Krone und Teilkrone?',
       answer:
-        'Eine Teilkrone kommt nach der Festzuschuss-Richtlinie bei einem Zahn mit großen Substanzdefekten in Frage, bei dem Zahnsubstanz außen oder innen erhalten ist. Dafür gilt der Befund 1.2. Der Festzuschuss beträgt 2026 ohne Bonusheft 274,36 EUR. Welche Versorgung bei dir passt, entscheidet dein Zahnarzt.',
+        'Eine Teilkrone kommt nach der Festzuschuss-Richtlinie bei einem Zahn mit großen Substanzdefekten in Frage, bei dem Zahnsubstanz außen oder innen erhalten ist. Dafür gilt der Befund 1.2. Der Festzuschuss beträgt 2027 ohne Bonusheft 236,46 EUR. Welche Versorgung bei dir passt, entscheidet dein Zahnarzt.',
     },
     {
-      question: 'Was ändert sich bei Kronen 2027?',
+      question: 'Was hat sich bei Kronen 2027 geändert?',
       answer:
-        'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, sinken die Prozentsätze auf 50, mit Bonusheft auf 60 oder 65 Prozent. Für vor dem 01.01.2027 bewilligte Festzuschüsse gelten die bisherigen 60, 70 oder 75 Prozent. Die Euro-Beträge für 2027 setzt der G-BA neu fest.',
+        'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, sind die Prozentsätze auf 50 gesunken, mit Bonusheft auf 60 oder 65 Prozent. Für vor dem 01.01.2027 bewilligte Festzuschüsse gelten weiter 60, 70 oder 75 Prozent. Auch die Euro-Beträge der Regelversorgung hat der G-BA angepasst, bei einer Metallkrone von 398,39 auf 412,03 EUR.',
     },
     {
       question: 'Zahlt die Zahnzusatzversicherung eine Krone, die schon angeraten ist?',
@@ -324,11 +326,11 @@ export const article = {
     intro: 'Festzuschüsse, Befunde und Fristen stammen aus Gesetz und Richtlinien, die Kronenarten und Kosten aus den Patienteninformationen von KZBV und Verbraucherzentrale.',
     items: [
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '06.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Festzuschuss-Kompendium Schwere Kost für leichteres Arbeiten',
@@ -355,8 +357,8 @@ export const article = {
         label: 'SGB V § 55 und § 56 Festzuschüsse, Regelversorgung und Mehrkosten',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: '§ 55 in der Fassung bis 31.12.2026',
-        accessedAt: '06.10.2026',
+        stand: '§ 55 in der Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',

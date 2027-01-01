@@ -14,8 +14,8 @@
 
 export const article = {
   rechner: false,
-  updatedAtLabel: "27. Oktober 2026",
-  updatedAt: "2026-10-27",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   slug: 'krankenkassen-bonus-zusatzversicherung',
   kind: 'advertorial',
 
@@ -121,7 +121,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Erstens: Die Bonusprogramme unterscheiden sich stark. Es gibt 93 gesetzliche Krankenkassen in Deutschland (Stand Anfang 2026), und zwischen der besten und der schwächsten liegen mehrere hundert Euro im Jahr. Bei der eigenen Kasse nachzusehen lohnt sich also doppelt.',
+          text: 'Erstens: Die Bonusprogramme unterscheiden sich stark. Es gibt 90 gesetzliche Krankenkassen in Deutschland (Liste des GKV-Spitzenverbands, Stand 1. Januar 2027), und zwischen der besten und der schwächsten liegen mehrere hundert Euro im Jahr. Bei der eigenen Kasse nachzusehen lohnt sich also doppelt.',
         },
         {
           type: 'paragraph',

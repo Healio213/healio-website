@@ -159,7 +159,7 @@ test('FAQ: sechs Fragen (Frage 7 bleibt draußen), Schema gleich sichtbarem Text
   assert.deepEqual(brotkrume.itemListElement.map((element) => element.name), ['Schwangerschaft', 'Baby geplant']);
   assert.equal(brotkrume.itemListElement[0].item, 'https://healio.de/schwangerschaft');
   // Beispiel aus Frage 1 stimmt mit der Rechenregel überein
-  const r = berechneStichtage({ jahr: 2026, monat: 12, tag: 1 });
+  const r = berechneStichtage({ jahr: 2027, monat: 2, tag: 1 });
   assert.ok(seite.faq[0].answer.includes(`endet die Wartezeit am ${formatiereDatum(r.bayerische.wartezeitBis)}`));
   assert.ok(seite.faq[0].answer.includes(`Ab dem ${formatiereDatum(r.bayerische.entbindungAb)}`));
 });

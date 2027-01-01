@@ -8,7 +8,7 @@ export const article = makeAltersvorsorgeArticle({
     metaTitle: 'Kinderzulage: Welcher Elternteil bekommt sie? | Healio',
     metaDescription: 'Die Zuordnung der Kinderzulage unterscheidet sich 2027 und ab 2028. Was verheiratete, unverheiratete und getrennte Eltern vor einem Antrag prüfen sollten.',
     headline: 'Welcher Elternteil bekommt die Kinderzulage im Altersvorsorgedepot?',
-    lead: 'Du und der andere Elternteil habt beide einen Altersvorsorgevertrag, aber die Kinderzulage gibt es für jedes Kind nur einmal. Wer sie bekommt, hängt vom Beitragsjahr und eurer Familienkonstellation ab. Besonders wichtig: Die neue Zuordnung nach dem Kindergeldempfänger gilt bei zusammenlebenden verheirateten Eltern erst ab 2028. Für den Start 2027 solltest du deshalb nicht einfach die spätere Regel übernehmen.',
+    lead: 'Du und der andere Elternteil habt beide einen Altersvorsorgevertrag, aber die Kinderzulage gibt es für jedes Kind nur einmal. Wer sie bekommt, hängt vom Beitragsjahr und eurer Familienkonstellation ab. Besonders wichtig: Die neue Zuordnung nach dem Kindergeldempfänger gilt bei zusammenlebenden verheirateten Eltern erst ab 2028. Für das Jahr 2027 solltest du deshalb nicht einfach die spätere Regel übernehmen.',
     listTeaser: '2027 und 2028 auseinanderhalten, Kindergeldunterlagen prüfen und die Kinderzulage dem richtigen Vertrag zuordnen.',
     sections: [
       { id: 'kurz-gesagt', heading: 'Kurz gesagt', blocks: [

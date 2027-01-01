@@ -13,6 +13,8 @@ export const article = {
   "metaDescription": "Zuzahlungsbefreiung bei der IKK classic: der offizielle Antrag, nötige Nachweise, jährliche Belastungsgrenze und die Alternative zur Belegsammlung.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Zuzahlungsbefreiung IKK: Formular finden und Antrag vorbereiten",
   "listTeaser": "Für IKK-classic-Mitglieder: der aktuelle Antragsweg und was bei Quittungen, Einkommen und Vorauszahlung zählt.",
@@ -82,7 +84,7 @@ export const article = {
         "label": "§ 61 SGB V: Zuzahlungen",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -264,11 +266,11 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für 2026 gilt: Bei Arznei- und Verbandmitteln liegt die allgemeine gesetzliche Zuzahlung bei zehn Prozent des Abgabepreises, mindestens fünf und höchstens zehn EUR, aber nie über den tatsächlichen Kosten. Für Heilmittel kommen zehn Prozent der Kosten und zehn EUR je Verordnung zusammen. Bei vollstationärer Behandlung ab 18 Jahren beträgt die Krankenhauszuzahlung zehn EUR je Kalendertag für höchstens 28 Tage im Kalenderjahr. Diese gesetzlichen Beträge sind keine frei kalkulierten Behandlungspreise und müssen von sonstigen Rechnungspositionen getrennt werden."
+          "text": "Seit dem 1. Januar 2027 gilt: Bei Arznei- und Verbandmitteln liegt die allgemeine gesetzliche Zuzahlung bei zehn Prozent des Abgabepreises, mindestens 7,50 und höchstens 15 EUR, aber nie über den tatsächlichen Kosten. Für Heilmittel kommen zehn Prozent der Kosten und 15 EUR je Verordnung zusammen. Bei vollstationärer Behandlung ab 18 Jahren beträgt die Krankenhauszuzahlung 15 EUR je Kalendertag für höchstens 28 Tage im Kalenderjahr. Diese gesetzlichen Beträge sind keine frei kalkulierten Behandlungspreise und müssen von sonstigen Rechnungspositionen getrennt werden."
         },
         {
           "type": "paragraph",
-          "text": "Ab dem 1. Januar 2027 steigt bei Arzneimitteln die Untergrenze auf 7,50 und die Obergrenze auf 15 EUR; 10 Prozent und die Begrenzung auf den tatsächlichen Preis bleiben bestehen. Vollstationär beträgt die Zuzahlung dann 15 EUR je Tag bei weiterhin höchstens 28 Tagen. Bei Heilmitteln sind es 10 Prozent der Kosten plus 15 EUR je Verordnung. Das bereits verkündete Gesetz ändert diese Beträge, nicht die jährliche Belastungsgrenze von zwei beziehungsweise einem Prozent."
+          "text": "Bis Ende 2026 waren die Beträge niedriger: bei Arzneimitteln mindestens 5 und höchstens 10 EUR, im Krankenhaus 10 EUR je Tag und bei Heilmitteln 10 EUR je Verordnung. Beantragst du die Befreiung noch für 2026, zählen deine Belege mit diesen Beträgen. Die jährliche Belastungsgrenze von zwei beziehungsweise einem Prozent ist gleich geblieben."
         },
         {
           "type": "paragraph",
@@ -352,7 +354,7 @@ export const article = {
     }
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der offizielle IKK-Antrag ist der Einstieg, die persönliche Belastungsgrenze das Ergebnis der Prüfung. Eine private Gesundheitsrechnung zählt nicht automatisch als gesetzliche Zuzahlung. IKK-classic-Mitglieder und Mitglieder anderer IKK müssen die jeweils eigene Kasse ansprechen.",
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };
 
 export default article;

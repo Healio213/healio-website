@@ -16,12 +16,14 @@ export const article = {
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
   "metaTitle": "Zuzahlungsbefreiung Krankenkasse: Grenze und Antrag | Healio",
-  "metaDescription": "Zuzahlungsbefreiung: 2- oder 1-Prozent-Grenze, Freibeträge 2026, Antrag und Beispiele. Welche Zuzahlungen ab 2027 steigen und was der Tarif trägt.",
+  "metaDescription": "Zuzahlungsbefreiung: 2- oder 1-Prozent-Grenze, Freibeträge 2027, Antrag und Beispiele. Welche Zuzahlungen seit Januar höher sind und was der Tarif trägt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 9,
   "listTitle": "Zuzahlungsbefreiung: Belastungsgrenze, Belege und Antrag",
-  "listTeaser": "Wie hoch deine Belastungsgrenze ist, was als Zuzahlung zählt, wie du den Antrag stellst und was sich 2027 ändert, mit Rechenbeispielen und den Regeln im Gesetzestext.",
+  "listTeaser": "Wie hoch deine Belastungsgrenze ist, was als Zuzahlung zählt, wie du den Antrag stellst und was seit Januar 2027 gilt, mit Rechenbeispielen und den Regeln im Gesetzestext.",
   "headline": "Zuzahlungsbefreiung bei der Krankenkasse: Belastungsgrenze, Belege und Antrag",
   "author": "frank-steinfurt",
   "toc": "auto",
@@ -50,7 +52,7 @@ export const article = {
       "label": "Ambulanten Tarif ansehen"
     }
   },
-  "lead": "Deine gesetzlichen Zuzahlungen sind im Kalenderjahr auf 2 Prozent der anrechenbaren jährlichen Bruttoeinnahmen nach Angehörigenfreibeträgen begrenzt. Bei erfüllten Voraussetzungen für eine schwerwiegende chronische Krankheit beträgt die Grenze 1 Prozent (§ 62 SGB V). Den Antrag stellst du bei deiner eigenen Krankenkasse. Wie die Grenze entsteht, welche Beträge zählen und was ab 2027 gilt, liest du hier.",
+  "lead": "Deine gesetzlichen Zuzahlungen sind im Kalenderjahr auf 2 Prozent der anrechenbaren jährlichen Bruttoeinnahmen nach Angehörigenfreibeträgen begrenzt. Bei erfüllten Voraussetzungen für eine schwerwiegende chronische Krankheit beträgt die Grenze 1 Prozent (§ 62 SGB V). Den Antrag stellst du bei deiner eigenen Krankenkasse. Wie die Grenze entsteht, welche Beträge zählen und was seit Januar 2027 gilt, liest du hier.",
   "sections": [
     {
       "id": "grenze",
@@ -62,7 +64,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Zuzahlungen sind die Eigenanteile, die bei Arzneimitteln, Heilmitteln, Hilfsmitteln, Krankenhaus, Fahrten und ähnlichen Kassenleistungen anfallen. Wie hoch sie sind, regelt § 61 SGB V. Bis Ende 2026 und ab dem 01.01.2027 gelten diese Werte:"
+          "text": "Zuzahlungen sind die Eigenanteile, die bei Arzneimitteln, Heilmitteln, Hilfsmitteln, Krankenhaus, Fahrten und ähnlichen Kassenleistungen anfallen. Wie hoch sie sind, regelt § 61 SGB V. Seit dem 01.01.2027 gelten höhere Werte. Die Tabelle zeigt sie neben den alten:"
         },
         {
           "type": "table",
@@ -90,7 +92,7 @@ export const article = {
               "10 Prozent der Kosten und 15 EUR je Verordnung"
             ]
           ],
-          "note": "Quelle: § 61 SGB V in der geltenden Fassung und in der Fassung des GKV-Beitragssatzstabilisierungsgesetzes (BGBl. 2026 I Nr. 228, Art. 1 Nr. 23, in Kraft ab 01.01.2027 nach Art. 8 Abs. 2), Stand 07.10.2026. Im Krankenhaus zahlen Erwachsene höchstens 28 Tage im Kalenderjahr zu (§ 39 Abs. 4 SGB V). Für Arzneimittel besteht die besondere Betragsregel nach § 130b Abs. 1c in Verbindung mit § 61 Satz 1 SGB V; die Tabelle beschreibt den Regelfall."
+          "note": "Quelle: § 61 SGB V in der Fassung ab 01.01.2027 und in der Fassung bis 31.12.2026 (geändert durch das GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228, Art. 1 Nr. 23). Im Krankenhaus zahlen Erwachsene höchstens 28 Tage im Kalenderjahr zu (§ 39 Abs. 4 SGB V). Für Arzneimittel besteht die besondere Betragsregel nach § 130b Abs. 1c in Verbindung mit § 61 Satz 1 SGB V; die Tabelle beschreibt den Regelfall."
         }
       ]
     },
@@ -104,22 +106,22 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Von der Summe ziehst du Freibeträge für Angehörige ab. Für 2026 nennen TK, Barmer und AOK übereinstimmend 7.119 EUR für den Ehegatten oder Lebenspartner und 9.756 EUR je Kind. Danach nimmst du 2 Prozent, bei schwerwiegender chronischer Krankheit 1 Prozent."
+          "text": "Von der Summe ziehst du Freibeträge für Angehörige ab. 2027 sind es 7.434 EUR für den Ehegatten oder Lebenspartner und 9.756 EUR je Kind. Danach nimmst du 2 Prozent, bei schwerwiegender chronischer Krankheit 1 Prozent."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Freibeträge für die Belastungsgrenze 2026",
+          "caption": "Freibeträge für die Belastungsgrenze 2027",
           "head": [
             "Angehöriger im Haushalt",
-            "Freibetrag 2026",
+            "Freibetrag 2027",
             "Woher der Betrag kommt"
           ],
           "rows": [
             [
               "Ehegatte oder Lebenspartner (erster Angehöriger)",
-              "7.119 EUR",
-              "15 Prozent der Bezugsgröße von 47.460 EUR (§ 62 Abs. 2 SGB V, Bezugsgröße 2026)"
+              "7.434 EUR",
+              "15 Prozent der Bezugsgröße von 49.560 EUR (§ 62 Abs. 2 SGB V, Bezugsgröße 2027)"
             ],
             [
               "Jedes zu berücksichtigende Kind",
@@ -128,11 +130,11 @@ export const article = {
             ],
             [
               "Jeder weitere Angehörige nach § 62 Abs. 2",
-              "4.746 EUR",
+              "4.956 EUR",
               "10 Prozent der Bezugsgröße, eigene Rechnung; Sonderfälle klärt deine Kasse"
             ]
           ],
-          "note": "Die Beträge 7.119 und 9.756 EUR bestätigen TK, Barmer und AOK. 4.746 EUR sind eigene Rechnung aus der Bezugsgröße. Für Kinder ersetzt der Kinderfreibetrag den prozentualen Angehörigenabzug; du ziehst nicht zusätzlich 10 Prozent der Bezugsgröße ab. Die 10-Prozent-Regel macht beliebige Mitbewohner nicht zu berücksichtigten Angehörigen."
+          "note": "7.434 und 4.956 EUR sind eigene Rechnung aus der Bezugsgröße 2027. 9.756 EUR sind der Kinderfreibetrag für beide Eltern nach § 32 Abs. 6 EStG. Für Kinder ersetzt der Kinderfreibetrag den prozentualen Angehörigenabzug; du ziehst nicht zusätzlich 10 Prozent der Bezugsgröße ab. Die 10-Prozent-Regel macht beliebige Mitbewohner nicht zu berücksichtigten Angehörigen."
         }
       ]
     },
@@ -147,7 +149,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Rechenbeispiele zur Belastungsgrenze 2026",
+          "caption": "Rechenbeispiele zur Belastungsgrenze 2027",
           "head": [
             "Haushalt",
             "Bruttoeinnahmen im Jahr",
@@ -166,16 +168,16 @@ export const article = {
             [
               "Paar ohne Kinder",
               "48.000 EUR",
-              "40.881 EUR (minus 7.119 EUR)",
-              "817,62 EUR",
-              "408,81 EUR"
+              "40.566 EUR (minus 7.434 EUR)",
+              "811,32 EUR",
+              "405,66 EUR"
             ],
             [
               "Paar mit einem gemeinsamen Kind",
-              "54.000 EUR",
-              "37.125 EUR (minus 7.119 EUR und 9.756 EUR)",
-              "742,50 EUR",
-              "371,25 EUR"
+              "54.500 EUR",
+              "37.310 EUR (minus 7.434 EUR und 9.756 EUR)",
+              "746,20 EUR",
+              "373,10 EUR"
             ],
             [
               "Eine Person mit Grundsicherung im Alter",
@@ -185,11 +187,11 @@ export const article = {
               "67,56 EUR"
             ]
           ],
-          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 Abs. 1 und 2 SGB V mit den Freibeträgen 2026 (7.119 EUR und 9.756 EUR) und dem Regelsatz von 563 EUR im Monat (RBSFV 2026). Deine Grenze setzt allein deine Krankenkasse fest."
+          "note": "Rechenbeispiel, keine Preisangabe. Eigene Rechnung nach § 62 Abs. 1 und 2 SGB V mit den Freibeträgen 2027 (7.434 EUR und 9.756 EUR) und dem Regelsatz von 563 EUR im Monat. Deine Grenze setzt allein deine Krankenkasse fest."
         },
         {
           "type": "paragraph",
-          "text": "Die letzte Zeile folgt einer Sonderregel. Bei Hilfe zum Lebensunterhalt oder Grundsicherung im Alter und bei Erwerbsminderung nach dem SGB XII wird für die ganze Bedarfsgemeinschaft nur der Regelsatz der Regelbedarfsstufe 1 angesetzt (§ 62 Abs. 2 SGB V). Die Norm nennt außerdem bestimmte Leistungen der Sozialen Entschädigung, finanzierte Heimunterbringungen und den Personenkreis nach § 264. Im Jahr 2026 beträgt die Regelbedarfsstufe 1 weiterhin 563 EUR monatlich, also 6.756 EUR jährlich. Angehörigenfreibeträge werden bei dieser Sonderberechnung nicht zusätzlich abgezogen. Für Leistungen zum Lebensunterhalt nach dem SGB II verweist § 62 gesondert auf den Regelbedarf nach § 20 Abs. 2 Satz 1 SGB II. Deine Kasse prüft, welcher Fall und Zeitraum auf dich zutrifft."
+          "text": "Die letzte Zeile folgt einer Sonderregel. Bei Hilfe zum Lebensunterhalt oder Grundsicherung im Alter und bei Erwerbsminderung nach dem SGB XII wird für die ganze Bedarfsgemeinschaft nur der Regelsatz der Regelbedarfsstufe 1 angesetzt (§ 62 Abs. 2 SGB V). Die Norm nennt außerdem bestimmte Leistungen der Sozialen Entschädigung, finanzierte Heimunterbringungen und den Personenkreis nach § 264. Auch 2027 beträgt die Regelbedarfsstufe 1 weiter 563 EUR monatlich, also 6.756 EUR jährlich. Angehörigenfreibeträge werden bei dieser Sonderberechnung nicht zusätzlich abgezogen. Für Leistungen zum Lebensunterhalt nach dem SGB II verweist § 62 gesondert auf den Regelbedarf nach § 20 Abs. 2 Satz 1 SGB II. Deine Kasse prüft, welcher Fall und Zeitraum auf dich zutrifft."
         }
       ]
     },
@@ -313,11 +315,11 @@ export const article = {
     },
     {
       "id": "ab-2027",
-      "heading": "Was ändert sich 2027 bei den Zuzahlungen?",
+      "heading": "Was hat sich 2027 bei den Zuzahlungen geändert?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Am 01.01.2027 steigen die gesetzlichen Zuzahlungen nach dem GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2). Im Arzneimittel-Regelfall bleiben es 10 Prozent, dann mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus gelten 15 EUR je Kalendertag. Bei Heilmitteln und häuslicher Krankenpflege bleiben 10 Prozent der Kosten bestehen, hinzu kommen 15 EUR je Verordnung. Bis zum 31.12.2026 gelten die bisherigen Werte der Tabelle."
+          "text": "Am 01.01.2027 sind die gesetzlichen Zuzahlungen durch das GKV-Beitragssatzstabilisierungsgesetz gestiegen (BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2). Im Arzneimittel-Regelfall sind es weiter 10 Prozent, jetzt mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus gelten 15 EUR je Kalendertag. Bei Heilmitteln und häuslicher Krankenpflege zahlst du weiter 10 Prozent der Kosten, hinzu kommen 15 EUR je Verordnung. Beantragst du die Befreiung noch für 2026, zählen die alten Werte der Tabelle."
         },
         {
           "type": "paragraph",
@@ -446,7 +448,7 @@ export const article = {
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der auf /ambulant vorgestellte SDK-Tarif AP1 bietet für versicherte Naturheilverfahren, Sehhilfen, Vorsorge sowie Hilfsmittel und bestimmte ambulante Zuzahlungen vier getrennte Höchstbeträge von insgesamt bis zu 3.000 EUR je zwei Kalenderjahre ab Versicherungsbeginn. Rechnungen, Leistungsgrenzen und Tarifbedingungen entscheiden über die Erstattung. Prüfe bei deiner Kasse, ob ein zweckgebundener Bonuszuschuss deinen Beitrag unterstützt.",
   "faqs": [
     {
-      "question": "Wie hoch ist die Belastungsgrenze 2026?",
+      "question": "Wie hoch ist die Belastungsgrenze 2027?",
       "answer": "Die Grenze beträgt 2 Prozent der jährlichen Bruttoeinnahmen deines Haushalts nach Abzug der Freibeträge, bei schwerwiegend chronisch Kranken 1 Prozent. Bei 30.000 EUR Bruttoeinnahmen einer Person sind das 600 EUR oder 300 EUR im Jahr (eigene Rechnung)."
     },
     {
@@ -466,8 +468,8 @@ export const article = {
       "answer": "Eigenanteile bei Zahnersatz und private Mehrkosten bei Füllungen, IGeL oder einer selbst finanzierten Brille sind keine gesetzlichen Zuzahlungen und zählen daher nicht zur Belastungsgrenze. Entscheidend ist die Art des Betrags, nicht allein die Bezeichnung der Behandlung oder des Hilfsmittels."
     },
     {
-      "question": "Was ändert sich 2027 bei den Zuzahlungen?",
-      "answer": "Ab 01.01.2027 beträgt die Arzneimittelzuzahlung im Regelfall 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag, bei Heilmitteln 10 Prozent der Kosten plus 15 EUR je Verordnung. § 62 mit der 2- beziehungsweise 1-Prozent-Grenze wird durch diese Gesetzesänderung nicht geändert."
+      "question": "Was hat sich 2027 bei den Zuzahlungen geändert?",
+      "answer": "Seit dem 01.01.2027 beträgt die Arzneimittelzuzahlung im Regelfall 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, aber nie mehr als die Kosten des Mittels. Im Krankenhaus sind es 15 EUR je Kalendertag, bei Heilmitteln 10 Prozent der Kosten plus 15 EUR je Verordnung. Die 2- beziehungsweise 1-Prozent-Grenze in § 62 ist gleich geblieben."
     }
   ],
   "onward": {
@@ -522,8 +524,8 @@ export const article = {
         "label": "SGB V § 61: Zuzahlungen",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "am 07.10.2026 geltende Fassung",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "GKV-Beitragssatzstabilisierungsgesetz: Art. 1 Nr. 23, Seite 11; Art. 8 Abs. 2, Seite 45",
@@ -603,11 +605,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "SV-Rechengrößenverordnung 2026 § 1: jährliche Bezugsgröße",
-        "publisher": "Bundesministerium der Justiz",
-        "href": "https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html",
-        "stand": "24.11.2025; Werte 2026",
-        "accessedAt": "07.10.2026"
+        "label": "Rechengrößen-Verordnung 2027: Bezugsgröße 49.560 EUR im Jahr",
+        "publisher": "Gesetze im Internet, BMJV",
+        "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html",
+        "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "EStG § 32 Abs. 6: Kinderfreibeträge",
@@ -632,7 +634,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Zuzahlungen und Belastungsgrenze nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Zuzahlungen und Belastungsgrenze nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Bescheid, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
 };
 
 export default article;

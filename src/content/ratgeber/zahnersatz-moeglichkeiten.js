@@ -39,10 +39,12 @@ export const article = {
 
   metaTitle: 'Zahnersatz Möglichkeiten: Arten und Kosten im Vergleich | Healio',
   metaDescription:
-    'Krone, Brücke, Implantat oder Prothese: Welche Möglichkeiten es beim Zahnersatz gibt, was die Kasse 2026 als Festzuschuss zahlt und was bei dir bleibt.',
+    'Krone, Brücke, Implantat oder Prothese: Welche Möglichkeiten es beim Zahnersatz gibt, was die Kasse 2027 als Festzuschuss zahlt und was bei dir bleibt.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
   listTitle: 'Zahnersatz: welche Möglichkeiten es gibt und was sie kosten',
@@ -60,14 +62,14 @@ export const article = {
     icon: 'dental',
     facts: [
       { value: 'Festzuschuss', label: 'richtet sich nach dem Befund, nicht nach der gewählten Versorgung' },
-      { value: '921,60 EUR', label: 'Regelversorgung Metallbrücke bei einem fehlenden Zahn 2026' },
+      { value: '953,10 EUR', label: 'Regelversorgung Metallbrücke bei einem fehlenden Zahn 2027' },
       { value: '1.500 bis 3.500 EUR', label: 'Einzelzahn-Implantat inklusive Zahnersatz (Verbraucherzentrale)' },
     ],
     text: 'Welche Möglichkeit die Kasse als Regelversorgung ansetzt, hängt vom Befund ab. Der Festzuschuss bleibt gleich, auch wenn du eine andere wählst.',
     path: { to: '/zahn#zahn-check', text: 'Zahnersatz geplant oder Zahn verloren?', label: 'Zahn-Check starten' },
   },
 
-  lead: 'Beim Zahnersatz gibt es vier Wege: die Krone für einen Zahn, der noch da ist, Brücke und Implantat für fehlende Zähne und die Prothese, wenn viele Zähne fehlen. Was davon Regelversorgung ist, legt der Befund fest, und die Kasse zahlt dafür einen Festzuschuss, 2026 ohne Bonusheft 60 Prozent der Regelversorgung. Wählst du etwas anderes, bleibt der Zuschuss gleich, und die Mehrkosten trägst du selbst.',
+  lead: 'Beim Zahnersatz gibt es vier Wege: die Krone für einen Zahn, der noch da ist, Brücke und Implantat für fehlende Zähne und die Prothese, wenn viele Zähne fehlen. Was davon Regelversorgung ist, legt der Befund fest, und die Kasse zahlt dafür einen Festzuschuss, 2027 ohne Bonusheft 50 Prozent der Regelversorgung. Wählst du etwas anderes, bleibt der Zuschuss gleich, und die Mehrkosten trägst du selbst.',
 
   sections: [
     {
@@ -81,16 +83,16 @@ export const article = {
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Die vier Möglichkeiten im Vergleich: Regelversorgung und Festzuschuss 2026, Festzuschuss-Richtlinie des G-BA',
-          head: ['Möglichkeit', 'Regelversorgung 2026', 'Festzuschuss ohne Bonusheft', 'Darüber hinaus'],
+          caption: 'Die vier Möglichkeiten im Vergleich: Regelversorgung und Festzuschuss 2027, Festzuschuss-Richtlinie des G-BA',
+          head: ['Möglichkeit', 'Regelversorgung 2027', 'Festzuschuss ohne Bonusheft', 'Darüber hinaus'],
           rows: [
-            ['Krone, Befund 1.1, je Zahn', '398,39 EUR, metallische Vollkrone', '239,03 EUR', 'Verblend- und Vollkeramikkronen kosten mehr, Vollkeramik ist laut KZBV die kostenaufwendigste Kronenart'],
-            ['Brücke, Befund 2.1, ein fehlender Zahn', '921,60 EUR, Metallbrücke', '552,96 EUR', 'Verblend- und vollkeramische Brücken kosten mehr'],
-            ['Implantat mit Krone, ein fehlender Zahn', 'keine, ein Implantat ist in der Regel keine Kassenleistung', '552,96 EUR, der Zuschuss des Befunds 2.1 vor dem Implantat', '1.500 bis 3.500 EUR für ein Einzelzahn-Implantat inklusive Zahnersatz laut Verbraucherzentrale'],
-            ['Teilprothese, Befund 3.1, je Kiefer', '952,15 EUR', '571,29 EUR', 'Teleskop- und Geschiebeprothesen kosten mehr als eine Klammerprothese'],
-            ['Vollprothese Oberkiefer, Befund 4.2', '960,74 EUR', '576,44 EUR', 'Eine Prothese auf Implantaten kostet mehr'],
+            ['Krone, Befund 1.1, je Zahn', '412,03 EUR, metallische Vollkrone', '206,02 EUR', 'Verblend- und Vollkeramikkronen kosten mehr, Vollkeramik ist laut KZBV die kostenaufwendigste Kronenart'],
+            ['Brücke, Befund 2.1, ein fehlender Zahn', '953,10 EUR, Metallbrücke', '476,55 EUR', 'Verblend- und vollkeramische Brücken kosten mehr'],
+            ['Implantat mit Krone, ein fehlender Zahn', 'keine, ein Implantat ist in der Regel keine Kassenleistung', '476,55 EUR, der Zuschuss des Befunds 2.1 vor dem Implantat', '1.500 bis 3.500 EUR für ein Einzelzahn-Implantat inklusive Zahnersatz laut Verbraucherzentrale'],
+            ['Teilprothese, Befund 3.1, je Kiefer', '984,65 EUR', '492,33 EUR', 'Teleskop- und Geschiebeprothesen kosten mehr als eine Klammerprothese'],
+            ['Vollprothese Oberkiefer, Befund 4.2', '993,52 EUR', '496,76 EUR', 'Eine Prothese auf Implantaten kostet mehr'],
           ],
-          note: 'Quellen: G-BA Festzuschuss-Richtlinie, Teil B, Beträge gültig ab 1. Januar 2026 (die Regelversorgung ist die 100-Prozent-Spalte, ohne Begleitleistungen wie Betäubung oder Röntgen, die als Kassenleistung gesondert abgerechnet werden), KZBV Patienteninformationen, Verbraucherzentrale (Stand 01.07.2024). Beim Implantat kommt der Festzuschuss des Befunds vor dem Implantat, für Implantate, Aufbauten und Verbindungselemente gibt es keinen.',
+          note: 'Quellen: G-BA Festzuschuss-Richtlinie, Teil B, Beträge gültig ab 1. Januar 2027 (die Regelversorgung ist die 100-Prozent-Spalte, ohne Begleitleistungen wie Betäubung oder Röntgen, die als Kassenleistung gesondert abgerechnet werden), KZBV Patienteninformationen, Verbraucherzentrale (Stand 01.07.2024). Beim Implantat kommt der Festzuschuss des Befunds vor dem Implantat, für Implantate, Aufbauten und Verbindungselemente gibt es keinen.',
         },
         {
           type: 'segments',
@@ -114,7 +116,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Regelversorgung legt der G-BA für jeden Befund fest, und sie muss ausreichend, zweckmäßig und wirtschaftlich sein (§ 56 Abs. 2 SGB V). Auf ihr beruht der Festzuschuss. Bis Ende 2026 sind das ohne Bonusheft 60 Prozent ihrer Beträge, mit fünf oder zehn Jahren lückenlosem Bonusheft 70 oder 75 Prozent. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 Prozent, maßgeblich ist das Datum der Bewilligung. Die Euro-Beträge für 2027 setzt der G-BA noch fest.',
+          text: 'Die Regelversorgung legt der G-BA für jeden Befund fest, und sie muss ausreichend, zweckmäßig und wirtschaftlich sein (§ 56 Abs. 2 SGB V). Auf ihr beruht der Festzuschuss. Seit dem 1. Januar 2027 sind das ohne Bonusheft 50 Prozent ihrer Beträge, mit fünf oder zehn Jahren lückenlosem Bonusheft 60 oder 65 Prozent. Für Festzuschüsse, die bis zum 31.12.2026 bewilligt wurden, gelten weiter 60, 70 und 75 Prozent, maßgeblich ist das Datum der Bewilligung.',
         },
         {
           type: 'paragraph',
@@ -154,7 +156,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Bei den Kosten liegt der Unterschied am Festzuschuss. Für die Brücke zahlt die Kasse 2026 ohne Bonusheft 552,96 EUR bei einer Regelversorgung von 921,60 EUR. Für ein Implantat zahlt sie denselben Festzuschuss, aber das Implantat selbst nicht. Ein Einzelzahn-Implantat kostet inklusive Zahnersatz in der Regel 1.500 bis 3.500 EUR, bei mehreren Implantaten werden die Kosten laut Verbraucherzentrale schnell fünfstellig.',
+          text: 'Bei den Kosten liegt der Unterschied am Festzuschuss. Für die Brücke zahlt die Kasse 2027 ohne Bonusheft 476,55 EUR bei einer Regelversorgung von 953,10 EUR. Für ein Implantat zahlt sie denselben Festzuschuss, aber das Implantat selbst nicht. Ein Einzelzahn-Implantat kostet inklusive Zahnersatz in der Regel 1.500 bis 3.500 EUR, bei mehreren Implantaten werden die Kosten laut Verbraucherzentrale schnell fünfstellig.',
         },
       ],
     },
@@ -171,16 +173,16 @@ export const article = {
           title: 'Beispiel: Brücke, Implantat und Teilprothese',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten. Im ersten Kalenderjahr begrenzt die Zahnstaffel die Erstattung auf bis zu 1.000 EUR. Der Vertrag besteht schon, bevor der Zahn fehlt und die Behandlung angeraten wird.',
-          caption: 'Eigenanteil bei einem fehlenden Zahn, Festzuschuss 2026 ohne Bonusheft',
+          caption: 'Eigenanteil bei einem fehlenden Zahn, Festzuschuss 2027 ohne Bonusheft',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Brücke, Regelversorgung 921,60 EUR', '552,96 EUR', '368,64 EUR', 'Der Tarif erstattet bis zu 368,64 EUR'],
-            ['Einzelzahn-Implantat mit Krone, 1.500 EUR, erstes Kalenderjahr', '552,96 EUR', '947,04 EUR', 'Der Tarif erstattet bis zu 947,04 EUR'],
-            ['Einzelzahn-Implantat mit Krone, 2.500 EUR, erstes Kalenderjahr', '552,96 EUR', '1.947,04 EUR', '947,04 EUR bleiben, die Zahnstaffel greift'],
-            ['Einzelzahn-Implantat mit Krone, 3.500 EUR, erstes Kalenderjahr', '552,96 EUR', '2.947,04 EUR', '1.947,04 EUR bleiben, die Zahnstaffel greift'],
-            ['Teilprothese, Regelversorgung 952,15 EUR, je Kiefer', '571,29 EUR', '380,86 EUR', 'Der Tarif erstattet bis zu 380,86 EUR'],
+            ['Brücke, Regelversorgung 953,10 EUR', '476,55 EUR', '476,55 EUR', 'Der Tarif erstattet bis zu 476,55 EUR'],
+            ['Einzelzahn-Implantat mit Krone, 1.500 EUR, erstes Kalenderjahr', '476,55 EUR', '1.023,45 EUR', '23,45 EUR bleiben, die Zahnstaffel greift'],
+            ['Einzelzahn-Implantat mit Krone, 2.500 EUR, erstes Kalenderjahr', '476,55 EUR', '2.023,45 EUR', '1.023,45 EUR bleiben, die Zahnstaffel greift'],
+            ['Einzelzahn-Implantat mit Krone, 3.500 EUR, erstes Kalenderjahr', '476,55 EUR', '3.023,45 EUR', '2.023,45 EUR bleiben, die Zahnstaffel greift'],
+            ['Teilprothese, Regelversorgung 984,65 EUR, je Kiefer', '492,33 EUR', '492,32 EUR', 'Der Tarif erstattet bis zu 492,32 EUR'],
           ],
-          note: 'Beispielrechnung, keine Preisangabe. Quellen: G-BA Festzuschuss-Richtlinie, Beträge ab 01.01.2026 (Befund 2.1 und 3.1), Verbraucherzentrale für die Spanne des Implantats (Stand 01.07.2024). Die Beträge unter Du ohne Tarif und die Zeilen mit Zahnstaffel sind eigene Rechnung: Kosten minus Festzuschuss, im ersten Kalenderjahr höchstens 1.000 EUR Erstattung. Annahmen: Die Brücke und die Teilprothese entsprechen genau der Regelversorgung, der Zahn ging erst nach Vertragsbeginn verloren, bei Vertragsbeginn war nichts angeraten oder geplant, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn.',
+          note: 'Beispielrechnung, keine Preisangabe. Quellen: G-BA Festzuschuss-Richtlinie, Beträge ab 01.01.2027 (Befund 2.1 und 3.1), Verbraucherzentrale für die Spanne des Implantats (Stand 01.07.2024). Die Beträge unter Du ohne Tarif und die Zeilen mit Zahnstaffel sind eigene Rechnung: Kosten minus Festzuschuss, im ersten Kalenderjahr höchstens 1.000 EUR Erstattung. Annahmen: Die Brücke und die Teilprothese entsprechen genau der Regelversorgung, der Zahn ging erst nach Vertragsbeginn verloren, bei Vertragsbeginn war nichts angeraten oder geplant, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -296,7 +298,7 @@ export const article = {
     {
       question: 'Was zahlt die Kasse, wenn ich ein Implantat statt einer Brücke wähle?',
       answer:
-        'Den Festzuschuss des Befunds, der vor dem Implantat bestand, bei einem fehlenden Zahn 2026 ohne Bonusheft 552,96 EUR. Das Implantat selbst, die Aufbauten und die Verbindungselemente zahlt die Kasse in der Regel nicht, nur in seltenen Ausnahmefällen.',
+        'Den Festzuschuss des Befunds, der vor dem Implantat bestand, bei einem fehlenden Zahn 2027 ohne Bonusheft 476,55 EUR. Das Implantat selbst, die Aufbauten und die Verbindungselemente zahlt die Kasse in der Regel nicht, nur in seltenen Ausnahmefällen.',
     },
     {
       question: 'Zahlt eine Zahnzusatzversicherung den Zahnersatz?',
@@ -327,15 +329,15 @@ export const article = {
         label: 'Festzuschuss-Richtlinie, Teil B Befunde 1.1, 2.1, 3.1 und 4.2, Teil A Nr. 6 und 7',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
         href: 'https://www.g-ba.de/richtlinien/27/',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 56 Festsetzung der Regelversorgungen',

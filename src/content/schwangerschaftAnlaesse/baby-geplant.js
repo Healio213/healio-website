@@ -189,7 +189,7 @@ const inhalt = {
   faq: [
     {
       question: 'Ab wann zählt die Wartezeit von acht Monaten?',
-      answer: 'Ab dem Versicherungsbeginn, der in deinem Versicherungsschein steht. Beginnt dein Vertrag am 1. Dezember 2026, endet die Wartezeit am 31. Juli 2027. Ab dem 1. August 2027 ist die Entbindung bei der Bayerischen mitversichert. Der Tag, an dem du den Antrag stellst, zählt dafür nicht.',
+      answer: 'Ab dem Versicherungsbeginn, der in deinem Versicherungsschein steht. Beginnt dein Vertrag am 1. Februar 2027, endet die Wartezeit am 30. September 2027. Ab dem 1. Oktober 2027 ist die Entbindung bei der Bayerischen mitversichert. Der Tag, an dem du den Antrag stellst, zählt dafür nicht.',
     },
     {
       question: 'Was passiert, wenn unser Baby früher kommt?',

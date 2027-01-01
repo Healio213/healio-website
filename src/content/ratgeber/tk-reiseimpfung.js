@@ -45,6 +45,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 8,
 
   listTitle: 'TK und Reiseimpfungen: Kostenerstattung und Einreichen',
@@ -63,14 +65,14 @@ export const article = {
     tone: 'sky',
     facts: [
       { value: 'private Auslandsreise', label: 'und STIKO-Empfehlung sind die Voraussetzung' },
-      { value: 'Impfleistung voll', label: 'erstattet die TK, beim Impfstoff zahlst du 2026 noch 5 bis 10 EUR' },
+      { value: 'Impfleistung voll', label: 'erstattet die TK, beim Impfstoff zahlst du seit 2027 7,50 bis 15 EUR' },
       { value: 'Meine TK oder App', label: 'für Rezept, Impfstoff- und Arztrechnung' },
     ],
     text: 'Reiseimpfungen für private Reisen sind keine gesetzliche Pflichtleistung. Die TK zahlt sie freiwillig über ihre Satzung.',
     path: { to: '/ambulant', text: 'Impfungen im Tarif mitversichern? Mehr erfahren', label: 'Ambulanten Tarif ansehen' },
   },
 
-  lead: 'Die TK erstattet Reiseimpfungen, wenn du sie für eine private Auslandsreise brauchst, die Ständige Impfkommission (STIKO) sie empfiehlt und die Impfung in einer kassenärztlichen Praxis oder beim Gesundheitsamt stattfindet. Die ärztliche Leistung zahlt die TK vollständig, beim Impfstoff bleibt die gesetzliche Zuzahlung. Die beträgt 2026 noch 5 bis 10 EUR, ab 2027 dann 7,50 bis 15 EUR. Unten steht, welche Impfungen dazugehören, wie du abrechnest und was ein Tarif zusätzlich leisten kann.',
+  lead: 'Die TK erstattet Reiseimpfungen, wenn du sie für eine private Auslandsreise brauchst, die Ständige Impfkommission (STIKO) sie empfiehlt und die Impfung in einer kassenärztlichen Praxis oder beim Gesundheitsamt stattfindet. Die ärztliche Leistung zahlt die TK vollständig, beim Impfstoff bleibt die gesetzliche Zuzahlung. Die beträgt seit Januar 2027 7,50 bis 15 EUR. Unten steht, welche Impfungen dazugehören, wie du abrechnest und was ein Tarif zusätzlich leisten kann.',
 
   sections: [
     {
@@ -125,7 +127,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die ärztliche Impfleistung erstattet die TK vollständig. Dazu zählen Impfanamnese, Impfberatung, die Impfung selbst und der Eintrag in den Impfausweis. Beim Impfstoff zahlst du die gesetzliche Zuzahlung von 10 Prozent der Kosten, mindestens 5 und höchstens 10 EUR. Die Zuzahlung gilt ab dem 18. Geburtstag und wird direkt von der Erstattung abgezogen (tk.de, Stand 27.07.2026 und 06.02.2026). Ab dem 1. Januar 2027 steigt die gesetzliche Zuzahlung auf mindestens 7,50 und höchstens 15 EUR (neuer § 61 SGB V, BGBl. 2026 I Nr. 228).',
+          text: 'Die ärztliche Impfleistung erstattet die TK vollständig. Dazu zählen Impfanamnese, Impfberatung, die Impfung selbst und der Eintrag in den Impfausweis. Beim Impfstoff zahlst du die gesetzliche Zuzahlung von 10 Prozent der Kosten, mindestens 7,50 und höchstens 15 EUR (§ 61 SGB V). Die Zuzahlung gilt ab dem 18. Geburtstag und wird direkt von der Erstattung abgezogen (tk.de, Stand 27.07.2026). Bis Ende 2026 waren es mindestens 5 und höchstens 10 EUR.',
         },
         {
           type: 'paragraph',
@@ -135,15 +137,15 @@ export const article = {
           type: 'costCard',
           title: 'Reiseimpfung bei der TK: wer was trägt',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit der Zuzahlung 2026 von 10 Prozent, mindestens 5 und höchstens 10 EUR, und mit dem Vorsorge-Baustein der UKV: Impfungen auch Reiseimpfungen und Malariaprophylaxe, 100 % bis 300 EUR in zwei Kalenderjahren. Die Impfstoffpreise sind angenommen.',
+          tariffLabel: 'Gerechnet mit der Zuzahlung 2027 von 10 Prozent, mindestens 7,50 und höchstens 15 EUR, und mit dem Vorsorge-Baustein der UKV: Impfungen auch Reiseimpfungen und Malariaprophylaxe, 100 % bis 300 EUR in zwei Kalenderjahren. Die Impfstoffpreise sind angenommen.',
           caption: 'Kostenkarte: Impfstoff bei einer Reiseimpfung mit und ohne Tarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Impfstoff für 30 EUR (angenommen), ärztliche Leistung nach Rechnung', 'die ärztliche Leistung ganz, vom Impfstoff 25 EUR', '5 EUR Zuzahlung (Mindestbetrag)', 'Der Baustein erstattet Impfungen laut UKV zu 100 % bis 300 EUR in zwei Kalenderjahren, zusammen mit der Kasse nie mehr als die Rechnung'],
+            ['Impfstoff für 30 EUR (angenommen), ärztliche Leistung nach Rechnung', 'die ärztliche Leistung ganz, vom Impfstoff 22,50 EUR', '7,50 EUR Zuzahlung (Mindestbetrag)', 'Der Baustein erstattet Impfungen laut UKV zu 100 % bis 300 EUR in zwei Kalenderjahren, zusammen mit der Kasse nie mehr als die Rechnung'],
             ['Impfstoff für 80 EUR (angenommen)', 'die ärztliche Leistung ganz, vom Impfstoff 72 EUR', '8 EUR Zuzahlung (10 Prozent)', 'wie in der Zeile davor'],
-            ['Impfstoff für 150 EUR (angenommen)', 'die ärztliche Leistung ganz, vom Impfstoff 140 EUR', '10 EUR Zuzahlung (Höchstbetrag)', 'wie in der Zeile davor'],
+            ['Impfstoff für 150 EUR (angenommen)', 'die ärztliche Leistung ganz, vom Impfstoff 135 EUR', '15 EUR Zuzahlung (Höchstbetrag)', 'wie in der Zeile davor'],
           ],
-          note: 'Rechenbeispiel, keine Preisangabe: Die Impfstoffpreise sind angenommen, die Zuzahlung ist nach der TK-Regel 2026 gerechnet (10 Prozent, mindestens 5, höchstens 10 EUR). Ab dem 1. Januar 2027 gelten mindestens 7,50 und höchstens 15 EUR, in den drei Beispielen wären es dann 7,50, 8 und 15 EUR (eigene Rechnung). Voraussetzung ist eine private Auslandsreise mit STIKO-Empfehlung. Wie der Baustein die Zuzahlung behandelt, steht in den Tarifbedingungen. Zusammen mit Krankenkasse und anderen Versicherungen wird nie mehr als der Rechnungsbetrag erstattet.',
+          note: 'Rechenbeispiel, keine Preisangabe: Die Impfstoffpreise sind angenommen, die Zuzahlung ist nach § 61 SGB V in der Fassung ab 01.01.2027 gerechnet (10 Prozent, mindestens 7,50, höchstens 15 EUR). Voraussetzung ist eine private Auslandsreise mit STIKO-Empfehlung. Wie der Baustein die Zuzahlung behandelt, steht in den Tarifbedingungen. Zusammen mit Krankenkasse und anderen Versicherungen wird nie mehr als der Rechnungsbetrag erstattet.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -205,7 +207,7 @@ export const article = {
           type: 'honest',
           heading: 'Ehrlich gesagt',
           items: [
-            { lead: 'Für die Reiseimpfung allein lohnt sich der Baustein nicht.', text: 'Die TK erstattet bis auf die Zuzahlung je Impfstoff, die 2026 noch 5 bis 10 EUR und ab 2027 dann 7,50 bis 15 EUR beträgt. Der Baustein kostet in 24 Monaten 322,80 EUR (24 mal 13,45 EUR, eigene Rechnung). Das rechnet sich nur, wenn du die übrigen Leistungen nutzt.' },
+            { lead: 'Für die Reiseimpfung allein lohnt sich der Baustein nicht.', text: 'Die TK erstattet bis auf die Zuzahlung je Impfstoff, die 2027 7,50 bis 15 EUR beträgt. Der Baustein kostet in 24 Monaten 322,80 EUR (24 mal 13,45 EUR, eigene Rechnung). Das rechnet sich nur, wenn du die übrigen Leistungen nutzt.' },
             { lead: 'Die Voraussetzungen gelten immer.', text: 'Die TK zahlt nur bei privater Auslandsreise, STIKO-Empfehlung und kassenärztlicher Praxis oder Gesundheitsamt. Beratung zu Klima und Ernährung im Reiseland zahlst du selbst.' },
             { lead: 'Welche Impfung du brauchst, sagt dir die Ärztin oder der Arzt.', text: 'Diese Seite empfiehlt keine Impfung für ein Reiseland und stellt keine Diagnose. Die Entscheidung über die medizinische Notwendigkeit trifft die Praxis.' },
           ],
@@ -274,7 +276,7 @@ export const article = {
     {
       question: 'Wie viel muss ich bei der TK für eine Reiseimpfung zuzahlen?',
       answer:
-        'Die ärztliche Impfleistung erstattet die TK vollständig. Für den Impfstoff zahlst du ab 18 Jahren 10 Prozent der Kosten, 2026 mindestens 5 und höchstens 10 EUR. Ab dem 1. Januar 2027 sind es mindestens 7,50 und höchstens 15 EUR. Die Zuzahlung zieht die TK von der Erstattung ab.',
+        'Die ärztliche Impfleistung erstattet die TK vollständig. Für den Impfstoff zahlst du ab 18 Jahren 10 Prozent der Kosten, seit dem 1. Januar 2027 mindestens 7,50 und höchstens 15 EUR. Die Zuzahlung zieht die TK von der Erstattung ab.',
     },
     {
       question: 'Wie reiche ich die Reiseimpfung bei der TK ein?',
@@ -377,7 +379,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Dieser Ratgeber ersetzt keine ärztliche Beratung. Maßgeblich sind immer die Entscheidung der TK und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Dieser Ratgeber ersetzt keine ärztliche Beratung. Maßgeblich sind immer die Entscheidung der TK und die Bedingungen des Versicherers.',
 };
 
 export default article;

@@ -4,13 +4,13 @@
  * Grenzen: Keine individuellen Praxispreise; Befund 2.1 nur als gesetzliche Rechengröße 2026. Härtefall aus § 55 SGB V und Bezugsgröße 2026, keine alten Verbraucherportal-Grenzen. Keine 2027-Eurobeträge, keine Behandlungsempfehlung, keine Übernahmezusage für Auslands- oder Privatleistungen.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "zahnersatz-guenstig",
   "kind": "ratgeber",
   "group": "zaehne",
   "metaTitle": "Zahnersatz günstig: Zuschüsse und Eigenanteil | Healio",
-  "metaDescription": "Günstigen Zahnersatz planen: Regelversorgung, Bonusheft und Härtefall 2026 prüfen. Mit Festzuschussbeispiel und Hinweisen zum Auslandszahnersatz.",
+  "metaDescription": "Günstigen Zahnersatz planen: Regelversorgung, Bonusheft und Härtefall 2027 prüfen. Mit Festzuschussbeispiel und Hinweisen zum Auslandszahnersatz.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 7,
@@ -25,16 +25,16 @@ export const article = {
     "icon": "dental",
     "facts": [
       {
-        "value": "60 %",
-        "label": "Grundzuschuss zur festgelegten Regelversorgung 2026"
+        "value": "50 %",
+        "label": "Grundzuschuss zur festgelegten Regelversorgung 2027"
       },
       {
-        "value": "75 %",
-        "label": "Reguläre Zehnjahres-Bonusstufe 2026"
+        "value": "65 %",
+        "label": "Reguläre Zehnjahres-Bonusstufe 2027"
       },
       {
-        "value": "1.582 EUR",
-        "label": "Härtefall-Einnahmegrenze für Alleinstehende im Monat 2026"
+        "value": "1.652 EUR",
+        "label": "Härtefall-Einnahmegrenze für Alleinstehende im Monat 2027"
       }
     ],
     "text": "Günstiger Zahnersatz beginnt mit einer nachvollziehbaren Planung der Regelversorgung und der vollständigen Prüfung deines Kassenzuschusses. Bonusheft und Härtefallregelung können deinen Eigenanteil senken; den tatsächlichen Praxispreis erfährst du aus dem Heil- und Kostenplan.",
@@ -70,7 +70,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "2026 zahlt die Krankenkasse grundsätzlich 60 Prozent der festgelegten Regelversorgungskosten. Bei nachgewiesener regelmäßiger Vorsorge steigt der Festzuschuss nach fünf Jahren auf 70 Prozent und nach zehn Jahren auf 75 Prozent. Die erhöhten Stufen setzen die gesetzlichen Vorsorgeanforderungen voraus. Lege deshalb dein Bonusheft oder die entsprechenden digitalen Nachweise mit der Planung vor."
+          "text": "2027 zahlt die Krankenkasse grundsätzlich 50 Prozent der festgelegten Regelversorgungskosten. Bei nachgewiesener regelmäßiger Vorsorge steigt der Festzuschuss nach fünf Jahren auf 60 Prozent und nach zehn Jahren auf 65 Prozent. Die erhöhten Stufen setzen die gesetzlichen Vorsorgeanforderungen voraus. Lege deshalb dein Bonusheft oder die entsprechenden digitalen Nachweise mit der Planung vor."
         },
         {
           "type": "paragraph",
@@ -78,22 +78,22 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 ändern sich die regulären Festzuschussquoten auf 50, 60 und 65 Prozent. Für alle vor diesem Datum bewilligten Festzuschüsse bleiben die bisherigen Quoten und die bisherige Härtefallregel maßgeblich. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin. Die hier gezeigten Eurobeträge und Einnahmegrenzen betreffen 2026; daraus folgt kein bereits feststehender Eurobetrag für 2027."
+          "text": "Bis Ende 2026 lagen die regulären Festzuschussquoten bei 60, 70 und 75 Prozent. Für alle vor dem 1. Januar 2027 bewilligten Festzuschüsse gelten diese Quoten und die damalige Härtefallregel weiter. Entscheidend ist die Bewilligung, nicht allein der Behandlungstermin. Die hier gezeigten Eurobeträge und Einnahmegrenzen gelten für 2027."
         }
       ]
     },
     {
       "id": "beispiel",
-      "heading": "Was zeigt ein belegtes Festzuschussbeispiel für 2026?",
+      "heading": "Was zeigt ein belegtes Festzuschussbeispiel für 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Für den einzelnen Befund 2.1, eine zahnbegrenzte Lücke mit einem fehlenden Zahn, nennt die aktuelle Festzuschuss-Richtlinie eine Regelversorgungsgröße von 921,60 EUR. Die folgenden Beträge veranschaulichen ausschließlich diesen Tabellenbefund. Weitere Befunde und Leistungen können im persönlichen Heil- und Kostenplan hinzukommen."
+          "text": "Für den einzelnen Befund 2.1, eine zahnbegrenzte Lücke mit einem fehlenden Zahn, nennt die aktuelle Festzuschuss-Richtlinie eine Regelversorgungsgröße von 953,10 EUR. Die folgenden Beträge veranschaulichen ausschließlich diesen Tabellenbefund. Weitere Befunde und Leistungen können im persönlichen Heil- und Kostenplan hinzukommen."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Befund 2.1: gesetzliche Rechengröße und Bonusstufen 2026",
+          "caption": "Befund 2.1: gesetzliche Rechengröße und Bonusstufen 2027",
           "head": [
             "Vorsorgenachweis",
             "Festzuschuss",
@@ -101,22 +101,22 @@ export const article = {
           ],
           "rows": [
             [
-              "Ohne Bonusstufe, 60 Prozent",
-              "552,96 EUR",
-              "368,64 EUR"
+              "Ohne Bonusstufe, 50 Prozent",
+              "476,55 EUR",
+              "476,55 EUR"
             ],
             [
-              "Gesetzliche Fünfjahresstufe, 70 Prozent",
-              "645,12 EUR",
-              "276,48 EUR"
+              "Gesetzliche Fünfjahresstufe, 60 Prozent",
+              "571,86 EUR",
+              "381,24 EUR"
             ],
             [
-              "Gesetzliche Zehnjahresstufe, 75 Prozent",
-              "691,20 EUR",
-              "230,40 EUR"
+              "Gesetzliche Zehnjahresstufe, 65 Prozent",
+              "619,52 EUR",
+              "333,58 EUR"
             ]
           ],
-          "note": "Quelle: G-BA-Festzuschuss-Richtlinie, Befund 2.1, gültig ab 01.01.2026. Die Differenzen sind eigene Subtraktionen von 921,60 EUR. Diese Rechengröße ist kein individuelles Praxisangebot; tatsächliche Gesamtkosten und Eigenanteil ergeben sich aus deiner Planung."
+          "note": "Quelle: G-BA-Festzuschuss-Richtlinie, Befund 2.1, gültig ab 01.01.2027. Die Differenzen sind eigene Subtraktionen von 953,10 EUR. Diese Rechengröße ist kein individuelles Praxisangebot; tatsächliche Gesamtkosten und Eigenanteil ergeben sich aus deiner Planung."
         },
         {
           "type": "paragraph",
@@ -127,7 +127,7 @@ export const article = {
   "type": "costCard",
   "title": "Kosten und Erstattung getrennt prüfen",
   "icon": "dental",
-  "caption": "Befund 2.1: gesetzliche Rechengröße und Bonusstufen 2026",
+  "caption": "Befund 2.1: gesetzliche Rechengröße und Bonusstufen 2027",
   "head": [
     "Leistung",
     "Kasse zahlt",
@@ -136,25 +136,25 @@ export const article = {
   ],
   "rows": [
     [
-      "Ohne Bonusstufe, 60 Prozent",
-      "552,96 EUR",
-      "368,64 EUR als Differenz zur Rechengröße 921,60 EUR",
+      "Ohne Bonusstufe, 50 Prozent",
+      "476,55 EUR",
+      "476,55 EUR als Differenz zur Rechengröße 953,10 EUR",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
     [
-      "Gesetzliche Fünfjahresstufe, 70 Prozent",
-      "645,12 EUR",
-      "276,48 EUR als Differenz zur Rechengröße 921,60 EUR",
+      "Gesetzliche Fünfjahresstufe, 60 Prozent",
+      "571,86 EUR",
+      "381,24 EUR als Differenz zur Rechengröße 953,10 EUR",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
     [
-      "Gesetzliche Zehnjahresstufe, 75 Prozent",
-      "691,20 EUR",
-      "230,40 EUR als Differenz zur Rechengröße 921,60 EUR",
+      "Gesetzliche Zehnjahresstufe, 65 Prozent",
+      "619,52 EUR",
+      "333,58 EUR als Differenz zur Rechengröße 953,10 EUR",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ]
   ],
-  "note": "Quelle: G-BA-Festzuschuss-Richtlinie, Befund 2.1, gültig ab 01.01.2026. Die Differenzen sind eigene Subtraktionen von 921,60 EUR. Diese Rechengröße ist kein individuelles Praxisangebot; tatsächliche Gesamtkosten und Eigenanteil ergeben sich aus deiner Planung."
+  "note": "Quelle: G-BA-Festzuschuss-Richtlinie, Befund 2.1, gültig ab 01.01.2027. Die Differenzen sind eigene Subtraktionen von 953,10 EUR. Diese Rechengröße ist kein individuelles Praxisangebot; tatsächliche Gesamtkosten und Eigenanteil ergeben sich aus deiner Planung."
 },
 ]
     },
@@ -164,11 +164,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Beantrage bei deiner Krankenkasse die Prüfung der Härtefallregelung. Bei anerkannter unzumutbarer Belastung kann die Kasse die tatsächlichen Kosten der Regelversorgung im gesetzlichen Umfang übernehmen. Grundlage ist der reguläre Zuschuss zuzüglich 40 Prozent, mit Anpassung und Begrenzung an den tatsächlich anfallenden Regelversorgungskosten. Zusätzliche Wünsche über die Regelversorgung hinaus bleiben gesondert zu tragen."
+          "text": "Beantrage bei deiner Krankenkasse die Prüfung der Härtefallregelung. Bei anerkannter unzumutbarer Belastung kann die Kasse die tatsächlichen Kosten der Regelversorgung im gesetzlichen Umfang übernehmen. Grundlage ist der reguläre Zuschuss zuzüglich 50 Prozent, mit Anpassung und Begrenzung an den tatsächlich anfallenden Regelversorgungskosten. Zusätzliche Wünsche über die Regelversorgung hinaus bleiben gesondert zu tragen."
         },
         {
           "type": "paragraph",
-          "text": "2026 liegt die monatliche Einnahmegrenze für Alleinstehende bei 1.582 EUR. Für den ersten Angehörigen im gemeinsamen Haushalt erhöht sie sich um 593,25 EUR auf 2.175,25 EUR; für jeden weiteren berücksichtigten Angehörigen kommen 395,50 EUR hinzu. Entscheidend sind die gesetzlichen Bruttoeinnahmen zum Lebensunterhalt einschließlich der relevanten Haushaltseinnahmen. Vergleiche die Grenze deshalb nicht allein mit deinem Nettolohn."
+          "text": "2027 liegt die monatliche Einnahmegrenze für Alleinstehende bei 1.652 EUR. Für den ersten Angehörigen im gemeinsamen Haushalt erhöht sie sich um 619,50 EUR auf 2.271,50 EUR; für jeden weiteren berücksichtigten Angehörigen kommen 413,00 EUR hinzu. Entscheidend sind die gesetzlichen Bruttoeinnahmen zum Lebensunterhalt einschließlich der relevanten Haushaltseinnahmen. Vergleiche die Grenze deshalb nicht allein mit deinem Nettolohn."
         },
         {
           "type": "paragraph",
@@ -323,28 +323,28 @@ export const article = {
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",
-    "intro": "Die Beträge beziehen sich auf 2026 und den ausdrücklich genannten Befund. Eine persönliche Kostenplanung und die Kassenentscheidung bleiben erforderlich.",
+    "intro": "Die Beträge beziehen sich auf 2027 und den ausdrücklich genannten Befund. Eine persönliche Kostenplanung und die Kassenentscheidung bleiben erforderlich.",
     "items": [
       {
         "label": "SGB V § 55: Festzuschuss, Bonus und Härtefall",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Festzuschuss-Richtlinie, Befund 2.1",
         "publisher": "Gemeinsamer Bundesausschuss",
-        "href": "https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf",
-        "stand": "Geändert 05.12.2025, in Kraft 01.01.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf",
+        "stand": "Beschluss vom 17.12.2026, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Bezugsgröße 2026, § 1",
+        "label": "Bezugsgröße 2027, § 1",
         "publisher": "Gesetze im Internet, BMJV",
-        "href": "https://www.gesetze-im-internet.de/svbezgrv_2026/SVBezGrV_2026.pdf",
-        "stand": "Verordnung vom 24.11.2025, gültig 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html",
+        "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zahnmedizinische Leistungen und Kostenplanung",
@@ -375,7 +375,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse ab 2027 und Übergangsregel",
+        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse seit 2027 und Übergangsregel",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz und für Verbraucherschutz",
         "stand": "BGBl. 2026 I Nr. 228, Artikel 1 Nummer 22 und Artikel 8 Absatz 2",

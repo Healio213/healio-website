@@ -98,7 +98,7 @@ export default {
       { icon: 'entscheiden', titel: 'In Ruhe entscheiden', text: 'Du wählst zwischen behalten, beitragsfrei stellen und übertragen. Gekündigt wird dabei nichts, ein Umzug läuft per schriftlichem Auftrag.' },
     ],
     ablaufzeile: 'Schick die Kündigung erst ab, wenn du alle drei Wege kennst. Dafür reicht ein kurzer Termin.',
-    startzeile: 'Für den Wechsel läuft keine allgemeine Frist ab. Neue Zielverträge gibt es ab dem 1. Januar 2027.',
+    startzeile: 'Für den Wechsel läuft keine allgemeine Frist ab. Neue Zielverträge dürfen seit dem 1. Januar 2027 angeboten werden.',
     knopfTermin: 'Riester-Prüfung anfragen',
     knopfRueckruf: 'Rückruf vor der Kündigung',
   },
@@ -130,7 +130,7 @@ export default {
   faq: [
     { question: 'Was verliere ich bei einer Kündigung?', answer: 'Bei einer Kündigung mit Auszahlung werden die erhaltenen Zulagen und berücksichtigten Steuervorteile zurückgefordert. Ausgezahlt wird also weniger, als im Vertrag steht.' },
     { question: 'Kann ich den Vertrag einfach ruhen lassen?', answer: 'Ja, beitragsfrei stellen ist eine der Alternativen. Das Guthaben bleibt mit seiner Förderung im Vertrag. Neue Beiträge fließen dann nicht, und damit gibt es auch keine neuen Zulagen.' },
-    { question: 'Muss ich bis Ende 2026 entscheiden?', answer: 'Nein. Es gibt keine allgemeine Frist, auch nicht zum Jahreswechsel. Du kannst 2027 in Ruhe vergleichen.' },
+    { question: 'Muss ich mich jetzt schnell entscheiden?', answer: 'Nein. Es gibt keine allgemeine Frist. Du kannst 2027 in Ruhe vergleichen.' },
     { question: 'Darf ich das Geld für eine Wohnung nutzen?', answer: 'Für die eigene Wohnung sieht das Gesetz besondere Wege vor, die keine schädliche Auszahlung sind. Ob und wie das bei deinem Vertrag geht, prüfen wir einzeln.' },
     { question: 'Wie verdient Healio Geld?', answer: 'Nur wenn du über uns einen neuen Vertrag abschließt. Dann zahlt der Anbieter Healio eine Vergütung, die in den Vertragskosten enthalten ist. Mit dem Check gehst du keine Verpflichtung ein.' },
   ],

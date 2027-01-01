@@ -47,13 +47,13 @@
  */
 
 export const article = {
-  updatedAtLabel: "21. Oktober 2026",
-  updatedAt: "2026-10-21",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "barmer-zahnzusatzversicherung",
   "kind": "ratgeber",
   "group": "zaehne",
   "metaTitle": "Barmer Zahnzusatzversicherung: Beiträge nach Alter | Healio",
-  "metaDescription": "Barmer Zahnzusatzversicherung: 60 bis 75 Prozent Festzuschuss von der Kasse. Partnertarif oder freie Wahl, Tarife bis 100 Prozent im Vergleich.",
+  "metaDescription": "Barmer Zahnzusatzversicherung: 50 bis 65 Prozent Festzuschuss von der Kasse. Partnertarif oder freie Wahl, Tarife bis 100 Prozent im Vergleich.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 14,
@@ -68,11 +68,11 @@ export const article = {
     "icon": "document",
     "facts": [
       {
-        "value": "60 Prozent",
-        "label": "Festzuschuss zur Regelversorgung bei Zahnersatz 2026"
+        "value": "50 Prozent",
+        "label": "Festzuschuss zur Regelversorgung bei Zahnersatz 2027"
       },
       {
-        "value": "70 oder 75 Prozent",
+        "value": "60 oder 65 Prozent",
         "label": "bei erfüllten Voraussetzungen für das Zahnbonusheft"
       },
       {
@@ -80,14 +80,14 @@ export const article = {
         "label": "der erstattungsfähigen Kosten in ZahnPRIVAT 100, samt Kassenleistung"
       }
     ],
-    "text": "Die Barmer ist selbst kein Zahnzusatzversicherer. Beim Zahnersatz zahlt sie 2026 den gesetzlichen Festzuschuss zur Regelversorgung, für privaten Zusatzschutz vermittelt sie Tarife ihres Partners HUK-COBURG. Als Barmer-Mitglied kannst du aber jeden Zahntarif wählen.",
+    "text": "Die Barmer ist selbst kein Zahnzusatzversicherer. Beim Zahnersatz zahlt sie 2027 den gesetzlichen Festzuschuss zur Regelversorgung, für privaten Zusatzschutz vermittelt sie Tarife ihres Partners HUK-COBURG. Als Barmer-Mitglied kannst du aber jeden Zahntarif wählen.",
     "path": {
       "to": "/zahn#zahn-check",
       "text": "Welcher Zahntarif passt zu deiner Situation?",
       "label": "Zahn-Check starten"
     }
   },
-  "lead": "Eine Barmer Zahnzusatzversicherung ist privater Zusatzschutz und gehört nicht automatisch zu deiner gesetzlichen Mitgliedschaft. Bei Zahnersatz zahlt die Barmer 2026 den gesetzlichen Festzuschuss zur Regelversorgung; zusätzliche Tarifleistungen ergeben sich aus einem gesonderten Vertrag. Die Barmer vermittelt dafür Tarife der HUK-COBURG, du kannst aber genauso jeden anderen Tarif wählen. Hier siehst du, wie sich Partnertarif, UKV ZahnPRIVAT und die Bayerische mit ZAHN Sofort unterscheiden, was ein Tarif nach Alter kostet und wie dein Barmer-Bonus den Beitrag mittragen kann.",
+  "lead": "Eine Barmer Zahnzusatzversicherung ist privater Zusatzschutz und gehört nicht automatisch zu deiner gesetzlichen Mitgliedschaft. Bei Zahnersatz zahlt die Barmer 2027 den gesetzlichen Festzuschuss zur Regelversorgung; zusätzliche Tarifleistungen ergeben sich aus einem gesonderten Vertrag. Die Barmer vermittelt dafür Tarife der HUK-COBURG, du kannst aber genauso jeden anderen Tarif wählen. Hier siehst du, wie sich Partnertarif, UKV ZahnPRIVAT und die Bayerische mit ZAHN Sofort unterscheiden, was ein Tarif nach Alter kostet und wie dein Barmer-Bonus den Beitrag mittragen kann.",
   "sections": [
     {
       "id": "trennung",
@@ -209,7 +209,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bei medizinisch notwendigem Zahnersatz gilt der befundbezogene Festzuschuss nach § 55 SGB V. Er beträgt 2026 grundsätzlich 60 Prozent des für die Regelversorgung festgelegten Betrags. Mit den gesetzlich erforderlichen Vorsorgenachweisen steigt er nach fünf Jahren auf 70 Prozent und nach zehn Jahren auf 75 Prozent. Die Quote betrifft die Regelversorgung, keine beliebige private Gesamtrechnung."
+          "text": "Bei medizinisch notwendigem Zahnersatz gilt der befundbezogene Festzuschuss nach § 55 SGB V. Er beträgt 2027 grundsätzlich 50 Prozent des für die Regelversorgung festgelegten Betrags. Mit den gesetzlich erforderlichen Vorsorgenachweisen steigt er nach fünf Jahren auf 60 Prozent und nach zehn Jahren auf 65 Prozent. Die Quote betrifft die Regelversorgung, keine beliebige private Gesamtrechnung."
         },
         {
           "type": "paragraph",
@@ -217,11 +217,11 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Bei einer besonderen finanziellen Belastung kann die gesetzliche Härtefallregelung relevant sein. Stelle diese Frage direkt an die Barmer, bevor du den privaten Tarif als einzigen Lösungsweg betrachtest. Der Festzuschuss hängt dann von weiteren Voraussetzungen ab. Dieser Artikel nennt keine individuelle Einkommensgrenze und berechnet keine Härtefallleistung. Außerdem gelten die hier genannten Prozentsätze ausdrücklich für 2026; sie werden nicht als Zusage für spätere Jahre dargestellt."
+          "text": "Bei einer besonderen finanziellen Belastung kann die gesetzliche Härtefallregelung relevant sein. Stelle diese Frage direkt an die Barmer, bevor du den privaten Tarif als einzigen Lösungsweg betrachtest. Der Festzuschuss hängt dann von weiteren Voraussetzungen ab. Dieser Artikel nennt keine individuelle Einkommensgrenze und berechnet keine Härtefallleistung. Die hier genannten Prozentsätze gelten für 2027."
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 gelten nach dem verkündeten Gesetz grundsätzlich 50 Prozent, mit dem passenden Vorsorgenachweis 60 oder 65 Prozent. Für Festzuschüsse, die vor diesem Datum bewilligt wurden, gelten die bisherigen Regeln der Absätze 1 und 2 weiter. Maßgeblich ist dafür das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung bleibt bestehen."
+          "text": "Bis Ende 2026 waren es grundsätzlich 60 Prozent, mit dem passenden Vorsorgenachweis 70 oder 75 Prozent. Hat deine Kasse den Festzuschuss noch vor dem 1. Januar 2027 bewilligt, gelten diese höheren Sätze für dich weiter. Maßgeblich ist das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung ist geblieben."
         }
       ]
     },
@@ -246,7 +246,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Barmer-Leistung und Zusatzvertrag getrennt vergleichen, Stand 2026",
+          "caption": "Barmer-Leistung und Zusatzvertrag getrennt vergleichen, Stand 2027",
           "head": [
             "Ausgabe",
             "Gesetzlicher Weg",
@@ -287,14 +287,14 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Wie das in Euro aussieht, zeigt eine Krone aus Metall als Regelversorgung. Der G-BA setzt dafür 2026 insgesamt 398,39 EUR an. Den Rest nach dem Festzuschuss trägst du, ein Zahntarif kann ihn erstatten."
+          "text": "Wie das in Euro aussieht, zeigt eine Krone aus Metall als Regelversorgung. Der G-BA setzt dafür 2027 insgesamt 412,03 EUR an. Den Rest nach dem Festzuschuss trägst du, ein Zahntarif kann ihn erstatten."
         },
         {
           "type": "costCard",
           "title": "Krone bei der Barmer: Festzuschuss und Eigenanteil",
           "icon": "calculator",
           "tariffLabel": "Gerechnet mit UKV ZahnPRIVAT 100 im ersten Kalenderjahr: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, auch wenn die Kasse nicht vorleistet. Die Zahnstaffel begrenzt die Erstattung im ersten Kalenderjahr auf bis zu 1.000 EUR. Bei Vertragsbeginn war nichts angeraten oder geplant, außer in der letzten Zeile.",
-          "caption": "Kostenkarte: Metallkrone als Regelversorgung (Befund 1.1), Festzuschuss bei Bewilligung bis 31.12.2026",
+          "caption": "Kostenkarte: Metallkrone als Regelversorgung (Befund 1.1), Festzuschuss bei Bewilligung ab 01.01.2027",
           "head": [
             "Beispiel",
             "Kasse zahlt",
@@ -303,31 +303,31 @@ export const article = {
           ],
           "rows": [
             [
-              "Ohne Bonusheft (60 Prozent)",
-              "239,03 EUR",
-              "159,36 EUR",
+              "Ohne Bonusheft (50 Prozent)",
+              "206,02 EUR",
+              "206,01 EUR",
               "Der Tarif erstattet den erstattungsfähigen Rest"
             ],
             [
-              "Bonusheft 5 Jahre (70 Prozent)",
-              "278,87 EUR",
-              "119,52 EUR",
+              "Bonusheft 5 Jahre (60 Prozent)",
+              "247,22 EUR",
+              "164,81 EUR",
               "Der Tarif erstattet den erstattungsfähigen Rest"
             ],
             [
-              "Bonusheft 10 Jahre (75 Prozent)",
-              "298,79 EUR",
-              "99,60 EUR",
+              "Bonusheft 10 Jahre (65 Prozent)",
+              "267,82 EUR",
+              "144,21 EUR",
               "Der Tarif erstattet den erstattungsfähigen Rest"
             ],
             [
               "Krone in den letzten 2 Jahren angeraten, Rechnung noch offen, ohne Bonusheft",
-              "239,03 EUR",
-              "159,36 EUR",
+              "206,02 EUR",
+              "206,01 EUR",
               "Bei der UKV nicht versichert. Mit ZAHN Sofort der Bayerischen ist der Weg offen, wenn der Versicherungsbeginn vor der Rechnung liegt"
             ]
           ],
-          "note": "Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2026, Befund 1.1 (398,39 EUR); der Eigenanteil ist eigene Rechnung. Annahmen: Die Rechnung entspricht genau der Regelversorgung, alle Kosten sind erstattungsfähig, kein Härtefall. Für Festzuschüsse, die ab 01.01.2027 bewilligt werden, gelten 50, 60 und 65 Prozent. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.",
+          "note": "Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2027, Befund 1.1 (412,03 EUR); der Eigenanteil ist eigene Rechnung. Annahmen: Die Rechnung entspricht genau der Regelversorgung, alle Kosten sind erstattungsfähig, kein Härtefall. Für Festzuschüsse, die bis 31.12.2026 bewilligt wurden, gelten noch 60, 70 und 75 Prozent. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.",
           "bonusNote": "Dein Kassenbonus kann den Beitrag mittragen. Bei der Barmer gibt es ihn wahlweise als doppelt so hohen Zuschuss, höchstens 200 EUR im Jahr. Wie viel, hängt von deinen Aktivitäten ab."
         }
       ]
@@ -364,7 +364,7 @@ export const article = {
           "items": [
             {
               "lead": "Der Festzuschuss ist keine Quote deiner Wunschrechnung.",
-              "text": "60, 70 oder 75 Prozent beziehen sich auf die Regelversorgung."
+              "text": "50, 60 oder 65 Prozent beziehen sich auf die Regelversorgung."
             },
             {
               "lead": "Mitgliedschaft bedeutet nicht Zusatzvertrag.",
@@ -417,7 +417,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Willst du Bonus und Zahnschutz gezielt verbinden, rechne die IKK classic dagegen. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, ab 2027 bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR, sonst sind es in der Regel 400 bis 500 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,29 Prozent bei der Barmer, Listenstand 13.10.2026."
+          "text": "Willst du Bonus und Zahnschutz gezielt verbinden, rechne die IKK classic dagegen. Die IKK classic zahlt ihren Bonus laut Satzung wahlweise in dreifacher Höhe als Zuschuss, ab 2027 bis zu 500 EUR im Jahr für Aktivitäten und Vorsorgemaßnahmen. In der Schwangerschaft bringt die vollständige Mutterschaftsvorsorge allein 300 EUR, sonst sind es in der Regel 400 bis 500 EUR, jeweils höchstens bis zu den nachgewiesenen Kosten. Gegenzurechnen ist der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,29 Prozent bei der Barmer, Listenstand 01.01.2027."
         },
         {
           "type": "segments",
@@ -497,8 +497,8 @@ export const article = {
       "answer": "Ja, über den Zuschuss aus dem Bonusprogramm. Die Satzung führt die private Krankenzusatzversicherung im Zuschusskatalog, ohne einen Versicherer zu nennen. Als Zuschuss sind deine Punkte doppelt so viel wert wie bei einer Auszahlung, höchstens 200 EUR im Jahr und nie mehr als dein nachgewiesener Beitrag. Ob die Barmer deinen Tarif anerkennt, entscheidet sie bei der Erstattung."
     },
     {
-      "question": "Zahlt die Barmer 75 Prozent meiner Keramikkrone?",
-      "answer": "Nicht automatisch. 75 Prozent ist 2026 der erhöhte Festzuschuss zur maßgeblichen Regelversorgung bei erfülltem zehnjährigem Vorsorgenachweis. Die tatsächliche Keramikrechnung kann höher sein."
+      "question": "Zahlt die Barmer 65 Prozent meiner Keramikkrone?",
+      "answer": "Nicht automatisch. 65 Prozent ist 2027 der erhöhte Festzuschuss zur maßgeblichen Regelversorgung bei erfülltem zehnjährigem Vorsorgenachweis. Die tatsächliche Keramikrechnung kann höher sein."
     },
     {
       "question": "Brauche ich für eine Kassenfüllung eine Zusatzversicherung?",
@@ -571,15 +571,15 @@ export const article = {
         "label": "§ 55: Festzuschuss und Zahnbonus",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
-        "label": "Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, Befund 1.1",
+        "label": "Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027, Befund 1.1",
         "publisher": "Gemeinsamer Bundesausschuss (G-BA)",
-        "href": "https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf",
-        "stand": "geändert 05.12.2025, in Kraft 01.01.2026",
-        "accessedAt": "2026-10-07",
+        "href": "https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf",
+        "stand": "Beschluss vom 17.12.2026, in Kraft seit 01.01.2027",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -614,8 +614,8 @@ export const article = {
         "label": "Krankenkassenliste mit Zusatzbeiträgen",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp",
-        "stand": "Listenstand 13.10.2026",
-        "accessedAt": "2026-10-13",
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -650,7 +650,7 @@ export const article = {
         "note": ""
       },
       {
-        "label": "Festzuschüsse ab 2027 und Übergang für vorherige Bewilligungen",
+        "label": "Festzuschüsse seit 2027 und Übergang für vorherige Bewilligungen",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "accessedAt": "2026-10-07",
@@ -658,5 +658,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen, zuletzt geprüft am 21. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

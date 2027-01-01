@@ -50,6 +50,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Bayerische Zahnzusatzversicherung mit ZAHN Sofort im Überblick',
@@ -157,7 +159,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Nimm eine Metallkrone als Regelversorgung. Der G-BA setzt dafür 2026 insgesamt 398,39 EUR an (Befund 1.1). Die Kasse zahlt ohne Bonusheft 60 Prozent davon, das sind 239,03 EUR, für Festzuschüsse, die bis zum 31.12.2026 bewilligt werden. Ohne Tarif bleiben 159,36 EUR bei dir. Was ein Baustein im Einzelfall erstattet, steht in den Bedingungen im Antrag. Die Karte zeigt deshalb, wann der Weg offen ist.',
+          text: 'Nimm eine Metallkrone als Regelversorgung. Der G-BA setzt dafür 2027 insgesamt 412,03 EUR an (Befund 1.1). Die Kasse zahlt ohne Bonusheft 50 Prozent davon, das sind 206,02 EUR, für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden. Ohne Tarif bleiben 206,01 EUR bei dir. Was ein Baustein im Einzelfall erstattet, steht in den Bedingungen im Antrag. Die Karte zeigt deshalb, wann der Weg offen ist.',
         },
         {
           type: 'costCard',
@@ -167,12 +169,12 @@ export const article = {
           caption: 'Kostenkarte: Metallkrone als Regelversorgung, ohne Bonusheft',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Krone angeraten, Heil- und Kostenplan liegt vor, Rechnung noch nicht gestellt', '239,03 EUR', '159,36 EUR', 'Der Weg ZAHN Sofort ist offen, wenn Abschluss und Rechnung zeitlich richtig liegen'],
-            ['Krone schon abgerechnet', '239,03 EUR', '159,36 EUR', 'Nicht umfasst, die Behandlung ist abgerechnet'],
-            ['Behandlung läuft schon, ist aber weder abgeschlossen noch abgerechnet', '239,03 EUR', '159,36 EUR', 'Ein Versicherungsbeginn vor der Rechnung ist noch möglich'],
+            ['Krone angeraten, Heil- und Kostenplan liegt vor, Rechnung noch nicht gestellt', '206,02 EUR', '206,01 EUR', 'Der Weg ZAHN Sofort ist offen, wenn Abschluss und Rechnung zeitlich richtig liegen'],
+            ['Krone schon abgerechnet', '206,02 EUR', '206,01 EUR', 'Nicht umfasst, die Behandlung ist abgerechnet'],
+            ['Behandlung läuft schon, ist aber weder abgeschlossen noch abgerechnet', '206,02 EUR', '206,01 EUR', 'Ein Versicherungsbeginn vor der Rechnung ist noch möglich'],
             ['Ein Zahn fehlt schon und Ersatz ist angeraten', 'Festzuschuss laut Befund', 'Rest laut Heil- und Kostenplan', 'ZAHN Sofort passt nicht, weil keine Zähne fehlen dürfen'],
           ],
-          note: 'Beispiel, keine Preisangabe und keine Erstattungszusage. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2026, Befund 1.1 (398,39 EUR, 60 Prozent gleich 239,03 EUR); Eigenanteil ist eigene Rechnung. Annahmen: Die Rechnung entspricht der Regelversorgung, kein Bonusheft, kein Härtefall. Baustein nach den Unterlagen auf healio.de/zahn, verbindlich sind die Bedingungen im Antrag.',
+          note: 'Beispiel, keine Preisangabe und keine Erstattungszusage. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2027, Befund 1.1 (412,03 EUR, 50 Prozent gleich 206,02 EUR); Eigenanteil ist eigene Rechnung. Annahmen: Die Rechnung entspricht der Regelversorgung, kein Bonusheft, kein Härtefall. Baustein nach den Unterlagen auf healio.de/zahn, verbindlich sind die Bedingungen im Antrag.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -342,18 +344,18 @@ export const article = {
         accessedAt: '07.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, Befund 1.1',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027, Befund 1.1',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 87 Abs. 1a (Heil- und Kostenplan vor Behandlungsbeginn)',

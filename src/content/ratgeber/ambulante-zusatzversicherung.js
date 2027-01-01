@@ -45,8 +45,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
-  updatedAt: '2026-10-14',
-  updatedAtLabel: '14. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 12,
 
   listTitle: 'Ambulante Zusatzversicherung: was sie zahlt, was sie kostet und für wen sie passt',
@@ -199,15 +199,15 @@ export const article = {
           rows: [
             ['Heilpraktiker: 8 Sitzungen, angenommen 80 EUR je Sitzung (640 EUR)', 'meist nichts', '640 EUR', 'Bis zu 640 EUR erstattet, soweit die Rechnung erstattungsfähig ist'],
             ['Brille, angenommen 680 EUR', 'hier nicht gerechnet, das hängt von der Sehschwäche ab', '680 EUR', 'Bis zu 500 EUR in zwei Kalenderjahren, die übrigen 180 EUR trägst du'],
-            ['Zuzahlung Physiotherapie, 28 EUR (Beispiel im Ratgeber Zuzahlung Physiotherapie)', 'die Behandlung, du zahlst 10 Prozent plus 10 EUR je Verordnung', '28 EUR', 'Erstattet gegen ärztliche Verordnung und Beleg über die Zuzahlung'],
+            ['Zuzahlung Physiotherapie, 33 EUR (Beispiel im Ratgeber Zuzahlung Physiotherapie)', 'die Behandlung, du zahlst 10 Prozent plus 15 EUR je Verordnung', '33 EUR', 'Erstattet gegen ärztliche Verordnung und Beleg über die Zuzahlung'],
             ['Beitrag über zwei Jahre (31,64 EUR im Monat)', 'nicht betroffen', 'nichts', '759,36 EUR Beitrag, den ein Kassenbonus teilweise mittragen kann'],
           ],
-          note: 'Rechenbeispiel mit angenommenen Preisen, keine Preisangabe. Eigene Rechnung: 31,64 EUR mal 12 mal 2 ergibt 759,36 EUR; 640 EUR plus 500 EUR plus 28 EUR ergeben 1.168 EUR. Tarifwerte nach den SDK-Bedingungen Teil II, Stand 01.01.2023, Beitrag nach der Beitragstabelle (Stand 29.09.2026). Zuzahlung nach § 61 Satz 3 SGB V.',
+          note: 'Rechenbeispiel mit angenommenen Preisen, keine Preisangabe. Eigene Rechnung: 31,64 EUR mal 12 mal 2 ergibt 759,36 EUR; 640 EUR plus 500 EUR plus 33 EUR ergeben 1.173 EUR. Tarifwerte nach den SDK-Bedingungen Teil II, Stand 01.01.2023, Beitrag nach der Beitragstabelle (Stand 29.09.2026). Zuzahlung nach § 61 Satz 3 SGB V.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
           type: 'paragraph',
-          text: 'Treten alle drei Fälle innerhalb von zwei Jahren ein, liegt die Erstattung im Beispiel bei 1.168 EUR und damit über dem Beitrag von 759,36 EUR. Fällt nur einer an, geht die Rechnung nicht auf. Das ist die ehrliche Antwort auf die Frage, ob sich der Tarif lohnt: Er lohnt sich, wenn du die Töpfe tatsächlich nutzt.',
+          text: 'Treten alle drei Fälle innerhalb von zwei Jahren ein, liegt die Erstattung im Beispiel bei 1.173 EUR und damit über dem Beitrag von 759,36 EUR. Fällt nur einer an, geht die Rechnung nicht auf. Das ist die ehrliche Antwort auf die Frage, ob sich der Tarif lohnt: Er lohnt sich, wenn du die Töpfe tatsächlich nutzt.',
         },
         {
           type: 'honest',

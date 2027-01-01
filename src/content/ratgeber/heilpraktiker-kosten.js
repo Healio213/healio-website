@@ -64,15 +64,15 @@
  */
 
 export const article = {
-  updatedAt: "2026-10-21",
-  updatedAtLabel: "21. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   slug: 'heilpraktiker-kosten',
   kind: 'ratgeber',
   group: 'ambulant',
 
-  metaTitle: 'Heilpraktiker Kosten 2026: Preise je Sitzung, wer zahlt | Healio',
+  metaTitle: 'Heilpraktiker Kosten 2027: Preise je Sitzung, wer zahlt | Healio',
   metaDescription:
-    'Heilpraktiker Kosten 2026: Rahmen je Sitzung laut GebüH, welche Krankenkasse etwas dazugibt und was ein ambulanter Tarif bei Heilpraktikerrechnungen erstattet.',
+    'Heilpraktiker Kosten 2027: Rahmen je Sitzung laut GebüH, welche Krankenkasse etwas dazugibt und was ein ambulanter Tarif bei Heilpraktikerrechnungen erstattet.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
@@ -119,7 +119,7 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Einen Rahmen gibt es trotzdem. Das GebüH nennt für die meisten Leistungen eine Spanne mit Mindest- und Höchstbetrag. Ist vorher nichts anderes vereinbart, kannst du laut Fachverband Deutscher Heilpraktiker davon ausgehen, dass sich das Honorar darin bewegt. Habt ihr ein anderes Honorar abgesprochen, gilt die Absprache. Eine staatliche Gebührenordnung für Heilpraktiker gibt es auch 2026 nicht; der Fachverband stellt das Verzeichnis in der Fassung von 2002 bereit. Was darin steht und wie ein Zusatztarif danach erstattet, erklärt der Ratgeber zum ' },
+            { text: 'Einen Rahmen gibt es trotzdem. Das GebüH nennt für die meisten Leistungen eine Spanne mit Mindest- und Höchstbetrag. Ist vorher nichts anderes vereinbart, kannst du laut Fachverband Deutscher Heilpraktiker davon ausgehen, dass sich das Honorar darin bewegt. Habt ihr ein anderes Honorar abgesprochen, gilt die Absprache. Eine staatliche Gebührenordnung für Heilpraktiker gibt es auch 2027 nicht; der Fachverband stellt das Verzeichnis in der Fassung von 2002 bereit. Was darin steht und wie ein Zusatztarif danach erstattet, erklärt der Ratgeber zum ' },
             { text: 'GebüH 2026', to: '/ratgeber/gebuehrenordnung-heilpraktiker' },
             { text: '.' },
           ],
@@ -152,7 +152,7 @@ export const article = {
             ['Akupunktur', 'Die Kasse bei chronischen Schmerzen der Lendenwirbelsäule oder des Knies durch Gonarthrose, seit mindestens 6 Monaten, beim qualifizierten Vertragsarzt. Sonst du', 'GOÄ Nr. 269a im einfachen Satz rund 20,40 EUR (eigene Rechnung)', 'Akupunktur Kosten'],
             ['Chiropraktik', 'Die Kasse beim Vertragsarzt mit Zusatzbezeichnung Chirotherapie. Beim Heilpraktiker du, einzelne Satzungen bezuschussen', 'Beihilfe-Höchstbeträge 4,00 und 17,00 EUR (Anlage 2 BBhV Nr. 34.1 und 34.2), keine Preise', 'Chiropraktiker Kosten'],
             ['Osteopathie', 'Du, mit Zuschuss je nach Kasse. Die TK zahlt 40 EUR je Sitzung, höchstens dreimal im Jahr', 'Sitzung 80 bis 150 EUR laut Verband der Osteopathen Deutschland, als Orientierung', 'TK und Osteopathie'],
-            ['Physiotherapie auf Rezept', 'Die Kasse, du zahlst ab 18 Jahren 10 Prozent der Kosten plus 10 EUR je Verordnung', 'Bei angenommenen 180 EUR Kosten: 28 EUR Zuzahlung (eigene Rechnung)', 'Zuzahlung Physiotherapie'],
+            ['Physiotherapie auf Rezept', 'Die Kasse, du zahlst ab 18 Jahren 10 Prozent der Kosten plus 15 EUR je Verordnung', 'Bei angenommenen 180 EUR Kosten: 28 EUR Zuzahlung (eigene Rechnung)', 'Zuzahlung Physiotherapie'],
           ],
           note: 'Quellen und Rechenwege stehen in den verlinkten Einzelseiten, Abruf 07.10.2026: BBhV Anlage 2, GOÄ, G-BA Methoden-Richtlinie, TK-Leistungsseite, VOD (Behandlungsseite), SGB V § 61. Beihilfe-Höchstbeträge und Verbandsangaben sind keine Preislisten. Was deine Praxis berechnet, kann abweichen.',
         },
@@ -408,7 +408,7 @@ export const article = {
         "icon": "medication",
         "tone": "mint",
         "title": "Zuzahlung Physiotherapie",
-        "text": "10 Prozent plus 10 EUR je Verordnung, Belastungsgrenze und Erstattung.",
+        "text": "10 Prozent plus 15 EUR je Verordnung, Belastungsgrenze und Erstattung.",
         "to": "/ratgeber/physiotherapie-zuzahlung",
         "linkLabel": "Lesen"
       },
@@ -447,7 +447,7 @@ export const article = {
         "icon": "naturopathy",
         "tone": "mint",
         "title": "Physiotherapie: Kosten mit und ohne Rezept",
-        "text": "Was du mit Kassenrezept selbst zahlst, welche Behandlungspreise 2026 gelten und was du bei einer Privatbehandlung vorher klären solltest.",
+        "text": "Was du mit Kassenrezept selbst zahlst, welche Behandlungspreise 2027 gelten und was du bei einer Privatbehandlung vorher klären solltest.",
         "to": "/ratgeber/physiotherapie-kosten",
         "linkLabel": "Ratgeber lesen"
       },
@@ -470,8 +470,8 @@ export const article = {
       {
         "icon": "naturopathy",
         "tone": "mint",
-        "title": "Homöopathie ab 2027: Krankenkasse und Zusatzschutz",
-        "text": "Seit Juli 2026 nicht mehr auf Kassenrezept, ab Januar 2027 auch keine Satzungsleistung mehr. Was eine Zusatzversicherung bei Globuli, Bluttest und TCM erstattet.",
+        "title": "Homöopathie 2027: Krankenkasse und Zusatzschutz",
+        "text": "Seit Juli 2026 nicht mehr auf Kassenrezept, seit Januar 2027 auch keine Satzungsleistung mehr. Was eine Zusatzversicherung bei Globuli, Bluttest und TCM erstattet.",
         "to": "/ratgeber/homoeopathie-krankenkasse-2027",
         "linkLabel": "Ratgeber lesen"
       },
@@ -612,9 +612,9 @@ export const article = {
         'Nicht pauschal. Jede AOK hat eine eigene Satzung: Die AOK NordWest zahlt zum Beispiel bis zu sechs Osteopathie-Behandlungen im Kalenderjahr mit je bis zu 50 EUR, auch bei Heilpraktikern mit der verlangten Osteopathie-Ausbildung und mit ärztlicher Bescheinigung. Die Barmer gibt über ihr Bonusprogramm einen Zuschuss zu Osteopathie und Akupunktur, Heilpraktikerleistungen allgemein stehen dort nicht. Für alles andere brauchst du eine eigene Regel in der Satzung deiner Kasse oder einen privaten Tarif.',
     },
     {
-      question: 'Gibt es eine neue Gebührenordnung für Heilpraktiker 2026?',
+      question: 'Gibt es eine neue Gebührenordnung für Heilpraktiker 2027?',
       answer:
-        'Eine staatliche Gebührenordnung für Heilpraktiker gibt es auch 2026 nicht. Der Fachverband Deutscher Heilpraktiker stellt das Gebührenverzeichnis (GebüH) in der Fassung von 2002 bereit, abgerufen am 21.10.2026. Es ist eine Berechnungshilfe: Ohne andere Absprache kannst du davon ausgehen, dass sich das Honorar in seinem Rahmen bewegt.',
+        'Eine staatliche Gebührenordnung für Heilpraktiker gibt es auch 2027 nicht. Der Fachverband Deutscher Heilpraktiker stellt das Gebührenverzeichnis (GebüH) in der Fassung von 2002 bereit, abgerufen am 21.10.2026. Es ist eine Berechnungshilfe: Ohne andere Absprache kannst du davon ausgehen, dass sich das Honorar in seinem Rahmen bewegt.',
     },
     {
       question: 'Was erstattet eine Zusatzversicherung bei Heilpraktikerkosten?',
@@ -775,7 +775,7 @@ export const article = {
         label: 'SGB V § 61 Zuzahlungen',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__61.html',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 11 Leistungsarten, Absatz 6',

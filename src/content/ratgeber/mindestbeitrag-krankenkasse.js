@@ -8,14 +8,16 @@ export const article = {
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Krankenkasse Mindestbeitrag 2026: ohne Einkommen | Healio",
-  "metaDescription": "Krankenkasse Mindestbeitrag 2026: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
+  "metaTitle": "Krankenkasse Mindestbeitrag 2027: ohne Einkommen | Healio",
+  "metaDescription": "Krankenkasse Mindestbeitrag 2027: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
-  "listTitle": "Krankenkasse Mindestbeitrag 2026: Was zahlst du ohne Einkommen?",
-  "listTeaser": "Krankenkasse Mindestbeitrag 2026: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
-  "headline": "Krankenkasse Mindestbeitrag 2026: Was zahlst du ohne Einkommen?",
+  "listTitle": "Krankenkasse Mindestbeitrag 2027: Was zahlst du ohne Einkommen?",
+  "listTeaser": "Krankenkasse Mindestbeitrag 2027: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
+  "headline": "Krankenkasse Mindestbeitrag 2027: Was zahlst du ohne Einkommen?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -24,15 +26,15 @@ export const article = {
     "icon": "comparison",
     "facts": [
       {
-        "value": "1.318,33 EUR",
-        "label": "monatliche Mindestbemessungsgrundlage 2026"
+        "value": "1.376,67 EUR",
+        "label": "monatliche Mindestbemessungsgrundlage 2027"
       },
       {
-        "value": "222,80 EUR",
+        "value": "232,66 EUR",
         "label": "Krankenversicherung ohne Krankengeld bei 2,9 % Zusatzbeitrag"
       }
     ],
-    "text": "Der Mindestbeitrag zur Krankenkasse wird bei freiwilliger Mitgliedschaft 2026 in der Regel aus mindestens 1.318,33 EUR monatlichen Einnahmen berechnet, auch wenn du weniger oder keine eigenen Einnahmen hast.",
+    "text": "Der Mindestbeitrag zur Krankenkasse wird bei freiwilliger Mitgliedschaft 2027 in der Regel aus mindestens 1.376,67 EUR monatlichen Einnahmen berechnet, auch wenn du weniger oder keine eigenen Einnahmen hast.",
     "path": {
       "to": "/kassenbonus",
       "text": "Wenig Einkommen? Hol mehr aus deinem Kassenbonus",
@@ -51,22 +53,22 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Die Grenze von 1.318,33 EUR gilt für den hier beschriebenen Regelfall freiwilliger Selbstzahler im Jahr 2026. Die Grenze ist weder ein fester Beitrag für jede Person noch eine pauschale Einkommensgrenze für alle Versicherungsarten. Pflichtversicherte Studenten, Arbeitnehmer und familienversicherte Angehörige haben andere Regeln. Kläre deshalb zuerst deinen Status, bevor du einen Mindestbetrag aus einer Tabelle übernimmst."
+          "text": "Die Grenze von 1.376,67 EUR gilt für den hier beschriebenen Regelfall freiwilliger Selbstzahler im Jahr 2027. 2026 lag sie noch bei 1.318,33 EUR. Die Grenze ist weder ein fester Beitrag für jede Person noch eine pauschale Einkommensgrenze für alle Versicherungsarten. Pflichtversicherte Studenten, Arbeitnehmer und familienversicherte Angehörige haben andere Regeln. Kläre deshalb zuerst deinen Status, bevor du einen Mindestbetrag aus einer Tabelle übernimmst."
         }
       ]
     },
     {
       "id": "rechnung",
-      "heading": "Wie setzt sich der Mindestbeitrag 2026 zusammen?",
+      "heading": "Wie setzt sich der Mindestbeitrag 2027 zusammen?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Für die Krankenversicherung ohne Krankengeldanspruch gilt der ermäßigte Satz von 14,0 Prozent. Dazu kommt der individuelle Zusatzbeitrag deiner Kasse. Das Bundesgesundheitsministerium nennt bei seinem Rechenbeispiel mit dem durchschnittlichen Zusatzbeitrag von 2,9 Prozent einen Mindestbeitrag von 222,80 EUR. Für Selbstständige mit dem gesetzlichen Krankengeldanspruch nennt es 230,71 EUR."
+          "text": "Für die Krankenversicherung ohne Krankengeldanspruch gilt der ermäßigte Satz von 14,0 Prozent. Dazu kommt der individuelle Zusatzbeitrag deiner Kasse. Mit dem durchschnittlichen Zusatzbeitrag von 2,9 Prozent ergibt das einen Mindestbeitrag von 232,66 EUR im Monat. Für Selbstständige mit dem gesetzlichen Krankengeldanspruch gilt der allgemeine Satz von 14,6 Prozent, dann sind es 240,92 EUR."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Monatliche Rechenbeispiele 2026 auf der Mindestgrundlage, durchschnittlicher Zusatzbeitrag von 2,9 %",
+          "caption": "Monatliche Rechenbeispiele 2027 auf der Mindestgrundlage, durchschnittlicher Zusatzbeitrag von 2,9 %",
           "head": [
             "Situation",
             "Krankenversicherung",
@@ -76,28 +78,28 @@ export const article = {
           "rows": [
             [
               "Ohne Krankengeld, Pflegebeitrag 3,6 %",
-              "222,80 EUR",
-              "47,46 EUR",
-              "270,26 EUR"
+              "232,66 EUR",
+              "49,56 EUR",
+              "282,22 EUR"
             ],
             [
               "Ohne Krankengeld, kinderlos ab 23 Jahren mit Zuschlag",
-              "222,80 EUR",
-              "55,37 EUR",
-              "278,17 EUR"
+              "232,66 EUR",
+              "61,95 EUR",
+              "294,61 EUR"
             ],
             [
               "Mit Krankengeld, Pflegebeitrag 3,6 %",
-              "230,71 EUR",
-              "47,46 EUR",
-              "278,17 EUR"
+              "240,92 EUR",
+              "49,56 EUR",
+              "290,48 EUR"
             ]
           ],
-          "note": "Krankenbeträge nach BMG 2026; Pflegebeträge nach aktueller TK-Beitragsinformation. Summen sind eigene Addition. Keine kassenübergreifend verbindlichen Endpreise. Abschläge für mehrere Kinder und Sonderregeln sind hier nicht eingerechnet."
+          "note": "Eigene Rechnung: 1.376,67 EUR × Beitragssatz. Krankenversicherung 14,0 oder 14,6 Prozent plus 2,9 Prozent Zusatzbeitrag, Pflegeversicherung 3,6 Prozent, für Kinderlose ab 23 Jahren 4,5 Prozent. Keine kassenübergreifend verbindlichen Endpreise. Abschläge für mehrere Kinder und Sonderregeln sind hier nicht eingerechnet."
         },
         {
           "type": "paragraph",
-          "text": "Dein eigener Zusatzbeitrag ersetzt in dieser Rechnung die durchschnittlichen 2,9 Prozent. Bei der TK liegen ohne eigene Einkünfte und ohne Krankengeldanspruch beispielsweise 220,03 EUR Krankenbeitrag an, einschließlich 2,69 Prozent TK-Zusatzbeitrag. Zusammen mit 47,46 EUR Pflegebeitrag sind das nach eigener Addition 267,49 EUR im Monat. Vergleiche immer denselben Versicherungsstatus und dieselbe Pflegebeitragsgruppe."
+          "text": "Dein eigener Zusatzbeitrag ersetzt in dieser Rechnung die durchschnittlichen 2,9 Prozent. Bei der TK liegen ohne eigene Einkünfte und ohne Krankengeldanspruch beispielsweise 229,77 EUR Krankenbeitrag an, einschließlich 2,69 Prozent TK-Zusatzbeitrag. Zusammen mit 49,56 EUR Pflegebeitrag sind das nach eigener Rechnung 279,33 EUR im Monat. Vergleiche immer denselben Versicherungsstatus und dieselbe Pflegebeitragsgruppe."
         }
       ]
     },
@@ -107,7 +109,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die Pflegeversicherung ist ein eigener Beitragsbestandteil. Der allgemeine Satz liegt derzeit bei 3,6 Prozent; kinderlose Mitglieder zahlen nach Vollendung des 23. Lebensjahres grundsätzlich 4,2 Prozent. Es gelten gesetzliche Ausnahmen. Bei mehreren berücksichtigungsfähigen Kindern kann der Satz sinken."
+          "text": "Die Pflegeversicherung ist ein eigener Beitragsbestandteil. Der allgemeine Satz liegt 2027 weiter bei 3,6 Prozent. Kinderlose Mitglieder zahlen nach Vollendung des 23. Lebensjahres grundsätzlich 4,5 Prozent. Bis Ende 2026 waren es 4,2 Prozent, seit dem 1. Januar 2027 ist der Zuschlag für Kinderlose höher. Es gelten gesetzliche Ausnahmen. Bei mehreren berücksichtigungsfähigen Kindern kann der Satz sinken."
         },
         {
           "type": "paragraph",
@@ -147,7 +149,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Wer angeforderte Nachweise nicht vorlegt, kann statt eines Mindestbeitrags eine Berechnung nach der Beitragsbemessungsgrenze erhalten. Die gesetzliche obere Grenze beträgt 2026 monatlich 5.812,50 EUR. Prüfe Schreiben der Kasse daher rechtzeitig. Steht ein hoher Betrag im Bescheid, musst du zuerst erkennen, ob er aus deinem Einkommen oder aus fehlenden Unterlagen entstanden ist."
+          "text": "Wer angeforderte Nachweise nicht vorlegt, kann statt eines Mindestbeitrags eine Berechnung nach der Beitragsbemessungsgrenze erhalten. Die gesetzliche obere Grenze beträgt 2027 monatlich 6.375 EUR. Prüfe Schreiben der Kasse daher rechtzeitig. Steht ein hoher Betrag im Bescheid, musst du zuerst erkennen, ob er aus deinem Einkommen oder aus fehlenden Unterlagen entstanden ist."
         }
       ]
     },
@@ -241,7 +243,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "Studentenbeitrag 2026",
+              "title": "Studentenbeitrag 2027",
               "text": "Die eigene Beitragslogik während des Studiums.",
               "to": "/ratgeber/krankenkasse-studenten",
               "icon": "document",
@@ -255,8 +257,8 @@ export const article = {
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die Mindestbemessungsgrundlage ist eine angenommene Einnahmenbasis, kein einheitlicher Endpreis. Krankenversicherung, kassenindividueller Zusatzbeitrag und Pflegeversicherung müssen im Bescheid nachvollziehbar getrennt werden.",
   "faqs": [
     {
-      "question": "Wie hoch ist der Krankenkassenbeitrag ohne Einkommen 2026?",
-      "answer": "Bei freiwilliger Mitgliedschaft gilt im Regelfall mindestens eine Berechnungsgrundlage von 1.318,33 EUR monatlich. Ohne Krankengeld ergeben sich bei 2,9 Prozent Zusatzbeitrag 222,80 EUR Krankenversicherung. Die Pflegeversicherung kommt hinzu."
+      "question": "Wie hoch ist der Krankenkassenbeitrag ohne Einkommen 2027?",
+      "answer": "Bei freiwilliger Mitgliedschaft gilt im Regelfall mindestens eine Berechnungsgrundlage von 1.376,67 EUR monatlich. Ohne Krankengeld ergeben sich bei 2,9 Prozent Zusatzbeitrag 232,66 EUR Krankenversicherung. Die Pflegeversicherung kommt hinzu."
     },
     {
       "question": "Ist die Pflegeversicherung im Mindestbeitrag enthalten?",
@@ -288,23 +290,24 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Beträge und Regeln wurden anhand der folgenden Originalquellen geprüft. Eigene Rechnungen sind im Text ausdrücklich gekennzeichnet.",
     "items": [
+      { "label": "Durchschnittlicher Zusatzbeitragssatz 2027", "publisher": "Bundesministerium für Gesundheit", "href": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt", "stand": "Pressemitteilung vom 30.10.2026", "accessedAt": "01.01.2027" },
       {
-        "label": "Beiträge und Mindestbemessungsgrundlage 2026",
-        "publisher": "Bundesgesundheitsministerium",
-        "href": "https://www.bundesgesundheitsministerium.de/beitraege/seite",
-        "stand": "3. September 2026",
-        "accessedAt": "07.10.2026"
+        "label": "Bezugsgröße und Beitragsbemessungsgrenze 2027: Sozialversicherungsrechengrößen-Verordnung 2027",
+        "publisher": "Gesetze im Internet, BMJV",
+        "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html",
+        "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "§ 240 Freiwillige Mitglieder",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__240.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Freiwillig versichert ohne Erwerbstätigkeit",
@@ -314,11 +317,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Finanzierung der Pflegeversicherung",
-        "publisher": "Bundesgesundheitsministerium",
-        "href": "https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "label": "SGB XI § 55: Beitragssatz der Pflegeversicherung und Zuschlag für Kinderlose",
+        "publisher": "Gesetze im Internet, BMJV",
+        "href": "https://www.gesetze-im-internet.de/sgb_11/__55.html",
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "§ 10 Familienversicherung",

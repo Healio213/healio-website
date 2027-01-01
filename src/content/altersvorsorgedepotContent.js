@@ -95,7 +95,7 @@ export const getVariante = (fuer) => (FUER_WERTE.includes(fuer) ? VARIANTEN[fuer
 export const hero = {
   knopfRechner: 'Meinen Zuschuss berechnen',
   linkCheck: 'Oder gleich einen Termin aussuchen',
-  vertrauenszeile: 'Gesetz beschlossen · gilt ab 01.01.2027 · Rechnen ohne Anmeldung',
+  vertrauenszeile: 'Gesetz in Kraft · gilt seit 01.01.2027 · Rechnen ohne Anmeldung',
   // Rechte Seite des Hero: helle Angebotskarte nach dem Muster von /stationaer,
   // ohne Foto und ohne Person. Wert groß, Text klein. Der Schlüssel (key) legt
   // Farbe und Vorrang fest, die Reihenfolge je Variante steht bei VARIANTEN.
@@ -338,7 +338,7 @@ export const faq = [
   },
   {
     question: 'Ab wann gibt es das?',
-    answer: 'Die Reform ist beschlossen. Neue Produkte können ab 1. Januar 2027 angeboten werden. In einem Termin kannst du deine Fördervoraussetzungen und Unterlagen schon jetzt klären. Der Vertragsstart hängt vom passenden Angebot und dessen Verfügbarkeit ab. Für die Zulagenhöhe zählt der Jahresbeitrag; ein Vertragsbeginn im Januar ist dafür keine Voraussetzung.',
+    answer: 'Die Reform ist beschlossen. Neue Produkte können seit dem 1. Januar 2027 angeboten werden. In einem Termin kannst du deine Fördervoraussetzungen und Unterlagen klären. Der Vertragsstart hängt vom passenden Angebot und dessen Verfügbarkeit ab. Für die Zulagenhöhe zählt der Jahresbeitrag; ein Vertragsbeginn im Januar ist dafür keine Voraussetzung.',
   },
   {
     question: 'Wie hoch ist die Zulage?',

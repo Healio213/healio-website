@@ -112,8 +112,8 @@ export const article = {
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
-  updatedAt: "2026-10-21",
-  updatedAtLabel: "21. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 10,
 
   listTitle: 'BARMER Bonusprogramm 2026: Maßnahmen, Punkte, Nachweise und Fristen',
@@ -269,7 +269,7 @@ export const article = {
           caption: 'Zuschussfähige Aufwendungen laut Anlage zu § 37 Teil 4',
           head: ['Bereich', 'Aufwendungen'],
           rows: [
-            ['Behandlungen, Untersuchungen, Sehhilfen und Heilmittel', 'Osteopathie, Akupunktur, professionelle Zahnreinigung, Krebsfrüherkennungsleistungen, Sehhilfen, großes Blutbild, Bestimmung von Vitamin B12 und D, sportmedizinische Untersuchung, kinesiologisches Taping, erweiterte zahnmedizinische Leistungen, anthroposophische Heilmittel'],
+            ['Behandlungen, Untersuchungen, Sehhilfen und Heilmittel', 'Osteopathie, Akupunktur, professionelle Zahnreinigung, Krebsfrüherkennungsleistungen, Sehhilfen, großes Blutbild, Bestimmung von Vitamin B12 und D, sportmedizinische Untersuchung, kinesiologisches Taping, erweiterte zahnmedizinische Leistungen'],
             ['Sport und Gesundheit im Alltag, soweit nicht anderweitig übernommen', 'Mitgliedsbeiträge für Sportverein und Fitnessstudio, Geräte zur Messung des Fitness- und Gesundheitsstatus, Sport- und Fitnessausrüstung, Sport- und Gesundheitsapps, Home-Testkits zur Gesundheitskontrolle'],
             ['Versicherungen, soweit nicht anderweitig übernommen', 'private Krankenzusatzversicherung nach § 194 Abs. 1a SGB V, private Pflegezusatzversicherung nach § 47 Abs. 2 SGB XI'],
           ],
@@ -399,7 +399,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,29 Prozent bei der BARMER (Stand 05.10.2026), also 0,56 Prozentpunkte mehr, und diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Rechne dabei in Euro, nicht nur im Faktor: Die BARMER verdoppelt den Bonus als Zuschuss, höchstens aber mit 200 EUR im Jahr, und ein höherer Faktor ist nicht dasselbe wie ein höherer Euro-Betrag.',
+          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 3,29 Prozent bei der BARMER (Stand 01.01.2027), also 0,56 Prozentpunkte mehr, und diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Rechne dabei in Euro, nicht nur im Faktor: Die BARMER verdoppelt den Bonus als Zuschuss, höchstens aber mit 200 EUR im Jahr, und ein höherer Faktor ist nicht dasselbe wie ein höherer Euro-Betrag.',
         },
         {
           type: 'segments',

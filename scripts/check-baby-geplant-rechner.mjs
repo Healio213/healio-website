@@ -120,9 +120,10 @@ test('Planungstext setzt Beginn und Ende der Wartezeit aus Fall 1 ein', () => {
   assert.doesNotMatch(geplant, /\{[A-Z_]+\}/, 'kein Platzhalter bleibt stehen');
   // Beispiel aus Frage 1 stimmt mit dem Rechner überein
   const frage1 = inhalt.faq[0].answer;
-  assert.ok(frage1.includes('Beginnt dein Vertrag am 1. Dezember 2026, endet die Wartezeit am 31. Juli 2027. Ab dem 1. August 2027'));
-  assert.ok(frage1.includes(formatiereDatum(r.bayerische.wartezeitBis)));
-  assert.ok(frage1.includes(formatiereDatum(r.bayerische.entbindungAb)));
+  assert.ok(frage1.includes('Beginnt dein Vertrag am 1. Februar 2027, endet die Wartezeit am 30. September 2027. Ab dem 1. Oktober 2027'));
+  const beispiel = berechneStichtage(d('01.02.2027'));
+  assert.ok(frage1.includes(formatiereDatum(beispiel.bayerische.wartezeitBis)));
+  assert.ok(frage1.includes(formatiereDatum(beispiel.bayerische.entbindungAb)));
 });
 
 test('Datenschutz: Logik und Oberfläche speichern und senden nichts', () => {

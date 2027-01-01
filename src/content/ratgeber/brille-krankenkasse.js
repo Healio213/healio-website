@@ -36,8 +36,8 @@
  */
 
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   slug: 'brille-krankenkasse',
   kind: 'ratgeber',
   group: 'brille',
@@ -189,7 +189,7 @@ export const article = {
             { title: 'Erstverordnung', text: 'Die erstmalige Abgabe setzt eine Verordnung durch eine Augenärztin oder einen Augenarzt voraus. Bei einer Folgeversorgung reicht oft die Messung beim Optiker. Eine neue ärztliche Verordnung braucht es, wenn eine neue Diagnose nötig ist, nach der Richtlinie insbesondere bei Kindern und Jugendlichen bis 14 und bei einer Sehbeeinträchtigung.' },
             { title: 'Vertragsoptiker wählen', text: 'Die Kassen haben Verträge mit Optikern, die direkt mit ihnen abrechnen. Wer dein Vertragspartner ist, sagt dir deine Kasse.' },
             { title: 'Kassenbetrag klären', text: 'Die Kasse übernimmt die vertraglich vereinbarten Preise. Die Festbeträge für Sehhilfen hat der GKV-Spitzenverband zum 1. März 2025 aufgehoben, die Verträge sind nicht öffentlich. Frag vor dem Kauf nach dem Betrag.' },
-            { title: 'Zuzahlung leisten', text: 'Ab 18 Jahren zahlst du 10 Prozent der Kosten, mindestens 5 und höchstens 10 EUR (Stand 2026). Ab dem 1. Januar 2027 sind es mindestens 7,50 und höchstens 15 EUR (BGBl. 2026 I Nr. 228). Das Gestell und alles über das Notwendige hinaus bezahlst du selbst.' },
+            { title: 'Zuzahlung leisten', text: 'Ab 18 Jahren zahlst du 10 Prozent der Kosten, mindestens 7,50 und höchstens 15 EUR (Stand 2027). Bis Ende 2026 waren es mindestens 5 und höchstens 10 EUR. Das Gestell und alles über das Notwendige hinaus bezahlst du selbst.' },
           ],
         },
         {
@@ -252,11 +252,11 @@ export const article = {
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
             ['Kind unter 18 Jahren, Gläser nach Verordnung', 'die Gläser nach dem Vertrag der Kasse, keine Zuzahlung', 'das Brillengestell', 'Der Tarif erstattet Rechnungsteile für Sehhilfen bis zur Grenze des Topfs'],
-            ['Erwachsene mit Fernwert ab 6,25 Dioptrien', 'die Gläser nach dem Vertrag der Kasse, nicht die Fassung', 'Fassung, Zuzahlung von 5 bis 10 EUR (ab 2027 7,50 bis 15 EUR) und Aufpreise für Entspiegelung', 'Der Tarif erstattet Rechnungsteile für Sehhilfen bis zur Grenze des Topfs'],
+            ['Erwachsene mit Fernwert ab 6,25 Dioptrien', 'die Gläser nach dem Vertrag der Kasse, nicht die Fassung', 'Fassung, Zuzahlung von 7,50 bis 15 EUR und Aufpreise für Entspiegelung', 'Der Tarif erstattet Rechnungsteile für Sehhilfen bis zur Grenze des Topfs'],
             ['Erwachsene ohne Anspruch, Brille für angenommene 680 EUR', 'nichts', '680 EUR', 'Ambulant 100 erstattet bis zu 500 EUR, du zahlst 180 EUR'],
             ['Beitrag Ambulant 100 in 24 Monaten, 31,64 EUR im Monat', 'entfällt', 'entfällt', '759,36 EUR, zusammen mit der dritten Zeile 939,36 EUR'],
           ],
-          note: 'Rechenbeispiel, keine Preisangabe: Die 680 EUR sind eine Annahme, Beitrag mal 24 Monate plus Eigenanteil ist eigene Rechnung. Beitrag laut healio.de/ambulant (SDK-Beiträge, Stand 29.09.2026), Zuzahlung nach § 61 SGB V, Stand 2026. Allein für die Brille rechnet sich der Tarif in diesem Beispiel nicht, die Details stehen im Ratgeber zur Brillenversicherung. Zusammen mit Krankenkasse und anderen Versicherungen wird nie mehr als der Rechnungsbetrag erstattet.',
+          note: 'Rechenbeispiel, keine Preisangabe: Die 680 EUR sind eine Annahme, Beitrag mal 24 Monate plus Eigenanteil ist eigene Rechnung. Beitrag laut healio.de/ambulant (SDK-Beiträge, Stand 29.09.2026), Zuzahlung nach § 61 SGB V, Stand 2027. Allein für die Brille rechnet sich der Tarif in diesem Beispiel nicht, die Details stehen im Ratgeber zur Brillenversicherung. Zusammen mit Krankenkasse und anderen Versicherungen wird nie mehr als der Rechnungsbetrag erstattet.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -508,7 +508,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

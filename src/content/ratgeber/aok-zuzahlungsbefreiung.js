@@ -5,14 +5,14 @@
  * Sperrlisten-Kandidat: Google Ads und Analytics wegen medizinischer Zuzahlungs- und Chronikerbezüge. Eintrag erfolgt durch Claude beim Einbau.
  */
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "aok-zuzahlungsbefreiung",
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "AOK Zuzahlungsbefreiung 2026: Antrag und Grenze | Healio",
-  "metaDescription": "AOK Zuzahlungsbefreiung 2026: Grenze 2 Prozent deiner Bruttoeinnahmen, chronisch Kranke 1 Prozent. So findest du den Antrag deiner AOK und die Belege.",
+  "metaTitle": "AOK Zuzahlungsbefreiung 2027: Antrag und Grenze | Healio",
+  "metaDescription": "AOK Zuzahlungsbefreiung 2027: Grenze 2 Prozent deiner Bruttoeinnahmen, chronisch Kranke 1 Prozent. So findest du den Antrag deiner AOK und die Belege.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 7,
@@ -69,7 +69,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Achte beim Ausfüllen auf das Kalenderjahr. Ein Befreiungsantrag für 2026 bezieht sich auf Einnahmen und Zuzahlungen dieses Jahres. Lade ein älteres Formular nicht ungeprüft aus einem fremden Downloadportal. Für Einreichung und Rückfragen sind die Kontaktwege deiner zuständigen AOK maßgeblich, etwa ihr Onlineportal oder der Postweg."
+          "text": "Achte beim Ausfüllen auf das Kalenderjahr. Ein Befreiungsantrag für 2027 bezieht sich auf Einnahmen und Zuzahlungen dieses Jahres. Lade ein älteres Formular nicht ungeprüft aus einem fremden Downloadportal. Für Einreichung und Rückfragen sind die Kontaktwege deiner zuständigen AOK maßgeblich, etwa ihr Onlineportal oder der Postweg."
         }
       ]
     },
@@ -83,7 +83,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für 2026 nennt die AOK 7.119 EUR für den ersten Angehörigen und 9.756 EUR für jedes zu berücksichtigende Kind. Diese Beträge senken die Berechnungsgrundlage, sie sind kein zusätzlicher Erstattungsbetrag. Welche Angehörigen und welche Einkünfte in deinen Fall gehören, prüft die Kasse anhand der Nachweise. Eine Wohngemeinschaft wird nicht allein wegen derselben Adresse wie eine Familie berechnet."
+          "text": "2027 sind es nach § 62 SGB V 7.434 EUR für den ersten Angehörigen und 9.756 EUR für jedes zu berücksichtigende Kind. Diese Beträge senken die Berechnungsgrundlage, sie sind kein zusätzlicher Erstattungsbetrag. Welche Angehörigen und welche Einkünfte in deinen Fall gehören, prüft die Kasse anhand der Nachweise. Eine Wohngemeinschaft wird nicht allein wegen derselben Adresse wie eine Familie berechnet."
         },
         {
           "type": "table",
@@ -179,7 +179,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Gesetzliche Zuzahlungen und private Eigenanteile, Regeln für 2026",
+          "caption": "Gesetzliche Zuzahlungen und private Eigenanteile, Regeln für 2027",
           "head": [
             "Kostenart",
             "Regel oder Einordnung",
@@ -188,17 +188,17 @@ export const article = {
           "rows": [
             [
               "Verordnetes Arzneimittel",
-              "10 Prozent, mindestens 5 und höchstens 10 EUR, nicht mehr als der Preis",
+              "10 Prozent, mindestens 7,50 und höchstens 15 EUR, nicht mehr als der Preis",
               "Gesetzliche Zuzahlung zählt"
             ],
             [
               "Vollstationäre Krankenhausbehandlung ab 18 Jahren",
-              "10 EUR je Tag, höchstens 28 Tage im Kalenderjahr",
+              "15 EUR je Tag, höchstens 28 Tage im Kalenderjahr",
               "Gesetzliche Zuzahlung zählt"
             ],
             [
               "Heilmittel auf Verordnung",
-              "10 Prozent der Behandlungskosten und 10 EUR je Verordnung",
+              "10 Prozent der Behandlungskosten und 15 EUR je Verordnung",
               "Gesetzliche Zuzahlung zählt"
             ],
             [
@@ -207,11 +207,11 @@ export const article = {
               "Zählt nach AOK nicht"
             ]
           ],
-          "note": "Quelle: AOK-Information zu Zuzahlungen, Stand 06.08.2026. Hier sind die Grundregeln dargestellt. Individuelle Ausnahmen und gesonderte Befreiungstatbestände prüft die zuständige Stelle."
+          "note": "Quellen: § 61 SGB V in der Fassung ab 01.01.2027, AOK-Information zu Zuzahlungen. Hier sind die Grundregeln dargestellt. Individuelle Ausnahmen und gesonderte Befreiungstatbestände prüft die zuständige Stelle."
         },
         {
           "type": "paragraph",
-          "text": "Ab dem 1. Januar 2027 ändern sich diese Beträge nach dem bereits verkündeten Gesetz: Bei Arzneimitteln sind es weiter 10 Prozent, mindestens 7,50 und höchstens 15 EUR, begrenzt auf den Preis. Die Krankenhauszuzahlung steigt auf 15 EUR je Tag; die Grenze von 28 Tagen bleibt bestehen. Bei Heilmitteln sind es 10 Prozent der Kosten und 15 EUR je Verordnung. Die jährliche Belastungsgrenze von zwei beziehungsweise einem Prozent bleibt bestehen."
+          "text": "Diese Beträge gelten seit dem 1. Januar 2027. Bis Ende 2026 waren es bei Arzneimitteln mindestens 5 und höchstens 10 EUR, im Krankenhaus 10 EUR je Tag und bei Heilmitteln 10 EUR je Verordnung. Beantragst du die Befreiung noch für 2026, zählen deine Belege mit den alten Beträgen. Die Grenze von 28 Krankenhaustagen und die jährliche Belastungsgrenze von zwei beziehungsweise einem Prozent sind gleich geblieben."
         },
         {
           "type": "paragraph",
@@ -316,7 +316,7 @@ export const article = {
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Healio erklärt den Unterschied zwischen der gesetzlichen Zuzahlungsbefreiung und privater Erstattung. Den Befreiungsantrag bearbeitet deine AOK nach den gesetzlichen Regeln. Eine ambulante Zusatzversicherung ist eine separate Entscheidung mit eigenem Beitrag und Leistungsgrenzen. Beim SDK-Tarif AP1 teilen sich Hilfsmittel und gesetzliche Zuzahlungen einen Höchstbetrag; maßgeblich bleiben Tarifwahl, Vertragsbeginn und erstattungsfähige Rechnungen.",
   "faqs": [
     {
-      "question": "Wo bekomme ich das AOK-Formular für 2026?",
+      "question": "Wo bekomme ich das AOK-Formular für 2027?",
       "answer": "Auf der offiziellen AOK-Antragsseite wählst du deine regionale AOK per Postleitzahl oder aus der Liste. Formulare unterscheiden sich regional. Nutze den Antrag für das passende Kalenderjahr."
     },
     {
@@ -363,8 +363,8 @@ export const article = {
         "label": "SGB V § 61: Zuzahlungen",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "geltende Fassung am 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 39: Krankenhausbehandlung",

@@ -16,6 +16,8 @@ export const article = {
   "metaDescription": "Kontaktlinsen und Krankenkasse: Dioptrien, medizinische Voraussetzungen, Rezept und Zuschuss unterscheiden. Mit Kostenwegen und Tarifgrenzen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "Kontaktlinsen und Krankenkasse: Anspruch und Kosten",
   "listTeaser": "Sehhilfenanspruch, besondere Kontaktlinsenindikation und privaten Tarifumfang getrennt prüfen.",
@@ -170,7 +172,7 @@ export const article = {
               "Welcher zusätzliche private Betrag fällt an?"
             ],
             [
-              "Gesetzliche Zuzahlung 2026",
+              "Gesetzliche Zuzahlung 2027",
               "Ab 18 nach der einschlägigen Hilfsmittelregel.",
               "Welche Regel gilt für die konkrete Abgabe?"
             ],
@@ -180,11 +182,11 @@ export const article = {
               "Sind Linsen, Rechnung und Anlass versichert und wie viel Budget ist verfügbar?"
             ]
           ],
-          "note": "Kostenregeln mit Stand 2026. Kassenanteil, gesetzliche Zuzahlung und private Mehrkosten getrennt ausweisen lassen; bei späterer Versorgung die dann geltenden Beträge prüfen."
+          "note": "Kostenregeln mit Stand 2027. Kassenanteil, gesetzliche Zuzahlung und private Mehrkosten getrennt ausweisen lassen; bei späterer Versorgung die dann geltenden Beträge prüfen."
         },
         {
           "type": "paragraph",
-          "text": "Im Jahr 2026 beträgt die allgemeine Hilfsmittelzuzahlung zehn Prozent, mindestens fünf und höchstens zehn EUR, jedoch nicht mehr als die Kosten des Mittels. Für zum Verbrauch bestimmte Hilfsmittel gilt eine andere Regel: zehn Prozent des Kassenbetrags, höchstens 15 EUR für den gesamten Monatsbedarf. Beide betreffen Erwachsene ab 18. Lass klären, wie deine konkrete Abgabe eingeordnet und abgerechnet wird."
+          "text": "Im Jahr 2027 beträgt die allgemeine Hilfsmittelzuzahlung zehn Prozent, mindestens 7,50 und höchstens 15 EUR, jedoch nicht mehr als die Kosten des Mittels. Für zum Verbrauch bestimmte Hilfsmittel gilt eine andere Regel: zehn Prozent des Kassenbetrags, höchstens 15 EUR für den gesamten Monatsbedarf. Beide betreffen Erwachsene ab 18. Lass klären, wie deine konkrete Abgabe eingeordnet und abgerechnet wird."
         },
         {
           "type": "paragraph",
@@ -192,7 +194,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 ändern sich die allgemeinen Zuzahlungsgrenzen nach § 61: weiterhin 10 Prozent, mindestens 7,50 EUR und höchstens 15 EUR, jedoch nicht mehr als die Kosten des Mittels. Die oben getrennt beschriebene Monatsgrenze für zum Verbrauch bestimmte Hilfsmittel ist eine eigene Regel in § 33. Die neuen allgemeinen Beträge gelten im Jahr 2026 noch nicht."
+          "text": "Die allgemeinen Zuzahlungsgrenzen nach § 61 sind zum 1. Januar 2027 gestiegen, vorher waren es mindestens 5 EUR und höchstens 10 EUR. Die oben getrennt beschriebene Monatsgrenze für zum Verbrauch bestimmte Hilfsmittel ist eine eigene Regel in § 33."
         }
       ]
     },
@@ -340,8 +342,8 @@ export const article = {
         "label": "Hilfsmittelzuzahlung, § 61",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Beratung, Mehrkosten und Vertragspartner, § 127 Absatz 5 und 6",
@@ -358,7 +360,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Verkündete allgemeine Zuzahlungsgrenzen ab 2027, Art. 1 Nr. 23 und Art. 8 Abs. 2",
+        "label": "Allgemeine Zuzahlungsgrenzen seit 2027, Art. 1 Nr. 23 und Art. 8 Abs. 2",
         "publisher": "Bundesgesetzblatt",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "accessedAt": "2026-10-07"

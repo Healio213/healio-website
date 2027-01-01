@@ -14,6 +14,8 @@ export const article = {
   "metaDescription": "Reiseimpfungen und Krankenkasse: Satzungsregeln von TK, BARMER und DAK, Kostenpositionen und Belege vor dem Termin verständlich prüfen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Reiseimpfungen: Welche Krankenkasse zahlt?",
   "listTeaser": "Satzungsleistungen, eigene Kosten und Abrechnung vor deiner Reise klären.",
@@ -26,8 +28,8 @@ export const article = {
     "icon": "prevention",
     "facts": [
       {
-        "value": "5 bis 10 EUR",
-        "label": "TK-Arzneimittelzuzahlung 2026 ab 18, begrenzt auf tatsächliche Kosten"
+        "value": "7,50 bis 15 EUR",
+        "label": "TK-Arzneimittelzuzahlung 2027 ab 18, begrenzt auf tatsächliche Kosten"
       }
     ],
     "text": "Für private Reisen entscheidet die konkrete Satzungsregel. Kläre medizinischen Bedarf, Abrechnung und eigene Kosten vor dem Termin.",
@@ -126,7 +128,7 @@ export const article = {
             ],
             [
               "Arzneimittel-Eigenbeteiligung bei der TK",
-              "2026 grundsätzlich ab 18 Jahren: 10 Prozent, mindestens 5 EUR, höchstens 10 EUR je Arzneimittel",
+              "2027 grundsätzlich ab 18 Jahren: 10 Prozent, mindestens 7,50 EUR, höchstens 15 EUR je Arzneimittel",
               "Welche Eigenbeteiligung gilt für das konkrete Mittel? Nie mehr als dessen Kosten"
             ],
             [
@@ -139,7 +141,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Die genannten Zuzahlungsgrenzen gelten 2026. Ab 1. Januar 2027 beträgt diese allgemeine Arzneimittelzuzahlung weiterhin 10 Prozent des Abgabepreises, dann mindestens 7,50 EUR und höchstens 15 EUR. Auch dann ist sie auf die tatsächlichen Kosten des Mittels begrenzt. Diese beschlossene Änderung ist kein neuer Impfstoffpreis."
+          "text": "Die genannten Zuzahlungsgrenzen gelten seit dem 1. Januar 2027. Bis Ende 2026 waren es mindestens 5 EUR und höchstens 10 EUR. Die Zuzahlung ist weiter auf die tatsächlichen Kosten des Mittels begrenzt und sagt nichts über den Preis des Impfstoffs."
         },
         {
           "type": "paragraph",
@@ -355,8 +357,8 @@ export const article = {
         "label": "SGB V § 61: Höhe der Zuzahlung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BGB § 630c: Information über Behandlungskosten",
@@ -373,7 +375,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Beschlossene Zuzahlungsänderung ab 1. Januar 2027",
+        "label": "Zuzahlungsänderung zum 1. Januar 2027",
         "publisher": "Bundesgesetzblatt, amtliches Original",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2",

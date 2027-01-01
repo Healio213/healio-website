@@ -31,15 +31,15 @@
  */
 
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   slug: 'physiotherapie-zuzahlung',
   kind: 'ratgeber',
   group: 'ambulant',
 
-  metaTitle: 'Zuzahlung Physiotherapie 2026: Tabelle, Rechenbeispiel | Healio',
+  metaTitle: 'Zuzahlung Physiotherapie 2027: Tabelle, Rechenbeispiel | Healio',
   metaDescription:
-    'Zuzahlung bei Physiotherapie: 10 Prozent der Kosten plus 10 EUR je Verordnung, Tabelle mit Rechenbeispielen, Belastungsgrenze und was ein ambulanter Tarif erstattet.',
+    'Zuzahlung bei Physiotherapie: 10 Prozent der Kosten plus 15 EUR je Verordnung, Tabelle mit Rechenbeispielen, Belastungsgrenze und was ein ambulanter Tarif erstattet.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
@@ -47,9 +47,9 @@ export const article = {
 
   listTitle: 'Zuzahlung bei Physiotherapie: Tabelle, Rechenbeispiel und Erstattung',
   listTeaser:
-    '10 Prozent der Kosten plus 10 EUR je Verordnung: Hier rechnest du die Zuzahlung nach, siehst die Belastungsgrenze und erfährst, was ein ambulanter Tarif erstattet.',
+    '10 Prozent der Kosten plus 15 EUR je Verordnung: Hier rechnest du die Zuzahlung nach, siehst die Belastungsgrenze und erfährst, was ein ambulanter Tarif erstattet.',
 
-  headline: 'Zuzahlung Physiotherapie 2026: Tabelle, Rechenbeispiel und Erstattung',
+  headline: 'Zuzahlung Physiotherapie 2027: Tabelle, Rechenbeispiel und Erstattung',
 
   author: 'frank-steinfurt',
   toc: 'auto',
@@ -59,7 +59,7 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'medication',
     facts: [
-      { value: '10 % plus 10 EUR', label: 'der Kosten plus 10 EUR je Verordnung (§ 61 SGB V)' },
+      { value: '10 % plus 15 EUR', label: 'der Kosten plus 15 EUR je Verordnung (§ 61 SGB V)' },
       { value: 'ab 18 Jahren', label: 'unter 18 Jahren fällt bei Heilmitteln keine Zuzahlung an' },
       { value: '2 Prozent', label: 'der Bruttoeinnahmen ist die Grenze, chronisch Kranke meist 1 Prozent' },
     ],
@@ -68,7 +68,7 @@ export const article = {
   },
 
   lead:
-    'Bei Physiotherapie zahlst du als Erwachsener 10 Prozent der Kosten und zusätzlich 10 EUR je Verordnung. Das steht in § 61 SGB V und gilt für alle gesetzlich Versicherten. Hier rechnest du die Zuzahlung an Beispielen nach, siehst, wann du nichts mehr zuzahlen musst, und erfährst, wie ein ambulanter Tarif die Zuzahlung erstattet.',
+    'Bei Physiotherapie zahlst du als Erwachsener 10 Prozent der Kosten und zusätzlich 15 EUR je Verordnung. Das steht seit dem 1. Januar 2027 in § 61 SGB V und gilt für alle gesetzlich Versicherten. Hier rechnest du die Zuzahlung an Beispielen nach, siehst, wann du nichts mehr zuzahlen musst, und erfährst, wie ein ambulanter Tarif die Zuzahlung erstattet.',
 
   sections: [
     {
@@ -77,7 +77,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei Heilmitteln, zu denen Physiotherapie gehört, beträgt die Zuzahlung nach § 61 Satz 3 SGB V 10 Prozent der Kosten sowie 10 EUR je Verordnung. Die 10 EUR fallen einmal je Verordnung an, die 10 Prozent beziehen sich auf die gesamten Kosten der verordneten Behandlungen. Die Kasse trägt den Rest.',
+          text: 'Bei Heilmitteln, zu denen Physiotherapie gehört, beträgt die Zuzahlung nach § 61 Satz 3 SGB V 10 Prozent der Kosten sowie 15 EUR je Verordnung. Die 15 EUR fallen einmal je Verordnung an, die 10 Prozent beziehen sich auf die gesamten Kosten der verordneten Behandlungen. Die Kasse trägt den Rest.',
         },
         {
           type: 'paragraph',
@@ -89,16 +89,16 @@ export const article = {
           caption: 'Zuzahlung bei Heilmitteln nach § 61 Satz 3 SGB V für angenommene Gesamtkosten einer Verordnung',
           head: ['Angenommene Kosten der Verordnung', '10 Prozent der Kosten', 'Dazu je Verordnung', 'Deine Zuzahlung'],
           rows: [
-            ['120 EUR', '12 EUR', '10 EUR', '22 EUR'],
-            ['180 EUR', '18 EUR', '10 EUR', '28 EUR'],
-            ['240 EUR', '24 EUR', '10 EUR', '34 EUR'],
-            ['300 EUR', '30 EUR', '10 EUR', '40 EUR'],
+            ['120 EUR', '12 EUR', '15 EUR', '27 EUR'],
+            ['180 EUR', '18 EUR', '15 EUR', '33 EUR'],
+            ['240 EUR', '24 EUR', '15 EUR', '39 EUR'],
+            ['300 EUR', '30 EUR', '15 EUR', '45 EUR'],
           ],
-          note: 'Eigene Rechnung mit angenommenen Kosten, keine Preisangabe. Die Regel steht in § 61 Satz 3 SGB V, gesetze-im-internet.de, Abruf 07.10.2026, ebenso bei der Verbraucherzentrale (Stand 26.11.2024). Die Zuzahlung gilt für Versicherte ab 18 Jahren (§ 32 Abs. 2 SGB V).',
+          note: 'Eigene Rechnung mit angenommenen Kosten, keine Preisangabe. Die Regel steht in § 61 Satz 3 SGB V, gesetze-im-internet.de, Fassung ab 01.01.2027. Die Zuzahlung gilt für Versicherte ab 18 Jahren (§ 32 Abs. 2 SGB V).',
         },
         {
           type: 'paragraph',
-          text: 'Ein Beispiel: Eine Verordnung über sechs Behandlungen kostet angenommen 180 EUR. Du zahlst 18 EUR (10 Prozent) plus 10 EUR, also 28 EUR. Die übrigen 152 EUR trägt die Kasse. Beim nächsten Rezept fallen die 10 EUR je Verordnung erneut an.',
+          text: 'Ein Beispiel: Eine Verordnung über sechs Behandlungen kostet angenommen 180 EUR. Du zahlst 18 EUR (10 Prozent) plus 15 EUR, also 33 EUR. Die übrigen 147 EUR trägt die Kasse. Beim nächsten Rezept fallen die 15 EUR je Verordnung erneut an. Bis Ende 2026 waren es 10 EUR je Verordnung. Entscheidend ist der Tag, an dem du die verordnete Behandlung zum ersten Mal in Anspruch nimmst.',
         },
       ],
     },
@@ -172,17 +172,17 @@ export const article = {
           caption: 'Kostenkarte: Zuzahlung bei Physiotherapie mit und ohne Zusatztarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Eine Verordnung, 6 Behandlungen, angenommene Kosten 180 EUR', '152 EUR', '28 EUR Zuzahlung', 'Der Tarif erstattet 28 EUR gegen ärztliche Verordnung und Beleg über die Zuzahlung'],
-            ['Zwei Verordnungen im Jahr, je 180 EUR angenommen', '304 EUR', '56 EUR Zuzahlung', 'Der Tarif erstattet bis zu 56 EUR, solange der Topf reicht'],
+            ['Eine Verordnung, 6 Behandlungen, angenommene Kosten 180 EUR', '147 EUR', '33 EUR Zuzahlung', 'Der Tarif erstattet 33 EUR gegen ärztliche Verordnung und Beleg über die Zuzahlung'],
+            ['Zwei Verordnungen im Jahr, je 180 EUR angenommen', '294 EUR', '66 EUR Zuzahlung', 'Der Tarif erstattet bis zu 66 EUR, solange der Topf reicht'],
             ['Belastungsgrenze im Jahr erreicht und Bescheinigung der Kasse', 'die Behandlung ohne Zuzahlung', 'nichts mehr zuzahlen', 'Nichts zu erstatten, der Tarif muss nicht einspringen'],
             ['Beitrag Ambulant 100 über zwei Jahre, 21 bis 30 Jahre (31,64 EUR im Monat)', 'nicht betroffen', 'nichts', '759,36 EUR Beitrag, den ein Kassenbonus teilweise mittragen kann'],
           ],
-          note: 'Rechenbeispiel mit angenommenen Kosten, keine Preisangabe. Eigene Rechnung: 10 Prozent von 180 EUR sind 18 EUR, dazu 10 EUR ergibt 28 EUR, Kasse 180 EUR minus 28 EUR ergibt 152 EUR; 31,64 EUR mal 12 mal 2 ergibt 759,36 EUR. Zuzahlung nach § 61 Satz 3 SGB V, Tarifwerte und Nachweise nach den SDK-Bedingungen Teil II, Stand 01.01.2023, Abschnitt I.6. Beitrag nach der Beitragstabelle der SDK wie auf healio.de/ambulant (Stand 29.09.2026).',
+          note: 'Rechenbeispiel mit angenommenen Kosten, keine Preisangabe. Eigene Rechnung: 10 Prozent von 180 EUR sind 18 EUR, dazu 15 EUR ergibt 33 EUR, Kasse 180 EUR minus 33 EUR ergibt 147 EUR; 31,64 EUR mal 12 mal 2 ergibt 759,36 EUR. Zuzahlung nach § 61 Satz 3 SGB V, Tarifwerte und Nachweise nach den SDK-Bedingungen Teil II, Stand 01.01.2023, Abschnitt I.6. Beitrag nach der Beitragstabelle der SDK wie auf healio.de/ambulant (Stand 29.09.2026).',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
           type: 'paragraph',
-          text: 'Das Beispiel zeigt die Größenordnung: Eine einzelne Verordnung bringt 28 EUR Zuzahlung. Dieser Topf allein trägt einen Beitrag von 759,36 EUR in zwei Jahren nicht. Er ist einer der vier Töpfe, die in der höchsten Stufe zusammen bis zu 3.000 EUR in zwei Jahren ergeben, und für sich genommen lohnt er sich nur bei vielen Verordnungen.',
+          text: 'Das Beispiel zeigt die Größenordnung: Eine einzelne Verordnung bringt 33 EUR Zuzahlung. Dieser Topf allein trägt einen Beitrag von 759,36 EUR in zwei Jahren nicht. Er ist einer der vier Töpfe, die in der höchsten Stufe zusammen bis zu 3.000 EUR in zwei Jahren ergeben, und für sich genommen lohnt er sich nur bei vielen Verordnungen.',
         },
         {
           type: 'honest',
@@ -213,7 +213,7 @@ export const article = {
           items: [
             {
               title: 'Zuzahlung leisten und quittieren lassen',
-              text: 'Du zahlst in der Praxis 10 Prozent der Kosten plus 10 EUR je Verordnung und bekommst eine Quittung.',
+              text: 'Du zahlst in der Praxis 10 Prozent der Kosten plus 15 EUR je Verordnung und bekommst eine Quittung.',
             },
             {
               title: 'Unterlagen sammeln',
@@ -275,12 +275,12 @@ export const article = {
     {
       question: 'Wie hoch ist die Zuzahlung bei Physiotherapie?',
       answer:
-        'Bei Heilmitteln beträgt sie 10 Prozent der Kosten plus 10 EUR je Verordnung (§ 61 Satz 3 SGB V). Bei angenommenen Kosten von 180 EUR sind das 28 EUR. Die Kasse trägt den Rest.',
+        'Bei Heilmitteln beträgt sie 10 Prozent der Kosten plus 15 EUR je Verordnung (§ 61 Satz 3 SGB V). Bei angenommenen Kosten von 180 EUR sind das 33 EUR. Die Kasse trägt den Rest.',
     },
     {
       question: 'Gilt die Zuzahlung je Behandlung oder je Verordnung?',
       answer:
-        'Die 10 EUR gelten je Verordnung, nicht je Behandlung. Die 10 Prozent berechnen sich aus den Kosten der verordneten Behandlungen.',
+        'Die 15 EUR gelten je Verordnung, nicht je Behandlung. Die 10 Prozent berechnen sich aus den Kosten der verordneten Behandlungen.',
     },
     {
       question: 'Müssen Kinder bei Physiotherapie zuzahlen?',
@@ -346,11 +346,12 @@ export const article = {
     checkedAtLabel: '7. Oktober 2026',
     intro: 'Die Zuzahlungsregeln stammen aus dem Gesetz, der Hinweis zu den Belegen von der Verbraucherzentrale, die Erstattungsregeln aus den SDK-Bedingungen.',
     items: [
+      { label: 'Physiotherapie-Vergütung ab 01.01.2027 (Anlage 2 zum Vertrag nach § 125 SGB V)', publisher: 'AOK, Lesefassung der GKV-Vergütungsvereinbarung', href: 'https://www.aok.de/gp/fileadmin/user_upload/Heilmittel/Physiotherapie/GKV-Vertrag/Anlage_2_Verguetungsvereinbarung_physio_2027.pdf', stand: 'Gültig ab 1. Januar 2027', accessedAt: '01.01.2027' },
       {
         label: 'SGB V § 61 Zuzahlungen',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__61.html',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 32 Heilmittel',
@@ -401,7 +402,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur gesetzlichen Zuzahlung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer die Auskunft deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur gesetzlichen Zuzahlung nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer die Auskunft deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

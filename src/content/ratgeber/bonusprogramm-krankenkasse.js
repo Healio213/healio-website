@@ -1,7 +1,7 @@
 // Faktenprüfung: 7. Oktober 2026. Originalquellen und Claimnachweise in der zugehörigen .belege.md.
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "bonusprogramm-krankenkasse",
   "kind": "ratgeber",
   "group": "kasse-bonus",
@@ -151,7 +151,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Bei der IKK classic sind im passenden Maßnahmenmodell ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr möglich, wenn die passenden Maßnahmen zusammenkommen und anerkannte eigene Kosten vorliegen. Healio nennt in der Regel 400 bis 500 EUR als Planungsorientierung, keinen Anspruch jedes Versicherten. § 34 enthält einzelne Maßnahmewerte, den dreifachen Zuschuss und ab 2027 die Obergrenze von 500 EUR je Kalenderjahr. Dem möglichen Zuschuss steht unter anderem der Zusatzbeitrag von 3,85 Prozent laut GKV-Liste vom 7. Oktober 2026 gegenüber. Rechne deine tatsächlichen Maßnahmen, anerkannten Kosten und Mehrbeiträge, statt einen Modellhöchstwert als Ergebnis einzuplanen."
+          "text": "Bei der IKK classic sind im passenden Maßnahmenmodell ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr möglich, wenn die passenden Maßnahmen zusammenkommen und anerkannte eigene Kosten vorliegen. Healio nennt in der Regel 400 bis 500 EUR als Planungsorientierung, keinen Anspruch jedes Versicherten. § 34 enthält einzelne Maßnahmewerte, den dreifachen Zuschuss und ab 2027 die Obergrenze von 500 EUR je Kalenderjahr. Dem möglichen Zuschuss steht unter anderem der Zusatzbeitrag von 3,85 Prozent laut GKV-Liste vom 1. Januar 2027 gegenüber. Rechne deine tatsächlichen Maßnahmen, anerkannten Kosten und Mehrbeiträge, statt einen Modellhöchstwert als Ergebnis einzuplanen."
         },
         { "type": "bonustipp" }
       ]
@@ -187,7 +187,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ein Beispiel zur IKK classic und firmus: 3,85 gegenüber 2,18 Prozent Zusatzbeitrag bedeuten bei dem angenommenen Einkommen 350,70 EUR Mehrbeitrag jährlich. Angenommene 450 EUR nutzbarer IKK-Zuschuss abzüglich 350,70 EUR und eines alternativen firmus-Bonus von 50 EUR ergeben 49,30 EUR Unterschied zugunsten der IKK. Die Herleitung und alle Bedingungen stehen im firmus-Ratgeber. Du kannst ebenso bei deiner Kasse bleiben. Kläre vor einem Wechsel offene Ansprüche: Bei der Barmer verfallen nach § 37 Abs. 6 mit Versicherungsende sämtliche Ansprüche aus diesem Bonusprogramm, auch wenn der Antrag vorher eingereicht wurde."
+          "text": "Ein Beispiel zur IKK classic und firmus: 3,85 gegenüber 2,48 Prozent Zusatzbeitrag bedeuten bei dem angenommenen Einkommen 287,70 EUR Mehrbeitrag jährlich. Angenommene 450 EUR nutzbarer IKK-Zuschuss abzüglich 287,70 EUR und eines alternativen firmus-Bonus von 50 EUR ergeben 112,30 EUR Unterschied zugunsten der IKK. Die Herleitung und alle Bedingungen stehen im firmus-Ratgeber. Du kannst ebenso bei deiner Kasse bleiben. Kläre vor einem Wechsel offene Ansprüche: Bei der Barmer verfallen nach § 37 Abs. 6 mit Versicherungsende sämtliche Ansprüche aus diesem Bonusprogramm, auch wenn der Antrag vorher eingereicht wurde."
         },
         {
           "type": "segments",
@@ -196,7 +196,7 @@ export const article = {
               "text": "Beitrag und Zusatzbeitrag zeigt der Ratgeber "
             },
             {
-              "text": "Krankenversicherung Beitrag 2026",
+              "text": "Krankenversicherung Beitrag 2027",
               "to": "/ratgeber/krankenversicherung-beitrag-2026"
             },
             {
@@ -228,7 +228,7 @@ export const article = {
         "text": "Weitere Seiten zu diesem Thema: "
       },
       {
-        "text": "Zusatzbeitrag der Krankenkassen 2026",
+        "text": "Zusatzbeitrag der Krankenkassen 2027",
         "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026"
       },
       {
@@ -411,7 +411,7 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "Zusatzbeitrag der Krankenkasse 2026: Was zahlst du selbst?",
+        "title": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
         "text": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich. Arbeitnehmer und Arbeitgeber teilen ihn bei einer üblichen versicherungspflichtigen Beschäftigung zur Hälfte.",
         "to": "/ratgeber/zusatzbeitrag-krankenkasse-2026",
         "linkLabel": "Ratgeber lesen"
@@ -427,7 +427,7 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "Krankenkassen-Zusatzbeitrag für Rentner 2026: Wer zahlt was?",
+        "title": "Krankenkassen-Zusatzbeitrag für Rentner 2027: Wer zahlt was?",
         "text": "Den Zusatzbeitrag aus einer gesetzlichen Rente tragen pflichtversicherte Rentner und die Rentenversicherung jeweils zur Hälfte. Änderungen des Zusatzbeitragssatzes wirken für diese Rentenbeiträge gesetzlich erst vom ersten Tag des zweiten folgenden Kalendermonats an.",
         "to": "/ratgeber/zusatzbeitrag-rentner",
         "linkLabel": "Ratgeber lesen"
@@ -443,8 +443,8 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "Günstigste Krankenkasse 2026: Welche passt zu dir?",
-        "text": "Günstigste Krankenkasse 2026 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
+        "title": "Günstigste Krankenkasse 2027: Welche passt zu dir?",
+        "text": "Günstigste Krankenkasse 2027 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
         "to": "/ratgeber/guenstigste-krankenkasse",
         "linkLabel": "Ratgeber lesen"
       }
@@ -459,15 +459,15 @@ export const article = {
         "icon": "bonus",
         "tone": "mint",
         "title": "Krankenkasse 2027: Was ändert die Reform?",
-        "text": "Zuzahlungen, Zahnersatz, Homöopathie, Krankengeld und Familienversicherung: alle Änderungen mit Stichtagen und einer Liste für die letzten Wochen 2026.",
+        "text": "Zuzahlungen, Zahnersatz, Homöopathie, Krankengeld und Familienversicherung: alle Änderungen mit Stichtagen und einer Liste, was du jetzt erledigen kannst.",
         "to": "/ratgeber/krankenkasse-2027-aenderungen",
         "linkLabel": "Ratgeber lesen"
       },
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "Krankenkasse Mindestbeitrag 2026: Was zahlst du ohne Einkommen?",
-        "text": "Krankenkasse Mindestbeitrag 2026: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
+        "title": "Krankenkasse Mindestbeitrag 2027: Was zahlst du ohne Einkommen?",
+        "text": "Krankenkasse Mindestbeitrag 2027: Bemessungsgrundlage, Zusatzbeitrag und Pflegebeitrag verstehen. Was ohne Einkommen gilt und welche Nachweise du brauchst.",
         "to": "/ratgeber/mindestbeitrag-krankenkasse",
         "linkLabel": "Ratgeber lesen"
       },
@@ -475,7 +475,7 @@ export const article = {
         "icon": "bonus",
         "tone": "mint",
         "title": "Krankenkasse für Studenten: Was zählt bei der Wahl?",
-        "text": "Welche Krankenkasse passt zu Studenten? Beiträge 2026 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
+        "text": "Welche Krankenkasse passt zu Studenten? Beiträge 2027 mit Pflegeversicherung, Familienversicherung und wichtige Grenzen des Studierendenbeitrags.",
         "to": "/ratgeber/krankenkasse-studenten",
         "linkLabel": "Ratgeber lesen"
       },
@@ -522,7 +522,7 @@ export const article = {
       {
         "icon": "money",
         "tone": "butter",
-        "title": "Krankenversicherung Beitrag 2026",
+        "title": "Krankenversicherung Beitrag 2027",
         "text": "Beitragssatz, Zusatzbeitrag und Rechenbeispiel.",
         "to": "/ratgeber/krankenversicherung-beitrag-2026",
         "linkLabel": "Ratgeber lesen"
@@ -760,7 +760,7 @@ export const article = {
         "label": "GKV-Spitzenverband: aktuelle Kassenliste",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Healio: ambulantes Produkt und Bonusorientierung",
@@ -782,5 +782,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Bonusprogrammen nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Bonusprogrammen nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers."
 };

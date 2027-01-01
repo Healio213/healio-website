@@ -13,6 +13,8 @@ export const article = {
   "metaDescription": "Brillenkosten einordnen: Gläser und Fassung getrennt prüfen, Kassenvertrag, Zuzahlung, Neuverglasung und private Erstattung vor dem Kauf klären.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Brillenkosten: Angebot und Eigenanteil verstehen",
   "listTeaser": "Was deine Brille kostet, ergibt sich aus dem konkreten Angebot für Gläser, Fassung und gewählte Ausführung; einen pauschalen Marktpreis kannst du daraus nicht ableiten. Deinen Eigenanteil kennst du erst, wenn eine mögliche Kassenbeteiligung und eine bestehende private Erstattung für dieses Angebot geklärt sind.",
@@ -30,7 +32,7 @@ export const article = {
       },
       {
         "value": "10 Prozent",
-        "label": "Gesetzliche Hilfsmittel-Zuzahlung 2026, mit Unter- und Obergrenze"
+        "label": "Gesetzliche Hilfsmittel-Zuzahlung 2027, mit Unter- und Obergrenze"
       },
       {
         "value": "500 EUR",
@@ -67,7 +69,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Kostenwege für deine Brille, Rechtsstand 7. Oktober 2026",
+          "caption": "Kostenwege für deine Brille, Rechtsstand 1. Januar 2027",
           "head": [
             "Position",
             "Kostenbasis",
@@ -90,8 +92,8 @@ export const article = {
               "Medizinische Notwendigkeit und privat zu tragende Mehrkosten unterscheiden"
             ],
             [
-              "Gesetzliche Zuzahlung 2026 ab 18 Jahren",
-              "10 Prozent des Abgabepreises, mindestens 5 EUR, höchstens 10 EUR und nie mehr als die Kosten des Mittels",
+              "Gesetzliche Zuzahlung 2027 ab 18 Jahren",
+              "10 Prozent des Abgabepreises, mindestens 7,50 EUR, höchstens 15 EUR und nie mehr als die Kosten des Mittels",
               "Je zu Lasten der GKV abgegebenem Hilfsmittel; nicht pauschal je Brille oder Glas ansetzen"
             ],
             [
@@ -105,7 +107,7 @@ export const article = {
               "AP1 nennt bis 500 EUR für Sehhilfen je zwei Kalenderjahre; konkrete Rechnung prüfen"
             ]
           ],
-          "note": "Quellen: § 33 und § 61 SGB V, G-BA-Hilfsmittel-Richtlinie, Verbraucherzentrale und https://healio.de/ambulant. Die Tabelle nennt Kostenwege und belegte Grenzen, keine Marktpreise. Künftige Zuzahlungen ab 2027 stehen getrennt im folgenden Abschnitt."
+          "note": "Quellen: § 33 und § 61 SGB V, G-BA-Hilfsmittel-Richtlinie, Verbraucherzentrale und https://healio.de/ambulant. Die Tabelle nennt Kostenwege und belegte Grenzen, keine Marktpreise."
         },
         {
           "type": "paragraph",
@@ -133,15 +135,15 @@ export const article = {
     },
     {
       "id": "zuzahlung",
-      "heading": "Welche Zuzahlung gilt 2026 und was ändert sich 2027?",
+      "heading": "Welche Zuzahlung gilt 2027 und was hat sich geändert?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Ab 18 Jahren ist bei einem zulasten der gesetzlichen Kasse abgegebenen Hilfsmittel grundsätzlich die gesetzliche Zuzahlung zu beachten. Im Jahr 2026 beträgt diese 10 Prozent des Abgabepreises, mindestens 5 EUR und höchstens 10 EUR, jedoch nicht mehr als die Kosten des Mittels. Die Fassung und privat gewählte Mehrleistungen sind davon getrennte Positionen. Lass dir die Zuordnung auf deiner Abrechnung erklären, statt die Grenze pauschal für die komplette Verkaufsrechnung anzusetzen."
+          "text": "Ab 18 Jahren ist bei einem zulasten der gesetzlichen Kasse abgegebenen Hilfsmittel grundsätzlich die gesetzliche Zuzahlung zu beachten. Im Jahr 2027 beträgt diese 10 Prozent des Abgabepreises, mindestens 7,50 EUR und höchstens 15 EUR, jedoch nicht mehr als die Kosten des Mittels. Die Fassung und privat gewählte Mehrleistungen sind davon getrennte Positionen. Lass dir die Zuordnung auf deiner Abrechnung erklären, statt die Grenze pauschal für die komplette Verkaufsrechnung anzusetzen."
         },
         {
           "type": "paragraph",
-          "text": "Für Käufe ab dem 1. Januar 2027 ist eine bereits verkündete Rechtsänderung zu beachten: Der Satz bleibt bei 10 Prozent, die allgemeine Untergrenze steigt auf 7,50 EUR und die Obergrenze auf 15 EUR, weiterhin höchstens bis zu den Kosten des Mittels. Für deine Versorgung im Jahr 2026 gelten diese neuen Grenzen noch nicht. Daraus folgt auch keine automatische Erhöhung eines privaten Sehhilfenbudgets."
+          "text": "Zum 1. Januar 2027 sind die Grenzen gestiegen: Der Satz liegt weiter bei 10 Prozent, die allgemeine Untergrenze stieg von 5 auf 7,50 EUR und die Obergrenze von 10 auf 15 EUR. Für deine Versorgung aus dem Jahr 2026 gelten noch die alten Grenzen. Ein privates Sehhilfenbudget steigt dadurch nicht automatisch mit."
         }
       ]
     },
@@ -333,8 +335,8 @@ export const article = {
         "label": "Gesetzliche Zuzahlungen, § 61 SGB V",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Hilfsmittel-Richtlinie: §§ 12 bis 14",
@@ -351,7 +353,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Verkündete Zuzahlungsänderung ab 2027",
+        "label": "Zuzahlungsänderung zum 1. Januar 2027",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz und für Verbraucherschutz",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2",
@@ -372,5 +374,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Konkretes Optikerangebot, medizinische Voraussetzungen, Kassenvertrag und private Tarifbedingungen sind maßgeblich. Keine pauschalen Marktpreise oder persönliche Erstattungszusage. Rechtsstand 7. Oktober 2026; Änderung ab 2027 gesondert dargestellt."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Konkretes Optikerangebot, medizinische Voraussetzungen, Kassenvertrag und private Tarifbedingungen sind maßgeblich. Keine pauschalen Marktpreise oder persönliche Erstattungszusage. Rechtsstand der Zuzahlung 1. Januar 2027."
 };

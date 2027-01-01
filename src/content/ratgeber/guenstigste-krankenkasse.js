@@ -7,14 +7,16 @@ export const article = {
   "slug": "guenstigste-krankenkasse",
   "kind": "ratgeber",
   "group": "kasse-bonus",
-  "metaTitle": "Günstigste Krankenkasse 2026: richtig vergleichen | Healio",
-  "metaDescription": "Günstigste Krankenkasse 2026 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
+  "metaTitle": "Günstigste Krankenkasse 2027: richtig vergleichen | Healio",
+  "metaDescription": "Günstigste Krankenkasse 2027 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
-  "listTitle": "Günstigste Krankenkasse 2026: Welche passt zu dir?",
-  "listTeaser": "Günstigste Krankenkasse 2026 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
-  "headline": "Günstigste Krankenkasse 2026: Welche passt zu dir?",
+  "listTitle": "Günstigste Krankenkasse 2027: Welche passt zu dir?",
+  "listTeaser": "Günstigste Krankenkasse 2027 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
+  "headline": "Günstigste Krankenkasse 2027: Welche passt zu dir?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -27,11 +29,11 @@ export const article = {
         "label": "allgemeiner Beitragssatz, zusätzlich fällt Zusatzbeitrag an"
       },
       {
-        "value": "2,18 %",
-        "label": "Zusatzbeitrag BKK firmus, amtliche Liste vom 7. Oktober 2026"
+        "value": "2,48 %",
+        "label": "Zusatzbeitrag BKK firmus, amtliche Liste vom 1. Januar 2027"
       }
     ],
-    "text": "Die günstigste Krankenkasse 2026 findest du über den niedrigsten aktuellen Zusatzbeitrag unter den Kassen, die du wählen kannst.",
+    "text": "Die günstigste Krankenkasse 2027 findest du über den niedrigsten aktuellen Zusatzbeitrag unter den Kassen, die du wählen kannst.",
     "path": {
       "to": "/kassenbonus",
       "text": "Günstig ist mehr als der Beitrag: Bonus nachsehen",
@@ -56,11 +58,11 @@ export const article = {
     },
     {
       "id": "beispiele",
-      "heading": "Welche Beiträge zeigen die Kassen im Oktober 2026?",
+      "heading": "Welche Beiträge verlangen die Kassen im Januar 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die folgenden Kassen dienen als nachvollziehbare Preisbeispiele. Die Beispiele sind keine vollständige Rangliste und keine Bewertung der Behandlungsqualität. Die amtliche Liste zeigt zum Abrufdatum für die BKK firmus einen Zusatzbeitrag von 2,18 Prozent und für die Audi BKK 2,60 Prozent. Die TK bestätigt auf ihrer Beitragsseite 2,69 Prozent."
+          "text": "Die folgenden Kassen dienen als nachvollziehbare Preisbeispiele. Die Beispiele sind keine vollständige Rangliste und keine Bewertung der Behandlungsqualität. Die amtliche Liste zeigt zum Abrufdatum für die BKK firmus einen Zusatzbeitrag von 2,48 Prozent, das ist der niedrigste Satz aller geöffneten Kassen. Bei der Audi BKK sind es 2,60 Prozent, bei der TK 2,69 Prozent."
         },
         {
           "type": "table",
@@ -75,9 +77,9 @@ export const article = {
           "rows": [
             [
               "BKK firmus",
-              "2,18 %",
-              "16,78 %",
-              "335,60 EUR"
+              "2,48 %",
+              "17,08 %",
+              "341,60 EUR"
             ],
             [
               "Audi BKK",
@@ -92,11 +94,11 @@ export const article = {
               "345,80 EUR"
             ]
           ],
-          "note": "Eigene Rechnung: 4.000 EUR × (14,6 % + Zusatzbeitrag) ÷ 2. Pflegeversicherung und steuerliche Auswirkungen sind nicht enthalten. Beitragssätze zum Abruf 07.10.2026, keine Aussage über spätere Änderungen."
+          "note": "Eigene Rechnung: 4.000 EUR × (14,6 % + Zusatzbeitrag) ÷ 2. Pflegeversicherung und steuerliche Auswirkungen sind nicht enthalten. Beitragssätze nach der amtlichen Liste vom 01.01.2027, keine Aussage über spätere Änderungen."
         },
         {
           "type": "paragraph",
-          "text": "Zwischen TK und BKK firmus liegen in diesem Beispiel 10,20 EUR eigener Monatsbeitrag, bei zwölf unveränderten Monaten 122,40 EUR. Das ist eine rechnerische Beitragsdifferenz vor steuerlichen Auswirkungen. Die Differenz sagt noch nichts darüber, welche Kasse dir bei einer konkreten Zusatzleistung hilft. Ein niedriger Beitrag und ein hoher Werbebetrag sind deshalb noch kein vollständiger Vergleich."
+          "text": "Zwischen TK und BKK firmus liegen in diesem Beispiel 4,20 EUR eigener Monatsbeitrag, bei zwölf unveränderten Monaten 50,40 EUR. Das ist eine rechnerische Beitragsdifferenz vor steuerlichen Auswirkungen. Die Differenz sagt noch nichts darüber, welche Kasse dir bei einer konkreten Zusatzleistung hilft. Ein niedriger Beitrag und ein hoher Werbebetrag sind deshalb noch kein vollständiger Vergleich."
         }
       ]
     },
@@ -211,7 +213,7 @@ export const article = {
               "linkLabel": "Zur Übersicht"
             },
             {
-              "title": "Mindestbeitrag 2026",
+              "title": "Mindestbeitrag 2027",
               "text": "So entsteht der Beitrag bei freiwilliger Mitgliedschaft.",
               "to": "/ratgeber/mindestbeitrag-krankenkasse",
               "icon": "document",
@@ -239,7 +241,7 @@ export const article = {
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der Preisvergleich beginnt beim kassenindividuellen Zusatzbeitrag und deiner Wählbarkeit. Für die Gesamtentscheidung zählen danach nur solche Satzungsleistungen und zweckgebundenen Bonuszuschüsse, deren Voraussetzungen und Nachweise zu deinem Alltag passen.",
   "faqs": [
     {
-      "question": "Welche Krankenkasse ist 2026 die günstigste?",
+      "question": "Welche Krankenkasse ist 2027 die günstigste?",
       "answer": "Entscheidend ist der niedrigste aktuelle Zusatzbeitrag unter deinen wählbaren Kassen. Die Beispiele auf dieser Seite zeigen BKK firmus, Audi BKK und TK mit ihrem geprüften Stand; sie ersetzen keine vollständige aktuelle Gebietssuche."
     },
     {
@@ -272,30 +274,30 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Beträge und Regeln wurden anhand der folgenden Originalquellen geprüft. Eigene Rechnungen sind im Text ausdrücklich gekennzeichnet.",
     "items": [
       {
-        "label": "Beiträge und Rechengrößen 2026",
-        "publisher": "Bundesgesundheitsministerium",
-        "href": "https://www.bundesgesundheitsministerium.de/beitraege/seite",
-        "stand": "3. September 2026",
-        "accessedAt": "07.10.2026"
+        "label": "Durchschnittlicher Zusatzbeitragssatz 2027",
+        "publisher": "Bundesministerium für Gesundheit",
+        "href": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt",
+        "stand": "Pressemitteilung vom 30.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Aktuelle Zusatzbeiträge und Öffnungsgebiete",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp?filter=3",
-        "stand": "Liste vom 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "TK-Beitragssatz 2026",
+        "label": "TK-Beitragssatz 2027",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/versicherung/beitrag-zusatztarife/beitraege-beitragssaetze/tk-beitragssatz-und-zusatzbeitrag-2021472",
-        "stand": "17. Februar 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Kriterien für den Kassenwechsel",

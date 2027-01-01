@@ -184,23 +184,23 @@
     "note": "The fixed link transmits no employee data. KassenBoost provides private guidance; each employee makes any subsequent decision independently."
   },
   "bavLeverage": {
-    "eyebrow": "Employer-funded pension · 2026 model example",
-    "title": "Around EUR 75 net impact. EUR 676 for retirement. 30 years of time.",
+    "eyebrow": "Employer-funded pension · 2027 model example",
+    "title": "Around EUR 75 net impact. EUR 708 for retirement. 30 years of time.",
     "titleLine1": "Around EUR 75 net impact.",
-    "titleLine2": "EUR 676 for retirement.",
+    "titleLine2": "EUR 708 for retirement.",
     "titleLine3": "30 years of time.",
     "netEffectExplanation": "The roughly EUR 75 is not an employee contribution. It shows the potential reduction in take-home pay caused by additional social charges in the standard example.",
-    "description": "The employer funds the contract. In the standard example the employee sees around EUR 75 less take-home pay while EUR 676 a month builds a substantial retirement pot.",
+    "description": "The employer funds the contract. In the standard example the employee sees around EUR 75 less take-home pay while EUR 708 a month builds a substantial retirement pot.",
     "detailsIntro": "Assertive modelling. Fully disclosed.",
     "detailsShow": "Calculation, assumptions and sources",
     "detailsHide": "Close details",
-    "shortDisclaimer": "Simplified assertive 2026 model. Returns and monthly figures are illustrations, not a forecast, guarantee or tariff pension.",
+    "shortDisclaimer": "Simplified assertive 2027 model. Returns and monthly figures are illustrations, not a forecast, guarantee or tariff pension.",
     "flow": {
       "ariaLabel": "From potential take-home pay impact through the employer contribution to the 30-year model",
       "formula": "30 years · 10% market assumption − 2 percentage points costs = 8% model return",
       "employeeStage": "Employee today",
       "employeeCaption": "potential reduction in take-home pay",
-      "employeeNote": "in the standard example — not a EUR 676 employee contribution",
+      "employeeNote": "in the standard example — not a EUR 708 employee contribution",
       "firstConnector": "Employer funds",
       "contractStage": "Into the contract each month",
       "contractCaption": "full employer-funded pension contribution",
@@ -216,19 +216,19 @@
       "monthlyAfterCaption": "illustration after a flat {{deduction}}% model deduction",
       "monthlyNote": "These monthly figures are a withdrawal model, not a guaranteed or lifelong tariff pension."
     },
-    "splitTitle": "In the standard model, the EUR 676 consists of two parts:",
-    "splitFree": "EUR 338 exempt from tax and social-security contributions",
-    "splitLiable": "EUR 338 tax-free and generally subject to social-security contributions",
+    "splitTitle": "In the standard model, the EUR 708 consists of two parts:",
+    "splitFree": "EUR 354 exempt from tax and social-security contributions",
+    "splitLiable": "EUR 354 tax-free and generally subject to social-security contributions",
     "legalSource": "Legal basis and assumptions in the calculator",
     "employerCostLabel": "Show the employer's full cost",
-    "employerCost": "Employer social-security contributions may apply to the generally liable portion in addition to the pension contribution. In the standard model this is around EUR 71 extra, bringing total cost to around EUR 747 per participant and month.",
+    "employerCost": "Employer social-security contributions may apply to the generally liable portion in addition to the pension contribution. In the standard model this is around EUR 75 extra, bringing total cost to around EUR 783 per participant and month.",
     "returnLabel": "Assertive, evidenced standard scenario",
     "standardFormula": "10% − 2 percentage points = 8% model return",
     "historicalContext": "Historical context: MSCI World USD Net Return, July 2011 to July 2026, as at July 31, 2026: 11.10% p.a. Mathematically 9.10% p.a. after the same cost assumption.",
     "source": "Open the MSCI factsheet",
     "payoutModelTitle": "How the monthly figure is derived",
     "payoutModel": "The illustration spreads 4% of the model capital across twelve months each year. We also show a flat 30% model deduction for potential tax and health and long-term-care contributions. The actual burden is individual; this is not a guaranteed or lifelong tariff pension.",
-    "disclaimer": "Simplified 2026 standard model. Potential take-home pay impact and employer cost depend on salary, contribution ceilings, health insurer and long-term-care status, among other factors. The 8% figure is an assertive model return after the visible cost assumption, not a forecast or guarantee. Tax, inflation and health and long-term-care contributions are approximated only in the flat 30% illustration.",
+    "disclaimer": "Simplified 2027 standard model. Potential take-home pay impact and employer cost depend on salary, contribution ceilings, health insurer and long-term-care status, among other factors. The 8% figure is an assertive model return after the visible cost assumption, not a forecast or guarantee. Tax, inflation and health and long-term-care contributions are approximated only in the flat 30% illustration.",
     "cta": "Calculate your own example"
   },
   "faq": {
@@ -264,12 +264,12 @@
   },
   "bavDecisionCalculator": {
     "seo": {
-      "title": "Employer pension decision calculator 2026 | Healio",
-      "description": "Model employer-funded pension contributions with 2026 contribution ceilings, social charges and a transparent capital projection."
+      "title": "Employer pension decision calculator 2027 | Healio",
+      "description": "Model employer-funded pension contributions with 2027 contribution ceilings, social charges and a transparent capital projection."
     },
     "hero": {
-      "eyebrow": "Employer pension decision calculator 2026",
-      "title": "What a EUR 676 pension contribution really means for your company.",
+      "eyebrow": "Employer pension decision calculator 2027",
+      "title": "What a EUR 708 pension contribution really means for your company.",
       "description": "Adjust the decisive variables yourself. The calculator separates company cost, potential employee impact and long-term capital projection without promising a net pension or a business outcome.",
       "back": "Back to the company page"
     },
@@ -286,14 +286,14 @@
       },
       "salary": {
         "label": "Average monthly gross salary",
-        "hint": "Model corridor EUR 2,001–6,450: above the transition zone and up to the 2026 general annual income threshold for statutory health insurance"
+        "hint": "Model corridor EUR 2,001–7,012: above the transition zone and up to the 2027 general annual income threshold for statutory health insurance"
       },
       "contribution": {
         "label": "Employer contribution per participant and month",
-        "hint": "Fully employer-funded; 2026 tax-free maximum",
-        "splitTitle": "The EUR 338 threshold",
-        "splitFree": "The first EUR 338 is modelled as exempt from tax and social-security contributions.",
-        "splitLiable": "The next EUR 338 remains tax-free but is generally subject to social-security contributions.",
+        "hint": "Fully employer-funded; 2027 tax-free maximum",
+        "splitTitle": "The EUR 354 threshold",
+        "splitFree": "The first EUR 354 is modelled as exempt from tax and social-security contributions.",
+        "splitLiable": "The next EUR 354 remains tax-free but is generally subject to social-security contributions.",
         "currentLiable": "Generally subject to social-security contributions in this model: {{amount}}"
       },
       "duration": {
@@ -355,7 +355,7 @@
     },
     "sources": {
       "eyebrow": "Disclose the assumptions",
-      "title": "The primary sources behind the 2026 model.",
+      "title": "The primary sources behind the 2027 model.",
       "msci": {
         "publisher": "MSCI World · USD Net Return",
         "description": "The MSCI factsheet dated July 31, 2026 shows cumulative growth from 100 to 484.83 between July 2011 and July 2026. This equals a calculated 11.10% p.a. in USD; after a flat 2-percentage-point cost assumption it would be 9.10%. MSCI Net Return is an index methodology reflecting assumed withholding tax on dividends, not performance after individual product costs. Historical context, not a future guarantee.",
@@ -373,18 +373,18 @@
       },
       "drv": {
         "publisher": "German Pension Insurance · pension funding limits",
-        "description": "German Pension Insurance confirms for 2026 employer contributions through a pension fund, pension scheme or direct insurance: up to EUR 8,112 a year tax-free, of which up to EUR 4,056 a year is exempt from social-security contributions.",
+        "description": "German Pension Insurance states the rule for employer contributions through a pension fund, pension scheme or direct insurance: 8% of the contribution ceiling is tax-free, of which 4% is exempt from social-security contributions. With the 2027 ceiling of EUR 106,200 this equals EUR 8,496 and EUR 4,248 a year.",
         "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Arbeitgeber-und-Steuerberater/summa-summarum/Lexikon/B/beitragsfreiheit_von_arbeitgeberbeitraegen_zur_betrieblichen_altersversorgung.html"
       },
       "federalGovernment": {
-        "publisher": "Federal Government · 2026 reference values",
-        "description": "The official 2026 monthly figures are EUR 8,450 for the pension and unemployment contribution ceiling, EUR 5,812.50 for the health and long-term care ceiling, and EUR 6,450 for the general annual income threshold.",
-        "url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514"
+        "publisher": "Federal law portal · 2027 reference values",
+        "description": "The official 2027 monthly figures are EUR 8,850 for the pension and unemployment contribution ceiling and EUR 6,375 for the health and long-term care ceiling. The general annual income threshold is EUR 84,150 a year, which equals EUR 7,012.50 a month.",
+        "url": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html"
       },
       "bmgHealth": {
         "publisher": "Federal Ministry of Health · statutory health insurance",
-        "description": "For 2026, the Federal Ministry of Health states a 14.6% general statutory health-insurance rate and a 2.9% average additional contribution; the individual insurer's rate may differ.",
-        "url": "https://www.bundesgesundheitsministerium.de/beitraege/seite"
+        "description": "For 2027, the Federal Ministry of Health states a 14.6% general statutory health-insurance rate and a 2.9% average additional contribution; the individual insurer's rate may differ.",
+        "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt"
       },
       "bmgCare": {
         "publisher": "Federal Ministry of Health · long-term care insurance",
@@ -405,7 +405,7 @@
     },
     "disclaimers": {
       "assumptions": "Standard social-charge assumption: statutory health insurance, 2.9% average additional contribution, one child and employment outside Saxony.",
-      "legalFramework": "For the first employment relationship, the model assumes an eligible implementation route under Section 3 no. 63 EStG: pension fund, pension scheme or direct insurance. It assumes that the 2026 annual limits of EUR 8,112 tax-free and EUR 4,056 exempt from social-security contributions have not been used by other contributions and that twelve equal monthly contributions are paid. EUR 676 and EUR 338 are the monthly amounts derived from those annual limits.",
+      "legalFramework": "For the first employment relationship, the model assumes an eligible implementation route under Section 3 no. 63 EStG: pension fund, pension scheme or direct insurance. It assumes that the 2027 annual limits of EUR 8,496 tax-free and EUR 4,248 exempt from social-security contributions have not been used by other contributions and that twelve equal monthly contributions are paid. EUR 708 and EUR 354 are the monthly amounts derived from those annual limits.",
       "projection": "Simplified model calculation, not a forecast or guarantee. The selected simplified return reduction is included; actual tariff costs and their effect are not fully represented without product documents. The monthly illustration spreads 4% of model capital over twelve months each year and additionally shows a flat 30% model deduction. It is not a guaranteed or lifelong tariff pension. Actual tax and health and long-term-care contributions are individual; inflation is not included. Past performance is not a reliable indicator of future results.",
       "payroll": "Average gross salary is only a planning approximation. Contribution ceilings, health insurer, care-insurance status, place of employment and further levies must be reviewed in payroll for every employee and payroll month. This is not tax or legal advice."
     },

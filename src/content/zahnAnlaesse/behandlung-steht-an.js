@@ -193,9 +193,9 @@ const inhalt = {
         quelle: [{ id: 'bbSofort', stelle: 'Ziffer 4 und 6' }],
       },
       {
-        wert: '60 bis 75 %',
+        wert: '50 bis 65 %',
         titel: 'der Regelversorgung zahlt die Kasse',
-        text: 'Das ist der Festzuschuss beim Zahnersatz, mit Bonusheft 70 oder 75 statt 60 %. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 %. Im Härtefall trägt die Kasse die Regelversorgung ganz.',
+        text: 'Das ist der Festzuschuss beim Zahnersatz, mit Bonusheft 60 oder 65 statt 50 %. Hat deine Kasse den Festzuschuss bis zum 31.12.2026 bewilligt, gelten noch 60, 70 und 75 %. Im Härtefall trägt die Kasse die Regelversorgung ganz.',
         quelle: [{ id: 'sgb55', stelle: 'Abs. 1 und 2' }, { id: 'bgbl228' }],
       },
     ],
@@ -216,7 +216,7 @@ const inhalt = {
     },
     {
       question: 'Wie viel zahlt die Kasse beim Zahnersatz?',
-      answer: 'Einen festen Zuschuss je Befund: 60 % der Regelversorgung, mit Bonusheft nach fünf Jahren Kontrollen 70 %, nach zehn Jahren ohne Lücke 75 %. Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, gelten 50, 60 und 65 %. Wer wenig verdient, bekommt als Härtefall die Regelversorgung ganz bezahlt. Für deine Rechnung zählt der Betrag, den die Kasse auf deinem Plan bewilligt.',
+      answer: 'Einen festen Zuschuss je Befund: 50 % der Regelversorgung, mit Bonusheft nach fünf Jahren Kontrollen 60 %, nach zehn Jahren ohne Lücke 65 %. Hat deine Kasse den Festzuschuss bis zum 31.12.2026 bewilligt, gelten noch 60, 70 und 75 %. Wer wenig verdient, bekommt als Härtefall die Regelversorgung ganz bezahlt. Für deine Rechnung zählt der Betrag, den die Kasse auf deinem Plan bewilligt.',
     },
     {
       question: 'Welcher Zahntarif passt zu ZAHN Sofort?',
@@ -241,7 +241,7 @@ const inhalt = {
     { id: 'bbKomfort', wofuer: 'Zahntarif Komfort' },
     { id: 'avb', wofuer: 'Kalenderjahr und Beginn' },
     { id: 'sgb55', wofuer: 'Festzuschuss der Kasse' },
-    { id: 'bgbl228', wofuer: 'Festzuschuss ab 2027' },
+    { id: 'bgbl228', wofuer: 'Festzuschuss seit 2027' },
   ],
 
   weiterlesenTitel: 'Weiterlesen im Ratgeber',

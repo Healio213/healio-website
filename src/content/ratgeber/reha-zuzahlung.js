@@ -37,19 +37,21 @@ export const article = {
   kind: 'ratgeber',
   group: 'krankenhaus',
 
-  metaTitle: 'Zuzahlung Reha: 10 Euro am Tag, Befreiung und Dauer | Healio',
+  metaTitle: 'Zuzahlung Reha 2027: 15 Euro am Tag, Befreiung und Dauer | Healio',
   metaDescription:
-    'Zuzahlung bei der Reha: 10 EUR je Tag, wie lange du zahlst, wann sie entfällt und was bei Rentenversicherung und Krankenkasse unterschiedlich gilt.',
+    'Zuzahlung bei der Reha: 15 EUR je Tag seit 2027, wie lange du zahlst, wann sie entfällt und was bei Rentenversicherung und Krankenkasse unterschiedlich gilt.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
-  listTitle: 'Zuzahlung Reha: 10 Euro am Tag, Befreiung und Höchstdauer',
+  listTitle: 'Zuzahlung Reha: 15 Euro am Tag, Befreiung und Höchstdauer',
   listTeaser:
     'Was du bei der Reha zuzahlst, getrennt nach Rentenversicherung und Krankenkasse, wann die Zuzahlung entfällt und wie die Belastungsgrenze wirkt.',
 
-  headline: 'Zuzahlung Reha: 10 Euro am Tag, Befreiung und Höchstdauer',
+  headline: 'Zuzahlung Reha: 15 Euro am Tag, Befreiung und Höchstdauer',
 
   author: 'frank-steinfurt',
   toc: 'auto',
@@ -59,15 +61,15 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'medication',
     facts: [
-      { value: 'bis zu 10 EUR je Tag', label: 'Zuzahlung 2026, bei der Krankenkasse ab 2027 dann 15 EUR' },
+      { value: 'bis zu 15 EUR je Tag', label: 'Zuzahlung seit Januar 2027, vorher 10 EUR' },
       { value: '42 Tage', label: 'höchstens bei der Rentenversicherung, Anschlussreha 14 Tage' },
-      { value: 'unter 1.583 EUR', label: 'monatliches Netto 2026: Befreiung bei der Rentenversicherung' },
+      { value: 'unter 1.653 EUR', label: 'monatliches Netto 2027: Befreiung bei der Rentenversicherung' },
     ],
-    text: 'Bei einer Reha zahlst du als Erwachsener 2026 bis zu 10 EUR je Tag zu. Wie viel, wie lange und ob du befreit wirst, hängt davon ab, ob die Rentenversicherung oder die Krankenkasse die Reha trägt.',
+    text: 'Bei einer Reha zahlst du als Erwachsener 2027 bis zu 15 EUR je Tag zu. Wie viel, wie lange und ob du befreit wirst, hängt davon ab, ob die Rentenversicherung oder die Krankenkasse die Reha trägt.',
     path: { to: '/stationaer', text: 'Krankenhaus und Klinik-Tarife im Blick', label: 'Klinik-Tarife ansehen' },
   },
 
-  lead: 'Bei einer Reha zahlst du als Erwachsener bis zu 10 EUR je Kalendertag zu. Bei der Rentenversicherung gilt das nur für die stationäre Reha und hängt vom Einkommen ab, bei der Krankenkasse für ambulante und stationäre Reha. Auch die Regeln zur Dauer und zur Befreiung unterscheiden sich. Hier findest du beide getrennt, mit der Einkommenstabelle der Rentenversicherung für 2026, der Belastungsgrenze der Krankenkasse und dem, was sich 2027 ändert.',
+  lead: 'Bei einer Reha zahlst du als Erwachsener seit dem 1. Januar 2027 bis zu 15 EUR je Kalendertag zu. Bei der Rentenversicherung gilt das nur für die stationäre Reha und hängt vom Einkommen ab, bei der Krankenkasse für ambulante und stationäre Reha. Auch die Regeln zur Dauer und zur Befreiung unterscheiden sich. Hier findest du beide getrennt, mit der Einkommenstabelle der Rentenversicherung für 2027, der Belastungsgrenze der Krankenkasse und dem, was sich zum Jahreswechsel geändert hat.',
 
   sections: [
     {
@@ -90,7 +92,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Zuzahlung beträgt höchstens 10 EUR pro Tag für längstens 42 Tage, bei einer Anschlussrehabilitation für längstens 14 Tage im Kalenderjahr. Das schreibt die Deutsche Rentenversicherung auf ihrer Seite zur Zuzahlung. Du zahlst nur bei einer stationären Leistung, bei ambulanter Reha fällt grundsätzlich keine Zuzahlung an.',
+          text: 'Die Zuzahlung beträgt höchstens 15 EUR pro Tag für längstens 42 Tage, bei einer Anschlussrehabilitation für längstens 14 Tage im Kalenderjahr. Der Betrag folgt aus § 32 SGB VI, der auf die Krankenkassen-Regel verweist, die 42 Tage nennt die Deutsche Rentenversicherung. Hast du den Antrag noch 2026 gestellt, bleibt es bei höchstens 10 EUR pro Tag, denn es zählt das Recht bei der Antragstellung. Du zahlst nur bei einer stationären Leistung, bei ambulanter Reha fällt grundsätzlich keine Zuzahlung an.',
         },
         {
           type: 'paragraph',
@@ -104,23 +106,23 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Zuzahlung hängt von deinem Einkommen ab. Liegt dein monatliches Nettoeinkommen unter 1.583 EUR, bist du auf Antrag ohne weitere Voraussetzungen befreit. Die gestaffelten Beträge in der Tabelle gelten nach Angabe der Rentenversicherung nur, wenn Kinder mit Kindergeldanspruch im Haushalt leben, oder wenn für dich oder deinen Ehe- oder Lebenspartner eine Pflegebedürftigkeit anerkannt ist. Wer nur über der ersten Grenze liegt und keine Kinder oder Pflegebedürftigkeit hat, zahlt den vollen Betrag.',
+          text: 'Die Zuzahlung hängt von deinem Einkommen ab. Liegt dein monatliches Nettoeinkommen unter 1.653 EUR, bist du auf Antrag ohne weitere Voraussetzungen befreit. Die gestaffelten Beträge in der Tabelle gelten nach Angabe der Rentenversicherung nur, wenn Kinder mit Kindergeldanspruch im Haushalt leben, oder wenn für dich oder deinen Ehe- oder Lebenspartner eine Pflegebedürftigkeit anerkannt ist. Wer nur über der ersten Grenze liegt und keine Kinder oder Pflegebedürftigkeit hat, zahlt den vollen Betrag.',
         },
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Zuzahlung bei stationärer Reha der Rentenversicherung nach monatlichem Nettoeinkommen im Kalenderjahr 2026',
-          head: ['Monatliches Nettoeinkommen 2026', 'Zuzahlung je Kalendertag'],
+          caption: 'Zuzahlung bei stationärer Reha der Rentenversicherung nach monatlichem Nettoeinkommen bei Antragstellung 2027',
+          head: ['Monatliches Nettoeinkommen 2027', 'Zuzahlung je Kalendertag'],
           rows: [
-            ['unter 1.583 EUR', 'keine Zuzahlung'],
-            ['ab 1.583 EUR', '5,00 EUR'],
-            ['ab 1.740,20 EUR', '6,00 EUR'],
-            ['ab 1.898,40 EUR', '7,00 EUR'],
-            ['ab 2.056,60 EUR', '8,00 EUR'],
-            ['ab 2.214,80 EUR', '9,00 EUR'],
-            ['ab 2.373 EUR', '10,00 EUR'],
+            ['unter 1.653 EUR', 'keine Zuzahlung'],
+            ['ab 1.653 EUR', '7,50 EUR'],
+            ['ab 1.817,20 EUR', '9,00 EUR'],
+            ['ab 1.982,40 EUR', '10,50 EUR'],
+            ['ab 2.147,60 EUR', '12,00 EUR'],
+            ['ab 2.312,80 EUR', '13,50 EUR'],
+            ['ab 2.478 EUR', '15,00 EUR'],
           ],
-          note: 'Quelle: Deutsche Rentenversicherung, Seite Zuzahlung, Tabelle für das Kalenderjahr 2026, abgerufen am 07.10.2026. Die Staffelung gilt mit Kindergeldanspruch im Haushalt oder bei anerkannter Pflegebedürftigkeit. Die Zuzahlung ist nach dem Recht zu leisten, das bei der Antragstellung gilt. Den Befreiungsantrag gibt es beim Rentenversicherungsträger.',
+          note: 'Quelle: betanet, Zuzahlungen Rentenversicherung, Tabelle für die Antragstellung 2027, abgerufen am 01.01.2027. Die Staffelung gilt mit Kindergeldanspruch im Haushalt oder bei anerkannter Pflegebedürftigkeit. Die Zuzahlung ist nach dem Recht zu leisten, das bei der Antragstellung gilt. Den Befreiungsantrag gibt es beim Rentenversicherungsträger.',
         },
       ],
     },
@@ -130,7 +132,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Hier sind es 10 EUR je Kalendertag, wenn du das 18. Lebensjahr vollendet hast, bei ambulanter und bei stationärer Reha (§ 40 Abs. 5 mit Abs. 1 und 2 und § 61 Satz 2 SGB V). Bei einer Anschlussrehabilitation zahlst du für längstens 28 Tage je Kalenderjahr. Als unmittelbar gilt der Anschluss auch, wenn die Maßnahme innerhalb von 14 Tagen beginnt (§ 40 Abs. 6 SGB V).',
+          text: 'Hier sind es 15 EUR je Kalendertag, wenn du das 18. Lebensjahr vollendet hast, bei ambulanter und bei stationärer Reha (§ 40 Abs. 5 mit Abs. 1 und 2 und § 61 Satz 2 SGB V). Bei einer Anschlussrehabilitation zahlst du für längstens 28 Tage je Kalenderjahr. Als unmittelbar gilt der Anschluss auch, wenn die Maßnahme innerhalb von 14 Tagen beginnt (§ 40 Abs. 6 SGB V).',
         },
         {
           type: 'paragraph',
@@ -144,22 +146,22 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei der Krankenkasse teilen sich Krankenhaus und Anschlussreha eine Höchstdauer. Was du im selben Kalenderjahr schon für das Krankenhaus gezahlt hast, wird auf die Zuzahlung für die Anschlussreha angerechnet, und umgekehrt (§ 39 Abs. 4 und § 40 Abs. 6 SGB V). Zusammen zahlst du höchstens für 28 Tage, also bis zu 280 EUR im Jahr.',
+          text: 'Bei der Krankenkasse teilen sich Krankenhaus und Anschlussreha eine Höchstdauer. Was du im selben Kalenderjahr schon für das Krankenhaus gezahlt hast, wird auf die Zuzahlung für die Anschlussreha angerechnet, und umgekehrt (§ 39 Abs. 4 und § 40 Abs. 6 SGB V). Zusammen zahlst du höchstens für 28 Tage, also bis zu 420 EUR im Jahr.',
         },
         {
           type: 'costCard',
           title: 'Reha und Krankenhaus: Zuzahlung im Rechenbeispiel',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit 10 EUR je Kalendertag nach geltendem Recht und für die Krankenhaustage mit dem SDK-Tarif Klinik 1-Bett (SP1) nach der Produktseite: Der Tarif übernimmt die gesetzliche Zuzahlung von 10 EUR je Kliniktag. Zur Reha-Zuzahlung steht auf der Produktseite nichts. Der Vertrag besteht schon, bevor der Aufenthalt feststeht.',
+          tariffLabel: 'Gerechnet mit 15 EUR je Kalendertag und für die Krankenhaustage mit dem SDK-Tarif Klinik 1-Bett (SP1): Der Tarif übernimmt die gesetzliche Zuzahlung bei vollstationärer Behandlung. Zur Reha-Zuzahlung steht auf der Produktseite nichts. Der Vertrag besteht schon, bevor der Aufenthalt feststeht.',
           caption: 'Kostenkarte: Zuzahlung bei Reha und Krankenhaus mit und ohne Tarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['21 Tage stationäre Reha der Krankenkasse', 'die Reha, bis auf die Zuzahlung', '210 EUR (21 mal 10 EUR)', 'Die Produktseite macht zur Reha-Zuzahlung keine Angabe'],
-            ['21 Tage stationäre Reha der Krankenkasse ab 01.01.2027', 'die Reha, bis auf die Zuzahlung', '315 EUR (21 mal 15 EUR)', 'Die Produktseite macht zur Reha-Zuzahlung keine Angabe'],
-            ['10 Tage Krankenhaus, danach 21 Tage Anschlussreha der Krankenkasse', 'Krankenhaus und Reha, bis auf die Zuzahlung', '280 EUR (10 Tage zu 10 EUR, dazu 18 Tage zu 10 EUR bis zur Höchstdauer von 28 Tagen)', 'Der Tarif übernimmt die 100 EUR für die 10 Krankenhaustage, für die Reha-Tage steht auf der Produktseite nichts'],
-            ['21 Tage Reha der Rentenversicherung, monatliches Netto unter 1.583 EUR', 'die Reha', 'keine Zuzahlung nach Befreiungsantrag', 'nicht nötig'],
+            ['21 Tage stationäre Reha der Krankenkasse', 'die Reha, bis auf die Zuzahlung', '315 EUR (21 mal 15 EUR)', 'Die Produktseite macht zur Reha-Zuzahlung keine Angabe'],
+            ['21 Tage stationäre Reha der Rentenversicherung, voller Tagessatz', 'die Rentenversicherung trägt die Reha', '315 EUR (21 mal 15 EUR)', 'Die Produktseite macht zur Reha-Zuzahlung keine Angabe'],
+            ['10 Tage Krankenhaus, danach 21 Tage Anschlussreha der Krankenkasse', 'Krankenhaus und Reha, bis auf die Zuzahlung', '420 EUR (10 Tage zu 15 EUR, dazu 18 Tage zu 15 EUR bis zur Höchstdauer von 28 Tagen)', 'Der Tarif übernimmt die 150 EUR für die 10 Krankenhaustage, für die Reha-Tage steht auf der Produktseite nichts'],
+            ['21 Tage Reha der Rentenversicherung, monatliches Netto unter 1.653 EUR', 'die Reha', 'keine Zuzahlung nach Befreiungsantrag', 'nicht nötig'],
           ],
-          note: 'Rechenbeispiel, keine Preisangabe. Quellen: § 39 Abs. 4, § 40 Abs. 5 und 6, § 61 SGB V, Deutsche Rentenversicherung (Einkommenstabelle 2026), für 2027 § 61 SGB V in der Fassung des GKV-Beitragssatzstabilisierungsgesetzes (BGBl. 2026 I Nr. 228). Annahmen: erwachsen, vollstationär, keine Befreiung durch die Belastungsgrenze. Verbindlich sind der Bescheid deines Trägers und die Bedingungen deines Tarifs.',
+          note: 'Rechenbeispiel, keine Preisangabe. Quellen: § 39 Abs. 4, § 40 Abs. 5 und 6, § 61 SGB V, § 32 SGB VI, alle in der Fassung ab 01.01.2027, und die Einkommenstabelle 2027. Annahmen: erwachsen, vollstationär, keine Befreiung durch die Belastungsgrenze. Verbindlich sind der Bescheid deines Trägers und die Bedingungen deines Tarifs.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -180,15 +182,15 @@ export const article = {
     },
     {
       id: 'ab-2027',
-      heading: 'Was ändert sich bei der Reha-Zuzahlung ab 2027?',
+      heading: 'Was hat sich 2027 bei der Reha-Zuzahlung geändert?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei der Krankenkasse steigt die Zuzahlung am 01.01.2027 auf 15 EUR je Kalendertag. Das steht im neu gefassten § 61 SGB V (GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228), auf den § 40 Abs. 5 und 6 SGB V für die Reha verweisen. Bei 21 Tagen sind das 315 statt 210 EUR. Die Belastungsgrenze nach § 62 SGB V ändert das Gesetz nicht.',
+          text: 'Am 01.01.2027 ist die Zuzahlung von 10 auf 15 EUR je Kalendertag gestiegen. Das steht im neu gefassten § 61 SGB V (GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228), auf den § 40 Abs. 5 und 6 SGB V für die Reha der Krankenkasse verweisen. Bei 21 Tagen sind das 315 statt 210 EUR. Die Belastungsgrenze nach § 62 SGB V ist gleich geblieben.',
         },
         {
           type: 'paragraph',
-          text: 'Für die Rentenversicherung verweist § 32 Abs. 1 SGB VI auf denselben Tagesbetrag. Eine Einkommenstabelle für 2027 hat die Rentenversicherung bis zum 07.10.2026 nicht veröffentlicht, ihre Seite zeigt die Werte für 2026. Darum rechnen wir dazu nichts.',
+          text: 'Für die Rentenversicherung verweist § 32 Abs. 1 SGB VI auf denselben Tagesbetrag. Bei 42 Tagen zum vollen Satz sind das 630 statt 420 EUR. Auch die Einkommensgrenzen sind gestiegen: Ganz befreit bist du auf Antrag jetzt unter 1.653 EUR netto im Monat, 2026 lag die Grenze bei 1.583 EUR.',
         },
       ],
     },
@@ -198,7 +200,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Dazu steht auf healio.de/stationaer nichts. Die Produktseite sagt nur: Der SDK-Tarif Klinik 1-Bett (SP1) übernimmt die gesetzliche Zuzahlung von 10 EUR je Kliniktag, an Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld. Das bezieht sich auf das Krankenhaus. Eine Aussage zur Reha-Zuzahlung macht die Seite nicht, deshalb machen wir sie hier auch nicht.',
+          text: 'Dazu steht auf healio.de/stationaer nichts. Der SDK-Tarif Klinik 1-Bett (SP1) übernimmt die gesetzliche Zuzahlung im Krankenhaus, 2027 also 15 EUR je Tag. An Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld. Das bezieht sich auf das Krankenhaus. Eine Aussage zur Reha-Zuzahlung macht die Seite nicht, deshalb machen wir sie hier auch nicht.',
         },
         {
           type: 'honest',
@@ -206,7 +208,7 @@ export const article = {
           items: [
             { lead: 'Ein Klinik-Tarif ist keine Reha-Versicherung.', text: 'Die Klinik-Tarife auf healio.de/stationaer ergänzen den Aufenthalt im Krankenhaus mit Zimmer, privatärztlicher Behandlung und Klinikwahl. Zur Reha stehen dort keine Leistungen.' },
             { lead: 'Die Rentenversicherung rechnet nach Einkommen, die Kasse nach Belastungsgrenze.', text: 'Beide Wege führen zu unterschiedlichen Beträgen. Welcher Träger zuständig ist, entscheidet der Antrag, nicht diese Seite.' },
-            { lead: 'Die Tabelle der Rentenversicherung gilt nur für 2026.', text: 'Die Rentenversicherung gibt ihre Einkommenstabelle jedes Jahr neu heraus. Für die Krankenkasse steht der Betrag ab 2027 schon im Gesetz, 15 EUR je Kalendertag.' },
+            { lead: 'Die Tabelle der Rentenversicherung gilt nur für 2027.', text: 'Die Rentenversicherung gibt ihre Einkommenstabelle jedes Jahr neu heraus. Für die Krankenkasse steht der Betrag direkt im Gesetz, 15 EUR je Kalendertag.' },
           ],
         },
         {
@@ -258,7 +260,7 @@ export const article = {
     {
       question: 'Wie hoch ist die Zuzahlung bei der Reha?',
       answer:
-        'Als Erwachsener höchstens 10 EUR je Kalendertag, bei der Krankenkasse für ambulante und stationäre Reha, bei der Rentenversicherung nur für die stationäre. Die Rentenversicherung staffelt die Beträge in einer Tabelle nach Einkommen, wenn Kinder mit Kindergeldanspruch im Haushalt leben oder Pflegebedürftigkeit anerkannt ist. Ab 01.01.2027 sind es bei der Krankenkasse 15 EUR je Kalendertag.',
+        'Seit dem 1. Januar 2027 als Erwachsener höchstens 15 EUR je Kalendertag, bei der Krankenkasse für ambulante und stationäre Reha, bei der Rentenversicherung nur für die stationäre. Die Rentenversicherung staffelt die Beträge in einer Tabelle nach Einkommen, wenn Kinder mit Kindergeldanspruch im Haushalt leben oder Pflegebedürftigkeit anerkannt ist. Bis Ende 2026 waren es 10 EUR.',
     },
     {
       question: 'Wie lange muss ich bei der Reha zuzahlen?',
@@ -268,12 +270,12 @@ export const article = {
     {
       question: 'Wann entfällt die Zuzahlung bei der Reha?',
       answer:
-        'Bei der Rentenversicherung für Menschen unter 18, für Bezieher von Übergangsgeld oder Bürgergeld und bei einem monatlichen Nettoeinkommen unter 1.583 EUR auf Antrag (Tabelle 2026). Bei der Krankenkasse, wenn du deine Belastungsgrenze von 2 Prozent der Bruttoeinnahmen erreicht hast, bei schwerwiegend chronisch Kranken 1 Prozent, und auch für Menschen unter 18.',
+        'Bei der Rentenversicherung für Menschen unter 18, für Bezieher von Übergangsgeld oder Bürgergeld und bei einem monatlichen Nettoeinkommen unter 1.653 EUR auf Antrag (Tabelle 2027). Bei der Krankenkasse, wenn du deine Belastungsgrenze von 2 Prozent der Bruttoeinnahmen erreicht hast, bei schwerwiegend chronisch Kranken 1 Prozent, und auch für Menschen unter 18.',
     },
     {
-      question: 'Wie viel Reha-Zuzahlung gilt ab 2027?',
+      question: 'Um wie viel ist die Reha-Zuzahlung 2027 gestiegen?',
       answer:
-        'Bei der Krankenkasse 15 statt 10 EUR je Kalendertag ab 01.01.2027, so steht es im neu gefassten § 61 SGB V. Bei 21 Tagen sind das 315 statt 210 EUR. Die Rentenversicherung zeigt auf ihrer Seite die Einkommenstabelle für 2026, die für 2027 hat sie bis zum 07.10.2026 nicht veröffentlicht.',
+        'Um 5 EUR am Tag. Seit dem 01.01.2027 sind es 15 statt 10 EUR je Kalendertag, so steht es im neu gefassten § 61 SGB V. Bei 21 Tagen sind das 315 statt 210 EUR. Bei der Rentenversicherung gilt der alte Betrag weiter, wenn du den Antrag noch 2026 gestellt hast.',
     },
     {
       question: 'Zählen Krankenhaus und Reha zusammen?',
@@ -283,7 +285,7 @@ export const article = {
     {
       question: 'Übernimmt mein Klinik-Tarif die Reha-Zuzahlung?',
       answer:
-        'Auf healio.de/stationaer steht das nicht. Dort übernimmt der SDK-Tarif Klinik 1-Bett (SP1) die gesetzliche Zuzahlung von 10 EUR je Kliniktag im Krankenhaus. Zur Reha-Zuzahlung macht die Seite keine Aussage.',
+        'Auf healio.de/stationaer steht das nicht. Dort übernimmt der SDK-Tarif Klinik 1-Bett (SP1) die gesetzliche Zuzahlung im Krankenhaus, 2027 also 15 EUR je Tag. Zur Reha-Zuzahlung macht die Seite keine Aussage.',
     },
   ],
 
@@ -305,11 +307,13 @@ export const article = {
     checkedAtLabel: '7. Oktober 2026',
     intro: 'Beträge, Dauer und Befreiung stammen von der Rentenversicherung, aus dem Gesetz und von gesund.bund.de, die Tarifaussagen von der Produktseite.',
     items: [
+      { label: 'Zuzahlungen Rentenversicherung: Einkommenstabelle bei Antragstellung 2027', publisher: 'betanet, beta Institut', href: 'https://www.betanet.de/zuzahlungen-rentenversicherung.html', stand: 'Werte 2027', accessedAt: '01.01.2027' },
+      { label: 'SGB V § 61 Zuzahlungen', publisher: 'gesetze-im-internet.de (BMJV)', href: 'https://www.gesetze-im-internet.de/sgb_5/__61.html', stand: 'Fassung ab 01.01.2027', accessedAt: '01.01.2027' },
       {
         label: 'Zuzahlung (Warum Reha?)',
         publisher: 'Deutsche Rentenversicherung',
         href: 'https://www.deutsche-rentenversicherung.de/DRV/DE/Reha/Warum-Reha/zuzahlung',
-        stand: 'Tabelle Kalenderjahr 2026',
+        stand: 'Höchstdauer und Befreiung, Seite vom Oktober 2026',
         accessedAt: '07.10.2026',
       },
       {
@@ -323,8 +327,8 @@ export const article = {
         label: 'SGB VI § 32 Zuzahlung bei Leistungen zur medizinischen Rehabilitation',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_6/__32.html',
-        stand: 'Fassung vor dem 01.01.2027',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 40 Leistungen zur medizinischen Rehabilitation, Absatz 4 bis 6',
@@ -381,7 +385,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Zuzahlung und Befreiung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Produktseite. Maßgeblich sind immer der Bescheid deines Trägers und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Zuzahlung und Befreiung nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Produktseite. Maßgeblich sind immer der Bescheid deines Trägers und die Bedingungen des Versicherers.',
 };
 
 export default article;

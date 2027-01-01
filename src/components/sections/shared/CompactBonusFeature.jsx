@@ -14,7 +14,7 @@ const COPY = {
     badge: 'Beispiel mit der IKK classic',
     open: 'Bonus-Rechner aufklappen',
     close: 'Bonus-Rechner schließen',
-    disclosure: 'Beispiel mit dem Bonusmodell der IKK classic 2026. Maßgeblich sind immer die aktuellen Bedingungen der Krankenkasse.',
+    disclosure: 'Beispiel mit dem Bonusmodell der IKK classic 2027. Maßgeblich sind immer die aktuellen Bedingungen der Krankenkasse.',
     secondaryCta: 'Krankenkassen mit KassenBoost vergleichen',
     // Nebenweg zum Bonus-Check (Frank 10.12.2026: „Ja, verlinken“), nur Deutsch.
     bonusCheckText: 'Lieber in Ruhe entscheiden? Im Bonus-Check rechnest du deinen Bonus noch einmal nach und bekommst die Auswertung per Mail.',
@@ -27,7 +27,7 @@ const COPY = {
     badge: 'Interactive IKK classic example',
     open: 'Open bonus calculator',
     close: 'Close bonus calculator',
-    disclosure: 'Example based on the 2026 IKK classic bonus model. The insurer’s current terms always apply.',
+    disclosure: 'Example based on the 2027 IKK classic bonus model. The insurer’s current terms always apply.',
     secondaryCta: 'Compare insurers with KassenBoost',
   },
 };

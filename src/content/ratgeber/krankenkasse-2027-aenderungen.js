@@ -20,10 +20,12 @@ export const article = {
     'Krankenkasse 2027: höhere Zuzahlungen, weniger Zuschuss beim Zahnersatz, keine Homöopathie mehr. Alle Änderungen mit Stichtagen und was du jetzt tun kannst.',
   publishedAt: '2026-11-04',
   publishedAtLabel: '4. November 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 12,
   listTitle: 'Krankenkasse 2027: alle Änderungen der Reform auf einen Blick',
   listTeaser:
-    'Zuzahlungen, Zahnersatz, Homöopathie, Krankengeld und Familienversicherung: was sich 2027 und 2028 ändert, mit Rechenbeispielen und einer Liste für die letzten Wochen 2026.',
+    'Zuzahlungen, Zahnersatz, Homöopathie, Krankengeld und Familienversicherung: was seit Januar 2027 gilt und was 2028 kommt, mit Rechenbeispielen und einer Liste, was du jetzt erledigen kannst.',
   headline: 'Krankenkasse 2027: Was die Reform für dich ändert',
   author: 'frank-steinfurt',
   toc: 'auto',
@@ -37,7 +39,7 @@ export const article = {
       { value: '50 statt 60 %', label: 'Kassenzuschuss beim Zahnersatz ohne Bonusheft' },
       { value: '15 EUR am Tag', label: 'Zuzahlung im Krankenhaus, bisher 10 EUR' },
     ],
-    text: 'Die meisten Änderungen gelten ab 1. Januar 2027 für alle Kassen gleich. Einen Teil der Mehrkosten fängt ein ambulanter Tarif auf.',
+    text: 'Die meisten Änderungen gelten seit dem 1. Januar 2027 für alle Kassen gleich. Einen Teil der Mehrkosten fängt ein ambulanter Tarif auf.',
     path: {
       to: '/ambulant',
       text: 'Zuzahlungen und Heilpraktiker mitversichern',
@@ -45,16 +47,16 @@ export const article = {
     },
   },
 
-  lead: '2027 wird es für gesetzlich Versicherte an vielen Stellen teurer. Das GKV-Beitragssatzstabilisierungsgesetz erhöht die Zuzahlungen, senkt den Zuschuss beim Zahnersatz und beendet Homöopathie als Kassenleistung. Hier findest du alle Änderungen auf einen Blick, mit Rechenbeispielen und dem, was du noch 2026 erledigen kannst.',
+  lead: 'Seit dem 1. Januar 2027 ist es für gesetzlich Versicherte an vielen Stellen teurer. Das GKV-Beitragssatzstabilisierungsgesetz hat die Zuzahlungen erhöht, den Zuschuss beim Zahnersatz gesenkt und Homöopathie als Kassenleistung beendet. Hier findest du alle Änderungen auf einen Blick, mit Rechenbeispielen und dem, was du jetzt erledigen kannst.',
 
   sections: [
     {
       id: 'ueberblick',
-      heading: 'Was ändert sich 2027 bei der Krankenkasse?',
+      heading: 'Was hat sich 2027 bei der Krankenkasse geändert?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Am stärksten merkst du die Reform bei den Zuzahlungen, beim Zahnersatz und bei der Homöopathie. Ein paar Regeln gelten schon seit dem 30. Juli 2026, die meisten ab dem 1. Januar 2027 und eine erst ab 2028. Das Gesetz steht im Bundesgesetzblatt vom 29. Juli 2026.',
+          text: 'Am stärksten merkst du die Reform bei den Zuzahlungen, beim Zahnersatz und bei der Homöopathie. Ein paar Regeln gelten schon seit dem 30. Juli 2026, die meisten seit dem 1. Januar 2027 und eine erst ab 2028. Das Gesetz steht im Bundesgesetzblatt vom 29. Juli 2026.',
         },
         {
           type: 'table',
@@ -90,7 +92,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei Medikamenten zahlst du ab 2027 weiter 10 Prozent vom Preis, aber mindestens 7,50 EUR und höchstens 15 EUR. Teurer wird es also bei günstigen und bei teuren Mitteln, in der Mitte bleibt alles gleich.',
+          text: 'Bei Medikamenten zahlst du weiter 10 Prozent vom Preis, seit Januar aber mindestens 7,50 EUR und höchstens 15 EUR. Teurer wird es also bei günstigen und bei teuren Mitteln, in der Mitte bleibt alles gleich.',
         },
         {
           type: 'table',
@@ -133,7 +135,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Weniger als bisher. Bewilligt deine Kasse den Festzuschuss ab dem 1. Januar 2027, sinkt ihr Anteil an der Regelversorgung von 60 auf 50 Prozent. Mit fünf Jahren Bonusheft sind es 60 statt 70 Prozent, mit zehn Jahren 65 statt 75 Prozent.',
+          text: 'Weniger als vorher. Bewilligt deine Kasse den Festzuschuss ab dem 1. Januar 2027, zahlt sie 50 statt 60 Prozent der Regelversorgung. Mit fünf Jahren Bonusheft sind es 60 statt 70 Prozent, mit zehn Jahren 65 statt 75 Prozent.',
         },
         {
           type: 'paragraph',
@@ -141,7 +143,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Ein Beispiel: Liegt die Regelversorgung für eine Krone bei 400 EUR, gab die Kasse bisher ohne Bonusheft 240 EUR dazu. Ab 2027 sind es noch 200 EUR. Den Rest und alles, was über die Regelversorgung hinausgeht, zahlst du selbst.',
+          text: 'Ein Beispiel: Liegt die Regelversorgung für eine Krone bei 400 EUR, gab die Kasse bis Ende 2026 ohne Bonusheft 240 EUR dazu. Jetzt sind es noch 200 EUR. Den Rest und alles, was über die Regelversorgung hinausgeht, zahlst du selbst.',
         },
         {
           type: 'paragraph',
@@ -169,11 +171,11 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Nein. Auf Kassenrezept gibt es homöopathische und anthroposophische Mittel schon seit dem 30. Juli 2026 nicht mehr, auch nicht für Kinder. Ab dem 1. Januar 2027 dürfen die Kassen Mittel und Behandlungen dieser Richtungen auch nicht mehr freiwillig als Extra bezahlen.',
+          text: 'Nein. Auf Kassenrezept gibt es homöopathische und anthroposophische Mittel schon seit dem 30. Juli 2026 nicht mehr, auch nicht für Kinder. Seit dem 1. Januar 2027 dürfen die Kassen Mittel und Behandlungen dieser Richtungen auch nicht mehr freiwillig als Extra bezahlen.',
         },
         {
           type: 'paragraph',
-          text: 'Bis Ende 2026 kann deine Kasse noch erstatten, wenn ihre Satzung das vorsieht. Reiche offene Rechnungen deshalb rechtzeitig ein. Andere Extras bleiben erlaubt, Zuschüsse zur Osteopathie zum Beispiel. Bei der Akupunktur ändert sich nichts.',
+          text: 'Hast du noch Rechnungen aus 2026, als deine Kasse laut Satzung gezahlt hat? Dann reiche sie jetzt ein und frag nach der Frist. Andere Extras bleiben erlaubt, Zuschüsse zur Osteopathie zum Beispiel. Bei der Akupunktur ändert sich nichts.',
         },
         {
           type: 'paragraph',
@@ -191,18 +193,18 @@ export const article = {
     },
     {
       id: 'krankengeld',
-      heading: 'Was ändert sich 2027 beim Krankengeld?',
+      heading: 'Was gilt 2027 beim Krankengeld?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Vor allem Selbstständige müssen aufpassen. Wer Krankengeld per Wahlerklärung neu wählt, bekommt es ab 2027 erst nach drei Monaten Wartezeit. Ohne Wartezeit geht es nur, wenn du zum ersten Mal freiwillig Mitglied wirst oder gerade in die Selbstständigkeit startest und die Erklärung innerhalb von 14 Tagen abgibst. Nach einem Unfall in der Wartezeit zahlt die Kasse vom ersten Tag an.',
+          text: 'Vor allem Selbstständige müssen aufpassen. Wer Krankengeld per Wahlerklärung neu wählt, bekommt es seit 2027 erst nach drei Monaten Wartezeit. Ohne Wartezeit geht es nur, wenn du zum ersten Mal freiwillig Mitglied wirst oder gerade in die Selbstständigkeit startest und die Erklärung innerhalb von 14 Tagen abgibst. Nach einem Unfall in der Wartezeit zahlt die Kasse vom ersten Tag an.',
         },
         {
           type: 'list',
           items: [
             { lead: 'Job endet während der Krankschreibung:', text: 'Ab dem Tag danach bekommst du 60 Prozent deines Nettolohns, mit Kind 67 Prozent.' },
-            { lead: 'Kürzere Frist:', text: 'Für einen Reha- oder Rentenantrag kann dir die Kasse künftig vier statt zehn Wochen Zeit geben.' },
-            { lead: 'Kinderkrankentage:', text: 'Die höhere Zahl gilt nur für 2026. Ohne neues Gesetz sind es ab 2027 wieder 10 Tage je Kind und Elternteil, für Alleinerziehende 20 (Stand 4. November 2026).' },
+            { lead: 'Kürzere Frist:', text: 'Für einen Reha- oder Rentenantrag kann dir die Kasse jetzt vier statt zehn Wochen Zeit geben.' },
+            { lead: 'Kinderkrankentage:', text: 'Die höhere Zahl galt nur bis Ende 2026. Seit Januar 2027 sind es wieder 10 Tage je Kind und Elternteil, für Alleinerziehende 20. Insgesamt sind es höchstens 25 Tage im Jahr, für Alleinerziehende 50.' },
             { lead: 'Ab 2028:', text: 'Dein Arzt oder deine Ärztin kann dich dann auch teilweise krankschreiben, zu 25, 50 oder 75 Prozent. Das geht nur, wenn du und dein Arbeitgeber zustimmen.' },
           ],
         },
@@ -210,19 +212,19 @@ export const article = {
     },
     {
       id: 'beitrag',
-      heading: 'Wird die Krankenkasse 2027 teurer?',
+      heading: 'Ist die Krankenkasse 2027 teurer geworden?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Beim Zusatzbeitrag hängt das von deiner Kasse ab. Das Bundesgesundheitsministerium hat den durchschnittlichen Zusatzbeitrag für 2027 am 30. Oktober 2026 auf 2,9 Prozent festgelegt, so hoch wie 2026. Den tatsächlichen Satz bestimmt jede Kasse selbst.',
+          text: 'Beim Zusatzbeitrag hängt das von deiner Kasse ab. Das Bundesgesundheitsministerium hat den durchschnittlichen Zusatzbeitrag für 2027 am 30. Oktober 2026 auf 2,9 Prozent festgelegt, so hoch wie 2026. Den tatsächlichen Satz bestimmt jede Kasse selbst. Am 1. Januar 2027 liegen die geöffneten Kassen zwischen 2,48 und 4,35 Prozent.',
         },
         {
           type: 'paragraph',
-          text: 'Wichtig: Seit dem 30. Juli 2026 muss deine Kasse dir keinen Brief mehr schreiben, wenn sie den Zusatzbeitrag erhöht. Dein Sonderkündigungsrecht bleibt aber. Erhöht sie zum 1. Januar 2027, kannst du bis zum 31. Januar 2027 kündigen, die neue Kasse gilt dann ab dem 1. April 2027. Schau deshalb selbst auf deinen Zusatzbeitrag, zum Beispiel auf der Gehaltsabrechnung.',
+          text: 'Wichtig: Seit dem 30. Juli 2026 muss deine Kasse dir keinen Brief mehr schreiben, wenn sie den Zusatzbeitrag erhöht. Dein Sonderkündigungsrecht bleibt aber. Hat sie zum 1. Januar 2027 erhöht, kannst du bis zum 31. Januar 2027 kündigen, die neue Kasse gilt dann ab dem 1. April 2027. Schau deshalb selbst auf deinen Zusatzbeitrag, zum Beispiel auf der Gehaltsabrechnung.',
         },
         {
           type: 'paragraph',
-          text: 'Wer gut verdient, zahlt 2027 auch wegen der höheren Beitragsbemessungsgrenze mehr. Die Grenze soll von 5.812,50 auf 6.375 EUR im Monat steigen. Die Bundesregierung hat das beschlossen, der Bundesrat muss noch zustimmen. Auch der Wechsel in die private Krankenversicherung wird schwerer, weil die Grenze dafür auf 84.150 EUR im Jahr steigen soll.',
+          text: 'Wer gut verdient, zahlt 2027 auch wegen der höheren Beitragsbemessungsgrenze mehr. Diese Grenze ist von 5.812,50 auf 6.375 EUR im Monat gestiegen. Auch der Wechsel in die private Krankenversicherung ist schwerer geworden, weil die Grenze dafür jetzt bei 84.150 EUR im Jahr liegt. Warst du am 31. Dezember 2026 schon wegen deines Gehalts versicherungsfrei und privat vollversichert, gilt für dich eine niedrigere Grenze von 80.550 EUR.',
         },
         {
           type: 'segments',
@@ -274,7 +276,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Die Bonusprogramme selbst legt aber jede Kasse in ihrer Satzung fest, und die ändert sich oft zum Jahreswechsel. Die IKK classic zum Beispiel zahlt ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr, in der Regel kommen 400 bis 500 EUR zusammen.',
+          text: 'Die Bonusprogramme selbst legt aber jede Kasse in ihrer Satzung fest, und die ändert sich oft zum Jahreswechsel. Die IKK classic zum Beispiel zahlt seit Januar 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr, in der Regel kommen 400 bis 500 EUR zusammen.',
         },
         {
           type: 'paragraph',
@@ -317,16 +319,16 @@ export const article = {
     },
     {
       id: 'vor-jahresende',
-      heading: 'Was solltest du noch 2026 erledigen?',
+      heading: 'Was solltest du Anfang 2027 erledigen?',
       blocks: [
         {
           type: 'list',
           ordered: true,
           items: [
-            'Homöopathie-Rechnungen aus 2026 bei deiner Kasse einreichen, wenn sie bisher gezahlt hat. Frag nach der Frist.',
-            'Steht Zahnersatz ohnehin an, sprich mit deiner Zahnarztpraxis über den Heil- und Kostenplan. Bewilligt die Kasse ihn noch 2026, gelten die alten Zuschüsse.',
-            'Bonusnachweise für 2026 sammeln und rechtzeitig einreichen. Die Frist steht in der Satzung deiner Kasse.',
-            'Den Zusatzbeitrag 2027 deiner Kasse prüfen. Bei einer Erhöhung zum Jahreswechsel kannst du bis zum 31. Januar 2027 kündigen.',
+            'Homöopathie-Rechnungen aus 2026 bei deiner Kasse einreichen, wenn sie damals noch gezahlt hat. Frag nach der Frist.',
+            'Steht Zahnersatz an, schau auf das Datum der Bewilligung in deinem Heil- und Kostenplan. Wurde er noch 2026 bewilligt, gelten die alten, höheren Zuschüsse.',
+            'Bonusnachweise für 2026 einreichen, bei vielen Kassen geht das bis Ende März 2027. Die Frist steht in der Satzung deiner Kasse.',
+            'Den Zusatzbeitrag 2027 deiner Kasse prüfen. Hat sie zum Jahreswechsel erhöht, kannst du bis zum 31. Januar 2027 kündigen.',
             'Zusatzschutz früh beginnen lassen. Versichert sind neue Behandlungen ab Versicherungsbeginn, was schon läuft, bleibt draußen.',
           ],
         },
@@ -378,33 +380,33 @@ export const article = {
   ],
 
   factNugget:
-    'Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die GKV-Reform erhöht ab 2027 die Zuzahlungen, senkt den Festzuschuss beim Zahnersatz und beendet Homöopathie als Kassenleistung. Der Tarif Ambulant 100 bietet bis zu 3.000 EUR in zwei Jahren, davon bis zu 1.000 EUR für gesetzliche Zuzahlungen und bis zu 1.000 EUR für Naturheilverfahren.',
+    'Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Seit Januar 2027 gelten durch die GKV-Reform höhere Zuzahlungen und ein niedrigerer Festzuschuss beim Zahnersatz, Homöopathie ist keine Kassenleistung mehr. Der Tarif Ambulant 100 bietet bis zu 3.000 EUR in zwei Jahren, davon bis zu 1.000 EUR für gesetzliche Zuzahlungen und bis zu 1.000 EUR für Naturheilverfahren.',
 
   faqs: [
     {
-      question: 'Was ändert sich 2027 bei der Krankenkasse?',
+      question: 'Was hat sich 2027 bei der Krankenkasse geändert?',
       answer:
-        'Ab dem 1. Januar 2027 steigen die Zuzahlungen, zum Beispiel auf 7,50 bis 15 EUR je Medikament und 15 EUR je Krankenhaustag. Der Zuschuss zum Zahnersatz sinkt um 10 Prozentpunkte, Homöopathie dürfen die Kassen auch freiwillig nicht mehr bezahlen, und Krankengeld per Wahlerklärung gibt es erst nach drei Monaten Wartezeit.',
+        'Seit dem 1. Januar 2027 sind die Zuzahlungen höher, zum Beispiel 7,50 bis 15 EUR je Medikament und 15 EUR je Krankenhaustag. Der Zuschuss zum Zahnersatz ist um 10 Prozentpunkte gesunken, Homöopathie dürfen die Kassen auch freiwillig nicht mehr bezahlen, und Krankengeld per Wahlerklärung gibt es erst nach drei Monaten Wartezeit.',
     },
     {
       question: 'Wie hoch ist die Zuzahlung für Medikamente 2027?',
       answer:
-        '10 Prozent vom Preis, mindestens 7,50 EUR und höchstens 15 EUR, nie mehr als das Medikament kostet. Bis Ende 2026 sind es 5 bis 10 EUR. Kinder und Jugendliche unter 18 zahlen weiter nichts zu.',
+        '10 Prozent vom Preis, mindestens 7,50 EUR und höchstens 15 EUR, nie mehr als das Medikament kostet. Bis Ende 2026 waren es 5 bis 10 EUR. Kinder und Jugendliche unter 18 zahlen weiter nichts zu.',
     },
     {
       question: 'Zahlt die Krankenkasse 2027 noch Homöopathie?',
       answer:
-        'Nein. Auf Kassenrezept gibt es Homöopathie schon seit dem 30. Juli 2026 nicht mehr. Ab dem 1. Januar 2027 dürfen die Kassen homöopathische und anthroposophische Mittel und Behandlungen auch nicht mehr als freiwillige Extraleistung bezahlen.',
+        'Nein. Auf Kassenrezept gibt es Homöopathie schon seit dem 30. Juli 2026 nicht mehr. Seit dem 1. Januar 2027 dürfen die Kassen homöopathische und anthroposophische Mittel und Behandlungen auch nicht mehr als freiwillige Extraleistung bezahlen.',
     },
     {
       question: 'Wie viel zahlt die Kasse 2027 beim Zahnersatz?',
       answer:
-        'Für Festzuschüsse, die ab dem 1. Januar 2027 bewilligt werden, 50 Prozent der Regelversorgung, mit Bonusheft 60 oder 65 Prozent. Bisher waren es 60, 70 oder 75 Prozent. Maßgeblich ist das Datum der Bewilligung.',
+        'Für Festzuschüsse, die ab dem 1. Januar 2027 bewilligt werden, 50 Prozent der Regelversorgung, mit Bonusheft 60 oder 65 Prozent. Vorher waren es 60, 70 oder 75 Prozent. Maßgeblich ist das Datum der Bewilligung.',
     },
     {
       question: 'Muss mich meine Krankenkasse über eine Beitragserhöhung informieren?',
       answer:
-        'Nicht mehr per eigenem Brief, diese Pflicht ist seit dem 30. Juli 2026 gestrichen. Dein Sonderkündigungsrecht bleibt: Bei einer Erhöhung zum 1. Januar 2027 kannst du bis zum 31. Januar 2027 kündigen.',
+        'Nicht mehr per eigenem Brief, diese Pflicht ist seit dem 30. Juli 2026 gestrichen. Dein Sonderkündigungsrecht bleibt: Hat sie zum 1. Januar 2027 erhöht, kannst du bis zum 31. Januar 2027 kündigen.',
     },
     {
       question: 'Wird die Familienversicherung für Ehepartner teurer?',
@@ -425,10 +427,12 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-11-04',
-    checkedAtLabel: '4. November 2026',
-    intro: 'Alle Änderungen stammen aus dem Gesetzestext im Bundesgesetzblatt, die Werte für 2027 aus den Veröffentlichungen von Ministerium und Bundesregierung, die Bonuswerte aus der Satzung der IKK classic und die Tarifregeln aus den Bedingungen der SDK.',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
+    intro: 'Alle Änderungen stammen aus dem Gesetzestext im Bundesgesetzblatt, die Werte für 2027 aus der Rechengrößen-Verordnung und der Veröffentlichung des Ministeriums, die Bonuswerte aus der Satzung der IKK classic und die Tarifregeln aus den Bedingungen der SDK.',
     items: [
+      { label: 'SGB XI § 55: Beitragssatz der Pflegeversicherung und Zuschlag für Kinderlose', publisher: 'Gesetze im Internet, BMJV', href: 'https://www.gesetze-im-internet.de/sgb_11/__55.html', stand: 'Fassung ab 01.01.2027', accessedAt: '01.01.2027' },
+      { label: 'SGB V § 45 Krankengeld bei Erkrankung des Kindes', publisher: 'gesetze-im-internet.de (BMJV)', href: 'https://www.gesetze-im-internet.de/sgb_5/__45.html', stand: 'Fassung ab 01.01.2027', accessedAt: '01.01.2027' },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz vom 24. Juli 2026 (BGBl. 2026 I Nr. 228)',
         publisher: 'Bundesministerium der Justiz, recht.bund.de',
@@ -437,16 +441,16 @@ export const article = {
         accessedAt: '04.11.2026',
       },
       {
-        label: 'SGB V § 61 Zuzahlungen (Fassung bis 31.12.2026)',
+        label: 'SGB V § 61 Zuzahlungen (Fassung ab 01.01.2027)',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__61.html',
-        accessedAt: '04.11.2026',
+        accessedAt: '01.01.2027',
       },
       {
-        label: 'SGB V § 55 Leistungsanspruch beim Zahnersatz (Fassung bis 31.12.2026)',
+        label: 'SGB V § 55 Leistungsanspruch beim Zahnersatz (Fassung ab 01.01.2027)',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        accessedAt: '04.11.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 175 Ausübung des Wahlrechts (Sonderkündigungsrecht)',
@@ -462,11 +466,11 @@ export const article = {
         accessedAt: '04.11.2026',
       },
       {
-        label: 'Beitragsbemessungsgrenzen 2027',
-        publisher: 'Bundesregierung',
-        href: 'https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/beitragsbemessungsgrenzen-2027-2454638',
-        stand: 'Kabinettsbeschluss, Stand 12.10.2026',
-        accessedAt: '04.11.2026',
+        label: 'Sozialversicherungsrechengrößen-Verordnung 2027',
+        publisher: 'Gesetze im Internet, BMJV',
+        href: 'https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html',
+        stand: '18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Homöopathika, Anthroposophika und Cannabisblüten nicht mehr verordnungsfähig',
@@ -493,7 +497,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Reform nach dem Bundesgesetzblatt und den genannten Quellen vom 4. November 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind die gesetzlichen Regeln, die aktuelle Satzung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Reform nach dem Bundesgesetzblatt und den genannten Quellen, Stand 1. Januar 2027, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind die gesetzlichen Regeln, die aktuelle Satzung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

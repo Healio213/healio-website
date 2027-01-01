@@ -125,15 +125,15 @@
             "value": "574,00 EUR"
           },
           {
-            "label": "Gesetzliche Zuzahlung (5 × 10 EUR)",
-            "value": "50,00 EUR"
+            "label": "Gesetzliche Zuzahlung (5 × 15 EUR)",
+            "value": "75,00 EUR"
           }
         ],
         "withoutLabel": "Eigene Zahlung ohne Zusatzversicherung",
-        "withoutValue": "624,00 EUR",
+        "withoutValue": "649,00 EUR",
         "withLabel": "Verbleibend mit Klinik 1-Bett",
         "withValue": "0,00 EUR",
-        "note": "Im Modell werden die Zimmerkosten erstattet und 10 EUR Krankenhaustagegeld je vollstationärem Tag gezahlt."
+        "note": "Im Modell werden die Zimmerkosten und die gesetzliche Zuzahlung von 15 EUR je Kalendertag (Stand 2027) erstattet."
       },
       "familyRoom": {
         "eyebrow": "Familienbeispiel",
@@ -226,7 +226,7 @@
       },
       "tagegeld": {
         "title": "Bis zu 100 EUR pro Tag",
-        "desc": "Im SP1 sind 10 EUR Krankenhaustagegeld enthalten. Wer auf Privatarzt und Komfortzimmer verzichtet, kann zusätzlich bis zu 100 EUR Ersatz-Krankenhaustagegeld pro Tag erhalten."
+        "desc": "Im SP1 ist die gesetzliche Zuzahlung im Krankenhaus enthalten, an Tagen ohne Zuzahlung gibt es 10 EUR Krankenhaustagegeld. Wer auf Privatarzt und Komfortzimmer verzichtet, kann zusätzlich bis zu 100 EUR Ersatz-Krankenhaustagegeld pro Tag erhalten."
       },
       "ambulanteOps": {
         "title": "Ambulante OPs",
@@ -270,7 +270,7 @@
       },
       {
         "q": "Was ist der Unterschied zwischen Klinik 1-Bett und Klinik 2-Bett?",
-        "a": "Klinik 1-Bett (SP1) bietet die Unterbringung im Ein- oder Zweibettzimmer und 10 Euro Krankenhaustagegeld pro Tag. Klinik 2-Bett (SP2) bietet das Zweibettzimmer und eine Wechseloption in den 1-Bett-Tarif ab dem 30. Geburtstag, alle 5 Jahre bis 65. Beide Tarife enthalten Chefarztbehandlung ohne GOÄ-Begrenzung, freie Krankenhauswahl und Rooming-in."
+        "a": "Klinik 1-Bett (SP1) bietet die Unterbringung im Ein- oder Zweibettzimmer und die Erstattung der gesetzlichen Zuzahlung, an Tagen ohne Zuzahlung 10 Euro Krankenhaustagegeld. Klinik 2-Bett (SP2) bietet das Zweibettzimmer und eine Wechseloption in den 1-Bett-Tarif ab dem 30. Geburtstag, alle 5 Jahre bis 65. Beide Tarife enthalten Chefarztbehandlung ohne GOÄ-Begrenzung, freie Krankenhauswahl und Rooming-in."
       },
       {
         "q": "Was ist der Tarif Klinik bei Unfall?",
@@ -403,7 +403,7 @@
           "features": [
             "Ein- oder Zweibettzimmer",
             "Privatärztliche Behandlung",
-            "Gesetzliche Zuzahlung von 10 EUR je Kliniktag, an Tagen ohne Zuzahlung 10 EUR Krankenhaustagegeld",
+            "Gesetzliche Zuzahlung je Kliniktag (2027: 15 EUR), an Tagen ohne Zuzahlung 10 EUR Krankenhaustagegeld",
             "Familienzimmer bei versicherter Entbindung; Schwangerschaftsausschluss beachten"
           ],
           "result": "SP1: Mehr Ruhe bei Krankheit und Unfall"

@@ -4,8 +4,8 @@
  */
 
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "zahnkrone-rausgefallen",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -124,11 +124,11 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für neuen medizinisch notwendigen Zahnersatz gelten 2026 grundsätzlich 60 Prozent der festgelegten Regelversorgung als Zuschuss, bei erfüllten Vorsorgenachweisen 70 oder 75 Prozent. Diese Prozentwerte sind keine Erstattung jeder tatsächlichen Rechnung. Für eine kleine Wiederherstellung solltest du nicht einfach den Zuschuss einer vollständigen neuen Krone ansetzen. Lass dir vielmehr erklären, welche konkrete Position die Kasse prüft. Die Kostenzuordnung muss zum tatsächlichen Befund passen."
+          "text": "Für neuen medizinisch notwendigen Zahnersatz gelten 2027 grundsätzlich 50 Prozent der festgelegten Regelversorgung als Zuschuss, bei erfüllten Vorsorgenachweisen 60 oder 65 Prozent. Diese Prozentwerte sind keine Erstattung jeder tatsächlichen Rechnung. Für eine kleine Wiederherstellung solltest du nicht einfach den Zuschuss einer vollständigen neuen Krone ansetzen. Lass dir vielmehr erklären, welche konkrete Position die Kasse prüft. Die Kostenzuordnung muss zum tatsächlichen Befund passen."
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 gelten nach dem verkündeten Gesetz grundsätzlich 50 Prozent, mit dem passenden Vorsorgenachweis 60 oder 65 Prozent. Für Festzuschüsse, die vor diesem Datum bewilligt wurden, gelten die bisherigen Regeln der Absätze 1 und 2 weiter. Maßgeblich ist dafür das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung bleibt bestehen."
+          "text": "Bis Ende 2026 waren es grundsätzlich 60 Prozent, mit dem passenden Vorsorgenachweis 70 oder 75 Prozent. Hat deine Kasse den Festzuschuss noch vor dem 1. Januar 2027 bewilligt, gelten diese höheren Sätze für dich weiter. Maßgeblich ist das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung ist geblieben."
         }
       ,
 {
@@ -303,7 +303,7 @@ export const article = {
         "label": "§ 55: Befundbezogener Zuschuss",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -335,7 +335,7 @@ export const article = {
         "note": ""
       },
       {
-        "label": "Festzuschüsse ab 2027 und Übergang für vorherige Bewilligungen",
+        "label": "Festzuschüsse seit 2027 und Übergang für vorherige Bewilligungen",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "accessedAt": "2026-10-07",
@@ -343,5 +343,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

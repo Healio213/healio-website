@@ -4,8 +4,8 @@
  * Grenzen: Kein pauschaler Praxispreis. Digitale Patientenzusammenfassung statt historischer Papierseiten-Vorgabe. GOZ § 9: 15-Prozent-Hinweis nur zum zahntechnischen Voranschlag, Langzeit-Ausnahme getrennt von sechsmonatigem Genehmigungszeitraum. Keine pauschale private Leistungszusage.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "heil-und-kostenplan",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -174,7 +174,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Bei einer Planung über den Jahreswechsel kommt es außerdem auf das Datum der Kassenbewilligung an. Ab 1. Januar 2027 ändern sich die regulären Festzuschussquoten auf 50, 60 und 65 Prozent. Für alle vorher bewilligten Festzuschüsse gelten die bisherigen Quoten und die bisherige Härtefallregel weiter. Eine spätere Eingliederung allein hebt diesen gesetzlichen Übergangsschutz nicht auf; kläre bei Planänderung oder Verlängerung den konkreten Bescheid."
+          "text": "Bei einer Planung über den Jahreswechsel kommt es außerdem auf das Datum der Kassenbewilligung an. Seit dem 1. Januar 2027 liegen die regulären Festzuschussquoten bei 50, 60 und 65 Prozent. Für alle vorher bewilligten Festzuschüsse gelten die alten Quoten von 60, 70 und 75 Prozent und die damalige Härtefallregel weiter. Eine spätere Eingliederung allein hebt diesen gesetzlichen Übergangsschutz nicht auf; kläre bei Planänderung oder Verlängerung den konkreten Bescheid."
         }
       ]
     },
@@ -411,8 +411,8 @@ export const article = {
         "label": "SGB V § 55 Abs. 5: andersartige Versorgung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zahn-Check und Bedingungen vor dem Antrag",
@@ -422,7 +422,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse ab 2027 und Übergangsregel",
+        "label": "BGBl. 2026 I Nr. 228: Festzuschüsse seit 2027 und Übergangsregel",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "publisher": "Bundesgesetzblatt, Bundesministerium der Justiz und für Verbraucherschutz",
         "stand": "BGBl. 2026 I Nr. 228, Artikel 1 Nummer 22 und Artikel 8 Absatz 2",

@@ -254,9 +254,9 @@ for (const [slug, expected] of Object.entries(INTERNAL_BUTTONS)) {
   );
   // Sichtbares Stand-Datum: Wer ein Aenderungsdatum traegt, traegt auch die Beschriftung.
   expect(!article.updatedAt || Boolean(article.updatedAtLabel), `${slug} hat updatedAt, aber kein updatedAtLabel fuer die sichtbare Stand-Zeile.`);
-  // Die IKK-Seite erhielt beim Serien-Einbau neue Bereichs- und Nachbarlinks.
+  // Die IKK-Seite wurde zum Jahreswechsel auf die Werte 2027 gebracht.
   const expectedStand = slug === 'ikk-classic-bonusprogramm-2026'
-    ? { iso: '2026-10-14', label: '14. Oktober 2026' }
+    ? { iso: '2027-01-01', label: '1. Januar 2027' }
     : slug === ZAHN_SLUG
       ? { iso: '2026-10-10', label: '10. Oktober 2026' }
       // Ausbau Suchbegriff "zusatzversicherung schwangerschaft" (SEO Thema B, 14.10.2026).
@@ -1451,9 +1451,10 @@ for (const slug of SERIEN_SLUGS) {
     // "75 % vom Rest" oder "Kasse kommt dazu" ist die falsche Lesart.
     expect(!/(?:75|90) ?(?:%|Prozent) (?:vom|des) (?:Rest|Eigenanteil)|die Kasse kommt (?:noch )?dazu/i.test(unit), `${label}: UKV-Satz falsch gelesen (Satz gilt für die ganze erstattungsfähige Rechnung, minus Kassenleistung): ${unit.slice(0, 90)}`);
   }
-  // Härtefall: Einkommensgrenze 2026 (§ 55 Abs. 2 SGB V, 40 Prozent der
-  // Bezugsgröße 3.955 EUR) ist 1.582,00 EUR; 1.498 EUR war der Wert 2025.
-  expect(!/1\.498/.test(text) && !/2\.059,75/.test(text) && !/374,50/.test(text), `${label}: veraltete Härtefallgrenze 2025 (1.498 EUR); 2026 gilt 1.582,00 EUR.`);
+  // Härtefall: Einkommensgrenze 2027 (§ 55 Abs. 2 SGB V, 40 Prozent der
+  // Bezugsgröße 4.130 EUR) ist 1.652,00 EUR; 1.582 EUR war der Wert 2026, 1.498 EUR der Wert 2025.
+  expect(!/1\.498/.test(text) && !/2\.059,75/.test(text) && !/374,50/.test(text), `${label}: veraltete Härtefallgrenze 2025 (1.498 EUR); 2027 gilt 1.652,00 EUR.`);
+  expect(!/1\.582(?! auf 1\.652 EUR gestiegen)|2\.175,25|2\.570,75/.test(text), `${label}: veraltete Härtefallgrenze 2026 (1.582 EUR); 2027 gilt 1.652,00 EUR.`);
   expect(countArticleWords(article) >= 900, `${label}: unter 900 Wörtern, zu dünn für den Zielbegriff (gefunden ${countArticleWords(article)}).`);
 }
 

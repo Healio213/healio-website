@@ -860,8 +860,8 @@ export const seoRoutes = [
   },
   {
     path: '/unternehmen/vorsorge-rechner',
-    title: 'bAV-Entscheidungsrechner 2026 | Healio',
-    description: 'Arbeitgeberfinanzierte bAV mit 2026er Beitragsgrenzen, Sozialabgaben und Kapitalprojektion transparent modellieren.',
+    title: 'bAV-Entscheidungsrechner 2027 | Healio',
+    description: 'Arbeitgeberfinanzierte bAV mit den Beitragsgrenzen 2027, Sozialabgaben und Kapitalprojektion transparent modellieren.',
     canonical: 'https://healio.de/unternehmen/vorsorge-rechner',
     lang: 'de',
     hreflang: {
@@ -874,8 +874,8 @@ export const seoRoutes = [
       '@type': 'WebPage',
       '@id': 'https://healio.de/unternehmen/vorsorge-rechner#webpage',
       url: 'https://healio.de/unternehmen/vorsorge-rechner',
-      name: 'bAV-Entscheidungsrechner 2026 | Healio',
-      description: 'Arbeitgeberfinanzierte bAV mit 2026er Beitragsgrenzen, Sozialabgaben und Kapitalprojektion transparent modellieren.',
+      name: 'bAV-Entscheidungsrechner 2027 | Healio',
+      description: 'Arbeitgeberfinanzierte bAV mit den Beitragsgrenzen 2027, Sozialabgaben und Kapitalprojektion transparent modellieren.',
       inLanguage: 'de-DE',
       isPartOf: { '@id': 'https://healio.de/#website' },
       about: { '@id': 'https://healio.de/#organization' },
@@ -883,8 +883,8 @@ export const seoRoutes = [
   },
   {
     path: '/en/companies/pension-calculator',
-    title: 'Employer pension decision calculator 2026 | Healio',
-    description: 'Model employer-funded pension contributions with 2026 contribution ceilings, social charges and a transparent capital projection.',
+    title: 'Employer pension decision calculator 2027 | Healio',
+    description: 'Model employer-funded pension contributions with 2027 contribution ceilings, social charges and a transparent capital projection.',
     canonical: 'https://healio.de/en/companies/pension-calculator',
     lang: 'en',
     hreflang: {
@@ -897,8 +897,8 @@ export const seoRoutes = [
       '@type': 'WebPage',
       '@id': 'https://healio.de/en/companies/pension-calculator#webpage',
       url: 'https://healio.de/en/companies/pension-calculator',
-      name: 'Employer pension decision calculator 2026 | Healio',
-      description: 'Model employer-funded pension contributions with 2026 contribution ceilings, social charges and a transparent capital projection.',
+      name: 'Employer pension decision calculator 2027 | Healio',
+      description: 'Model employer-funded pension contributions with 2027 contribution ceilings, social charges and a transparent capital projection.',
       inLanguage: 'en-US',
       isPartOf: { '@id': 'https://healio.de/#website' },
       about: { '@id': 'https://healio.de/#organization' },

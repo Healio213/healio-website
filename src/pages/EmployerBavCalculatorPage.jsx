@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import SEOHead from '@/components/SEOHead';
 import { useLanguage } from '@/hooks/useLanguage';
 import {
-  BAV_LIMITS_2026,
+  BAV_LIMITS_2027,
   BAV_PAYOUT_MODEL,
   calculateAnnualizedReturn,
   calculateBavScenarios,
@@ -136,7 +136,7 @@ const EmployerBavCalculatorPage = () => {
   const [employeeCount, setEmployeeCount] = useState(20);
   const [participationRate, setParticipationRate] = useState(100);
   const [averageMonthlyGross, setAverageMonthlyGross] = useState(3750);
-  const [monthlyContribution, setMonthlyContribution] = useState(676);
+  const [monthlyContribution, setMonthlyContribution] = useState(708);
   const [years, setYears] = useState(30);
   const [revenueIndex, setRevenueIndex] = useState(2);
   const [grossAnnualRate, setGrossAnnualRate] = useState(10);
@@ -186,7 +186,7 @@ const EmployerBavCalculatorPage = () => {
     endValue: 484.83,
     years: 15,
   });
-  const markerPosition = (monthlyContribution / BAV_LIMITS_2026.taxFreeMonthly) * 100;
+  const markerPosition = (monthlyContribution / BAV_LIMITS_2027.taxFreeMonthly) * 100;
   const participants = plan.participantCount;
 
   return (
@@ -228,7 +228,7 @@ const EmployerBavCalculatorPage = () => {
         <div className="healio-container px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
             <section aria-labelledby="bav-input-title" className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_rgba(7,22,31,0.07)] sm:p-8 lg:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087052]">2026</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087052]">2027</p>
               <h2 id="bav-input-title" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.035em]">
                 {t('bavDecisionCalculator.controls.title')}
               </h2>
@@ -269,7 +269,7 @@ const EmployerBavCalculatorPage = () => {
                   hint={t('bavDecisionCalculator.controls.salary.hint')}
                   valueLabel={formatCurrency(averageMonthlyGross)}
                   min={2001}
-                  max={6450}
+                  max={7012}
                   step={1}
                   value={averageMonthlyGross}
                   onChange={setAverageMonthlyGross}
@@ -283,11 +283,11 @@ const EmployerBavCalculatorPage = () => {
                     hint={t('bavDecisionCalculator.controls.contribution.hint')}
                     valueLabel={formatCurrency(monthlyContribution)}
                     min={0}
-                    max={BAV_LIMITS_2026.taxFreeMonthly}
+                    max={BAV_LIMITS_2027.taxFreeMonthly}
                     step={1}
                     value={monthlyContribution}
                     onChange={setMonthlyContribution}
-                    presets={[338, 500, 676]}
+                    presets={[354, 500, 708]}
                     formatPreset={(value) => formatCurrency(value)}
                   />
                   <div data-bav-split className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -295,8 +295,8 @@ const EmployerBavCalculatorPage = () => {
                       {t('bavDecisionCalculator.controls.contribution.splitTitle')}
                     </p>
                     <div className="relative mt-4 grid grid-cols-2 overflow-hidden rounded-xl text-xs font-bold">
-                      <div className="min-h-16 bg-[#dff8ee] p-3 text-[#07563f]">0–338 EUR</div>
-                      <div className="min-h-16 border-l border-white bg-[#fff2d5] p-3 text-[#7a5110]">338–676 EUR</div>
+                      <div className="min-h-16 bg-[#dff8ee] p-3 text-[#07563f]">0–354 EUR</div>
+                      <div className="min-h-16 border-l border-white bg-[#fff2d5] p-3 text-[#7a5110]">354–708 EUR</div>
                       <span
                         className="absolute bottom-0 top-0 w-0.5 bg-[#07161f] shadow-[0_0_0_2px_rgba(255,255,255,0.8)]"
                         style={{ left: `calc(${markerPosition}% - 1px)` }}

@@ -13,6 +13,8 @@ export const article = {
   "metaDescription": "Krankenkasse wechseln: Welche Nachteile bei Bonus, Extras, Wahltarifen und Hilfsmitteln möglich sind und was bei Krankheit oder Beitragsschulden gilt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Krankenkasse wechseln Nachteile: was du vorher prüfen solltest",
   "listTeaser": "Ein niedrigerer Beitrag ist nur ein Teil der Entscheidung. Prüfe Extra-Leistungen, offene Nachweise, Bindungen und geplante Versorgung.",
@@ -229,7 +231,7 @@ export const article = {
     },
     {
       "id": "fristen",
-      "heading": "Welche Fristfalle solltest du 2026 beachten?",
+      "heading": "Welche Fristfalle solltest du 2027 beachten?",
       "blocks": [
         {
           "type": "paragraph",
@@ -348,7 +350,7 @@ export const article = {
       "answer": "Für den Krankengeld-Wahltarif gilt eine dreijährige Mindestbindung und eine Ausnahme vom gewöhnlichen Sonderkündigungsrecht bei Beitragserhöhung. Besondere Härtefälle sind gesondert nach der Satzung zu prüfen."
     },
     {
-      "question": "Muss die Kasse mir 2026 noch einen Beitragserhöhungsbrief senden?",
+      "question": "Muss die Kasse mir 2027 noch einen Beitragserhöhungsbrief senden?",
       "answer": "Die bisherige individuelle Informationspflicht ist seit 30. Juli 2026 entfallen. Behalte den Zusatzbeitrag selbst im Blick. Das Sonderkündigungsrecht bleibt bestehen."
     },
     {
@@ -357,7 +359,7 @@ export const article = {
     }
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der Beitragsvergleich ist nur ein Teil der Kassenwahl. Freiwillige Leistungen, Bonusbedingungen und Wahltarife können deine Entscheidung verändern. Prüfe offene Ansprüche und benötigte Versorgung vor dem Starttermin, statt erst nach dem Wechsel nach den Bedingungen zu suchen.",
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen.",
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen.",
   "onward": {
     "heading": "Dein nächster Schritt",
     "segments": [

@@ -9,9 +9,11 @@ export const article = {
   "kind": "ratgeber",
   "group": "krankenhaus",
   "metaTitle": "TK und Krankenhauszusatzversicherung: Was passt? | Healio",
-  "metaDescription": "TK-Kassenleistung und Krankenhauszusatzversicherung unterscheiden: Zimmer, Wahlarzt, Privatklinik, Zuzahlung 2026 und Vertragsprüfung verständlich erklärt.",
+  "metaDescription": "TK-Kassenleistung und Krankenhauszusatzversicherung unterscheiden: Zimmer, Wahlarzt, Privatklinik, Zuzahlung 2027 und Vertragsprüfung verständlich erklärt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "TK und Krankenhaus: Welche private Ergänzung passt?",
   "listTeaser": "Als TK-Mitglied erhältst du die gesetzlich vorgesehene Krankenhausversorgung; eine Krankenhauszusatzversicherung kann privat vereinbarte Wahlleistungen ergänzen. Welcher Vertrag passt, hängt von deinem Wunsch nach Zimmer und Wahlarzt, den versicherten Anlässen, deinem Beitrag und den Annahmebedingungen ab.",
@@ -24,8 +26,8 @@ export const article = {
     "icon": "hospital",
     "facts": [
       {
-        "value": "10 EUR",
-        "label": "Gesetzliche Zuzahlung je vollstationärem Tag 2026 ab 18 Jahren"
+        "value": "15 EUR",
+        "label": "Gesetzliche Zuzahlung je vollstationärem Tag 2027 ab 18 Jahren"
       },
       {
         "value": "28 Tage",
@@ -93,8 +95,8 @@ export const article = {
               "Zugelassenes Krankenhaus und notwendige Behandlung"
             ],
             [
-              "Vollstationäre gesetzliche Zuzahlung 2026",
-              "10 EUR je Kalendertag ab 18 Jahren, längstens 28 Tage im Jahr",
+              "Vollstationäre gesetzliche Zuzahlung 2027",
+              "15 EUR je Kalendertag ab 18 Jahren, längstens 28 Tage im Jahr",
               "Anrechenbare bereits geleistete Zahlungen und Befreiung"
             ],
             [
@@ -113,11 +115,11 @@ export const article = {
               "Leistungsumfang, Beginn, Ausschlüsse und Annahme"
             ]
           ],
-          "note": "Stand der gesetzlichen Beträge: 07.10.2026 für 2026, SGB V §§ 39/61. Wahlleistungsregeln: § 17 KHEntgG. Keine pauschalen Zimmerpreise oder erfundenen Tarifbeiträge; Angebote individuell einholen."
+          "note": "Gesetzliche Beträge 2027 nach SGB V §§ 39/61, Fassung ab 01.01.2027. Wahlleistungsregeln: § 17 KHEntgG. Keine pauschalen Zimmerpreise oder erfundenen Tarifbeiträge; Angebote individuell einholen."
         },
         {
           "type": "paragraph",
-          "text": "Für Aufenthalte ab dem 1. Januar 2027 ist bereits eine Änderung verkündet: Die gesetzliche Tageszuzahlung für stationäre Maßnahmen steigt auf 15 EUR. Die Tabelle zeigt deshalb ausdrücklich 2026. Leite aus der Rechtsänderung keine entsprechende Mehrleistung deines privaten Vertrags ab; dessen Zuzahlungs- oder Tagegeldregel muss gesondert passen."
+          "text": "Seit dem 1. Januar 2027 beträgt die gesetzliche Tageszuzahlung für stationäre Maßnahmen 15 EUR, bis Ende 2026 waren es 10 EUR. Prüfe in einem vorhandenen privaten Vertrag, ob er die Zuzahlung in voller Höhe übernimmt oder nur ein festes Tagegeld zahlt."
         },
         {
           "type": "paragraph",
@@ -286,24 +288,24 @@ export const article = {
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",
-    "intro": "Kassen- und Satzungsanspruch, Wahlleistungsvereinbarung und private Tarifaussagen sind getrennt geprüft. Die Tabelle bezieht sich auf 2026; die verkündete Änderung ab Januar 2027 ist separat erklärt.",
+    "intro": "Kassen- und Satzungsanspruch, Wahlleistungsvereinbarung und private Tarifaussagen sind getrennt geprüft. Die Tabelle zeigt die Beträge für 2027.",
     "items": [
       {
         "label": "SGB V § 39: Krankenhausbehandlung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__39.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 61: Zuzahlungen",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "stand": "Geltende Fassung am 07.10.2026, Beträge 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Verkündete Zuzahlungsänderung ab 2027",
+        "label": "Zuzahlungsänderung zum 01.01.2027",
         "publisher": "Bundesgesetzblatt, recht.bund.de",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "BGBl. 2026 I Nr. 228, Art. 1 Nr. 23 und Art. 8 Abs. 2",
@@ -353,5 +355,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Maßgeblich sind geltendes Recht, TK-Satzung, konkrete Kostenvereinbarung und private Tarifbedingungen. Die Kostentabelle gilt für 2026. Ab Januar 2027 geänderter gesetzlicher Betrag separat erklärt; private Vertragsregeln zusätzlich prüfen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Maßgeblich sind geltendes Recht, TK-Satzung, konkrete Kostenvereinbarung und private Tarifbedingungen. Die Kostentabelle gilt für 2027; private Vertragsregeln zusätzlich prüfen."
 };

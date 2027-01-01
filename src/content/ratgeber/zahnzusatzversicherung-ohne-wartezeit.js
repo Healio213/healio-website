@@ -38,8 +38,8 @@ export const article = {
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
-  updatedAt: '2026-10-27',
-  updatedAtLabel: '27. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 10,
 
   listTitle: 'Zahnzusatzversicherung ohne Wartezeit: was ab dem ersten Tag gilt',
@@ -210,7 +210,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Nimm ein Einzelzahn-Implantat für 2.500 EUR, die Mitte der Spanne von 1.500 bis 3.500 EUR, die die Verbraucherzentrale inklusive Zahnersatz nennt. Die Kasse zahlt den Festzuschuss für den Befund vor dem Implantat, bei einer Lücke mit einem fehlenden Zahn ohne Bonusheft 552,96 EUR. Das sind 60 Prozent der Regelversorgung von 921,60 EUR.',
+          text: 'Nimm ein Einzelzahn-Implantat für 2.500 EUR, die Mitte der Spanne von 1.500 bis 3.500 EUR, die die Verbraucherzentrale inklusive Zahnersatz nennt. Die Kasse zahlt den Festzuschuss für den Befund vor dem Implantat, bei einer Lücke mit einem fehlenden Zahn ohne Bonusheft 476,55 EUR. Das sind seit 2027 50 Prozent der Regelversorgung von 953,10 EUR.',
         },
         {
           type: 'costCard',
@@ -220,11 +220,11 @@ export const article = {
           caption: 'Kostenkarte: Einzelzahn-Implantat für 2.500 EUR',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Erstes Kalenderjahr im Tarif', '552,96 EUR', '1.947,04 EUR', '947,04 EUR, der Tarif erstattet 1.000 EUR (Zahnstaffel)'],
-            ['Ab dem vierten Kalenderjahr, Staffel beendet', '552,96 EUR', '1.947,04 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Implantat in den letzten 2 Jahren vor Abschluss angeraten', '552,96 EUR', '1.947,04 EUR', 'Nicht versichert, 1.947,04 EUR bleiben bei dir'],
+            ['Erstes Kalenderjahr im Tarif', '476,55 EUR', '2.023,45 EUR', '1.023,45 EUR, der Tarif erstattet 1.000 EUR (Zahnstaffel)'],
+            ['Ab dem vierten Kalenderjahr, Staffel beendet', '476,55 EUR', '2.023,45 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Implantat in den letzten 2 Jahren vor Abschluss angeraten', '476,55 EUR', '2.023,45 EUR', 'Nicht versichert, 2.023,45 EUR bleiben bei dir'],
           ],
-          note: 'Beispiel, keine Preisangabe. Kosten: Mitte der Spanne der Verbraucherzentrale für ein Einzelzahn-Implantat inklusive Zahnersatz (Stand 01.07.2024), ohne Knochenaufbau. Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2026, Befund 2.1, 60 Prozent von 921,60 EUR, für Zuschüsse, die bis 31.12.2026 bewilligt werden. Annahmen: alle Kosten erstattungsfähig, kein Bonusheft, im Jahr keine weiteren Erstattungen. Tarif nach den Unterlagen auf healio.de/zahn.',
+          note: 'Beispiel, keine Preisangabe. Kosten: Mitte der Spanne der Verbraucherzentrale für ein Einzelzahn-Implantat inklusive Zahnersatz (Stand 01.07.2024), ohne Knochenaufbau. Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2027, Befund 2.1, 50 Prozent von 953,10 EUR, für Zuschüsse, die ab 01.01.2027 bewilligt werden. Annahmen: alle Kosten erstattungsfähig, kein Bonusheft, im Jahr keine weiteren Erstattungen. Tarif nach den Unterlagen auf healio.de/zahn.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -363,18 +363,18 @@ export const article = {
         accessedAt: '06.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Teil A Nr. 6 und Beträge ab 01.01.2026',
+        label: 'Festzuschuss-Richtlinie, Teil A Nr. 6 und Beträge ab 01.01.2027',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft seit 01.01.2026',
-        accessedAt: '06.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
-        label: 'SGB V § 55 (Festzuschüsse), Fassung bis 31.12.2026',
+        label: 'SGB V § 55 (Festzuschüsse), Fassung ab 01.01.2027',
         publisher: 'gesetze-im-internet.de',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
         stand: '06.10.2026',
-        accessedAt: '06.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',
@@ -392,7 +392,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Tarifen nach dem Stand der Unterlagen, zur Gesetzeslage nach den genannten Quellen vom 6. Oktober 2026. Maßgeblich sind immer die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Tarifen nach dem Stand der Unterlagen, zur Gesetzeslage nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind immer die Bedingungen des Versicherers.',
 };
 
 export default article;

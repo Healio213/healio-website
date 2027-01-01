@@ -27,12 +27,12 @@ export const article = {
 
   metaTitle: 'Zahnersatz Kosten: was die Kasse zahlt, was du zahlst | Healio',
   metaDescription:
-    'Zahnersatz, Krone, Implantat, Zahnreinigung: was die Krankenkasse 2026 zahlt, was ab 2027 gilt, wie das Bonusheft hilft und wo dein Eigenanteil bleibt.',
+    'Zahnersatz, Krone, Implantat, Zahnreinigung: was die Krankenkasse 2027 zahlt, was sich geändert hat, wie das Bonusheft hilft und wo dein Eigenanteil bleibt.',
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 13,
 
   listTitle: 'Zahnersatz Kosten: was die Kasse zahlt und was du selbst zahlst',
@@ -49,16 +49,16 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'dental',
     facts: [
-      { value: '60 Prozent', label: 'der Regelversorgung zahlt die Kasse als Festzuschuss' },
-      { value: '70 oder 75 Prozent', label: 'mit 5 oder 10 Jahren lückenlosem Bonusheft' },
-      { value: '50 Prozent', label: 'ohne Bonusheft, wenn die Kasse ab 01.01.2027 bewilligt' },
+      { value: '50 Prozent', label: 'der Regelversorgung zahlt die Kasse als Festzuschuss' },
+      { value: '60 oder 65 Prozent', label: 'mit 5 oder 10 Jahren lückenlosem Bonusheft' },
+      { value: '60 Prozent', label: 'ohne Bonusheft, wenn die Kasse bis 31.12.2026 bewilligt hat' },
     ],
     text: 'Die Kasse zahlt beim Zahnersatz einen festen Betrag je Befund, nicht einen Anteil deiner Rechnung. Was darüber liegt, ist dein Eigenanteil.',
     path: { to: '/zahn#zahn-check', text: 'Behandlung geplant oder Zahn verloren?', label: 'Zahn-Check starten' },
   },
 
   lead:
-    'Was Zahnersatz dich kostet, hängt am Festzuschuss deiner Kasse. Bewilligt sie ihn bis Ende 2026, zahlt sie 60 Prozent der Regelversorgung, mit lückenlosem Bonusheft 70 oder 75 Prozent. Alles darüber ist dein Eigenanteil. Unten findest du die Beträge für 2026, die Änderung ab 2027, die Kosten der einzelnen Behandlungen und den passenden Ratgeber zu jedem Thema.',
+    'Was Zahnersatz dich kostet, hängt am Festzuschuss deiner Kasse. Seit dem 1. Januar 2027 zahlt sie 50 Prozent der Regelversorgung, mit lückenlosem Bonusheft 60 oder 65 Prozent. Alles darüber ist dein Eigenanteil. Unten findest du die Beträge für 2027, was für ältere Bewilligungen gilt, die Kosten der einzelnen Behandlungen und den passenden Ratgeber zu jedem Thema.',
 
   sections: [
     {
@@ -71,7 +71,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Beim Zahnersatz läuft es anders. Die Kasse zahlt keinen Anteil an deiner Rechnung, sondern einen befundbezogenen Festzuschuss (§ 55 SGB V). Der G-BA legt fest, welche Befunde es gibt und welche Regelversorgung dazu gehört, bei einem stark zerstörten hinteren Backenzahn zum Beispiel eine metallische Vollkrone. Von den Kosten dieser Regelversorgung zahlt die Kasse ohne Bonusheft 60 Prozent, wenn sie bis Ende 2026 bewilligt.',
+          text: 'Beim Zahnersatz läuft es anders. Die Kasse zahlt keinen Anteil an deiner Rechnung, sondern einen befundbezogenen Festzuschuss (§ 55 SGB V). Der G-BA legt fest, welche Befunde es gibt und welche Regelversorgung dazu gehört, bei einem stark zerstörten hinteren Backenzahn zum Beispiel eine metallische Vollkrone. Von den Kosten dieser Regelversorgung zahlt die Kasse ohne Bonusheft 50 Prozent, wenn sie ab dem 1. Januar 2027 bewilligt.',
         },
         {
           type: 'paragraph',
@@ -81,38 +81,38 @@ export const article = {
     },
     {
       id: 'festzuschuss-2026',
-      heading: 'Wie viel Festzuschuss zahlt die Kasse beim Zahnersatz 2026?',
+      heading: 'Wie viel Festzuschuss zahlt die Kasse beim Zahnersatz 2027?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Beträge unten gelten für Festzuschüsse, die bis zum 31.12.2026 bewilligt werden, und stammen aus der Festzuschuss-Richtlinie des G-BA. Die Stufen hängen von deinem Bonusheft ab: 60 Prozent ohne, 70 Prozent mit fünf und 75 Prozent mit zehn Jahren lückenlosen Kontrollen.',
+          text: 'Die Beträge unten gelten für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, und stammen aus der Festzuschuss-Richtlinie des G-BA. Die Stufen hängen von deinem Bonusheft ab: 50 Prozent ohne, 60 Prozent mit fünf und 65 Prozent mit zehn Jahren lückenlosen Kontrollen.',
         },
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Festzuschuss 2026 in Euro je Befund, Festzuschuss-Richtlinie des G-BA, gültig ab 01.01.2026',
-          head: ['Befund', 'Ohne Bonusheft (60 Prozent)', 'Bonusheft 5 Jahre (70 Prozent)', 'Bonusheft 10 Jahre (75 Prozent)'],
+          caption: 'Festzuschuss 2027 in Euro je Befund, Festzuschuss-Richtlinie des G-BA, gültig ab 01.01.2027',
+          head: ['Befund', 'Ohne Bonusheft (50 Prozent)', 'Bonusheft 5 Jahre (60 Prozent)', 'Bonusheft 10 Jahre (65 Prozent)'],
           rows: [
-            ['1.1 Krone, metallische Vollkrone, je Zahn', '239,03 EUR', '278,87 EUR', '298,79 EUR'],
-            ['1.2 Teilkrone, je Zahn', '274,36 EUR', '320,09 EUR', '342,95 EUR'],
-            ['1.3 Verblendung (Zähne 15 bis 25 und 34 bis 44), je Verblendung', '80,66 EUR', '94,11 EUR', '100,83 EUR'],
-            ['2.1 Brücke, Lücke mit einem fehlenden Zahn, je Lücke', '552,96 EUR', '645,12 EUR', '691,20 EUR'],
+            ['1.1 Krone, metallische Vollkrone, je Zahn', '206,02 EUR', '247,22 EUR', '267,82 EUR'],
+            ['1.2 Teilkrone, je Zahn', '236,46 EUR', '283,75 EUR', '307,40 EUR'],
+            ['1.3 Verblendung (Zähne 15 bis 25 und 34 bis 44), je Verblendung', '69,52 EUR', '83,42 EUR', '90,37 EUR'],
+            ['2.1 Brücke, Lücke mit einem fehlenden Zahn, je Lücke', '476,55 EUR', '571,86 EUR', '619,52 EUR'],
           ],
-          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, gegengeprüft mit dem Festzuschuss-Kompendium der KZBV. Ohne Begleitleistungen wie Betäubung oder Röntgen, die gesondert abgerechnet werden.',
+          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027. Ohne Begleitleistungen wie Betäubung oder Röntgen, die gesondert abgerechnet werden.',
         },
         {
           type: 'paragraph',
-          text: 'Bei unzumutbarer Belastung zahlt die Kasse zusätzlich 40 Prozent der Regelversorgung, höchstens die tatsächlichen Kosten. Zusammen sind das 100 Prozent, bei einer Krone nach Befund 1.1 also 398,39 EUR und bei einer Brücke nach Befund 2.1 921,60 EUR. Ob dieser Härtefall für dich gilt, hängt vom Einkommen ab. 2026 liegt die Grenze für Alleinstehende bei 1.582,00 EUR Bruttoeinnahmen im Monat, mit einem Angehörigen bei 2.175,25 EUR und für jeden weiteren Angehörigen 395,50 EUR höher. Das sind 40 Prozent der Bezugsgröße von 3.955 EUR (§ 55 Abs. 2 SGB V). Außerdem zählt etwa der Bezug von Bürgergeld.',
+          text: 'Bei unzumutbarer Belastung zahlt die Kasse zusätzlich 50 Prozent der Regelversorgung, höchstens die tatsächlichen Kosten. Zusammen sind das 100 Prozent, bei einer Krone nach Befund 1.1 also 412,03 EUR und bei einer Brücke nach Befund 2.1 953,10 EUR. Ob dieser Härtefall für dich gilt, hängt vom Einkommen ab. 2027 liegt die Grenze für Alleinstehende bei 1.652,00 EUR Bruttoeinnahmen im Monat, mit einem Angehörigen bei 2.271,50 EUR und für jeden weiteren Angehörigen 413,00 EUR höher. Das sind 40 Prozent der Bezugsgröße von 4.130 EUR (§ 55 Abs. 2 SGB V). Außerdem zählt etwa der Bezug von Bürgergeld.',
         },
       ],
     },
     {
       id: 'ab-2027',
-      heading: 'Was ändert sich beim Festzuschuss ab 2027?',
+      heading: 'Was hat sich beim Festzuschuss 2027 geändert?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Das GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228) senkt die Prozentsätze für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden. Für alle vor dem 01.01.2027 bewilligten Festzuschüsse gelten die bisherigen Sätze. Maßgeblich ist laut Gesetzestext das Datum der Bewilligung, nicht der Behandlungsbeginn.',
+          text: 'Das GKV-Beitragssatzstabilisierungsgesetz (BGBl. 2026 I Nr. 228) hat die Prozentsätze für Festzuschüsse gesenkt, die ab dem 01.01.2027 bewilligt werden. Für alle vor dem 01.01.2027 bewilligten Festzuschüsse gelten die alten Sätze weiter. Maßgeblich ist laut Gesetzestext das Datum der Bewilligung, nicht der Behandlungsbeginn.',
         },
         {
           type: 'table',
@@ -125,7 +125,7 @@ export const article = {
             ['Bonusheft 10 Jahre', '75 Prozent', '65 Prozent'],
             ['Härtefall', '100 Prozent (40 Prozent Zusatzbetrag)', '100 Prozent (50 Prozent Zusatzbetrag)'],
           ],
-          note: 'Die Euro-Beträge macht der G-BA nach § 56 Abs. 4 SGB V jeweils bis zum 30. November eines Jahres bekannt. Der Rechner unten nimmt für 2027 als Annahme die Beträge von 2026 mit den neuen Prozentsätzen.',
+          note: 'Die Euro-Beträge macht der G-BA nach § 56 Abs. 4 SGB V jeweils bis zum 30. November eines Jahres bekannt. Der Rechner unten nutzt je nach Bewilligungsdatum die Beträge 2027 oder 2026.',
         },
       ],
     },
@@ -157,24 +157,24 @@ export const article = {
             ],
             [
               'Krone',
-              'Festzuschuss 239,03 EUR für die Metallkrone, Befund 1.1, ohne Bonusheft',
-              'Regelversorgung 398,39 EUR laut G-BA 2026, aufwendigere Kronen stehen im Heil- und Kostenplan',
+              'Festzuschuss 206,02 EUR für die Metallkrone, Befund 1.1, ohne Bonusheft',
+              'Regelversorgung 412,03 EUR laut G-BA 2027, aufwendigere Kronen stehen im Heil- und Kostenplan',
               'Zahnkrone Kosten',
             ],
             [
               'Brücke',
-              'Festzuschuss 552,96 EUR, Befund 2.1, ohne Bonusheft',
-              'Regelversorgung 921,60 EUR laut G-BA 2026',
+              'Festzuschuss 476,55 EUR, Befund 2.1, ohne Bonusheft',
+              'Regelversorgung 953,10 EUR laut G-BA 2027',
               'Fehlender Zahn',
             ],
             [
               'Implantat',
-              'Festzuschuss des Befunds vor dem Implantat, bei einem fehlenden Zahn 552,96 EUR ohne Bonusheft, für das Implantat selbst nichts',
+              'Festzuschuss des Befunds vor dem Implantat, bei einem fehlenden Zahn 476,55 EUR ohne Bonusheft, für das Implantat selbst nichts',
               '1.500 bis 3.500 EUR für ein Einzelzahn-Implantat inklusive Zahnersatz laut Verbraucherzentrale',
               'Zahnimplantat Kosten',
             ],
           ],
-          note: 'Stand der Quellen: KZBV Mai 2025, IQWiG August 2023, Verbraucherzentrale Juli 2024 und Oktober 2025, G-BA Januar 2026.',
+          note: 'Stand der Quellen: KZBV Mai 2025, IQWiG August 2023, Verbraucherzentrale Juli 2024 und Oktober 2025, G-BA Januar 2027.',
         },
       ],
     },
@@ -222,7 +222,7 @@ export const article = {
               tone: 'sky',
               eyebrow: 'Bonusheft',
               title: 'Dein Heft zählt mit',
-              text: 'Bis Ende 2026 gibt es 70 oder 75 statt 60 Prozent Festzuschuss, wenn du fünf oder zehn Jahre lückenlos zur Kontrolle warst.',
+              text: 'Seit 2027 gibt es 60 oder 65 statt 50 Prozent Festzuschuss, wenn du fünf oder zehn Jahre lückenlos zur Kontrolle warst.',
               to: '/ratgeber/bonusheft-zahnarzt',
               linkLabel: 'Bonusheft erklärt',
             },
@@ -272,17 +272,17 @@ export const article = {
         },
         {
           type: 'costCard',
-          title: 'Beispiel: Metallkrone auf einem hinteren Backenzahn, 398,39 EUR',
+          title: 'Beispiel: Metallkrone auf einem hinteren Backenzahn, 412,03 EUR',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit der Regelversorgung 2026 und einer UKV ZahnPRIVAT 100 im ersten Kalenderjahr. Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, die Zahnstaffel begrenzt das erste Jahr auf bis zu 1.000 EUR.',
-          caption: 'Eigenanteil bei einer Metallkrone nach Befund 1.1, Festzuschuss bis 31.12.2026',
+          tariffLabel: 'Gerechnet mit der Regelversorgung 2027 und einer UKV ZahnPRIVAT 100 im ersten Kalenderjahr. Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, die Zahnstaffel begrenzt das erste Jahr auf bis zu 1.000 EUR.',
+          caption: 'Eigenanteil bei einer Metallkrone nach Befund 1.1, Festzuschuss bei Bewilligung ab 01.01.2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Ohne Bonusheft (60 Prozent)', '239,03 EUR', '159,36 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['Bonusheft 5 Jahre (70 Prozent)', '278,87 EUR', '119,52 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['Bonusheft 10 Jahre (75 Prozent)', '298,79 EUR', '99,60 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Ohne Bonusheft (50 Prozent)', '206,02 EUR', '206,01 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Bonusheft 5 Jahre (60 Prozent)', '247,22 EUR', '164,81 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['Bonusheft 10 Jahre (65 Prozent)', '267,82 EUR', '144,21 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
           ],
-          note: 'Beispielrechnung. Quelle: Festzuschuss-Richtlinie des G-BA, Beträge ab 01.01.2026 (Regelversorgung 398,39 EUR ohne Begleitleistungen). Annahmen: Die Rechnung entspricht genau der Regelversorgung, die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, es fehlte kein Zahn, kein Härtefall. Verbindlich sind der Bescheid deiner Kasse und die Tarifbedingungen.',
+          note: 'Beispielrechnung. Quelle: Festzuschuss-Richtlinie des G-BA, Beträge ab 01.01.2027 (Regelversorgung 412,03 EUR ohne Begleitleistungen). Annahmen: Die Rechnung entspricht genau der Regelversorgung, die Behandlung war bei Vertragsbeginn weder angeraten noch geplant, es fehlte kein Zahn, kein Härtefall. Verbindlich sind der Bescheid deiner Kasse und die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -666,7 +666,7 @@ export const article = {
         "icon": "dental",
         "tone": "mint",
         "title": "Barmer Zahnzusatzversicherung: Was zahlt die Kasse, was ein Tarif?",
-        "text": "Eine Barmer Zahnzusatzversicherung ist privater Zusatzschutz und gehört nicht automatisch zu deiner gesetzlichen Mitgliedschaft. Bei Zahnersatz zahlt die Barmer 2026 den gesetzlichen Festzuschuss zur Regelversorgung; zusätzliche Tarifleistungen ergeben sich aus einem gesonderten Vertrag.",
+        "text": "Eine Barmer Zahnzusatzversicherung ist privater Zusatzschutz und gehört nicht automatisch zu deiner gesetzlichen Mitgliedschaft. Bei Zahnersatz zahlt die Barmer 2027 den gesetzlichen Festzuschuss zur Regelversorgung; zusätzliche Tarifleistungen ergeben sich aus einem gesonderten Vertrag.",
         "to": "/ratgeber/barmer-zahnzusatzversicherung",
         "linkLabel": "Ratgeber lesen"
       },
@@ -778,7 +778,7 @@ export const article = {
     {
       question: 'Wie viel zahlt die Krankenkasse bei Zahnersatz?',
       answer:
-        'Die Kasse zahlt einen befundbezogenen Festzuschuss. Bei Bewilligung bis Ende 2026 sind das 60 Prozent der Kosten der Regelversorgung, mit lückenlosem Bonusheft 70 oder 75 Prozent. Bei einer Metallkrone nach Befund 1.1 sind das 2026 zwischen 239,03 und 298,79 EUR. Was die gewählte Versorgung darüber hinaus kostet, trägst du selbst.',
+        'Die Kasse zahlt einen befundbezogenen Festzuschuss. Seit dem 1. Januar 2027 sind das 50 Prozent der Kosten der Regelversorgung, mit lückenlosem Bonusheft 60 oder 65 Prozent. Bei einer Metallkrone nach Befund 1.1 sind das 2027 zwischen 206,02 und 267,82 EUR. Was die gewählte Versorgung darüber hinaus kostet, trägst du selbst.',
     },
     {
       question: 'Was ist die Regelversorgung?',
@@ -786,9 +786,9 @@ export const article = {
         'Die Regelversorgung legt der G-BA je Befund fest. Bei einem stark zerstörten hinteren Backenzahn ist das eine metallische Vollkrone aus Nichtedelmetall. Auf ihr beruht der Festzuschuss, auch wenn du dich für eine andere Versorgung entscheidest.',
     },
     {
-      question: 'Was ändert sich beim Zahnersatz 2027?',
+      question: 'Was hat sich beim Zahnersatz 2027 geändert?',
       answer:
-        'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, sinken die Prozentsätze auf 50, mit Bonusheft auf 60 oder 65 Prozent. Für vor dem 01.01.2027 bewilligte Festzuschüsse gelten die bisherigen 60, 70 oder 75 Prozent. Der Härtefall bleibt bei 100 Prozent der Regelversorgung.',
+        'Für Festzuschüsse, die ab dem 01.01.2027 bewilligt werden, sind die Prozentsätze auf 50 gesunken, mit Bonusheft auf 60 oder 65 Prozent. Für vor dem 01.01.2027 bewilligte Festzuschüsse gelten weiter 60, 70 oder 75 Prozent. Der Härtefall bleibt bei 100 Prozent der Regelversorgung.',
     },
     {
       question: 'Zahlt die Krankenkasse ein Implantat?',
@@ -828,19 +828,20 @@ export const article = {
     checkedAtLabel: '6. Oktober 2026',
     intro: 'Festzuschüsse, Prozentsätze und Fristen stammen aus Gesetz und Richtlinien, die Kosten aus den Patienteninformationen von KZBV, IQWiG und Verbraucherzentrale.',
     items: [
+      { label: 'Sozialversicherungsrechengrößen-Verordnung 2027, § 1 (Bezugsgröße 4.130 EUR im Monat)', publisher: 'Gesetze im Internet, BMJV', href: 'https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html', stand: '18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027', accessedAt: '01.01.2027' },
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '06.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '06.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',
@@ -904,7 +905,7 @@ export const article = {
         href: 'https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/aerztinnen-und-kliniken/haertefallregelung-beim-zahnersatz-wer-hat-anspruch-12887',
         stand: '27.01.2026',
         accessedAt: '07.10.2026',
-        note: 'Einkommensgrenzen für den Härtefall 2026',
+        note: 'Wer als Angehöriger zählt und wie die Härtefallregelung funktioniert',
       },
       {
         label: 'Festzuschuss und Eigenanteil (Patienteninformation)',
@@ -912,7 +913,7 @@ export const article = {
         href: 'https://www.kzbv.de/patienten/patient-und-krankenkasse/zahnersatz/festzuschuesse-zum-zahnersatz/',
         stand: '01.01.2026',
         accessedAt: '07.10.2026',
-        note: 'Einkommensgrenzen für den Härtefall 2026',
+        note: 'Wer als Angehöriger zählt und wie die Härtefallregelung funktioniert',
       },
       {
         label: 'Bundesmantelvertrag Zahnärzte, Anlage 2 (Heil- und Kostenplan) und SGB V § 87 Abs. 1a',

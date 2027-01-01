@@ -27,8 +27,8 @@
  */
 
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   slug: 'stationaere-zusatzversicherung',
   kind: 'ratgeber',
   group: 'krankenhaus',
@@ -55,7 +55,7 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'hospital',
     facts: [
-      { value: '10 EUR je Tag', label: 'gesetzliche Zuzahlung, höchstens 28 Tage im Jahr' },
+      { value: '15 EUR je Tag', label: 'gesetzliche Zuzahlung, höchstens 28 Tage im Jahr' },
       { value: 'Zimmer und Chefarzt', label: 'zahlt die Kasse nur bei medizinischer Erforderlichkeit' },
       { value: 'Vor der Behandlung', label: 'ein Tarif gilt nur für neue Versicherungsfälle' },
     ],
@@ -63,7 +63,7 @@ export const article = {
     path: { to: '/stationaer', text: 'Zimmer, Chefarzt, Klinikwahl im Tarifvergleich', label: 'Klinik-Tarife ansehen' },
   },
 
-  lead: 'Im Krankenhaus zahlt die gesetzliche Kasse die medizinisch notwendige Versorgung, du zahlst 10 EUR Zuzahlung je Tag. Alles, was darüber hinausgeht, etwa das Einbettzimmer oder die Behandlung durch den Chefarzt, ist eine Wahlleistung, die du gesondert vereinbarst. Eine stationäre Zusatzversicherung deckt solche Wahlleistungen ab. Diese Seite ordnet das und führt dich zum passenden Krankenhaus-Ratgeber.',
+  lead: 'Im Krankenhaus zahlt die gesetzliche Kasse die medizinisch notwendige Versorgung, du zahlst seit Januar 2027 15 EUR Zuzahlung je Tag. Alles, was darüber hinausgeht, etwa das Einbettzimmer oder die Behandlung durch den Chefarzt, ist eine Wahlleistung, die du gesondert vereinbarst. Eine stationäre Zusatzversicherung deckt solche Wahlleistungen ab. Diese Seite ordnet das und führt dich zum passenden Krankenhaus-Ratgeber.',
 
   sections: [
     {
@@ -80,11 +80,11 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Beteiligen musst du dich mit der Zuzahlung. Wer das 18. Lebensjahr vollendet hat, zahlt 10 EUR je Kalendertag der vollstationären Behandlung, längstens für 28 Tage im Kalenderjahr (§ 39 Abs. 4 SGB V). Das sind höchstens 280 EUR. Kinder und Jugendliche unter 18 und Schwangere, die zur Entbindung ins Krankenhaus kommen, zahlen nichts. Darüber hinaus schützt dich die Belastungsgrenze von 2 Prozent der Bruttoeinnahmen, bei schwerwiegend chronisch Kranken 1 Prozent.',
+          text: 'Beteiligen musst du dich mit der Zuzahlung. Wer das 18. Lebensjahr vollendet hat, zahlt 15 EUR je Kalendertag der vollstationären Behandlung, längstens für 28 Tage im Kalenderjahr (§ 39 Abs. 4 SGB V). Das sind höchstens 420 EUR. Kinder und Jugendliche unter 18 und Schwangere, die zur Entbindung ins Krankenhaus kommen, zahlen nichts. Darüber hinaus schützt dich die Belastungsgrenze von 2 Prozent der Bruttoeinnahmen, bei schwerwiegend chronisch Kranken 1 Prozent.',
         },
         {
           type: 'paragraph',
-          text: 'Ab 01.01.2027 sind es im Krankenhaus 15 statt 10 EUR je Kalendertag, so steht es im neu gefassten § 61 SGB V (GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228).',
+          text: 'Bis Ende 2026 waren es 10 EUR je Kalendertag. Die 15 EUR stehen im neu gefassten § 61 SGB V (GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228).',
         },
       ],
     },
@@ -118,16 +118,16 @@ export const article = {
           type: 'costCard',
           title: 'Krankenhaus: wer was trägt, im Überblick',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit der gesetzlichen Zuzahlung von 10 EUR je Kalendertag und den SDK-Klinik-Tarifen nach der Produktseite. Tarifleistungen gelten im tariflich vereinbarten Umfang. Der Vertrag besteht schon, bevor der Aufenthalt feststeht.',
+          tariffLabel: 'Gerechnet mit der gesetzlichen Zuzahlung von 15 EUR je Kalendertag und den SDK-Klinik-Tarifen nach der Produktseite. Tarifleistungen gelten im tariflich vereinbarten Umfang. Der Vertrag besteht schon, bevor der Aufenthalt feststeht.',
           caption: 'Kostenkarte: Krankenhausaufenthalt mit und ohne Klinik-Tarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Medizinisch notwendige Behandlung im Mehrbettzimmer', 'die Behandlung, bis auf die Zuzahlung', 'Zuzahlung 10 EUR je Tag, höchstens 28 Tage, also bis zu 280 EUR im Jahr', 'SP1 übernimmt die gesetzliche Zuzahlung von 10 EUR je Kliniktag'],
+            ['Medizinisch notwendige Behandlung im Mehrbettzimmer', 'die Behandlung, bis auf die Zuzahlung', 'Zuzahlung 15 EUR je Tag, höchstens 28 Tage, also bis zu 420 EUR im Jahr', 'SP1 übernimmt die gesetzliche Zuzahlung, 2027 also 15 EUR je Kliniktag'],
             ['Einbettzimmer als Wahlleistung', 'das Zimmer nur bei medizinischer Erforderlichkeit', 'Zimmerpreis des Hauses, in den Beispielen 71 bis 210 EUR je Berechnungstag', 'SP1 bietet Ein- oder Zweibettzimmer, SP2 das Zweibettzimmer'],
             ['Behandlung durch den Chefarzt als Wahlleistung', 'sie nur bei medizinischer Erforderlichkeit', 'Arzthonorar nach der GOÄ, gesondert berechnet', 'privatärztliche Behandlung, in den SDK-Tarifen nicht auf die GOÄ-Höchstsätze begrenzt'],
             ['Kind unter 9 Jahren im Krankenhaus, ein Elternteil bleibt', 'die Begleitperson ohne ärztliche Bescheinigung', 'keine Zuzahlung für die Begleitperson', 'Rooming-in für versicherte Kinder unter 16 Jahren'],
             ['Entbindung, du bist beim Antrag schon schwanger', 'die medizinisch notwendige Versorgung, eine Zuzahlung entfällt', 'was über die Kassenleistung hinausgeht', 'Der Tarif zahlt diese Entbindung nicht'],
-            ['Stationäre Reha nach dem Krankenhaus', 'Rentenversicherung oder Krankenkasse', 'Zuzahlung 10 EUR je Tag, Dauer und Befreiung je Träger verschieden', 'Zur Reha-Zuzahlung macht die Produktseite keine Angabe'],
+            ['Stationäre Reha nach dem Krankenhaus', 'Rentenversicherung oder Krankenkasse', 'Zuzahlung bis 15 EUR je Tag, Dauer und Befreiung je Träger verschieden', 'Zur Reha-Zuzahlung macht die Produktseite keine Angabe'],
           ],
           note: 'Überblick, keine Preisangabe. Quellen: § 39 und § 11 Abs. 3 SGB V, § 2 und § 17 KHEntgG, BMG Ratgeber Krankenhaus, gesund.bund.de zur Begleitperson (Stand 23.04.2026), Zimmerbeispiele aus dem Ratgeber Einzelzimmer im Krankenhaus mit Stand je Preisliste. Tarife nach healio.de/stationaer, abgerufen am 07.10.2026. Annahmen: gesetzlich versichert, Erwachsener, Tarif schon vor dem Versicherungsfall abgeschlossen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
@@ -380,7 +380,7 @@ export const article = {
     {
       question: 'Was zahle ich im Krankenhaus als Kassenpatient selbst?',
       answer:
-        'Die gesetzliche Zuzahlung von 10 EUR je Kalendertag, längstens für 28 Tage im Kalenderjahr, wenn du 18 oder älter bist. Dazu kommen Wahlleistungen wie Einzelzimmer oder Chefarztbehandlung, wenn du sie vereinbarst und sie nicht medizinisch erforderlich sind.',
+        'Die gesetzliche Zuzahlung von 15 EUR je Kalendertag, längstens für 28 Tage im Kalenderjahr, wenn du 18 oder älter bist. Dazu kommen Wahlleistungen wie Einzelzimmer oder Chefarztbehandlung, wenn du sie vereinbarst und sie nicht medizinisch erforderlich sind.',
     },
     {
       question: 'Zahlt die Kasse das Einzelzimmer oder den Chefarzt?',
@@ -426,8 +426,8 @@ export const article = {
         label: 'SGB V § 39 Krankenhausbehandlung',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__39.html',
-        stand: 'Fassung vor dem 01.01.2027',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 11 Leistungsarten, Absatz 3',
@@ -491,7 +491,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Produktseite. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Produktseite. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

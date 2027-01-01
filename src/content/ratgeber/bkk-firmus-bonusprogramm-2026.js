@@ -6,8 +6,8 @@
 // Ziffer 2.3 (Elternteil neben versichertem Kind unter 16, soweit die Kasse nicht zahlt), SDK 1.753a
 // III.1 Abs. 3 (familienversicherte Kinder versicherbar).
 export const article = {
-  updatedAtLabel: "21. Oktober 2026",
-  updatedAt: "2026-10-21",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "bkk-firmus-bonusprogramm-2026",
   "kind": "ratgeber",
   "group": "kasse-bonus",
@@ -309,11 +309,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden möchtest, lohnt eine persönliche Gegenrechnung mit der IKK classic. In einem passenden Maßnahmenmodell sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. Healio nennt dafür in der Regel 400 bis 500 EUR als Planungsorientierung. Das setzt ausreichend anerkannte eigene Kosten voraus und ist kein Anspruch jedes Versicherten. In § 34 der IKK-Satzung werden die einzelnen Maßnahmen, der dreifache Zuschuss und ab 2027 die Obergrenze von 500 EUR je Kalenderjahr geregelt. Bei ungeeigneten oder nicht nachgewiesenen Maßnahmen fällt dein Zuschuss geringer aus. Hinzu kommt der Unterschied im Zusatzbeitrag: 3,85 Prozent bei der IKK classic gegenüber 2,18 Prozent bei der BKK firmus, also 1,67 Prozentpunkte, laut GKV-Liste am 7. Oktober 2026."
+          "text": "Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden möchtest, lohnt eine persönliche Gegenrechnung mit der IKK classic. In einem passenden Maßnahmenmodell sind ab 2027 laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin. Healio nennt dafür in der Regel 400 bis 500 EUR als Planungsorientierung. Das setzt ausreichend anerkannte eigene Kosten voraus und ist kein Anspruch jedes Versicherten. In § 34 der IKK-Satzung werden die einzelnen Maßnahmen, der dreifache Zuschuss und ab 2027 die Obergrenze von 500 EUR je Kalenderjahr geregelt. Bei ungeeigneten oder nicht nachgewiesenen Maßnahmen fällt dein Zuschuss geringer aus. Hinzu kommt der Unterschied im Zusatzbeitrag: 3,85 Prozent bei der IKK classic gegenüber 2,48 Prozent bei der BKK firmus, also 1,37 Prozentpunkte, laut GKV-Liste vom 1. Januar 2027. Die BKK firmus hat ihren Satz zum Jahreswechsel von 2,18 auf 2,48 Prozent erhöht."
         },
         {
           "type": "paragraph",
-          "text": "Für pflichtversicherte Angestellte mit gleichbleibendem beitragspflichtigem Einkommen lautet die Gegenrechnung: Jahresbrutto × Unterschied der Zusatzbeitragssätze in Prozentpunkten ÷ 200. Bei angenommenen 3.500 EUR monatlich, also 42.000 EUR jährlich, ergibt das 350,70 EUR Mehrbeitrag. Wenn du bei firmus im Beispiel 50 EUR erhältst, muss der nutzbare IKK-Zuschuss mehr als 400,70 EUR erreichen, bevor sich der Wechsel allein in dieser Rechnung lohnt. Behandlungskosten, Service und passende weitere Leistungen bleiben eigene Entscheidungskriterien."
+          "text": "Für pflichtversicherte Angestellte mit gleichbleibendem beitragspflichtigem Einkommen lautet die Gegenrechnung: Jahresbrutto × Unterschied der Zusatzbeitragssätze in Prozentpunkten ÷ 200. Bei angenommenen 3.500 EUR monatlich, also 42.000 EUR jährlich, ergibt das 287,70 EUR Mehrbeitrag. Wenn du bei firmus im Beispiel 50 EUR erhältst, muss der nutzbare IKK-Zuschuss mehr als 337,70 EUR erreichen, bevor sich der Wechsel allein in dieser Rechnung lohnt. Behandlungskosten, Service und passende weitere Leistungen bleiben eigene Entscheidungskriterien."
         },
         {
           "type": "table",
@@ -335,17 +335,17 @@ export const article = {
             [
               "IKK classic: zwei Früherkennungen, eine Zahnkontrolle, zwei abgeschlossene Immunisierungen",
               "150 EUR nutzbarer Zuschuss",
-              "350,70 EUR",
-              "minus 250,70 EUR"
+              "287,70 EUR",
+              "minus 187,70 EUR"
             ],
             [
               "IKK classic: zusätzlich Sportverein, Präventionskurs, Sportabzeichen und gekoppelter Blutdrucknachweis",
               "450 EUR nutzbarer Zuschuss",
-              "350,70 EUR",
-              "plus 49,30 EUR"
+              "287,70 EUR",
+              "plus 112,30 EUR"
             ]
           ],
-          "note": "Eigene Modellrechnung nach IKK-§ 34 Abs. 2, 7 und 8 in der Fassung des 81. Nachtrags: 2 × 10 EUR + 3 × 10 EUR ergeben 50 EUR Berechnungsbasis und dreifach 150 EUR Zuschuss. Vier weitere anerkannte Maßnahmen × 25 EUR ergeben insgesamt 150 EUR Basis und dreifach 450 EUR, unter dem Höchstbetrag von 500 EUR. Alle Maßnahmen müssen im Jahr möglich, qualitätsgesichert und belegt sein; Blutdruck ist an eine passende Aktivität gekoppelt. Der nutzbare Zuschuss setzt mindestens entsprechende anerkannte Eigenkosten voraus. Saldo = IKK-Zuschuss − 350,70 EUR Mehrbeitrag − 50 EUR firmus-Bonus. Die eigenen Kostenbeispiele sind keine Marktpreise."
+          "note": "Eigene Modellrechnung nach IKK-§ 34 Abs. 2, 7 und 8 in der Fassung des 81. Nachtrags: 2 × 10 EUR + 3 × 10 EUR ergeben 50 EUR Berechnungsbasis und dreifach 150 EUR Zuschuss. Vier weitere anerkannte Maßnahmen × 25 EUR ergeben insgesamt 150 EUR Basis und dreifach 450 EUR, unter dem Höchstbetrag von 500 EUR. Alle Maßnahmen müssen im Jahr möglich, qualitätsgesichert und belegt sein; Blutdruck ist an eine passende Aktivität gekoppelt. Der nutzbare Zuschuss setzt mindestens entsprechende anerkannte Eigenkosten voraus. Saldo = IKK-Zuschuss − 287,70 EUR Mehrbeitrag − 50 EUR firmus-Bonus. Die eigenen Kostenbeispiele sind keine Marktpreise."
         },
         {
           "type": "segments",
@@ -414,7 +414,7 @@ export const article = {
             {
               "icon": "money",
               "tone": "sky",
-              "title": "Krankenversicherung Beitrag 2026",
+              "title": "Krankenversicherung Beitrag 2027",
               "text": "Beitragssatz, Zusatzbeitrag und Rechenbeispiel.",
               "to": "/ratgeber/krankenversicherung-beitrag-2026",
               "linkLabel": "Ratgeber lesen"
@@ -520,7 +520,7 @@ export const article = {
         "label": "GKV-Spitzenverband: aktuelle Kassenliste",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "IKK classic: aktuelle Satzung, § 34",

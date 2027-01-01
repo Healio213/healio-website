@@ -25,6 +25,8 @@ export const article = {
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 10,
 
   listTitle: 'Zahnimplantat: Kosten, Kassenanteil und Eigenanteil',
@@ -42,7 +44,7 @@ export const article = {
     icon: 'dental',
     facts: [
       { value: '1.500 bis 3.500 EUR', label: 'kostet ein Einzelimplantat mit Krone laut Verbraucherzentrale' },
-      { value: '552,96 EUR', label: 'Festzuschuss 2026 für eine Einzelzahnlücke ohne Bonusheft' },
+      { value: '476,55 EUR', label: 'Festzuschuss 2027 für eine Einzelzahnlücke ohne Bonusheft' },
       { value: '1.000 EUR', label: 'Zahnstaffel der UKV ZahnPRIVAT im ersten Kalenderjahr' },
     ],
     text: 'Für das Implantat selbst zahlt die Kasse in der Regel nichts. Du bekommst den Festzuschuss für den Befund, der vor dem Implantat bestand.',
@@ -50,7 +52,7 @@ export const article = {
   },
 
   lead:
-    'Ein Zahnimplantat kostet als Einzelzahn-Implantat inklusive Zahnersatz laut Verbraucherzentrale in der Regel 1.500 bis 3.500 EUR. Für das Implantat selbst zahlt die gesetzliche Kasse in der Regel nichts, sie gibt den Festzuschuss für den Befund, der vor dem Implantat bestand, bei einer Lücke mit einem fehlenden Zahn 2026 ohne Bonusheft 552,96 EUR. Den Rest trägst du, soweit dein Zahntarif ihn nicht erstattet, und in den ersten Jahren begrenzt eine Zahnstaffel auch den Tarif.',
+    'Ein Zahnimplantat kostet als Einzelzahn-Implantat inklusive Zahnersatz laut Verbraucherzentrale in der Regel 1.500 bis 3.500 EUR. Für das Implantat selbst zahlt die gesetzliche Kasse in der Regel nichts, sie gibt den Festzuschuss für den Befund, der vor dem Implantat bestand, bei einer Lücke mit einem fehlenden Zahn 2027 ohne Bonusheft 476,55 EUR. Den Rest trägst du, soweit dein Zahntarif ihn nicht erstattet, und in den ersten Jahren begrenzt eine Zahnstaffel auch den Tarif.',
 
   sections: [
     {
@@ -91,20 +93,20 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Bei einem fehlenden Zahn mit Nachbarzähnen davor und dahinter ist das der Befund 2.1, Lücke mit einem fehlenden Zahn. Als Regelversorgung gilt dafür eine Brücke, denn das Gesetz verlangt zumindest bei kleinen Lücken festsitzenden Zahnersatz (§ 56 SGB V). Die Verbraucherzentrale beschreibt es so: Die Kasse erstattet 60 Prozent dessen, was die Basisversorgung mit einer Brücke oder Prothese kostet, den Rest zahlst du.',
+          text: 'Bei einem fehlenden Zahn mit Nachbarzähnen davor und dahinter ist das der Befund 2.1, Lücke mit einem fehlenden Zahn. Als Regelversorgung gilt dafür eine Brücke, denn das Gesetz verlangt zumindest bei kleinen Lücken festsitzenden Zahnersatz (§ 56 SGB V). Seit 2027 erstattet die Kasse ohne Bonusheft 50 Prozent dessen, was die Basisversorgung mit einer Brücke oder Prothese kostet, den Rest zahlst du.',
         },
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Festzuschuss 2026 für eine Lücke mit einem fehlenden Zahn, Befund 2.1, je Lücke',
-          head: ['Stufe', 'Festzuschuss 2026', 'Anteil bis 31.12.2026', 'Anteil ab 01.01.2027'],
+          caption: 'Festzuschuss 2027 für eine Lücke mit einem fehlenden Zahn, Befund 2.1, je Lücke',
+          head: ['Stufe', 'Festzuschuss 2027', 'Anteil bis 31.12.2026', 'Anteil ab 01.01.2027'],
           rows: [
-            ['Ohne Bonusheft', '552,96 EUR', '60 Prozent', '50 Prozent'],
-            ['Bonusheft 5 Jahre', '645,12 EUR', '70 Prozent', '60 Prozent'],
-            ['Bonusheft 10 Jahre', '691,20 EUR', '75 Prozent', '65 Prozent'],
-            ['Härtefall', '921,60 EUR', '100 Prozent', '100 Prozent'],
+            ['Ohne Bonusheft', '476,55 EUR', '60 Prozent', '50 Prozent'],
+            ['Bonusheft 5 Jahre', '571,86 EUR', '70 Prozent', '60 Prozent'],
+            ['Bonusheft 10 Jahre', '619,52 EUR', '75 Prozent', '65 Prozent'],
+            ['Härtefall', '953,10 EUR', '100 Prozent', '100 Prozent'],
           ],
-          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026 (Regelversorgung Brücke 921,60 EUR). Die Prozentsätze ab 2027 gelten für Festzuschüsse, die ab 01.01.2027 bewilligt werden (BGBl. 2026 I Nr. 228). Die Euro-Beträge für 2027 setzt der G-BA neu fest.',
+          note: 'Quelle: G-BA, Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027 (Regelversorgung Brücke 953,10 EUR). Die Prozentsätze seit 2027 und die Euro-Beträge gelten für Festzuschüsse, die ab 01.01.2027 bewilligt werden (BGBl. 2026 I Nr. 228).',
         },
         {
           type: 'segments',
@@ -125,7 +127,7 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Der Festzuschuss steigt mit lückenlosem Bonusheft von 60 auf 70 Prozent nach fünf und auf 75 Prozent nach zehn Jahren. Bei einem fehlenden Zahn sind das 92,16 EUR mehr nach fünf und 138,24 EUR mehr nach zehn Jahren, eigene Rechnung aus den Werten der Tabelle. Wie das Heft funktioniert und was bei einer Unterbrechung gilt, erklärt der Ratgeber ' },
+            { text: 'Der Festzuschuss steigt mit lückenlosem Bonusheft von 50 auf 60 Prozent nach fünf und auf 65 Prozent nach zehn Jahren. Bei einem fehlenden Zahn sind das 95,31 EUR mehr nach fünf und 142,97 EUR mehr nach zehn Jahren, eigene Rechnung aus den Werten der Tabelle. Wie das Heft funktioniert und was bei einer Unterbrechung gilt, erklärt der Ratgeber ' },
             { text: 'Bonusheft beim Zahnarzt', to: '/ratgeber/bonusheft-zahnarzt' },
             { text: '.' },
           ],
@@ -145,15 +147,15 @@ export const article = {
           title: 'Beispiel: Einzelzahn-Implantat inklusive Krone',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten. Im ersten Kalenderjahr begrenzt die Zahnstaffel die Erstattung auf bis zu 1.000 EUR, ab dem vierten Kalenderjahr gelten allein die Erstattungssätze.',
-          caption: 'Eigenanteil bei einem Einzelzahn-Implantat, Festzuschuss 2026 mit Bonusheft über 5 Jahre (645,12 EUR)',
+          caption: 'Eigenanteil bei einem Einzelzahn-Implantat, Festzuschuss 2027 mit Bonusheft über 5 Jahre (571,86 EUR)',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['1.500 EUR, erstes Kalenderjahr', '645,12 EUR', '854,88 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
-            ['2.500 EUR, erstes Kalenderjahr', '645,12 EUR', '1.854,88 EUR', '854,88 EUR, Zahnstaffel greift'],
-            ['3.500 EUR, erstes Kalenderjahr', '645,12 EUR', '2.854,88 EUR', '1.854,88 EUR, Zahnstaffel greift'],
-            ['2.500 EUR, ab dem vierten Kalenderjahr', '645,12 EUR', '1.854,88 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['1.500 EUR, erstes Kalenderjahr', '571,86 EUR', '928,14 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
+            ['2.500 EUR, erstes Kalenderjahr', '571,86 EUR', '1.928,14 EUR', '928,14 EUR, Zahnstaffel greift'],
+            ['3.500 EUR, erstes Kalenderjahr', '571,86 EUR', '2.928,14 EUR', '1.928,14 EUR, Zahnstaffel greift'],
+            ['2.500 EUR, ab dem vierten Kalenderjahr', '571,86 EUR', '1.928,14 EUR', 'Tarif erstattet den erstattungsfähigen Rest'],
           ],
-          note: 'Beispielrechnung. Kosten: Spanne der Verbraucherzentrale für ein Einzelzahn-Implantat inklusive Zahnersatz, Stand 01.07.2024, ohne Knochenaufbau. Festzuschuss: G-BA, Befund 2.1, 70 Prozent von 921,60 EUR. Annahmen: Der Zahn ging erst nach Vertragsbeginn verloren, bei Vertragsbeginn war nichts angeraten oder geplant, im selben Jahr wurde nichts anderes erstattet, kein Härtefall.',
+          note: 'Beispielrechnung. Kosten: Spanne der Verbraucherzentrale für ein Einzelzahn-Implantat inklusive Zahnersatz, Stand 01.07.2024, ohne Knochenaufbau. Festzuschuss: G-BA, Befund 2.1, 60 Prozent von 953,10 EUR. Annahmen: Der Zahn ging erst nach Vertragsbeginn verloren, bei Vertragsbeginn war nichts angeraten oder geplant, im selben Jahr wurde nichts anderes erstattet, kein Härtefall.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
@@ -257,7 +259,7 @@ export const article = {
     {
       question: 'Welchen Zuschuss bekomme ich bei einem Implantat trotzdem?',
       answer:
-        'Du bekommst den Festzuschuss für den Befund, der vor dem Implantat bestand. Bei einer Lücke mit einem fehlenden Zahn ist das 2026 der Befund 2.1 mit 552,96 EUR ohne Bonusheft, 645,12 EUR mit fünf und 691,20 EUR mit zehn Jahren lückenlosem Bonusheft. Für Festzuschüsse, die ab 01.01.2027 bewilligt werden, gelten niedrigere Prozentsätze.',
+        'Du bekommst den Festzuschuss für den Befund, der vor dem Implantat bestand. Bei einer Lücke mit einem fehlenden Zahn ist das 2027 der Befund 2.1 mit 476,55 EUR ohne Bonusheft, 571,86 EUR mit fünf und 619,52 EUR mit zehn Jahren lückenlosem Bonusheft. Für Festzuschüsse, die bis zum 31.12.2026 bewilligt wurden, gelten noch die höheren Prozentsätze von 60, 70 oder 75 Prozent.',
     },
     {
       question: 'Zahlt eine Zahnzusatzversicherung Implantate?',
@@ -328,18 +330,18 @@ export const article = {
         accessedAt: '06.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Teil A Nr. 6 und 7 und Beträge gültig ab 1. Januar 2026',
+        label: 'Festzuschuss-Richtlinie, Teil A Nr. 6 und 7 und Beträge gültig ab 1. Januar 2027',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '06.10.2026',
+        href: 'https://www.g-ba.de/richtlinien/27/',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 55 und § 56 Festzuschüsse und Regelversorgung',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: '§ 55 in der Fassung bis 31.12.2026',
-        accessedAt: '06.10.2026',
+        stand: '§ 55 in der Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',

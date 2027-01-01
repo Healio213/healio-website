@@ -97,7 +97,7 @@ export default {
       { icon: 'ausbildung', titel: 'Kind mitdenken', text: 'Macht dein Kind eine Ausbildung, zeigen wir dir, wie es mit eigenem Vertrag und Startbonus beginnen kann.' },
     ],
     ablaufzeile: 'Am besten sprechen wir, bevor das letzte Kindergeld kommt.',
-    startzeile: 'Die neuen Verträge laufen ab 2027. Ob für dein Kind ein Bonusjahr ansteht, hängt an seinem Alter zu Beginn des Beitragsjahres.',
+    startzeile: 'Neue Verträge dürfen seit Januar 2027 angeboten werden. Ob für dein Kind ein Bonusjahr ansteht, hängt an seinem Alter zu Beginn des Beitragsjahres.',
     knopfTermin: 'Neuen Beitrag vorab schicken',
     knopfRueckruf: 'Bitte zurückrufen',
   },

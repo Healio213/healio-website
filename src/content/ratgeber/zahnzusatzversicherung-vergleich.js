@@ -4,8 +4,8 @@
  * Grenzen: Keine Rankings, keine fremden Anbieter, keine lokalen UKV-Zahnstaffelwerte oder nicht live sichtbaren Erstattungsquoten. Preisangaben nur individueller Beitrag; kein Preisbeispiel. Keine Behandlungsempfehlung.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "zahnzusatzversicherung-vergleich",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -25,7 +25,7 @@ export const article = {
     "icon": "dental",
     "facts": [
       {
-        "value": "60 %",
+        "value": "50 %",
         "label": "Gesetzlicher Festzuschuss zur Regelversorgung ohne Bonusheft"
       }
     ],
@@ -48,11 +48,11 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Der Festzuschuss beträgt 2026 regulär 60 Prozent der festgelegten Kosten der Regelversorgung. Mit nachgewiesener regelmäßiger Vorsorge steigt er nach fünf Jahren auf 70 Prozent und nach zehn Jahren auf 75 Prozent. Diese Prozente beziehen sich auf die Regelversorgung, nicht automatisch auf deine gesamte Rechnung für eine aufwendigere Versorgung. Ein gepflegtes Bonusheft kann daher auch bei einer Zusatzversicherung wichtig bleiben."
+          "text": "Der Festzuschuss beträgt 2027 regulär 50 Prozent der festgelegten Kosten der Regelversorgung. Mit nachgewiesener regelmäßiger Vorsorge steigt er nach fünf Jahren auf 60 Prozent und nach zehn Jahren auf 65 Prozent. Diese Prozente beziehen sich auf die Regelversorgung, nicht automatisch auf deine gesamte Rechnung für eine aufwendigere Versorgung. Ein gepflegtes Bonusheft kann daher auch bei einer Zusatzversicherung wichtig bleiben."
         },
         {
           "type": "paragraph",
-          "text": "Ab 1. Januar 2027 gelten nach dem verkündeten Gesetz grundsätzlich 50 Prozent, mit dem passenden Vorsorgenachweis 60 oder 65 Prozent. Für Festzuschüsse, die vor diesem Datum bewilligt wurden, gelten die bisherigen Regeln der Absätze 1 und 2 weiter. Maßgeblich ist dafür das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung bleibt bestehen."
+          "text": "Bis Ende 2026 waren es grundsätzlich 60 Prozent, mit dem passenden Vorsorgenachweis 70 oder 75 Prozent. Hat deine Kasse den Festzuschuss noch vor dem 1. Januar 2027 bewilligt, gelten diese höheren Sätze für dich weiter. Maßgeblich ist das Bewilligungsdatum, nicht allein der Behandlungstermin. Die Härtefallregelung ist geblieben."
         }
       ]
     },
@@ -303,8 +303,8 @@ export const article = {
         "label": "SGB V § 55: Zahnersatz und Festzuschuss",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__55.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zahnzusatzversicherung: Risiken und Vorteile",
@@ -328,7 +328,7 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Festzuschüsse ab 2027 und Übergang für vorherige Bewilligungen",
+        "label": "Festzuschüsse seit 2027 und Übergang für vorherige Bewilligungen",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "accessedAt": "2026-10-07",

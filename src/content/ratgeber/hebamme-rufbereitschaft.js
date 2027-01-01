@@ -40,8 +40,8 @@ export const article = {
 
   publishedAt: '2026-10-08',
   publishedAtLabel: '8. Oktober 2026',
-  updatedAt: '2026-11-10',
-  updatedAtLabel: '10. November 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Rufbereitschaft der Hebamme: was die Kasse zahlt',
@@ -87,7 +87,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wie teuer das wird, legt die Hebamme selbst fest. Laut GKV-Spitzenverband belaufen sich Rufbereitschaftspauschalen regelmäßig auf mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt setzt er 500 EUR an. Eine Hamburger Beleghebammen-Praxis nimmt 1.000 EUR, ab 1. November 2026 sind es 1.250 EUR, dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft.',
+          text: 'Wie teuer das wird, legt die Hebamme selbst fest. Laut GKV-Spitzenverband belaufen sich Rufbereitschaftspauschalen regelmäßig auf mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt setzt er 500 EUR an. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR, dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft.',
         },
       ],
     },
@@ -190,7 +190,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Ehrlich gerechnet ist der Unterschied überschaubar. Zwischen DAK und TK liegen bei der Rufbereitschaft bis zu 250 EUR, einmal. Dagegen steht der Zusatzbeitrag, den du jedes Jahr zahlst: laut amtlicher Liste des GKV-Spitzenverbands, Stand 05.10.2026, bei der TK 2,69 Prozent und bei der DAK 3,20 Prozent. Bei 3.500 EUR Monatsbrutto sind das 42.000 mal 0,51 Prozent geteilt durch zwei, also 107,10 EUR Mehrbeitrag im Jahr für dich als Angestellte. Ob sich ein Wechsel für dich lohnt, hängt auch am Zusatzbeitrag der neuen Kasse und an den übrigen Leistungen.',
+          text: 'Ehrlich gerechnet ist der Unterschied überschaubar. Zwischen DAK und TK liegen bei der Rufbereitschaft bis zu 250 EUR, einmal. Dagegen steht der Zusatzbeitrag, den du jedes Jahr zahlst: laut amtlicher Liste des GKV-Spitzenverbands, Stand 01.01.2027, bei der TK 2,69 Prozent und bei der DAK 3,20 Prozent. Bei 3.500 EUR Monatsbrutto sind das 42.000 mal 0,51 Prozent geteilt durch zwei, also 107,10 EUR Mehrbeitrag im Jahr für dich als Angestellte. Ob sich ein Wechsel für dich lohnt, hängt auch am Zusatzbeitrag der neuen Kasse und an den übrigen Leistungen.',
         },
         {
           type: 'segments',
@@ -283,7 +283,7 @@ export const article = {
     {
       question: 'Was kostet die Rufbereitschaft einer Hebamme?',
       answer:
-        'Das legt die Hebamme selbst fest. Laut GKV-Spitzenverband sind es regelmäßig mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt 500 EUR. Eine Hamburger Beleghebammen-Praxis nimmt 1.000 EUR, ab 1. November 2026 1.250 EUR.',
+        'Das legt die Hebamme selbst fest. Laut GKV-Spitzenverband sind es regelmäßig mehrere Hundert Euro, in seinem Rechenbeispiel für eine Geburtshausgeburt 500 EUR. Eine Hamburger Beleghebammen-Praxis nimmt seit dem 1. November 2026 1.250 EUR.',
     },
     {
       question: 'Welche Krankenkasse zahlt am meisten für die Rufbereitschaft?',

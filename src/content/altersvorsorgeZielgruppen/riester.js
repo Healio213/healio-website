@@ -76,7 +76,7 @@ export default {
       { icon: 'weg', titel: 'Weg wählen', text: 'Weiterführen, ruhen lassen oder übertragen. Für einen Umzug in eine Versicherungsvariante bereiten wir den schriftlichen Übertragungsauftrag vor.' },
     ],
     ablaufzeile: 'Such dir einen Termin aus und leg deine letzte Jahresmitteilung bereit.',
-    startzeile: 'Zielverträge für einen Umzug sind ab dem 1. Januar 2027 abschließbar. Eine allgemeine Wechselfrist existiert nicht.',
+    startzeile: 'Zielverträge für einen Umzug dürfen seit dem 1. Januar 2027 angeboten werden. Eine allgemeine Wechselfrist existiert nicht.',
     knopfTermin: 'Erst die fünf Fragen',
     knopfRueckruf: 'Rückruf zum Riestervertrag',
   },

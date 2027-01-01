@@ -3,23 +3,23 @@
  * Belege: familienversicherung-krankenkasse.belege.md.
  * Sperrlisten-Kandidat Google Ads und Analytics wegen Gesundheits-/Familienbezug.
  * Für Claude prüfen: GOOGLE_ADS_EXCLUDED_PATHS und ANALYTICS_EXCLUDED_PATHS.
- * 2026: 565 EUR allgemein, 603 EUR bei Minijob; keine pauschale Aufnahmezusage.
+ * 2026: 590 EUR allgemein, 633 EUR bei Minijob; keine pauschale Aufnahmezusage.
  * Gemischte Elternversicherung nur nach zusammen vorliegenden §-10-Abs.-3-Kriterien.
  */
 export const article = {
   "slug": "familienversicherung-krankenkasse",
   "kind": "ratgeber",
-  "updatedAt": "2026-10-27",
-  "updatedAtLabel": "27. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "group": "familie",
-  "metaTitle": "Familienversicherung 2026: Einkommen und Antrag | Healio",
-  "metaDescription": "Familienversicherung 2026: Einkommensgrenzen, Altersregeln für Kinder und Antrag bei der Krankenkasse. Voraussetzungen und Beiträge klar erklärt.",
+  "metaTitle": "Familienversicherung 2027: Einkommen und Antrag | Healio",
+  "metaDescription": "Familienversicherung 2027: Einkommensgrenzen, Altersregeln für Kinder und Antrag bei der Krankenkasse. Voraussetzungen und Beiträge klar erklärt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 7,
-  "listTitle": "Familienversicherung 2026: Wer kann mitversichert sein?",
+  "listTitle": "Familienversicherung 2027: Wer kann mitversichert sein?",
   "listTeaser": "Einkommensgrenzen, Kinder und Antrag bei der Krankenkasse verständlich prüfen.",
-  "headline": "Familienversicherung 2026: Wer ist mitversichert und welche Einkommensgrenze gilt?",
+  "headline": "Familienversicherung 2027: Wer ist mitversichert und welche Einkommensgrenze gilt?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -28,12 +28,12 @@ export const article = {
     "icon": "family",
     "facts": [
       {
-        "value": "565 EUR",
-        "label": "Allgemeine monatliche Gesamteinkommensgrenze 2026"
+        "value": "590 EUR",
+        "label": "Allgemeine monatliche Gesamteinkommensgrenze 2027"
       },
       {
-        "value": "603 EUR",
-        "label": "Monatliche Gesamteinkommensgrenze bei Minijob 2026"
+        "value": "633 EUR",
+        "label": "Monatliche Gesamteinkommensgrenze bei Minijob 2027"
       },
       {
         "value": "25. Geburtstag",
@@ -47,7 +47,7 @@ export const article = {
       "label": "Ambulante Tarife bei Healio"
     }
   },
-  "lead": "Ehepartner, eingetragene Lebenspartner und Kinder können unter den gesetzlichen Voraussetzungen beitragsfrei über ein GKV-Mitglied familienversichert sein. Im Jahr 2026 darf ihr regelmäßiges monatliches Gesamteinkommen grundsätzlich 565 EUR nicht überschreiten; bei einem Minijob gilt eine Grenze von 603 EUR, zusätzlich gelten weitere Voraussetzungen.",
+  "lead": "Ehepartner, eingetragene Lebenspartner und Kinder können unter den gesetzlichen Voraussetzungen beitragsfrei über ein GKV-Mitglied familienversichert sein. Im Jahr 2027 darf ihr regelmäßiges monatliches Gesamteinkommen grundsätzlich 590 EUR nicht überschreiten; bei einem Minijob gilt eine Grenze von 633 EUR, zusätzlich gelten weitere Voraussetzungen.",
   "sections": [
     {
       "id": "angehoerige",
@@ -69,12 +69,12 @@ export const article = {
     },
     {
       "id": "einkommen",
-      "heading": "Welche Einkommensgrenze gilt 2026?",
+      "heading": "Welche Einkommensgrenze gilt 2027?",
       "blocks": [
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Regelmäßiges monatliches Gesamteinkommen im Jahr 2026",
+          "caption": "Regelmäßiges monatliches Gesamteinkommen im Jahr 2027",
           "head": [
             "Situation",
             "Grenze oder Regel",
@@ -83,12 +83,12 @@ export const article = {
           "rows": [
             [
               "Allgemeine Familienversicherung",
-              "Bis 565 EUR monatlich",
-              "Ein Siebtel der monatlichen Bezugsgröße von 3.955 EUR; weitere Voraussetzungen gelten"
+              "Bis 590 EUR monatlich",
+              "Ein Siebtel der monatlichen Bezugsgröße von 4.130 EUR; weitere Voraussetzungen gelten"
             ],
             [
               "Mit geringfügig entlohntem Minijob",
-              "Bis 603 EUR monatliches Gesamteinkommen",
+              "Bis 633 EUR monatliches Gesamteinkommen",
               "Andere relevante Einkünfte mitzählen; Grenzen nicht addieren"
             ],
             [
@@ -102,11 +102,11 @@ export const article = {
               "Geplante Änderungen und Einmalzahlungen der Kasse offenlegen"
             ]
           ],
-          "note": "Quellen: § 10 Abs. 1 SGB V, § 1 der Sozialversicherungsrechengrößen-Verordnung 2026, Verbraucherzentrale und aktuelle TK-Auskunft. Eigene Ableitung der allgemeinen Grenze: 3.955 EUR geteilt durch sieben ergibt 565 EUR. Die Tabelle nennt Einkommensgrenzen, keine Beiträge."
+          "note": "Quellen: § 10 Abs. 1 SGB V, § 1 der Sozialversicherungsrechengrößen-Verordnung 2027 und § 8 SGB IV. Eigene Ableitung der allgemeinen Grenze: 4.130 EUR geteilt durch sieben ergibt 590 EUR. Die Tabelle nennt Einkommensgrenzen, keine Beiträge."
         },
         {
           "type": "paragraph",
-          "text": "Die Grenzen gelten für das Gesamteinkommen des mitzuversichernden Angehörigen. Bei einem Minijob sind 603 EUR deshalb kein zusätzlicher Freibetrag neben 565 EUR. Lege weitere relevante Einkünfte ebenfalls offen. Bei absehbaren Veränderungen kann sich die Beurteilung ändern; melde diese und frage nach dem Zeitpunkt einer möglichen Umstellung."
+          "text": "Die Grenzen gelten für das Gesamteinkommen des mitzuversichernden Angehörigen. Bei einem Minijob sind 633 EUR deshalb kein zusätzlicher Freibetrag neben 590 EUR. Lege weitere relevante Einkünfte ebenfalls offen. Bei absehbaren Veränderungen kann sich die Beurteilung ändern; melde diese und frage nach dem Zeitpunkt einer möglichen Umstellung."
         }
       ]
     },
@@ -177,7 +177,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Die Schwelle beträgt 2026 regelmäßig mehr als 6.450 EUR monatlich, entsprechend einem Zwölftel der Jahresarbeitsentgeltgrenze von 77.400 EUR. Sämtliche genannten Voraussetzungen müssen zusammen vorliegen. Diese Prüfung ist etwas anderes als die 565- oder 603-EUR-Grenze für den mitzuversichernden Angehörigen. Lass die Kasse Einkommen, Familienstand und Elternzuordnung gemeinsam beurteilen."
+          "text": "Die Schwelle beträgt 2027 regelmäßig mehr als 7.012,50 EUR monatlich, entsprechend einem Zwölftel der Jahresarbeitsentgeltgrenze von 84.150 EUR. Für Angestellte, die schon am 31. Dezember 2026 wegen ihres Gehalts versicherungsfrei und privat vollversichert waren, gibt es seit 2027 eine eigene Jahresarbeitsentgeltgrenze von 80.550 EUR. Frag in diesem Fall die Kasse, mit welcher Grenze sie bei euch rechnet. Sämtliche genannten Voraussetzungen müssen zusammen vorliegen. Diese Prüfung ist etwas anderes als die 590- oder 633-EUR-Grenze für den mitzuversichernden Angehörigen. Lass die Kasse Einkommen, Familienstand und Elternzuordnung gemeinsam beurteilen."
         }
       ]
     },
@@ -275,7 +275,7 @@ export const article = {
             },
             {
               "lead": "Jahreswerte können sich ändern",
-              "text": "Die genannten Beträge gelten 2026. Prüfe beim Jahreswechsel aktuelle Einkommensgrenzen und melde persönliche Änderungen unabhängig davon."
+              "text": "Die genannten Beträge gelten 2027. Prüfe beim nächsten Jahreswechsel die neuen Einkommensgrenzen und melde persönliche Änderungen unabhängig davon."
             },
             {
               "lead": "Ein Antrag ersetzt keine Entscheidung",
@@ -320,8 +320,8 @@ export const article = {
   ],
   "faqs": [
     {
-      "question": "Wie viel darf ich 2026 in der Familienversicherung verdienen?",
-      "answer": "Das regelmäßige monatliche Gesamteinkommen darf grundsätzlich 565 EUR nicht überschreiten. Bei einem Minijob gilt eine Grenze von 603 EUR für das gesamte relevante Einkommen. Weitere gesetzliche Voraussetzungen bleiben zu prüfen."
+      "question": "Wie viel darf ich 2027 in der Familienversicherung verdienen?",
+      "answer": "Das regelmäßige monatliche Gesamteinkommen darf grundsätzlich 590 EUR nicht überschreiten. Bei einem Minijob gilt eine Grenze von 633 EUR für das gesamte relevante Einkommen. Weitere gesetzliche Voraussetzungen bleiben zu prüfen."
     },
     {
       "question": "Kann mein unverheirateter Partner mitversichert werden?",
@@ -340,7 +340,7 @@ export const article = {
       "answer": "Änderungen der notwendigen Angaben müssen der Kasse gemeldet werden. Dazu gehört ein verändertes Einkommen. Kläre, ab wann sich der Status ändern kann und wie die anschließende Versicherung geregelt wird."
     }
   ],
-  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die Grenze von 603 EUR bei einem Minijob betrifft das gesamte relevante regelmäßige Einkommen. Du addierst sie nicht zur allgemeinen Grenze von 565 EUR. Beziehe weitere Einkünfte und den eigenen Versicherungsstatus in die Kassenprüfung ein.",
+  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die Grenze von 633 EUR bei einem Minijob betrifft das gesamte relevante regelmäßige Einkommen. Du addierst sie nicht zur allgemeinen Grenze von 590 EUR. Beziehe weitere Einkünfte und den eigenen Versicherungsstatus in die Kassenprüfung ein.",
   "onward": {
     "heading": "Dein nächster Schritt",
     "segments": [
@@ -357,16 +357,17 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Voraussetzungen und jährliche Rechengrößen bilden die Grundlage. Die folgenden Quellen wurden für den Entwurf geprüft.",
     "items": [
+      { "label": "SGB IV § 8: Geringfügigkeitsgrenze beim Minijob", "publisher": "Gesetze im Internet, BMJV", "href": "https://www.gesetze-im-internet.de/sgb_4/__8.html", "stand": "Mindestlohn 2027: 14,60 EUR, Fünfte Mindestlohnanpassungsverordnung", "accessedAt": "01.01.2027" },
       {
         "label": "SGB V § 10: Voraussetzungen der Familienversicherung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__10.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Fassung ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 3: Beitrag der Familienangehörigen",
@@ -383,11 +384,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Rechengrößen 2026: Bezugsgröße und Versicherungspflichtgrenze",
+        "label": "Rechengrößen 2027: Bezugsgröße und Versicherungspflichtgrenze",
         "publisher": "Gesetze im Internet, BMJV",
-        "href": "https://www.gesetze-im-internet.de/svbezgrv_2026/SVBezGrV_2026.pdf",
-        "stand": "Verordnung vom 24.11.2025, in Kraft 01.01.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html",
+        "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Versicherungsstatus und Einkommensgrenzen für Familien",
@@ -400,7 +401,7 @@ export const article = {
         "label": "TK: Familienversicherung und Antrag",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/versicherung/tk-leistungen/schwangerschaft-und-familie/entlastung-fuer-familien/versichert-als-familie-in-der-familienversicherung/die-wichtigsten-fragen-zur-familienversicherung-2000764",
-        "stand": "aktueller Abruf 07.10.2026, Antwort nennt 2026",
+        "stand": "Ablauf und Antrag, Abruf 07.10.2026",
         "accessedAt": "07.10.2026"
       },
       {
@@ -419,7 +420,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben für 2026 nach den genannten Quellen. Maßgeblich sind Gesetz, aktueller Versicherungsstatus und individuelle Prüfung der zuständigen Krankenkasse."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben für 2027 nach den genannten Quellen. Maßgeblich sind Gesetz, aktueller Versicherungsstatus und individuelle Prüfung der zuständigen Krankenkasse."
 };
 
 export default article;

@@ -4,8 +4,8 @@
  */
 
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "ikk-zahnreinigung",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -166,7 +166,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Vergleiche einen möglichen Zahnreinigungszuschuss mit deinem eigenen Unterschied beim Zusatzbeitrag. Die IKK classic nennt seit dem 1. August 2026 einen Zusatzbeitrag von 3,85 Prozent. Für versicherungspflichtig Beschäftigte werden die Beiträge aus dem Arbeitsentgelt grundsätzlich zwischen Arbeitgeber und Arbeitnehmer hälftig getragen. Deshalb ist für diese Gruppe bei einem Vergleich die eigene Hälfte des Beitragsunterschieds maßgeblich."
+          "text": "Vergleiche einen möglichen Zahnreinigungszuschuss mit deinem eigenen Unterschied beim Zusatzbeitrag. Die IKK classic verlangt auch 2027 einen Zusatzbeitrag von 3,85 Prozent. Für versicherungspflichtig Beschäftigte werden die Beiträge aus dem Arbeitsentgelt grundsätzlich zwischen Arbeitgeber und Arbeitnehmer hälftig getragen. Deshalb ist für diese Gruppe bei einem Vergleich die eigene Hälfte des Beitragsunterschieds maßgeblich."
         },
         {
           "type": "paragraph",
@@ -336,5 +336,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

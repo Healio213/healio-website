@@ -9,10 +9,12 @@ export const article = {
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Zuzahlung Medikamente 2026 und 2027: Regeln | Healio",
-  "metaDescription": "Medikamenten-Zuzahlung 2026 und ab 2027: gesetzliche Grenzen, Ausnahmen und Jahresbefreiung. So trennst du Zuzahlungen von privaten Mehrkosten.",
+  "metaTitle": "Zuzahlung Medikamente 2027: 7,50 bis 15 EUR | Healio",
+  "metaDescription": "Medikamenten-Zuzahlung 2027: gesetzliche Grenzen mit Beispielen, Ausnahmen und Jahresbefreiung. So trennst du Zuzahlungen von privaten Mehrkosten.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Zuzahlung von Medikamenten: was du zahlst und zurückbekommen kannst",
   "listTeaser": "Die gesetzliche Zuzahlung, private Aufzahlungen und die Belastungsgrenze sind verschiedene Beträge. So liest du deine Apothekenquittung.",
@@ -29,22 +31,22 @@ export const article = {
         "label": "des Abgabepreises als gesetzliche Grundregel"
       },
       {
-        "value": "5 bis 10 EUR",
-        "label": "Rahmen für 2026, höchstens der Arzneimittelpreis"
+        "value": "7,50 bis 15 EUR",
+        "label": "Rahmen seit Januar 2027, höchstens der Arzneimittelpreis"
       },
       {
         "value": "2 % oder 1 %",
         "label": "jährliche Belastungsgrenze unter den gesetzlichen Regeln"
       }
     ],
-    "text": "Die gesetzliche Zuzahlung von Medikamenten beträgt 2026 für Erwachsene grundsätzlich zehn Prozent des Abgabepreises, mindestens fünf und höchstens zehn EUR. Die Zuzahlung darf den Preis des Arzneimittels nicht übersteigen; einzelne Präparate oder eine bewilligte Jahresbefreiung können von der Zuzahlung ausgenommen sein.",
+    "text": "Die gesetzliche Zuzahlung von Medikamenten beträgt 2027 für Erwachsene grundsätzlich zehn Prozent des Abgabepreises, mindestens 7,50 und höchstens 15 EUR. Die Zuzahlung darf den Preis des Arzneimittels nicht übersteigen; einzelne Präparate oder eine bewilligte Jahresbefreiung können von der Zuzahlung ausgenommen sein.",
     "path": {
       "to": "/ambulant",
       "text": "Prüfe den passenden nächsten Schritt.",
       "label": "Ambulante Leistungen ansehen"
     }
   },
-  "lead": "Die gesetzliche Zuzahlung von Medikamenten beträgt für Erwachsene grundsätzlich zehn Prozent des Abgabepreises, mindestens fünf und höchstens zehn EUR. Die Zuzahlung darf den Preis des Arzneimittels nicht übersteigen; einzelne Präparate oder eine bewilligte Jahresbefreiung können von der Zuzahlung ausgenommen sein.",
+  "lead": "Die gesetzliche Zuzahlung von Medikamenten beträgt für Erwachsene grundsätzlich zehn Prozent des Abgabepreises, seit dem 1. Januar 2027 mindestens 7,50 und höchstens 15 EUR. Die Zuzahlung darf den Preis des Arzneimittels nicht übersteigen; einzelne Präparate oder eine bewilligte Jahresbefreiung können von der Zuzahlung ausgenommen sein.",
   "sources": {
     "checkedAt": "2026-10-07",
     "checkedAtLabel": "7. Oktober 2026",
@@ -61,7 +63,7 @@ export const article = {
         "label": "§ 61 SGB V: Höhe der Zuzahlung",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -115,12 +117,12 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Für ein auf Kassenkosten verordnetes Arzneimittel gilt 2026 grundsätzlich die gesetzliche Rechenregel aus §§ 31 und 61 SGB V. Du zahlst zehn Prozent des Abgabepreises, mindestens fünf und höchstens zehn EUR. Ist das Medikament selbst günstiger als fünf EUR, darf die Zuzahlung den tatsächlichen Preis nicht übersteigen."
+          "text": "Für ein auf Kassenkosten verordnetes Arzneimittel gilt 2027 grundsätzlich die gesetzliche Rechenregel aus §§ 31 und 61 SGB V. Du zahlst zehn Prozent des Abgabepreises, mindestens 7,50 und höchstens 15 EUR. Ist das Medikament selbst günstiger als 7,50 EUR, darf die Zuzahlung den tatsächlichen Preis nicht übersteigen."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Beispiele des Bundesgesundheitsministeriums zur Arzneimittel-Zuzahlung für 2026",
+          "caption": "Beispiele zur Arzneimittel-Zuzahlung 2027",
           "head": [
             "Arzneimittelpreis im Beispiel",
             "Gesetzliche Zuzahlung",
@@ -134,29 +136,29 @@ export const article = {
             ],
             [
               "10 EUR",
-              "5 EUR",
+              "7,50 EUR",
               "Die Mindestzuzahlung greift"
             ],
             [
-              "75 EUR",
-              "7,50 EUR",
+              "120 EUR",
+              "12 EUR",
               "Zehn Prozent liegen zwischen Mindest- und Höchstbetrag"
             ],
             [
               "400 EUR",
-              "10 EUR",
+              "15 EUR",
               "Die Höchstzuzahlung begrenzt den Betrag"
             ]
           ],
-          "note": "Wörtlich belegte Beispielpreise des Bundesgesundheitsministeriums, Abruf 07.10.2026. Keine Marktpreise bestimmter Präparate. Vorausgesetzt sind eine zuzahlungspflichtige Kassenverordnung und keine persönliche oder präparatebezogene Befreiung."
+          "note": "Eigene Rechnung nach § 61 SGB V in der Fassung ab 01.01.2027 mit angenommenen Preisen. Keine Marktpreise bestimmter Präparate. Vorausgesetzt sind eine zuzahlungspflichtige Kassenverordnung und keine persönliche oder präparatebezogene Befreiung."
         },
         {
           "type": "paragraph",
-          "text": "Ein hoher Medikamentenpreis bedeutet daher nicht automatisch eine entsprechend hohe gesetzliche Zuzahlung. Wenn die Apotheke 2026 mehr als zehn EUR verlangt, kann zusätzlich zur Zuzahlung eine andere Kostenposition enthalten sein. Lass dir die Quittung erläutern, bevor du den ganzen Betrag als gesetzlichen Eigenanteil in deine Jahresberechnung aufnimmst. Die Zeilen der Tabelle zeigen nur die Rechenregel, nicht die Abgabeentscheidung für ein bestimmtes Präparat."
+          "text": "Ein hoher Medikamentenpreis bedeutet daher nicht automatisch eine entsprechend hohe gesetzliche Zuzahlung. Wenn die Apotheke mehr als 15 EUR verlangt, kann zusätzlich zur Zuzahlung eine andere Kostenposition enthalten sein. Lass dir die Quittung erläutern, bevor du den ganzen Betrag als gesetzlichen Eigenanteil in deine Jahresberechnung aufnimmst. Die Zeilen der Tabelle zeigen nur die Rechenregel, nicht die Abgabeentscheidung für ein bestimmtes Präparat."
         },
         {
           "type": "paragraph",
-          "text": "Ab dem 1. Januar 2027 beträgt die Arzneimittel-Zuzahlung nach dem bereits verkündeten Gesetz weiter 10 Prozent des Preises, mindestens 7,50 und höchstens 15 EUR. Die Zuzahlung bleibt auf den tatsächlichen Arzneimittelpreis begrenzt. Die Beispiele oben zeigen ausdrücklich die Regeln für 2026. Bei demselben angenommenen Preis von 10 EUR wären es ab 2027 beispielsweise 7,50 EUR, bei 400 EUR wären es 15 EUR."
+          "text": "Bis Ende 2026 waren die Beträge niedriger: auch 10 Prozent des Preises, aber mindestens 5 und höchstens 10 EUR. Für ein Medikament zu 10 EUR zahltest du 5 EUR, heute sind es 7,50 EUR. Bei 400 EUR waren es 10 EUR, heute sind es 15 EUR. Mittel zwischen 75 und 100 EUR kosten dich genauso viel wie vorher."
         }
       ]
     },
@@ -277,7 +279,7 @@ export const article = {
           "heading": "Ehrlich gesagt",
           "items": [
             {
-              "lead": "Für 2026 gilt die Grundregel von fünf bis zehn EUR mit Ausnahmen.",
+              "lead": "2027 gilt die Grundregel von 7,50 bis 15 EUR mit Ausnahmen.",
               "text": "Eine günstigere Packung kann einen geringeren Betrag auslösen; zusätzliche Mehrkosten sind davon zu trennen."
             },
             {
@@ -322,12 +324,12 @@ export const article = {
   ],
   "faqs": [
     {
-      "question": "Warum zahle ich fünf EUR für ein günstiges Medikament?",
-      "answer": "2026 gilt grundsätzlich die Mindestzuzahlung von fünf EUR, ab dem 1. Januar 2027 sind es 7,50 EUR. Kostet das Medikament selbst weniger, darf die Zuzahlung seinen Preis nicht übersteigen. Persönliche oder präparatebezogene Befreiungen können gelten."
+      "question": "Warum zahle ich 7,50 EUR für ein günstiges Medikament?",
+      "answer": "Seit dem 1. Januar 2027 gilt grundsätzlich die Mindestzuzahlung von 7,50 EUR, bis Ende 2026 waren es 5 EUR. Kostet das Medikament selbst weniger, darf die Zuzahlung seinen Preis nicht übersteigen. Persönliche oder präparatebezogene Befreiungen können gelten."
     },
     {
-      "question": "Kann die Medikamenten-Zuzahlung höher als zehn EUR sein?",
-      "answer": "2026 ist die gesetzliche Zuzahlung grundsätzlich auf zehn EUR begrenzt, ab dem 1. Januar 2027 auf 15 EUR. Zusätzliche Mehrkosten oder eine private Ausgabe können darüber hinaus anfallen. Lass diese Positionen getrennt erläutern."
+      "question": "Kann die Medikamenten-Zuzahlung höher als 15 EUR sein?",
+      "answer": "Nein, die gesetzliche Zuzahlung ist seit dem 1. Januar 2027 grundsätzlich auf 15 EUR je Mittel begrenzt, vorher waren es 10 EUR. Zusätzliche Mehrkosten oder eine private Ausgabe können darüber hinaus anfallen. Lass diese Positionen getrennt erläutern."
     },
     {
       "question": "Zählen alle Apothekenkäufe zur Belastungsgrenze?",
@@ -343,7 +345,7 @@ export const article = {
     }
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die Apothekenquittung kann mehrere Kostenarten enthalten. Für die Jahresbefreiung zählt die gesetzliche Zuzahlung, während Mehrkosten und Privatkäufe getrennt geprüft werden. Der ambulante Tarifweg ergänzt die gesetzliche Prüfung nur innerhalb der vereinbarten Leistungen.",
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };
 
 export default article;

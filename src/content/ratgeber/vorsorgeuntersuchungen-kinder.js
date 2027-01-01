@@ -13,9 +13,11 @@ export const article = {
   "metaDescription": "Vorsorgeuntersuchungen für Kinder: Termine von U1 bis J1, zusätzliche U10, U11 und J2, Kassenbedingungen und den neuen U10-Beschluss verstehen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Vorsorgeuntersuchungen bei Kindern: Termine und Kassenleistung",
-  "listTeaser": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen am 7. Oktober 2026 von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
+  "listTeaser": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
   "headline": "Welche Vorsorgeuntersuchungen zahlt die Kasse für dein Kind?",
   "author": "frank-steinfurt",
   "toc": "auto",
@@ -23,7 +25,7 @@ export const article = {
   "quickAnswer": {
     "title": "Das Wichtigste in Kürze",
     "icon": "family",
-    "text": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen am 7. Oktober 2026 von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
+    "text": "Die gesetzliche Krankenkasse trägt die Früherkennungsuntersuchungen U1 bis U9 einschließlich U7a und die Jugenduntersuchung J1 nach den geltenden Richtlinien. Zusätzliche U10, U11 und J2 hängen von der jeweiligen Kasse, ihrer Satzung und dem vorgesehenen Vertrags- oder Erstattungsweg ab.",
     "facts": [
       {
         "value": "10 U-Termine",
@@ -67,7 +69,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Reguläre Untersuchungszeiträume nach den am 7. Oktober 2026 geltenden Regeln",
+          "caption": "Reguläre Untersuchungszeiträume nach den am 1. Januar 2027 geltenden Regeln",
           "head": [
             "Termin",
             "Regulärer Zeitraum",
@@ -209,11 +211,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Am 20. August 2026 hat der G-BA eine neue Früherkennungsuntersuchung für Kinder im Alter von 9 bis 10 Jahren beschlossen. Die Beschlussseite kennzeichnet diese Änderung am 7. Oktober 2026 als noch nicht in Kraft. Der Beschlusstext sieht zusätzlich eine Anwendung erst nach Ablauf von sechs Monaten ab Inkrafttreten vor. Bis zur Anwendung bleibt die vorherige Fassung maßgeblich. Ein bereits beschlossener Text ist damit noch keine heute nutzbare neue Regelversorgung."
+          "text": "Am 20. August 2026 hat der G-BA eine neue Früherkennungsuntersuchung für Kinder im Alter von 9 bis 10 Jahren beschlossen. Der Beschluss ist seit dem 18. Dezember 2026 in Kraft. Anwenden dürfen ihn die Praxen laut Beschlusstext erst sechs Monate später, also frühestens ab Mitte Juni 2027. Bis dahin bleibt die vorherige Fassung maßgeblich. Die neue U10 kannst du heute also noch nicht nutzen."
         },
         {
           "type": "paragraph",
-          "text": "Die künftige U10 von 9 bis 10 Jahren darfst du nicht mit der heute beispielsweise in der AOK-PLUS-Satzung genannten zusätzlichen U10 von 7 bis 8 Jahren gleichsetzen. Auch die beschlossene Neufassung der Jugendgesundheitsuntersuchungs-Richtlinie und die neue Dokumentation der J1 sind laut eigener Beschlussseite noch nicht in Kraft. Der geltende J1-Anspruch entfällt dadurch nicht. Frage bei späteren Terminen nach dem dann geltenden Stand; hier wird kein künftiges Startdatum berechnet."
+          "text": "Die künftige U10 von 9 bis 10 Jahren darfst du nicht mit der heute beispielsweise in der AOK-PLUS-Satzung genannten zusätzlichen U10 von 7 bis 8 Jahren gleichsetzen. Die Neufassung der Jugendgesundheitsuntersuchungs-Richtlinie mit der neuen Dokumentation der J1 ist seit dem 25. November 2026 in Kraft. Der Anspruch auf die J1 bleibt bestehen. Frag bei späteren Terminen nach dem dann geltenden Stand."
         }
       ]
     },
@@ -329,15 +331,15 @@ export const article = {
   "faqs": [
     {
       "question": "Welche U-Untersuchungen zahlt jede gesetzliche Krankenkasse?",
-      "answer": "Das geltende U-Programm umfasst U1 bis U9 einschließlich U7a. Hinzu kommt die Jugenduntersuchung J1. Die vorgesehenen Zeiträume und Toleranzgrenzen sowie die Richtlinienbedingungen sind zu beachten. Zusätzliche U10, U11 und J2 brauchen am 7. Oktober 2026 eine eigene Kassenregelung."
+      "answer": "Das geltende U-Programm umfasst U1 bis U9 einschließlich U7a. Hinzu kommt die Jugenduntersuchung J1. Die vorgesehenen Zeiträume und Toleranzgrenzen sowie die Richtlinienbedingungen sind zu beachten. Zusätzliche U10, U11 und J2 brauchen eine eigene Kassenregelung."
     },
     {
       "question": "Zahlt die Kasse die J2 automatisch?",
-      "answer": "J2 ist am 7. Oktober 2026 kein allgemeiner gesetzlicher Untersuchungstermin. Beispielsweise regeln AOK PLUS und IKK classic das Extra für 16 bis 17 Jahre mit unterschiedlichen Leistungswegen. Frage deine Kasse vor dem Termin nach ihrer aktuellen Regel und nach der berechtigten Praxis."
+      "answer": "J2 ist kein allgemeiner gesetzlicher Untersuchungstermin. Beispielsweise regeln AOK PLUS und IKK classic das Extra für 16 bis 17 Jahre mit unterschiedlichen Leistungswegen. Frage deine Kasse vor dem Termin nach ihrer aktuellen Regel und nach der berechtigten Praxis."
     },
     {
       "question": "Ist die neue U10 für 9 bis 10 Jahre bereits nutzbar?",
-      "answer": "Die G-BA-Beschlussseite nennt die Änderung am 7. Oktober 2026 noch nicht in Kraft. Zusätzlich ist eine Anwendung erst sechs Monate nach Inkrafttreten vorgesehen. Bestehende zusätzliche U10-Angebote einzelner Kassen sind davon zu unterscheiden."
+      "answer": "Nein, noch nicht. Der Beschluss ist seit dem 18. Dezember 2026 in Kraft, angewendet wird er erst sechs Monate später, also frühestens ab Mitte Juni 2027. Bestehende zusätzliche U10-Angebote einzelner Kassen sind davon zu unterscheiden."
     },
     {
       "question": "Was mache ich, wenn ein Terminfenster verpasst wurde?",
@@ -348,7 +350,7 @@ export const article = {
       "answer": "Die 61 EUR sind die Satzungsgrenze der IKK classic im beschriebenen Erstattungsweg, kein allgemeiner Praxispreis. Bestehende Risikofaktoren, noch nicht vorliegende Erkrankung, Altersgruppe und berechtigter Leistungserbringer sind zu beachten. Bei einer Privatrechnung brauchst du ein konkretes Angebot."
     }
   ],
-  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. U7a gehört bereits zum gesetzlichen U-Programm. Die zusätzliche U10 von 7 bis 8 Jahren in der AOK-PLUS-Satzung und die beschlossene neue G-BA-U10 von 9 bis 10 Jahren sind unterschiedliche Regelungen. Am 7. Oktober 2026 ist die neue G-BA-Regel noch nicht in Kraft.",
+  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. U7a gehört bereits zum gesetzlichen U-Programm. Die zusätzliche U10 von 7 bis 8 Jahren in der AOK-PLUS-Satzung und die beschlossene neue G-BA-U10 von 9 bis 10 Jahren sind unterschiedliche Regelungen. Die neue U10 ist seit dem 18. Dezember 2026 in Kraft, nutzbar wird sie frühestens ab Mitte Juni 2027.",
   "onward": {
     "heading": "Dein nächster Schritt",
     "segments": [
@@ -422,8 +424,8 @@ export const article = {
         "label": "Neue U10: Beschluss und noch fehlendes Inkrafttreten",
         "publisher": "Gemeinsamer Bundesausschuss",
         "href": "https://www.g-ba.de/beschluesse/7982/",
-        "stand": "Beschluss 20.08.2026; noch nicht in Kraft am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "in Kraft seit 18.12.2026, BAnz AT 17.12.2026 B4",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Neue U10: Altersgruppe und Anwendung nach Übergangszeit",
@@ -436,8 +438,8 @@ export const article = {
         "label": "J1-Neufassung und Dokumentation: Beschlussstatus",
         "publisher": "Gemeinsamer Bundesausschuss",
         "href": "https://www.g-ba.de/beschluesse/7983/",
-        "stand": "Beschluss 20.08.2026; noch nicht in Kraft am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "in Kraft seit 25.11.2026, BAnz AT 24.11.2026 B3",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

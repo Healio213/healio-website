@@ -4,22 +4,22 @@
  * Bewusste Grenzen: Keine Vollständigkeits- oder Bestplatzbehauptung. Keine erfundenen Preise; alle Eurobeispiele sind Rechenbeispiele mit angenommenen Einkommen und Sätzen. Zusatzbeitragssätze vor späterem Einbau neu prüfen. Keine Behauptung einer Erhöhungsmitteilungspflicht nach 30.07.2026.
  */
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "zusatzbeitrag-krankenkasse-2026",
   "kind": "ratgeber",
   "rechner": { "title": "Welche Kasse zahlt dir am meisten?" },
   "group": "kasse-bonus",
-  "metaTitle": "Zusatzbeitrag Krankenkasse 2026: Höhe und Vergleich | Healio",
-  "metaDescription": "Zusatzbeitrag 2026: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",
+  "metaTitle": "Zusatzbeitrag Krankenkasse 2027: Höhe und Vergleich | Healio",
+  "metaDescription": "Zusatzbeitrag 2027: aktuelle Kassensätze, dein eigener Anteil und ein Rechenbeispiel. So vergleichst du Beiträge, Wechselrecht und Leistungen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "updatedAt": "2026-10-08",
   "updatedAtLabel": "8. Oktober 2026",
   "readingTimeMinutes": 7,
-  "listTitle": "Zusatzbeitrag der Krankenkasse 2026: Was zahlst du selbst?",
+  "listTitle": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
   "listTeaser": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich. Arbeitnehmer und Arbeitgeber teilen ihn bei einer üblichen versicherungspflichtigen Beschäftigung zur Hälfte.",
-  "headline": "Zusatzbeitrag der Krankenkasse 2026: Was zahlst du selbst?",
+  "headline": "Zusatzbeitrag der Krankenkasse 2027: Was zahlst du selbst?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -29,15 +29,15 @@ export const article = {
     "facts": [
       {
         "value": "2,9 Prozent",
-        "label": "amtlicher Durchschnitt für 2026, kein einheitlicher Kassensatz"
+        "label": "amtlicher Durchschnitt für 2027, kein einheitlicher Kassensatz"
       },
       {
         "value": "14,6 Prozent",
         "label": "allgemeiner Beitrag vor dem Zusatzbeitrag"
       },
       {
-        "value": "5.812,50 EUR",
-        "label": "monatliche Beitragsbemessungsgrenze 2026"
+        "value": "6.375 EUR",
+        "label": "monatliche Beitragsbemessungsgrenze 2027"
       }
     ],
     "text": "Der Zusatzbeitrag kommt zum allgemeinen Krankenversicherungsbeitrag hinzu und ist je Krankenkasse unterschiedlich.",
@@ -65,11 +65,11 @@ export const article = {
     },
     {
       "id": "durchschnitt",
-      "heading": "Wie hoch ist der Zusatzbeitrag 2026?",
+      "heading": "Wie hoch ist der Zusatzbeitrag 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Der amtliche durchschnittliche Zusatzbeitragssatz beträgt 2026 2,9 Prozent. Das bedeutet nicht, dass jede Krankenkasse genau diesen Satz erhebt. Für die üblichen Beiträge aus Beschäftigung oder gesetzlicher Rente gilt der individuelle Satz deiner Kasse. Den Durchschnitt legt das Bundesgesundheitsministerium für bestimmte gesetzliche Berechnungen fest."
+          "text": "Der amtliche durchschnittliche Zusatzbeitragssatz beträgt auch 2027 wieder 2,9 Prozent, genau wie 2026. Das bedeutet nicht, dass jede Krankenkasse genau diesen Satz erhebt. Für die üblichen Beiträge aus Beschäftigung oder gesetzlicher Rente gilt der individuelle Satz deiner Kasse. Den Durchschnitt legt das Bundesgesundheitsministerium für bestimmte gesetzliche Berechnungen fest."
         },
         {
           "type": "paragraph",
@@ -78,7 +78,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Ausgewählte Zusatzbeiträge 2026, amtliche Liste am 7. Oktober 2026",
+          "caption": "Ausgewählte Zusatzbeiträge 2027, amtliche Liste vom 1. Januar 2027",
           "head": [
             "Krankenkasse",
             "Zusatzbeitrag",
@@ -87,7 +87,7 @@ export const article = {
           "rows": [
             [
               "AOK Rheinland-Pfalz/Saarland",
-              "2,47 Prozent",
+              "2,68 Prozent",
               "Rheinland-Pfalz und Saarland"
             ],
             [
@@ -111,7 +111,7 @@ export const article = {
               "bundesweit"
             ]
           ],
-          "note": "Auswahl aus dem KassenBoost-Datensatz, am 07.10.2026 mit der Liste des GKV-Spitzenverbandes abgeglichen. Kein vollständiges Preisranking. Das Öffnungsgebiet ist Teil der Wahlmöglichkeit; weitere gesetzliche Wahlvoraussetzungen gelten ebenfalls."
+          "note": "Auswahl aus dem KassenBoost-Datensatz, Stand 01.01.2027 nach der Liste des GKV-Spitzenverbandes. Kein vollständiges Preisranking. Das Öffnungsgebiet ist Teil der Wahlmöglichkeit; weitere gesetzliche Wahlvoraussetzungen gelten ebenfalls."
         }
       ]
     },
@@ -171,7 +171,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für 2026 werden Einnahmen insgesamt höchstens bis 5.812,50 EUR im Monat beziehungsweise 69.750 EUR im Jahr berücksichtigt. Einkommen darüber erhöht den GKV-Beitrag nicht weiter. Arbeite beim Vergleich mit dem Betrag, der tatsächlich beitragspflichtig ist. Ein Nettogehalt oder der Umsatz einer selbstständigen Tätigkeit ist dafür keine passende Ersatzgröße. Bei mehreren Einkommensarten lass dir die Berechnungsgrundlage deiner Kasse erklären."
+          "text": "Für 2027 werden Einnahmen insgesamt höchstens bis 6.375 EUR im Monat beziehungsweise 76.500 EUR im Jahr berücksichtigt. 2026 lag diese Grenze noch bei 5.812,50 EUR im Monat. Wer mehr verdient, zahlt deshalb auch bei gleichem Zusatzbeitrag mehr. Einkommen darüber erhöht den GKV-Beitrag nicht weiter. Arbeite beim Vergleich mit dem Betrag, der tatsächlich beitragspflichtig ist. Ein Nettogehalt oder der Umsatz einer selbstständigen Tätigkeit ist dafür keine passende Ersatzgröße. Bei mehreren Einkommensarten lass dir die Berechnungsgrundlage deiner Kasse erklären."
         }
       ]
     },
@@ -185,7 +185,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Der tatsächliche Wechsel erfolgt weiterhin nach den zwei vollen folgenden Kalendermonaten. Bei einer im Oktober erklärten Wahl endet die bisherige Mitgliedschaft im regulären Beispiel Ende Dezember und die neue beginnt im Januar. Bis dahin gilt der Beitrag der bisherigen Kasse. Lass dir den Wechseltermin bestätigen, bevor du mit einem neuen Beitragsbetrag planst."
+          "text": "Der tatsächliche Wechsel erfolgt weiterhin nach den zwei vollen folgenden Kalendermonaten. Bei einer im Januar erklärten Wahl endet die bisherige Mitgliedschaft im regulären Beispiel Ende März und die neue beginnt im April. Bis dahin gilt der Beitrag der bisherigen Kasse. Lass dir den Wechseltermin bestätigen, bevor du mit einem neuen Beitragsbetrag planst."
         },
         {
           "type": "paragraph",
@@ -256,8 +256,8 @@ export const article = {
   {
     "icon": "document",
     "tone": "mint",
-    "title": "Günstigste Krankenkasse 2026: Welche passt zu dir?",
-    "text": "Günstigste Krankenkasse 2026 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
+    "title": "Günstigste Krankenkasse 2027: Welche passt zu dir?",
+    "text": "Günstigste Krankenkasse 2027 finden: Zusatzbeitrag, eigene Beitragsersparnis, nutzbare Zuschüsse und Service vergleichen. Mit Rechnung und klaren Grenzen.",
     "to": "/ratgeber/guenstigste-krankenkasse",
     "linkLabel": "Ratgeber lesen"
   },
@@ -285,7 +285,7 @@ export const article = {
     },
     {
       "question": "Sind 2,9 Prozent der Zusatzbeitrag jeder Krankenkasse?",
-      "answer": "Nein. 2,9 Prozent ist der amtliche Durchschnitt für 2026. Den für dich maßgeblichen individuellen Kassensatz findest du bei deiner Krankenkasse und in der amtlichen Liste."
+      "answer": "Nein. 2,9 Prozent ist der amtliche Durchschnitt für 2027. Den für dich maßgeblichen individuellen Kassensatz findest du bei deiner Krankenkasse und in der amtlichen Liste."
     },
     {
       "question": "Gilt das Sonderkündigungsrecht auch ohne Erhöhungsbrief?",
@@ -308,10 +308,11 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Regeln, aktuelle Beitragsstände und Leistungsbedingungen sind unten verlinkt. Beispielbeträge sind eigene Rechnungen mit ausdrücklich genannten Annahmen.",
     "items": [
+      { "label": "Sozialversicherungsrechengrößen-Verordnung 2027: Beitragsbemessungsgrenze", "publisher": "Gesetze im Internet, BMJV", "href": "https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html", "stand": "18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027", "accessedAt": "01.01.2027" },
       {
         "label": "SGB V § 242: Zusatzbeitrag",
         "publisher": "Gesetze im Internet, BMJV",
@@ -320,11 +321,11 @@ export const article = {
         "accessedAt": "07.10.2026"
       },
       {
-        "label": "Beiträge der gesetzlichen Krankenversicherung",
+        "label": "Durchschnittlicher Zusatzbeitragssatz 2027",
         "publisher": "Bundesministerium für Gesundheit",
-        "href": "https://www.bundesgesundheitsministerium.de/beitraege/seite",
-        "stand": "3. September 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt",
+        "stand": "Pressemitteilung vom 30.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 249: Tragung der Beiträge bei Beschäftigung",
@@ -337,15 +338,15 @@ export const article = {
         "label": "Aktuelle Krankenkassenliste und Öffnungsgebiete",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp",
-        "stand": "Listenstand 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Krankenkassenliste zum Download",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Listenstand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 175: Ausübung des Wahlrechts",

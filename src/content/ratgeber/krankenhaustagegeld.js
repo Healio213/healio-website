@@ -46,6 +46,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 8,
 
   listTitle: 'Krankenhaustagegeld: wie hoch, wie lange, auch bei Reha?',
@@ -62,7 +64,7 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'hospital',
     facts: [
-      { value: '10 EUR je Kliniktag', label: 'im SDK-Tarif Klinik 1-Bett (SP1), laut Produktseite' },
+      { value: '10 EUR je Kliniktag', label: 'im SDK-Tarif Klinik 1-Bett (SP1) an Tagen ohne Zuzahlung' },
       { value: '28 Tage im Jahr', label: 'so lange zahlst du höchstens die gesetzliche Zuzahlung' },
       { value: 'je nach Tarif', label: 'ob ein Tagegeld bei Reha zahlt, steht in den Bedingungen' },
     ],
@@ -93,15 +95,15 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Das legt der Tarif fest. In den Quellen dieser Seite steht kein Marktdurchschnitt für den Tagessatz, deshalb nennen wir keine Spanne. Konkret ist die Produktseite von Healio: Der SDK-Tarif Klinik 1-Bett (SP1) übernimmt die gesetzliche Zuzahlung von 10 EUR je Kliniktag, an Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld.',
+          text: 'Das legt der Tarif fest. In den Quellen dieser Seite steht kein Marktdurchschnitt für den Tagessatz, deshalb nennen wir keine Spanne. Ein konkretes Beispiel: Der SDK-Tarif Klinik 1-Bett (SP1) übernimmt die gesetzliche Zuzahlung im Krankenhaus, 2027 also 15 EUR je Tag. An Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld.',
         },
         {
           type: 'paragraph',
-          text: 'Zum Vergleich die gesetzliche Zuzahlung. Wer das 18. Lebensjahr vollendet hat, zahlt im Krankenhaus 10 EUR je Kalendertag, längstens für 28 Tage im Kalenderjahr (§ 39 Abs. 4 SGB V). Das sind höchstens 280 EUR im Jahr. Kinder und Jugendliche unter 18 zahlen nichts, ebenso Schwangere, die zur Entbindung ins Krankenhaus kommen (BMG, Ratgeber Krankenhaus).',
+          text: 'Zum Vergleich die gesetzliche Zuzahlung. Wer das 18. Lebensjahr vollendet hat, zahlt im Krankenhaus 15 EUR je Kalendertag, längstens für 28 Tage im Kalenderjahr (§ 39 Abs. 4 SGB V). Das sind höchstens 420 EUR im Jahr. Kinder und Jugendliche unter 18 zahlen nichts, ebenso Schwangere, die zur Entbindung ins Krankenhaus kommen (BMG, Ratgeber Krankenhaus).',
         },
         {
           type: 'paragraph',
-          text: 'Ab dem 01.01.2027 steigt dieser Betrag auf 15 EUR je Kalendertag, die Grenze von 28 Tagen bleibt. So steht es im neu gefassten § 61 SGB V (GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228).',
+          text: 'Bis Ende 2026 waren es 10 EUR je Kalendertag und höchstens 280 EUR im Jahr. Die Grenze von 28 Tagen ist gleich geblieben. Den neuen Betrag regelt § 61 SGB V (GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228).',
         },
       ],
     },
@@ -153,23 +155,22 @@ export const article = {
           type: 'costCard',
           title: 'Krankenhaus: wer was trägt, ein Rechenbeispiel',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit der gesetzlichen Zuzahlung von 10 EUR je Kalendertag und dem SDK-Tarif Klinik 1-Bett (SP1) nach der Produktseite: Der Tarif übernimmt die Zuzahlung, an Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld. Der Vertrag besteht schon, bevor der Aufenthalt feststeht.',
+          tariffLabel: 'Gerechnet mit der gesetzlichen Zuzahlung von 15 EUR je Kalendertag und dem SDK-Tarif Klinik 1-Bett (SP1): Der Tarif übernimmt die Zuzahlung, an Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld. Der Vertrag besteht schon, bevor der Aufenthalt feststeht.',
           caption: 'Kostenkarte: Zuzahlung im Krankenhaus mit und ohne Tarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['7 Tage im Krankenhaus, Erwachsener', 'die medizinisch notwendige Behandlung', 'Zuzahlung 70 EUR (7 mal 10 EUR)', 'Der Tarif übernimmt die 70 EUR Zuzahlung'],
-            ['35 Tage im Krankenhaus, Erwachsener', 'die medizinisch notwendige Behandlung', 'Zuzahlung 280 EUR (28 mal 10 EUR), danach keine mehr', 'Der Tarif übernimmt die 280 EUR und zahlt für die weiteren 7 Tage je 10 EUR Tagegeld, zusammen 350 EUR'],
-            ['7 Tage im Krankenhaus ab 01.01.2027', 'die medizinisch notwendige Behandlung', 'Zuzahlung 105 EUR (7 mal 15 EUR)', 'Was der SP1 ab 2027 übernimmt, regeln seine Bedingungen, die Produktseite nennt 10 EUR je Kliniktag'],
+            ['7 Tage im Krankenhaus, Erwachsener', 'die medizinisch notwendige Behandlung', 'Zuzahlung 105 EUR (7 mal 15 EUR)', 'Der Tarif übernimmt die 105 EUR Zuzahlung'],
+            ['35 Tage im Krankenhaus, Erwachsener', 'die medizinisch notwendige Behandlung', 'Zuzahlung 420 EUR (28 mal 15 EUR), danach keine mehr', 'Der Tarif übernimmt die 420 EUR und zahlt für die weiteren 7 Tage je 10 EUR Tagegeld, zusammen 490 EUR'],
             ['Stationäre Reha', 'Rentenversicherung oder Krankenkasse, mit eigener Zuzahlung', 'siehe Ratgeber Zuzahlung bei der Reha', 'Tagegeld bei Reha: nach den Tarifbedingungen, auf der Produktseite nicht angegeben'],
           ],
-          note: 'Rechenbeispiel, keine Preisangabe. Zuzahlung nach § 39 Abs. 4 und § 61 SGB V (10 EUR je Kalendertag, längstens 28 Tage). Ab 01.01.2027 gelten 15 EUR je Kalendertag nach § 61 SGB V in der Fassung des GKV-Beitragssatzstabilisierungsgesetzes (BGBl. 2026 I Nr. 228). Tarifleistung nach healio.de/stationaer, abgerufen am 07.10.2026. Annahmen: vollstationärer Aufenthalt, Vertrag schon vor dem Versicherungsfall, deine Belastungsgrenze ist noch nicht erreicht. Verbindlich sind die Tarifbedingungen.',
+          note: 'Rechenbeispiel, keine Preisangabe. Zuzahlung nach § 39 Abs. 4 und § 61 SGB V in der Fassung ab 01.01.2027 (15 EUR je Kalendertag, längstens 28 Tage). Tarifleistung nach den SDK-Bedingungen zum Tarif SP1, Stand 01.08.2025. Annahmen: vollstationärer Aufenthalt, Vertrag schon vor dem Versicherungsfall, deine Belastungsgrenze ist noch nicht erreicht. Verbindlich sind die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
           type: 'honest',
           heading: 'Ehrlich gesagt',
           items: [
-            { lead: 'Das Tagegeld im SP1 ist klein.', text: 'Mit 10 EUR je Kliniktag deckt der Tarif die heutige gesetzliche Zuzahlung, mehr nicht. Als Ersatz für entgangenes Einkommen taugt ein Krankenhaustagegeld nicht. Dafür gibt es das Krankentagegeld, über das die Verbraucherzentrale gesondert informiert.' },
+            { lead: 'Das Tagegeld im SP1 ist klein.', text: 'Der Tarif deckt die gesetzliche Zuzahlung, an Tagen ohne Zuzahlung sind es 10 EUR, mehr nicht. Als Ersatz für entgangenes Einkommen taugt ein Krankenhaustagegeld nicht. Dafür gibt es das Krankentagegeld, über das die Verbraucherzentrale gesondert informiert.' },
             { lead: 'Reha ist eine eigene Frage.', text: 'Ob ein Tagegeld bei Reha zahlt, hängt am Tarif. Die Musterbedingungen schließen Reha der gesetzlichen Träger aus, wenn der Tarif nichts anderes sagt, und die Produktseite macht dazu keine Angabe.' },
             { lead: 'Ein Tarif hilft nur für Neues.', text: 'Versicherungsfälle, die vor Versicherungsbeginn eingetreten sind, sind nicht versichert. Wer schon weiß, dass er bald ins Krankenhaus muss, kann auf diesem Weg nichts mehr erstatten lassen.' },
           ],
@@ -242,7 +243,7 @@ export const article = {
     {
       question: 'Wie hoch ist das Krankenhaustagegeld im SDK-Tarif Klinik 1-Bett?',
       answer:
-        'Laut Produktseite übernimmt der SP1 die gesetzliche Zuzahlung von 10 EUR je Kliniktag, an Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld. Für SP2 und SPU steht dort kein Tagegeld. Die Bedingungen im Antrag sind verbindlich.',
+        'Der SP1 übernimmt die gesetzliche Zuzahlung im Krankenhaus, 2027 also 15 EUR je Tag. An Tagen ohne Zuzahlung zahlt er 10 EUR Krankenhaustagegeld. Für SP2 und SPU steht auf der Produktseite kein Tagegeld. Die Bedingungen im Antrag sind verbindlich.',
     },
     {
       question: 'Zahlt das Krankenhaustagegeld auch bei einer Reha?',
@@ -252,7 +253,7 @@ export const article = {
     {
       question: 'Wie viele Tage zahle ich im Krankenhaus die gesetzliche Zuzahlung?',
       answer:
-        'Als Erwachsener zahlst du 10 EUR je Kalendertag, längstens für 28 Tage im Kalenderjahr. Was du im selben Jahr schon für eine Anschlussreha gezahlt hast, an die Krankenkasse oder die Rentenversicherung, wird angerechnet. Ab 01.01.2027 sind es 15 EUR je Kalendertag, so steht es im neu gefassten § 61 SGB V.',
+        'Als Erwachsener zahlst du seit dem 1. Januar 2027 15 EUR je Kalendertag, längstens für 28 Tage im Kalenderjahr. Was du im selben Jahr schon für eine Anschlussreha gezahlt hast, an die Krankenkasse oder die Rentenversicherung, wird angerechnet. Bis Ende 2026 waren es 10 EUR je Kalendertag.',
     },
     {
       question: 'Ist ein Krankenhaustagegeld notwendig?',
@@ -304,15 +305,15 @@ export const article = {
         label: 'SGB V § 39 Krankenhausbehandlung, Absatz 4',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__39.html',
-        stand: 'Fassung vor dem 01.01.2027',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 61 Zuzahlungen',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__61.html',
-        stand: 'Fassung vor dem 01.01.2027',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Ratgeber Krankenhaus, Abschnitt 2.4 Kosten des Krankenhausaufenthaltes',
@@ -348,7 +349,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Produktseite. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Produktseite. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

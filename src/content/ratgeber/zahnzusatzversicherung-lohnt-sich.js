@@ -46,8 +46,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
-  updatedAt: '2026-10-27',
-  updatedAtLabel: '27. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
   listTitle: 'Lohnt sich eine Zahnzusatzversicherung? Rechnung statt Bauchgefühl',
@@ -64,7 +64,7 @@ export const article = {
     title: 'Das Wichtigste in Kürze',
     icon: 'weighing',
     facts: [
-      { value: '60 Prozent', label: 'Festzuschuss der Kasse, bei Bewilligung bis Ende 2026' },
+      { value: '50 Prozent', label: 'Festzuschuss der Kasse, bei Bewilligung ab 2027' },
       { value: 'bis 1.000 EUR', label: 'erstattet die UKV im ersten Kalenderjahr (Zahnstaffel)' },
       { value: '2 Jahre', label: 'zurück zählt, was angeraten oder geplant wurde' },
     ],
@@ -81,7 +81,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Eine Zahnzusatzversicherung zahlt einen Teil dessen, was bei Zahnbehandlungen nach der Kasse an dir hängen bleibt. Die gesetzlichen Kassen übernehmen beim Zahnersatz nur einen relativ geringen Teil der Kosten, sie zahlen Zuschüsse dazu. Bis Ende 2026 bewilligte Festzuschüsse betragen 60 Prozent der Regelversorgung, mit lückenlosem Bonusheft 70 oder 75 Prozent. Ab dem 01.01.2027 gelten für neu bewilligte Zuschüsse 50, 60 und 65 Prozent.',
+          text: 'Eine Zahnzusatzversicherung zahlt einen Teil dessen, was bei Zahnbehandlungen nach der Kasse an dir hängen bleibt. Die gesetzlichen Kassen übernehmen beim Zahnersatz nur einen relativ geringen Teil der Kosten, sie zahlen Zuschüsse dazu. Seit dem 1. Januar 2027 beträgt der Festzuschuss 50 Prozent der Regelversorgung, mit lückenlosem Bonusheft 60 oder 65 Prozent. Bis Ende 2026 waren es 60, 70 und 75 Prozent.',
         },
         {
           type: 'paragraph',
@@ -127,27 +127,27 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Drei Fälle mit den Werten der Festzuschuss-Richtlinie für 2026. Die Krone und die Brücke sind Regelversorgung (398,39 und 921,60 EUR). Beim Implantat rechnet die Karte mit 2.500 EUR, der Mitte der Spanne der Verbraucherzentrale. Die Kasse zahlt dort den Festzuschuss für die Lücke, die vor dem Implantat bestand.',
+          text: 'Drei Fälle mit den Werten der Festzuschuss-Richtlinie für 2027. Die Krone und die Brücke sind Regelversorgung (412,03 und 953,10 EUR). Beim Implantat rechnet die Karte mit 2.500 EUR, der Mitte der Spanne der Verbraucherzentrale. Die Kasse zahlt dort den Festzuschuss für die Lücke, die vor dem Implantat bestand.',
         },
         {
           type: 'costCard',
           title: 'Krone, Brücke und Implantat: Eigenanteil mit und ohne Zahntarif',
           icon: 'calculator',
           tariffLabel: 'Gerechnet mit UKV ZahnPRIVAT 100 im ersten Kalenderjahr: Kasse und Tarif zahlen zusammen 100 % der erstattungsfähigen Kosten, auch wenn die Kasse nicht vorleistet. Die Zahnstaffel begrenzt die Erstattung im ersten Kalenderjahr auf bis zu 1.000 EUR. Der Zahn ging erst nach Vertragsbeginn verloren, bei Vertragsbeginn war nichts angeraten oder geplant, außer in der letzten Zeile.',
-          caption: 'Kostenkarte: drei Fälle ohne Bonusheft, Festzuschuss bis 31.12.2026',
+          caption: 'Kostenkarte: drei Fälle ohne Bonusheft, Festzuschuss bei Bewilligung ab 01.01.2027',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Metallkrone, Regelversorgung (398,39 EUR)', '239,03 EUR', '159,36 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Brücke für einen fehlenden Zahn, Regelversorgung (921,60 EUR)', '552,96 EUR', '368,64 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
-            ['Einzelzahn-Implantat für 2.500 EUR', '552,96 EUR', '1.947,04 EUR', '947,04 EUR, der Tarif erstattet im ersten Kalenderjahr 1.000 EUR (Zahnstaffel)'],
-            ['Krone in den letzten 2 Jahren vor Abschluss angeraten', '239,03 EUR', '159,36 EUR', 'Nicht versichert, 159,36 EUR bleiben bei dir'],
+            ['Metallkrone, Regelversorgung (412,03 EUR)', '206,02 EUR', '206,01 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Brücke für einen fehlenden Zahn, Regelversorgung (953,10 EUR)', '476,55 EUR', '476,55 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
+            ['Einzelzahn-Implantat für 2.500 EUR', '476,55 EUR', '2.023,45 EUR', '1.023,45 EUR, der Tarif erstattet im ersten Kalenderjahr 1.000 EUR (Zahnstaffel)'],
+            ['Krone in den letzten 2 Jahren vor Abschluss angeraten', '206,02 EUR', '206,01 EUR', 'Nicht versichert, 206,01 EUR bleiben bei dir'],
           ],
-          note: 'Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2026, Befunde 1.1 und 2.1, 60 Prozent. Implantatkosten: Mitte der Spanne 1.500 bis 3.500 EUR (Verbraucherzentrale, Stand 01.07.2024), ohne Knochenaufbau. Eigenanteil ist eigene Rechnung. Annahmen: Rechnung gleich Regelversorgung, alle Kosten erstattungsfähig, kein Bonusheft, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.',
+          note: 'Beispiel, keine Preisangabe. Regelversorgung und Festzuschuss: G-BA, Festzuschuss-Richtlinie, Beträge ab 01.01.2027, Befunde 1.1 und 2.1, 50 Prozent. Implantatkosten: Mitte der Spanne 1.500 bis 3.500 EUR (Verbraucherzentrale, Stand 01.07.2024), ohne Knochenaufbau. Eigenanteil ist eigene Rechnung. Annahmen: Rechnung gleich Regelversorgung, alle Kosten erstattungsfähig, kein Bonusheft, kein Härtefall. Tarif nach den Unterlagen auf healio.de/zahn, verbindlich sind die Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
         {
           type: 'paragraph',
-          text: 'Bei der Krone bleiben 159,36 EUR, bei der Brücke 368,64 EUR, beim Implantat knapp 1.950 EUR. Das ist der Betrag, den ein Tarif dir höchstens abnehmen kann. Er steht den Beiträgen gegenüber, die du bis dahin zahlst.',
+          text: 'Bei der Krone bleiben 206,01 EUR, bei der Brücke 476,55 EUR, beim Implantat knapp 1.950 EUR. Das ist der Betrag, den ein Tarif dir höchstens abnehmen kann. Er steht den Beiträgen gegenüber, die du bis dahin zahlst.',
         },
       ],
     },
@@ -357,18 +357,18 @@ export const article = {
         accessedAt: '07.10.2026',
       },
       {
-        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2026, Befunde 1.1 und 2.1',
+        label: 'Festzuschuss-Richtlinie, Beträge gültig ab 1. Januar 2027, Befunde 1.1 und 2.1',
         publisher: 'Gemeinsamer Bundesausschuss (G-BA)',
-        href: 'https://www.g-ba.de/downloads/62-492-4045/FZ-RL_2025-12-05_iK-2026-01-01.pdf',
-        stand: 'geändert 05.12.2025, in Kraft 01.01.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.g-ba.de/downloads/39-261-8221/2026-12-17_FZ-RL_Anpassung-Betraege_01-01-2027.pdf',
+        stand: 'Beschluss vom 17.12.2026, in Kraft seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 55 Leistungsanspruch auf Festzuschüsse beim Zahnersatz',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__55.html',
-        stand: 'Fassung bis 31.12.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'GKV-Beitragssatzstabilisierungsgesetz, BGBl. 2026 I Nr. 228',

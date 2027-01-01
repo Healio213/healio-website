@@ -11,6 +11,8 @@ export const article = {
   "metaDescription": "Was die AOK für Brillengläser zahlt: Voraussetzungen für Kinder und Erwachsene, regionale Zuschüsse, Zuzahlung und Kosten vor dem Kauf.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 9,
   "listTitle": "AOK und Brille: Zuschuss und Kassenleistung",
   "listTeaser": "Die AOK übernimmt medizinisch notwendige Brillengläser im gesetzlichen Leistungsumfang, wenn du die Voraussetzungen für Sehhilfen erfüllst. Zusätzliche Zuschüsse richten sich nach der Satzung deiner regionalen AOK und können besondere Bedingungen haben. Entscheidend sind dein Alter, der ärztlich bestimmte Bedarf und der vorgesehene Kostenweg. Hier erfährst du, welche Kosten du vor der Bestellung getrennt prüfen solltest.",
@@ -132,7 +134,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Bei einer gesetzlichen Hilfsmittelversorgung beträgt die Zuzahlung im Jahr 2026 für Erwachsene grundsätzlich zehn Prozent des Abgabepreises, mindestens fünf und höchstens zehn EUR, jedoch nicht mehr als die Kosten des Hilfsmittels. Diese Zuzahlung ist etwas anderes als ein höherer Preis für eine gewünschte Ausstattung. Ab 1. Januar 2027 gelten weiterhin zehn Prozent, aber mindestens 7,50 und höchstens 15 EUR. Die Grenze durch die tatsächlichen Hilfsmittelkosten bleibt bestehen."
+          "text": "Bei einer gesetzlichen Hilfsmittelversorgung beträgt die Zuzahlung im Jahr 2027 für Erwachsene grundsätzlich zehn Prozent des Abgabepreises, mindestens 7,50 und höchstens 15 EUR, jedoch nicht mehr als die Kosten des Hilfsmittels. Diese Zuzahlung ist etwas anderes als ein höherer Preis für eine gewünschte Ausstattung. Bis Ende 2026 waren es mindestens fünf und höchstens zehn EUR."
         },
         {
           "type": "paragraph",
@@ -337,7 +339,7 @@ export const article = {
         "label": "Gesetzliche Zuzahlungen",
         "publisher": "Sozialgesetzbuch V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__61.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": "§ 61 Satz 1, zusammen mit § 33 Abs. 8."
       },
       {
@@ -362,7 +364,7 @@ export const article = {
         "note": "Live-Sehhilfenbereich AP1 und zeitliche/vertragliche Grenzen; keine ältere zusätzliche Tarifleistung übernommen."
       },
       {
-        "label": "Zuzahlungsänderung ab Januar 2027, Art. 1 Nr. 23 und Art. 8 Abs. 2",
+        "label": "Zuzahlungsänderung zum Januar 2027, Art. 1 Nr. 23 und Art. 8 Abs. 2",
         "publisher": "Bundesgesetzblatt 2026 I Nr. 228",
         "href": "https://www.recht.bund.de/bgbl/1/2026/228/regelungstext.pdf?__blob=publicationFile&v=1",
         "stand": "Gesetz vom 24. Juli 2026, Änderung ab 1. Januar 2027",
@@ -370,5 +372,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

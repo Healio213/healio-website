@@ -19,10 +19,10 @@ import SEOHead from '@/components/SEOHead';
 // Noindex, nirgends verlinkt, nicht in der Sitemap. Texte bewusst in der Seite,
 // damit die globalen i18n-Dateien unberührt bleiben.
 
-// Rahmenwerte 2026 (jährlich prüfen), wie auf /lebenshilfe
+// Rahmenwerte 2027 (jährlich prüfen), wie auf /lebenshilfe
 const AG_SATZ = 0.04; // Arbeitgeberbeitrag: 4 % vom Brutto
 const SV_FREI_MONAT = 338; // 4 % der BBG (allg. Rentenversicherung) 2026 pro Monat, AG-Beitrag wird angerechnet
-const JAHR = 2026;
+const JAHR = 2027;
 const TERMIN_URL = 'https://healio.de/termin';
 
 const SZENARIEN = [

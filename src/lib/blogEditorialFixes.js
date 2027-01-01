@@ -1,4 +1,5 @@
 import { applyBlogIkkBonus2027 } from './blogIkkBonus2027.js';
+import { applyBlogJahreswerte2027 } from './blogJahreswerte2027.js';
 
 const EDITORIAL_UPDATE_AT = '2026-09-02T00:00:00.000Z';
 
@@ -211,7 +212,7 @@ function replaceLiteralsDeep(value, replacements) {
 
 export function applyBlogEditorialFixes(article) {
   if (!article || typeof article !== 'object') return article;
-  return applyBlogIkkBonus2027(applyArticleFixes(article));
+  return applyBlogJahreswerte2027(applyBlogIkkBonus2027(applyArticleFixes(article)));
 }
 
 // Redaktionelle Korrekturen ohne die IKK-Ersetzung (für Prüfskripte).

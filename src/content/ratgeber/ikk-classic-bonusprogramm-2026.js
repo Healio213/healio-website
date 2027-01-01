@@ -55,8 +55,8 @@ export const article = {
 
   publishedAt: '2026-09-22',
   publishedAtLabel: '22. September 2026',
-  updatedAt: "2026-10-14",
-  updatedAtLabel: "14. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 8,
 
   listTitle: 'IKK classic Bonusprogramm 2026: Bonusheft, alle Positionen, Nachweise und Fristen',
@@ -312,9 +312,9 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Das muss gegengerechnet werden. Der Zusatzbeitrag der IKK classic liegt 2026 seit dem 1. August bei 3,85 Prozent, bis Ende Juli waren es 3,40 Prozent. Beide Werte nennt die Kasse auf ihrer ' },
+            { text: 'Das muss gegengerechnet werden. Der Zusatzbeitrag der IKK classic liegt 2027 unverändert bei 3,85 Prozent. Du findest ihn auf ihrer ' },
             { text: 'Seite zu den Beitragssätzen', href: 'https://www.ikk-classic.de/pk/rv/beitraege/beitragssaetze' },
-            { text: ' (abgerufen am 14.10.2026). Der Median der 34 bundesweit geöffneten Kassen liegt bei 3,625 Prozent, günstige Kassen aus demselben amtlichen Abzug darunter, etwa die TUI BKK mit 2,50 Prozent oder die hkk mit 2,59 Prozent.' },
+            { text: ' und in der amtlichen Liste des GKV-Spitzenverbands vom 01.01.2027. Der Median der 33 bundesweit geöffneten Kassen liegt dort bei 3,40 Prozent, günstige Kassen darunter, etwa die hkk mit 2,59 Prozent oder die TUI BKK mit 2,70 Prozent.' },
           ],
         },
         {
@@ -335,7 +335,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Wer den Geldbonus wählt, muss dieselbe Rechnung mit einem Drittel führen. Nicht eingerechnet sind Satzungsleistungen wie professionelle Zahnreinigung, Osteopathie oder homöopathische Arzneimittel.',
+          text: 'Wer den Geldbonus wählt, muss dieselbe Rechnung mit einem Drittel führen. Nicht eingerechnet sind Satzungsleistungen wie professionelle Zahnreinigung oder Osteopathie.',
         },
         {
           type: 'segments',

@@ -100,7 +100,7 @@ export default {
       { icon: 'beitrag', titel: 'Beitrag festlegen', text: 'Wir planen den Beitrag so, dass jede Kinderzulage voll ankommt, und nehmen einen vorhandenen Riestervertrag mit in den Blick.' },
     ],
     ablaufzeile: 'Sobald deine Familienrechnung bei uns ist, melden wir uns für den Vorabcheck.',
-    startzeile: 'Die neuen Verträge starten am 1. Januar 2027. Die Kinderzulage richtet sich nach den Beiträgen des jeweiligen Jahres.',
+    startzeile: 'Neue Verträge dürfen seit dem 1. Januar 2027 angeboten werden. Die Kinderzulage richtet sich nach den Beiträgen des jeweiligen Jahres.',
     knopfTermin: 'Familienrechnung vorab schicken',
     knopfRueckruf: 'Lieber einen Rückruf',
   },

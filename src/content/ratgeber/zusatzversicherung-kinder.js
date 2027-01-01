@@ -280,7 +280,7 @@ export const article = {
       {
         "icon": "family",
         "tone": "mint",
-        "title": "Familienversicherung 2026: Wer kann mitversichert sein?",
+        "title": "Familienversicherung 2027: Wer kann mitversichert sein?",
         "text": "Einkommensgrenzen, Kinder und Antrag bei der Krankenkasse verständlich prüfen.",
         "to": "/ratgeber/familienversicherung-krankenkasse",
         "linkLabel": "Ratgeber lesen"

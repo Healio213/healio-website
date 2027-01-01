@@ -38,8 +38,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
-  updatedAt: '2026-10-27',
-  updatedAtLabel: '27. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Zusatzversicherung Krankenhaus Einzelzimmer: was sie leistet und kostet',
@@ -174,16 +174,16 @@ export const article = {
           type: 'costCard',
           title: 'Einzelzimmer: wer was trägt, ein Rechenbeispiel',
           icon: 'calculator',
-          tariffLabel: 'Gerechnet mit fünf Berechnungstagen, der gesetzlichen Zuzahlung von 10 EUR je Kalendertag und den Zimmerpreisen der Preislisten (Einbettzimmer 70,64 EUR in Mainz und 199 EUR im Hochsauerland, Zweibettzimmer 28,87 und 99 EUR je Berechnungstag). Tarifleistung nach der Produktseite, die Erstattungshöhe regeln die Bedingungen. Der Vertrag besteht schon vor dem Versicherungsfall.',
+          tariffLabel: 'Gerechnet mit fünf Berechnungstagen, der gesetzlichen Zuzahlung von 15 EUR je Kalendertag und den Zimmerpreisen der Preislisten (Einbettzimmer 70,64 EUR in Mainz und 199 EUR im Hochsauerland, Zweibettzimmer 28,87 und 99 EUR je Berechnungstag). Tarifleistung nach der Produktseite, die Erstattungshöhe regeln die Bedingungen. Der Vertrag besteht schon vor dem Versicherungsfall.',
           caption: 'Kostenkarte: Einbettzimmer und Zweibettzimmer mit und ohne Tarif',
           head: ['Beispiel', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
-            ['Einbettzimmer nach einem Unfall', 'die Behandlung', 'Zimmer 353,20 bis 995 EUR, dazu Zuzahlung 50 EUR', 'SPU und SP1 bieten Ein- oder Zweibettzimmer nach einem Unfall'],
-            ['Einbettzimmer bei Krankheit', 'die Behandlung', 'Zimmer 353,20 bis 995 EUR, dazu Zuzahlung 50 EUR', 'SP1 bietet Ein- oder Zweibettzimmer, SP2 nur Zweibettzimmer, SPU leistet bei Krankheit nicht'],
-            ['Zweibettzimmer bei Krankheit', 'die Behandlung', 'Zimmer 144,35 bis 495 EUR, dazu Zuzahlung 50 EUR', 'SP2 und SP1 bieten das Zweibettzimmer'],
+            ['Einbettzimmer nach einem Unfall', 'die Behandlung', 'Zimmer 353,20 bis 995 EUR, dazu Zuzahlung 75 EUR', 'SPU und SP1 bieten Ein- oder Zweibettzimmer nach einem Unfall'],
+            ['Einbettzimmer bei Krankheit', 'die Behandlung', 'Zimmer 353,20 bis 995 EUR, dazu Zuzahlung 75 EUR', 'SP1 bietet Ein- oder Zweibettzimmer, SP2 nur Zweibettzimmer, SPU leistet bei Krankheit nicht'],
+            ['Zweibettzimmer bei Krankheit', 'die Behandlung', 'Zimmer 144,35 bis 495 EUR, dazu Zuzahlung 75 EUR', 'SP2 und SP1 bieten das Zweibettzimmer'],
             ['Behandlung steht bei Vertragsbeginn schon fest', 'die Behandlung', 'das Zimmer selbst', 'Bereits eingetretene Versicherungsfälle sind nicht versichert'],
           ],
-          note: 'Rechenbeispiel, keine Preisangabe. Eigene Rechnung: 5 mal 70,64 EUR, 5 mal 199 EUR, 5 mal 28,87 EUR und 5 mal 99 EUR, Zuzahlung 5 mal 10 EUR nach § 39 Abs. 4 SGB V. Zimmerpreise aus den Preislisten der Universitätsmedizin Mainz (Stand 01.01.2026) und des Klinikums Hochsauerland (Stand 2026, Kategorie 1), siehe Ratgeber Einzelzimmer im Krankenhaus. Tarife nach healio.de/stationaer, abgerufen am 07.10.2026. Annahmen: gesetzlich versichert, Erwachsener, Tarif schon vor dem Versicherungsfall abgeschlossen.',
+          note: 'Rechenbeispiel, keine Preisangabe. Eigene Rechnung: 5 mal 70,64 EUR, 5 mal 199 EUR, 5 mal 28,87 EUR und 5 mal 99 EUR, Zuzahlung 5 mal 15 EUR nach § 39 Abs. 4 und § 61 SGB V. Zimmerpreise aus den Preislisten der Universitätsmedizin Mainz (Stand 01.01.2026) und des Klinikums Hochsauerland (Stand 2026, Kategorie 1), siehe Ratgeber Einzelzimmer im Krankenhaus. Tarife nach healio.de/stationaer, abgerufen am 07.10.2026. Annahmen: gesetzlich versichert, Erwachsener, Tarif schon vor dem Versicherungsfall abgeschlossen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -313,7 +313,7 @@ export const article = {
     checkedAtLabel: '7. Oktober 2026',
     intro: 'Die Einordnung stammt von der Verbraucherzentrale und aus dem Gesetz, die Tarifaussagen und Beiträge von der Produktseite. Die gesetzliche Klinikwahl wurde am 27.10.2026 anhand von BMG und § 39 SGB V nachgeprüft; der übrige Quellenstand bleibt der 07.10.2026.',
     items: [
-      { label: 'Krankenhausbehandlung: Wahl und mögliche Mehrkosten, § 39 Absätze 1 und 2 SGB V', publisher: 'Gesetze im Internet', href: 'https://www.gesetze-im-internet.de/sgb_5/__39.html', stand: 'Geltende Fassung', accessedAt: '27.10.2026' },
+      { label: 'Krankenhausbehandlung: Wahl und mögliche Mehrkosten, § 39 Absätze 1 und 2 SGB V', publisher: 'Gesetze im Internet', href: 'https://www.gesetze-im-internet.de/sgb_5/__39.html', stand: 'Fassung ab 01.01.2027', accessedAt: '01.01.2027' },
       { label: 'Versorgung im Krankenhaus: freie Wahl unter zugelassenen Krankenhäusern', publisher: 'Bundesgesundheitsministerium', href: 'https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/versorgung-im-krankenhaus', stand: '03.09.2026', accessedAt: '27.10.2026' },
       {
         label: 'Zusatzversicherungen zur gesetzlichen Krankenversicherung: Sinnvoll oder nicht?',
@@ -340,8 +340,8 @@ export const article = {
         label: 'SGB V § 39 Krankenhausbehandlung, Absatz 4',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__39.html',
-        stand: 'Fassung vor dem 01.01.2027',
-        accessedAt: '07.10.2026',
+        stand: 'Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Entgelte für Wahlleistung Unterkunft nach § 17 KHEntgG',
