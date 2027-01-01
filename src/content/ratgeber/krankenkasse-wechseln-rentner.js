@@ -356,7 +356,7 @@ export const article = {
         "label": "SGB V § 53: Wahltarife",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__53.html",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "SGB V § 5: KVdR und Kinderanrechnung",
@@ -434,13 +434,13 @@ export const article = {
         "label": "GKV-Spitzenverband: aktuelle Kassenliste",
         "publisher": "GKV-Spitzenverband",
         "href": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "Barmer-Satzung: 38. Nachtrag, § 37",
+        "label": "Barmer: Satzung mit 39. bis 42. Nachtrag, § 37",
         "publisher": "Barmer-Satzung",
-        "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.barmer.de/ueberuns/barmer/satzungen-1003580",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Gesetz zur Reform der Notfallversorgung: Hinweis der Kasse vor einer Erhöhung",
@@ -462,5 +462,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zum Kassenwechsel nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer das Gesetz, die Satzung deiner Kasse und deine individuelle Versicherungssituation."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zum Kassenwechsel nach den genannten Quellen mit dem dort genannten Stand, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer das Gesetz, die Satzung deiner Kasse und deine individuelle Versicherungssituation."
 };

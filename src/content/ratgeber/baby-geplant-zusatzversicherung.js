@@ -74,6 +74,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 13,
 
   listTitle: 'Baby geplant: Klinikschutz vor der Schwangerschaft abschließen',
@@ -211,7 +213,7 @@ export const article = {
             { text: 'Alle Fristen für dein Baby stehen im Ratgeber ' },
             { text: 'Neugeborenes versichern', to: '/ratgeber/neugeborenes-versichern' },
             { text: ', was die Kassen rund um das Baby zahlen, im Ratgeber ' },
-            { text: 'Babybonus Krankenkasse 2026', to: '/ratgeber/babybonus-krankenkasse' },
+            { text: 'Babybonus Krankenkasse', to: '/ratgeber/babybonus-krankenkasse' },
             { text: '.' },
           ],
         },
@@ -361,7 +363,7 @@ export const article = {
             {
               icon: 'bonus',
               tone: 'mint',
-              title: 'Babybonus Krankenkasse 2026',
+              title: 'Babybonus Krankenkasse',
               text: 'Was die Kassen rund um Schwangerschaft und Baby zahlen.',
               to: '/ratgeber/babybonus-krankenkasse',
               linkLabel: 'Ratgeber lesen',
@@ -497,9 +499,9 @@ export const article = {
       {
         label: 'Satzung der IKK classic (Bonusprogramm, Zuschusswerte)',
         publisher: 'IKK classic',
-        href: 'https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf',
-        stand: '01.08.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf',
+        stand: '01.01.2027',
+        accessedAt: '01.01.2027',
         note: 'Die Zuschusswerte laut Satzung sind im IKK-Ratgeber von Healio durchgerechnet',
       },
       {

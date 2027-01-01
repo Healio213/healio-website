@@ -11,6 +11,8 @@ export const article = {
   "metaDescription": "Wann Akupunktur Kassenleistung ist: passende Diagnosen, Sitzungsgrenzen und Arztqualifikation. Mit TK-Bonusweg und Prüfung privater Kosten.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Akupunktur auf Krankenkasse: wann die Kasse zahlt",
   "listTeaser": "Die gesetzliche Krankenkasse übernimmt Körperakupunktur bei chronischen Schmerzen der Lendenwirbelsäule oder bei chronischen Kniegelenkschmerzen durch Gonarthrose, wenn die Beschwerden seit mindestens sechs Monaten bestehen. Dafür muss ein entsprechend qualifizierter Vertragsarzt behandeln; außerdem gelten Grenzen für Sitzungen und Behandlungszeiträume. Bei anderen Beschwerden oder einer Heilpraktikerrechnung brauchst du einen gesondert bestätigten Zuschuss oder eine passende private Vertragsleistung. Hier erfährst du, welche Voraussetzungen du vor dem Termin prüfen solltest.",
@@ -138,7 +140,7 @@ export const article = {
               "Konkrete Methode, Behandler und Rechnung prüfen lassen"
             ]
           ],
-          "note": "Quellen: G-BA, Methoden-Richtlinie Anlage I Nr. 12; TK-Satzung, Anlagen 2 und 4; Verbraucherzentrale. Abruf 07.10.2026. Keine privaten Behandlungspreise angesetzt."
+          "note": "Quellen: G-BA, Methoden-Richtlinie Anlage I Nr. 12; TK-Satzung, Anlagen 2 und 4; Verbraucherzentrale. TK-Satzung geprüft am 01.01.2027, die übrigen Quellen am 07.10.2026. Keine privaten Behandlungspreise angesetzt."
         },
         {
           "type": "paragraph",
@@ -285,8 +287,8 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Bei Akupunktur sind reguläre Kassenabrechnung, Bonuszuschuss und private Vertragsleistung verschiedene Kostenwege. Prüfe zuerst die anerkannte Diagnose und die Berechtigung der Praxis. Für eine private Rechnung brauchst du eine konkrete Leistungs- und Kostenprüfung.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Originalquellen und Leistungsregeln für diesen Entwurf direkt gelesen. Eigene Rechenbeispiele sind ausdrücklich als Annahmen gekennzeichnet.",
     "items": [
       {
@@ -306,9 +308,9 @@ export const article = {
       {
         "label": "Satzung der Techniker Krankenkasse",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/f12d255c99f0c1b3194ebb217d31aa4f/tk-satzung-data.pdf",
-        "accessedAt": "2026-10-07",
-        "note": "130. Nachtrag, Stand 17.04.2026; Bonusbedingungen und Akupunktur im Leistungskatalog."
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "accessedAt": "2027-01-01",
+        "note": "Stand 01.10.2026, dazu 131. bis 134. Nachtrag; Bonusbedingungen und Akupunktur im Leistungskatalog."
       },
       {
         "label": "Ambulante Zusatzversicherung bei Healio",

@@ -77,7 +77,7 @@ const RELATED_LINKS = {
   'gesundheitsbudget-3000-euro': [
     { href: '/ambulant', label: 'Bis zu 3.000 EUR Gesundheitsbudget prüfen' },
     { href: '/kassenbonus', label: 'Kassenbonus verständlich erklärt' },
-    { href: '/ratgeber/ikk-classic-bonusprogramm-2026', label: 'IKK classic Bonusprogramm 2026 erklärt' },
+    { href: '/ratgeber/ikk-classic-bonusprogramm-2026', label: 'IKK classic Bonusprogramm erklärt' },
   ],
   'naturheilkunde-krankenkasse-2026': [
     { href: '/ambulant', label: 'Naturheilkunde mit Zusatzschutz absichern' },

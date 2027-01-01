@@ -171,7 +171,7 @@ test('Sichtbare Texte kommen wortgleich aus dem Seitenplan', () => {
   assert.equal(seite.passt.anderer.to, '/ambulant');
   assert.equal(seite.passt.anderer.label, 'Alle Leistungen des Tarifs Ambulant ansehen');
   assert.equal(seite.quellen.length, 8);
-  assert.equal(seite.pruefstand, 'Prüfstand 13.11.2026, Kassensatzungen 09.11.2026');
+  assert.equal(seite.pruefstand, 'Prüfstand 13.11.2026, Kassensatzungen 01.01.2027');
   assert.equal(seite.rueckruf.ueberschrift, 'Lieber kurz sprechen?');
   assert.equal(seite.rueckruf.text, 'Schick uns Vorname und Telefonnummer. Wir rufen dich an und rechnen deinen Fall mit dir durch.');
   assert.equal(seite.andereWege.to, '/ambulant');

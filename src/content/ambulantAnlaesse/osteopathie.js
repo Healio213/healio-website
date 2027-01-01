@@ -243,7 +243,7 @@ const inhalt = {
     { ids: ['preisAok', 'preisVod'], wofuer: 'Preise je Sitzung' },
     { ids: ['vvg19'], wofuer: 'Fragen im Antrag' },
   ],
-  pruefstand: 'Prüfstand 13.11.2026, Kassensatzungen 09.11.2026',
+  pruefstand: 'Prüfstand 13.11.2026, Kassensatzungen 01.01.2027',
 
   rueckruf: {
     ueberschrift: 'Lieber kurz sprechen?',

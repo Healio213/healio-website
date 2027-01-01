@@ -7,21 +7,22 @@
  * mit Link auf zahnzusatzversicherung-laufende-behandlung. Werte zu ZAHN Sofort aus dieser Seite:
  * Besondere Bedingungen B 261005 (Ziffer 3.1: 1.500 EUR, höchstens 750 EUR je Kalenderjahr;
  * abgeschlossen ist eine Behandlung, die in Rechnung gestellt wurde), Annahmerichtlinien B 333546.
+ * 01.01.2027: alle elf Satzungen in der Fassung 2027 geprüft; geändert hat sich nur Bremen/Bremerhaven (§ 10i, 60 auf 75 EUR je PZR, 56. Änderung).
  * Grenzen: Alle elf regionalen AOKs aufgenommen. Für BW keine Ablehnung aus einem fehlenden Satzungstreffer abgeleitet; Bonus und besondere Versorgungsverträge gesondert prüfen. Für Sachsen-Anhalt ist die aktuelle HTML-Fassung mit 52. Änderung maßgeblich; alte PDF mit 50. Änderung nicht als Quelle übernommen. Relevante PDF-Abschnitte aktuell gelesen, geteilte Töpfe berücksichtigt. Keine Behandlungsempfehlung und keine unbestätigten privaten PZR-Tarifwerte.
  */
 export const article = {
-  updatedAtLabel: "21. Oktober 2026",
-  updatedAt: "2026-10-21",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "aok-zahnreinigung",
   "kind": "ratgeber",
   "group": "zaehne",
-  "metaTitle": "AOK Zahnreinigung 2026: Zuschuss aller 11 AOKs | Healio",
-  "metaDescription": "AOK Zahnreinigung: Je nach Region zahlt deine AOK 35 bis 120 EUR im Jahr, Niedersachsen 80 Prozent. Mit Tabelle aller 11 AOKs, Altersgrenzen und Fristen.",
+  "metaTitle": "AOK Zahnreinigung 2027: Zuschuss aller 11 AOKs | Healio",
+  "metaDescription": "AOK Zahnreinigung: Je nach Region zahlt deine AOK 35 bis 150 EUR im Jahr, Niedersachsen 80 Prozent. Mit Tabelle aller 11 AOKs, Altersgrenzen und Fristen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 7,
   "listTitle": "AOK Zahnreinigung: Welche regionale AOK zahlt wie viel?",
-  "listTeaser": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 7. Oktober 2026.",
+  "listTeaser": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 1. Januar 2027.",
   "headline": "AOK Zahnreinigung: Welche regionale AOK zahlt wie viel?",
   "author": "frank-steinfurt",
   "toc": "auto",
@@ -42,7 +43,7 @@ export const article = {
       "label": "Zahn-Check ansehen"
     }
   },
-  "lead": "Deine nächste Zahnreinigung steht an und du willst wissen, was deine AOK dazugibt? Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 7. Oktober 2026.",
+  "lead": "Deine nächste Zahnreinigung steht an und du willst wissen, was deine AOK dazugibt? Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 1. Januar 2027.",
   "sections": [
     {
       "id": "regional",
@@ -69,7 +70,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "PZR-Zuschüsse der elf AOKs, geprüft am 7. Oktober 2026",
+          "caption": "PZR-Zuschüsse der elf AOKs, geprüft am 1. Januar 2027",
           "head": [
             "Regionale AOK",
             "Zuschuss und Voraussetzungen",
@@ -79,37 +80,37 @@ export const article = {
             [
               "Baden-Württemberg",
               "Bonus und besondere Versorgungsverträge vorab gesondert prüfen",
-              "Mehrleistungskatalog §§ 9 bis 14, 97. Änderung, 01.01.2026"
+              "Mehrleistungskatalog §§ 9 bis 14, 98. Änderung, 01.01.2027"
             ],
             [
               "Bayern",
               "Zwei PZR je Kalenderjahr, je bis 50 EUR; ab 15 Jahren; zugelassener Vertragszahnarzt",
-              "§ 10o Abs. 1 und 2, 71. Nachtrag, 27.02.2026"
+              "§ 10o Abs. 1 und 2, 72. Nachtrag, 01.01.2027"
             ],
             [
               "Bremen/Bremerhaven",
-              "Zwei PZR je Kalenderjahr, je bis 60 EUR; zum Erhalt bleibender Zähne; keine Altersgrenze genannt",
-              "§ 10i Abs. 1 bis 3, 55. Änderung, Stand 01.04.2026"
+              "Zwei PZR je Kalenderjahr, je bis 75 EUR; zum Erhalt bleibender Zähne; keine Altersgrenze genannt",
+              "§ 10i Abs. 1 bis 3, 56. Änderung, Stand 01.01.2027"
             ],
             [
               "Hessen",
               "Zwei PZR je Kalenderjahr, je bis 60 EUR; ab 18 Jahren",
-              "§ 16 Abs. 1 und 2, Lesefassung 01.07.2026"
+              "§ 16 Abs. 1 und 2, Lesefassung 01.01.2027"
             ],
             [
               "Niedersachsen",
               "80 Prozent je Rechnung, bis zu zwei Behandlungen je Kalenderjahr; geteilter Jahrestopf von 500 EUR",
-              "§ 10g und § 10a Abs. 1, 142. Änderung, 10.03.2026"
+              "§ 10g und § 10a Abs. 1, 145. Änderung, 06.10.2026"
             ],
             [
               "Nordost",
               "Bis 50 EUR je Kalenderjahr, geteilt mit weiteren Zahnleistungen; Gesamtdeckel 218 EUR, bei Teiljahr gekürzt",
-              "§ 19h Abs. 1 und 4, § 19 Abs. 2 und 4, 52. Nachtrag, 01.07.2026"
+              "§ 19h Abs. 1 und 4, § 19 Abs. 2 und 4, 53. Nachtrag, 01.01.2027"
             ],
             [
               "NordWest",
               "Zwei PZR je Kalenderjahr, je bis 50 EUR; gemeinsamer Jahrestopf von 500 EUR für Mehrleistungen",
-              "§ 8b Abs. 1 und 2, § 8 Abs. 3 Nr. 3, 41. Nachtrag, 16.12.2025"
+              "§ 8b Abs. 1 und 2, § 8 Abs. 3 Nr. 3, 42. Nachtrag, 15.12.2026"
             ],
             [
               "PLUS",
@@ -132,14 +133,14 @@ export const article = {
               "§ 11l und § 11, 52. Änderung"
             ]
           ],
-          "note": "Die Jahresbeträge bei zwei Sitzungen ergeben rechnerisch bis 100 EUR aus zweimal 50 EUR, bis 120 EUR aus zweimal 60 EUR und bis 80 EUR aus zweimal 40 EUR. Gemeinsame Töpfe und tatsächlich entstandene Kosten bleiben maßgeblich."
+          "note": "Die Jahresbeträge bei zwei Sitzungen ergeben rechnerisch bis 150 EUR aus zweimal 75 EUR, bis 120 EUR aus zweimal 60 EUR, bis 100 EUR aus zweimal 50 EUR und bis 80 EUR aus zweimal 40 EUR. Gemeinsame Töpfe und tatsächlich entstandene Kosten bleiben maßgeblich."
         }
       ,
 {
   "type": "costCard",
   "title": "Kosten und Erstattung getrennt prüfen",
   "icon": "dental",
-  "caption": "PZR-Zuschüsse der elf AOKs, geprüft am 7. Oktober 2026",
+  "caption": "PZR-Zuschüsse der elf AOKs, geprüft am 1. Januar 2027",
   "head": [
     "Leistung",
     "Kasse zahlt",
@@ -155,7 +156,7 @@ export const article = {
     ],
     [
       "PZR bei der AOK Bremen/Bremerhaven",
-      "Zwei PZR je Kalenderjahr, je bis 60 EUR; zum Erhalt bleibender Zähne; keine Altersgrenze genannt",
+      "Zwei PZR je Kalenderjahr, je bis 75 EUR; zum Erhalt bleibender Zähne; keine Altersgrenze genannt",
       "Individuelle Rechnung abzüglich der tatsächlich bestätigten Kassenleistung.",
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ],
@@ -166,7 +167,7 @@ export const article = {
       "Erstattungsfähige Leistungen, Kassenanrechnung und Grenzen des bestehenden Vertrags prüfen; keine pauschale Erstattung zugesagt."
     ]
   ],
-  "note": "Die Jahresbeträge bei zwei Sitzungen ergeben rechnerisch bis 100 EUR aus zweimal 50 EUR, bis 120 EUR aus zweimal 60 EUR und bis 80 EUR aus zweimal 40 EUR. Gemeinsame Töpfe und tatsächlich entstandene Kosten bleiben maßgeblich."
+  "note": "Die Jahresbeträge bei zwei Sitzungen ergeben rechnerisch bis 150 EUR aus zweimal 75 EUR, bis 120 EUR aus zweimal 60 EUR, bis 100 EUR aus zweimal 50 EUR und bis 80 EUR aus zweimal 40 EUR. Gemeinsame Töpfe und tatsächlich entstandene Kosten bleiben maßgeblich."
 },
 ]
     },
@@ -233,7 +234,7 @@ export const article = {
           "items": [
             {
               "lead": "Stand kann sich ändern",
-              "text": "Die Übersicht beschreibt die am 7. Oktober 2026 gelesenen Satzungen. Für eine spätere Behandlung gilt die dann gültige Fassung."
+              "text": "Die Übersicht beschreibt die am 1. Januar 2027 gelesenen Satzungen. Für eine spätere Behandlung gilt die dann gültige Fassung."
             },
             {
               "lead": "Keine pauschale Addition",
@@ -354,86 +355,86 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Quellenstand und Leistungsgrenzen sind unten genannt. Satzungszuschuss, Bonus und private Zusatzversicherung werden getrennt betrachtet.",
     "items": [
       {
         "label": "AOK Baden-Württemberg: Satzung und PZR",
         "publisher": "AOK Baden-Württemberg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/baden-wuerttemberg/pdf/Satzung.pdf",
-        "stand": "97. Änderung, 01.01.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "98. Änderung, 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Bayern: Satzung und PZR",
         "publisher": "AOK Bayern",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf",
-        "stand": "71. Nachtrag, 27.02.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "72. Nachtrag, 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Bremen/Bremerhaven: Satzung und PZR",
         "publisher": "AOK Bremen/Bremerhaven",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/2026/PDF/55._%C3%84nderung_der_Satzung_Stand_01.04.2026.pdf",
-        "stand": "55. Änderung, Stand 01.04.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/56._%C3%84nderung_der_Satzung_Stand_01.01.2027.pdf",
+        "stand": "56. Änderung, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Hessen: Satzung und PZR",
         "publisher": "AOK Hessen",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/satzung-kv.pdf",
-        "stand": "Lesefassung 01.07.2026, 4. Nachtrag",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/Satzung_AOK_Hessen_KV_5.___6._Nachtrag_01.01.2027.pdf",
+        "stand": "Lesefassung 01.01.2027, 5. und 6. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Niedersachsen: Satzung und PZR",
         "publisher": "AOK Niedersachsen",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/niedersachsen/pdf/Satzung_AOK_Niedersachsen.pdf",
-        "stand": "142. Änderung, 10.03.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "145. Änderung vom 06.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Nordost: Satzung und PZR",
         "publisher": "AOK Nordost",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/aok-no-satzung-krankenkasse.pdf",
-        "stand": "52. Nachtrag, wirksam 01.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/Satzung_Krankenkasse_53._Nachtrag_01.01.2027_Final.pdf",
+        "stand": "53. Nachtrag, 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK NordWest: Satzung und PZR",
         "publisher": "AOK NordWest",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf",
-        "stand": "41. Nachtrag, 16.12.2025",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf",
+        "stand": "42. Nachtrag, 15.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK PLUS: Satzung und PZR",
         "publisher": "AOK PLUS",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf",
         "stand": "17.09.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Rheinland/Hamburg: Satzung und PZR",
         "publisher": "AOK Rheinland/Hamburg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf",
         "stand": "18. Nachtrag, 07.07.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Rheinland-Pfalz/Saarland: Satzung und PZR",
         "publisher": "AOK Rheinland-Pfalz/Saarland",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-pfalz-saarland/pdf/Satzung/Satzung_29072026.pdf",
         "stand": "aktuelle Datei Satzung_29072026.pdf",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Sachsen-Anhalt: Satzung und PZR",
         "publisher": "AOK Sachsen-Anhalt",
         "href": "https://www.deine-gesundheitswelt.de/die-aok/satzung/satzung-der-aok-sachsen-anhalt-die-gesundheitskasse",
-        "stand": "52. Änderung, Beschluss 16.12.2025, HTML-Lesefassung 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "52. Änderung, Beschluss 16.12.2025, HTML-Lesefassung 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Professionelle Zahnreinigung",

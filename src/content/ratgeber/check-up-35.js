@@ -295,9 +295,9 @@ export const article = {
       {
         "label": "TK-Bonus und Gesundheitsdividende, § 26 und Anlagen",
         "publisher": "Techniker Krankenkasse, Satzung",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "17. April 2026, mit 130. Nachtrag",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AP1-Vorsorgebereich und Leistungstöpfe",

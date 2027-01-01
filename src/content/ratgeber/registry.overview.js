@@ -38,35 +38,35 @@ export const RATGEBER_OVERVIEW = {
         {
           "slug": "ikk-classic-bonusprogramm-2026",
           "kind": "ratgeber",
-          "listTitle": "IKK classic Bonusprogramm 2026: Bonusheft, alle Positionen, Nachweise und Fristen",
+          "listTitle": "IKK classic Bonusprogramm 2027: Bonusheft, alle Positionen, Nachweise und Fristen",
           "listTeaser": "Jede bonusfähige Position mit Betrag, die Regeln für den dreifachen Zuschuss und die Gegenrechnung mit dem Zusatzbeitrag.",
           "readingTimeMinutes": 8
         },
         {
           "slug": "mkk-bonusprogramm-2026",
           "kind": "ratgeber",
-          "listTitle": "mkk Bonusprogramm 2026: alle Maßnahmen, Zuschuss zur Zusatzversicherung und Fristen",
-          "listTeaser": "Was die mkk laut Satzung je Maßnahme zahlt, wann der Vollständigkeitsbonus greift und wie bis zu 100 EUR Zuschuss in eine Zusatzversicherung fließen können.",
+          "listTitle": "mkk Bonusprogramm 2027: alle Maßnahmen, Zuschuss zur Zusatzversicherung und Fristen",
+          "listTeaser": "Was die mkk mit dem neuen meinBonus je Maßnahme zahlt, wie viel im Jahr zusammenkommt und wie bis zu 30 EUR Zuschuss in eine Zusatzversicherung fließen können.",
           "readingTimeMinutes": 8
         },
         {
           "slug": "aok-bonusprogramm-2026",
           "kind": "ratgeber",
-          "listTitle": "AOK Bonusprogramm 2026: alle elf AOKs mit Beträgen, Bonusheft und Fristen",
+          "listTitle": "AOK Bonusprogramm 2027: alle elf AOKs mit Beträgen, Bonusheft und Fristen",
           "listTeaser": "Welche AOK für dich zuständig ist, was sie je Maßnahme zahlt, bis wann du einreichst und wo der Bonus als Zuschuss in eine Zusatzversicherung fließen kann.",
           "readingTimeMinutes": 18
         },
         {
           "slug": "tk-bonusprogramm-2026",
           "kind": "ratgeber",
-          "listTitle": "TK Bonusprogramm 2026: Punkte, Gesundheitsdividende, Nachweise und Fristen",
+          "listTitle": "TK Bonusprogramm 2027: Punkte, Gesundheitsdividende, Nachweise und Fristen",
           "listTeaser": "Was jede Maßnahme laut Satzung an Punkten bringt, wofür du die doppelte Gesundheitsdividende einlösen kannst und wie sie den Beitrag einer Zusatzversicherung mittragen kann.",
           "readingTimeMinutes": 9
         },
         {
           "slug": "barmer-bonusprogramm-2026",
           "kind": "ratgeber",
-          "listTitle": "BARMER Bonusprogramm 2026: Maßnahmen, Punkte, Nachweise und Fristen",
+          "listTitle": "BARMER Bonusprogramm 2027: Maßnahmen, Punkte, Nachweise und Fristen",
           "listTeaser": "Was die BARMER laut Satzung je Maßnahme an Punkten gibt, wie der doppelte Zuschuss funktioniert und wie er den Beitrag einer Zusatzversicherung mitfinanzieren kann.",
           "readingTimeMinutes": 10
         },
@@ -294,7 +294,7 @@ export const RATGEBER_OVERVIEW = {
         {
           "slug": "babybonus-krankenkasse",
           "kind": "ratgeber",
-          "listTitle": "Babybonus Krankenkasse 2026: wer zahlt was",
+          "listTitle": "Babybonus Krankenkasse 2027: wer zahlt was",
           "listTeaser": "Was Krankenkassen rund um Schwangerschaft und Baby zahlen, mit Fundstelle in der Satzung, Musterrechnung und der Gegenrechnung mit dem Zusatzbeitrag.",
           "readingTimeMinutes": 11
         },

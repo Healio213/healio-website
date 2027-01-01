@@ -29,7 +29,7 @@ export const article = {
         "label": "Zahnersatz-Festzuschuss 2027 auf die Regelversorgungsbasis"
       },
       {
-        "value": "15 EUR",
+        "value": "30 EUR",
         "label": "Zweckzuschuss aus einer anerkannten Zahnvorsorgemaßnahme"
       },
       {
@@ -84,11 +84,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Ja. § 34 Absatz 8 der aktuellen IKK-Satzung nennt Beiträge für private Zusatzversicherungen einschließlich Krankenzusatzversicherungen als zuschussfähigen Zweck. Anerkannte Aktivitäten, Belege und tatsächlich entstandene Aufwendungen sind Voraussetzung. Der zweckgebundene Zuschuss wird nach dem Dreifachen der satzungsmäßigen Berechnungsgröße ermittelt und reicht höchstens bis zu deinen nachgewiesenen Aufwendungen. Die Mitgliedschaft allein erzeugt noch keinen Zuschuss."
+          "text": "Ja. § 34 Absatz 8 der aktuellen IKK-Satzung nennt Beiträge für private Zusatzversicherungen einschließlich Krankenzusatzversicherungen als zuschussfähigen Zweck. Anerkannte Aktivitäten, Belege und tatsächlich entstandene Aufwendungen sind Voraussetzung. Der zweckgebundene Zuschuss wird nach dem Dreifachen der satzungsmäßigen Berechnungsgröße ermittelt und reicht höchstens bis zu deinen nachgewiesenen Aufwendungen, im Jahr bis zu 500 EUR. Die Mitgliedschaft allein erzeugt noch keinen Zuschuss."
         },
         {
           "type": "paragraph",
-          "text": "Ein kleines Zahnbeispiel macht die Größenordnung verständlich: Eine nach der Satzung anerkannte Zahnvorsorgemaßnahme gehört zur Berechnungsgruppe mit 5 EUR. Für den zweckgebundenen Zuschuss werden daraus 5 mal 3, also 15 EUR. Das ist kein pauschaler Monatszuschuss und keine Zusage für jeden Kontrolltermin. Ob deine konkrete Maßnahme anerkannt wird und welche weiteren Aktivitäten zählen, prüft die Kasse anhand der geltenden Bedingungen."
+          "text": "Ein kleines Zahnbeispiel macht die Größenordnung verständlich: Eine nach der Satzung anerkannte Zahnvorsorgemaßnahme gehört zur Berechnungsgruppe mit 10 EUR. Für den zweckgebundenen Zuschuss werden daraus 10 mal 3, also 30 EUR. Das ist kein pauschaler Monatszuschuss und keine Zusage für jeden Kontrolltermin. Ob deine konkrete Maßnahme anerkannt wird und welche weiteren Aktivitäten zählen, prüft die Kasse anhand der geltenden Bedingungen."
         },
         {
           "type": "paragraph",
@@ -200,7 +200,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ein einzelner zweckgebundener Zahnvorsorgezuschuss von 15 EUR gleicht diese angenommene Jahresdifferenz nicht aus. Weitere Leistungen können den persönlichen Vergleich verändern, wenn du sie nutzt und die Voraussetzungen erfüllst. Rechne mit einem realistisch erreichbaren Zuschuss und berücksichtige deine derzeitige Kasse. Familienstatus, Einkommen und Versicherungsart können die Wirkung ändern. Du kannst deine Kasse auch behalten und unabhängig davon einen Zahnvertrag prüfen."
+          "text": "Ein einzelner zweckgebundener Zahnvorsorgezuschuss von 30 EUR gleicht diese angenommene Jahresdifferenz nicht aus. Weitere Leistungen können den persönlichen Vergleich verändern, wenn du sie nutzt und die Voraussetzungen erfüllst. Rechne mit einem realistisch erreichbaren Zuschuss und berücksichtige deine derzeitige Kasse. Familienstatus, Einkommen und Versicherungsart können die Wirkung ändern. Du kannst deine Kasse auch behalten und unabhängig davon einen Zahnvertrag prüfen."
         }
       ]
     },
@@ -307,16 +307,16 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Bei der IKK classic bleiben gesetzlicher Zahnersatz-Festzuschuss, zweckgebundener Bonus zum privaten Versicherungsbeitrag und die Erstattung aus dem Zahnvertrag getrennte Ansprüche. Für die Kassenwahl zählen der Zusatzbeitrag und die persönlich nutzbaren Leistungen.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Aktuelle Originalsatzung und neutrale Grundlagen direkt gelesen. Beitragsvergleich ausdrücklich als Hochrechnung unter Annahmen.",
     "items": [
       {
         "label": "IKK-Leistungen, Bonuszweck und Zusatzbeitrag",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Satzung Stand 01.08.2026, §§ 13a, 34 und 34j",
-        "accessedAt": "2026-10-07"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027, §§ 13a, 34 und 34j",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Gesetzlicher Zahnersatz und Beitragstragung",

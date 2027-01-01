@@ -48,7 +48,7 @@
  *     = kein Abschluss, Weisheitszähne nicht als fehlend angeben, Abrasionen
  *     und Schlifffacetten zählen als Zahnschmelzdefekt, in Behandlung
  *     versicherbar außer Parodontose, Parodontitis, Zahnschmelzdefekt.
- *   - IKK classic Satzung Stand 01.08.2026 § 34 Abs. 8 (Zuschuss für Beiträge
+ *   - IKK classic Satzung Stand 01.01.2027 § 34 Abs. 8 (Zuschuss für Beiträge
  *     zu Krankenzusatzversicherungen, dreifacher Wert, höchstens tatsächliche
  *     Kosten); Krankenkassenliste GKV-Spitzenverband vom 21.10.2026: IKK
  *     classic 3,85 %. IKK-Werte ab 2027 (bis zu 500 EUR, 400 bis 500 EUR) wie in
@@ -490,7 +490,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "Zahnzusatzversicherung sofort 2026",
+              "title": "Zahnzusatzversicherung sofort",
               "text": "Was ab Tag eins zahlt und wie Staffel und Sofortbaustein zusammenspielen.",
               "to": "/ratgeber/zahnzusatzversicherung-sofort-2026",
               "icon": "dental",
@@ -610,9 +610,9 @@ export const article = {
       {
         "label": "Satzung der IKK classic, § 34 Bonus für gesundheitsbewusstes Verhalten, Zuschuss zu Zusatzversicherungen",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Satzung Stand 01.08.2026",
-        "accessedAt": "21.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Krankenkassenliste mit Zusatzbeiträgen",

@@ -2,6 +2,8 @@
  * Welle B, Feld Krankenkasse und Bonus.
  * Satzung aktuell in Fassung 67. Nachtrag vom 01.09.2026 gelesen, Anlage § 25 vom 25.07.2026. Erklärung ausschließlich des zweckgebundenen Zuschusswegs. Keine frei verwendbare Zahlung, keine Tarifleistungen einer Zusatzversicherung. 500 EUR sind Gesamtgrenze dieses Zuschusses, nicht lediglich Sportausrüstung.
  * Quellen und Belege: dak-bonusprogramm-2026.belege.md, Abruf 07.10.2026.
+ * 01.01.2027: auf 2027 umgestellt. 70. Nachtrag Nr. 2: Geräte der Kategorie B müssen am Körper
+ * getragen werden. Punkte, Faktoren und Jahresgrenze unverändert. Adresse der Seite bleibt -2026.
  * 21.10.2026 (Auftrag Ratgeber-Zusatzversicherung stärken): Brücken-Absatz im Abschnitt
  * leistungen nach der Kategorie-A-Liste und ein Satz in der FAQ zu Heilpraktiker und Osteopathie.
  * Links auf heilpraktiker-kosten und heilpraktiker-zusatzversicherung. Tarifwerte aus den
@@ -10,19 +12,19 @@
  * Tabelle oben (Faktor 1,2), 500 EUR Jahresgrenze aus der Anlage zu § 25.
  */
 export const article = {
-  updatedAtLabel: "21. Oktober 2026",
-  updatedAt: "2026-10-21",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "dak-bonusprogramm-2026",
   "kind": "ratgeber",
   "group": "kasse-bonus",
-  "metaTitle": "DAK Bonusprogramm 2026: Punkte und Zuschüsse | Healio",
-  "metaDescription": "DAK Bonusprogramm 2026 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
+  "metaTitle": "DAK Bonusprogramm 2027: Punkte und Zuschüsse | Healio",
+  "metaDescription": "DAK Bonusprogramm 2027 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 7,
-  "listTitle": "DAK Bonusprogramm 2026: Wie nutzt du die Punkte?",
-  "listTeaser": "DAK Bonusprogramm 2026 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
-  "headline": "DAK Bonusprogramm 2026: Wie nutzt du die Punkte?",
+  "listTitle": "DAK Bonusprogramm 2027: Wie nutzt du die Punkte?",
+  "listTeaser": "DAK Bonusprogramm 2027 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
+  "headline": "DAK Bonusprogramm 2027: Wie nutzt du die Punkte?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -43,7 +45,7 @@ export const article = {
         "label": "maximales Alter von Maßnahme oder Rechnung beim Antrag"
       }
     ],
-    "text": "Im DAK Bonusprogramm 2026 sammelst du mit anerkannten Aktivitäten Punkte und kannst sie als zweckgebundenen Zuschuss zu Gesundheitsleistungen nutzen.",
+    "text": "Im DAK Bonusprogramm 2027 sammelst du mit anerkannten Aktivitäten Punkte und kannst sie als zweckgebundenen Zuschuss zu Gesundheitsleistungen nutzen.",
     "path": {
       "to": "/kassenbonus",
       "text": "Punkte gesammelt? Sieh, wofür du den Bonus nutzen kannst",
@@ -98,7 +100,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bei anerkannten Gesundheitsleistungen der Kategorie A wird der Punktwert mit dem Faktor 1,2 berechnet. Das entspricht einem Zuschusswert von 1,20 EUR je eingesetztem Punkt. Für geeignete Geräte zur Messung von Fitness- und Gesundheitsdaten gilt die Kategorie B mit dem Faktor zwei. Welche Verwendung passt, hängt von der konkreten Leistung und dem Nachweis ab."
+          "text": "Bei anerkannten Gesundheitsleistungen der Kategorie A wird der Punktwert mit dem Faktor 1,2 berechnet. Das entspricht einem Zuschusswert von 1,20 EUR je eingesetztem Punkt. Für am Körper getragene Geräte zur Messung von Fitness- und Gesundheitsdaten gilt die Kategorie B mit dem Faktor zwei. Welche Verwendung passt, hängt von der konkreten Leistung und dem Nachweis ab."
         },
         {
           "type": "table",
@@ -175,7 +177,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für die verdoppelte Verwendung bei Geräten gelten eigene Grenzen: Die DAK nennt Geräte zur Messung und Erfassung des Fitness- und Gesundheitsstatus ab zehn Jahren. Smartphones, Laptops, Tablets und PCs sind davon ausgenommen. Ein Produkt wird daher nicht allein durch eine installierte Gesundheits-App zum Gerät der Kategorie B."
+          "text": "Für die verdoppelte Verwendung bei Geräten gelten eigene Grenzen: Die DAK nennt Geräte zur Messung und Erfassung des Fitness- und Gesundheitsstatus ab zehn Jahren, die seit dem 70. Nachtrag am Körper getragen werden müssen. Smartphones, Laptops, Tablets und PCs sind davon ausgenommen. Ein Produkt wird daher nicht allein durch eine installierte Gesundheits-App zum Gerät der Kategorie B."
         },
         {
           "type": "paragraph",
@@ -260,14 +262,14 @@ export const article = {
               "linkLabel": "Zur Übersicht"
             },
             {
-              "title": "TK Bonusprogramm 2026",
+              "title": "TK Bonusprogramm 2027",
               "text": "Teilnahme und zweckgebundene Verwendung im TK-Programm.",
               "to": "/ratgeber/tk-bonusprogramm-2026",
               "icon": "document",
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "IKK classic Bonusprogramm 2026",
+              "title": "IKK classic Bonusprogramm 2027",
               "text": "Wie Maßnahmen und Zuschussbedingungen bei der IKK classic zählen.",
               "to": "/ratgeber/ikk-classic-bonusprogramm-2026",
               "icon": "document",
@@ -317,8 +319,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Beträge und Regeln wurden anhand der folgenden Originalquellen geprüft. Eigene Rechnungen sind im Text ausdrücklich gekennzeichnet.",
     "items": [
       {
@@ -326,21 +328,28 @@ export const article = {
         "publisher": "DAK-Gesundheit",
         "href": "https://caas.content.dak.de/caas/v1/media/227064/data/a7fdcf5826965a284c8e25e049c6dfbf/satzung-der-dak-gesundheit-vom-01-07-2016-in-der-fassung-67-nachtrag-stand-01-09-2026.pdf",
         "stand": "1. September 2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
+      },
+      {
+        "label": "70. Nachtrag zur Satzung, Änderung der Anlage zu § 25",
+        "publisher": "DAK-Gesundheit",
+        "href": "https://caas.content.dak.de/caas/v1/media/241170/data/b5cbca06cf6380684a2310782454d477/70.%20Nachtrag%20Satzung%20der%20DAK-Gesundheit%20vom%2001.07.2016%2C%20Bekanntmachung%20vom%2028.12.2026.pdf",
+        "stand": "bekannt gemacht am 28. Dezember 2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Anlage zu § 25: Punktetabelle und Gesundheitsleistungen",
         "publisher": "DAK-Gesundheit",
         "href": "https://caas.content.dak.de/caas/v1/media/224230/data/b3363239bea3a9d0e92d2b5cb2110299/anlage-zu-25-der-satzung-dak-g-bonusprogramm-stand-25-07-2026.pdf",
         "stand": "25. Juli 2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Aktueller Bonuspunktekatalog",
         "publisher": "DAK-Gesundheit",
         "href": "https://www.dak.de/dak/leistungen/bonusprogramm/bonuspunktekatalog_27306",
-        "stand": "1. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "2. November 2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Verwendung für besondere Gesundheitsleistungen",
@@ -360,8 +369,8 @@ export const article = {
         "label": "Gesetzliche Satzungsgrundlage für Bonusprogramme",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

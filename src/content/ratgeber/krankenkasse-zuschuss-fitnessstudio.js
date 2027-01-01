@@ -1,6 +1,7 @@
 /**
  * Welle B, Feld Krankenkasse und Bonus. Recherche: 07.10.2026.
  * Quellen: TK-Satzung Anlagen 2 und 4, TK-Kursinformation, TK-Einlösebedingungen und § 20 SGB V. Keine Studio- oder Fahrradpreise, keine Produktzusage für konkrete Uhren oder Räder.
+ * 01.01.2027: gegen die TK-Satzung mit 131. bis 134. Nachtrag und die TK-Seiten geprüft, Werte unverändert.
  * Einzelbelege und bewusste Grenzen: krankenkasse-zuschuss-fitnessstudio.belege.md.
  */
 
@@ -12,6 +13,8 @@ export const article = {
   "metaDescription": "Ein Zuschuss zum Fitnessstudio läuft häufig über den Kassenbonus. So unterscheidest du Mitgliedschaft, Präventionskurs, Fitnesstracker und Sportausrüstung.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Krankenkasse Zuschuss Fitnessstudio: was zählt und was nicht",
   "listTeaser": "Die Mitgliedschaft und ein zertifizierter Gesundheitskurs sind verschiedene Leistungen. Bei der TK kann die Gesundheitsdividende helfen.",
@@ -41,43 +44,43 @@ export const article = {
   },
   "lead": "Du trainierst im Studio und fragst dich, ob deine Krankenkasse etwas dazugibt? Hier steht, welche Wege es gibt und warum der Mitgliedsbeitrag selbst meist nicht dazugehört.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Regeln und Kassenbedingungen wurden für diesen Entwurf direkt in den verlinkten Quellen geprüft.",
     "items": [
       {
         "label": "TK-Satzung: Bonusbedingungen und Leistungskatalog",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/f12d255c99f0c1b3194ebb217d31aa4f/tk-satzung-data.pdf",
-        "accessedAt": "2026-10-07",
-        "note": "§ 26, Anlage 2 und Anlage 4"
+        "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
+        "accessedAt": "2027-01-01",
+        "note": "§ 26, Anlage 2 und Anlage 4, mit 131. bis 134. Nachtrag"
       },
       {
         "label": "Fitnessstudio und Kursgebühren",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/gesundheitskurse/kostenuebernahme-fitnessstudio-2004202",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
         "label": "Einlösen der Gesundheitsdividende",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/gesundheit-foerdern/digitale-gesundheit/tk-bonusprogramm/gesundheitsdividende-2010352",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
         "label": "Aktuelle Teilnahmebedingungen",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/unternehmensseiten/nutzungs-und-teilnahmebedingungen/teilnahmebedingungen-tk-bonusprogramm-2013132",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
         "label": "§ 20 SGB V: Prävention",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__20.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       }
     ]
@@ -155,7 +158,7 @@ export const article = {
               "Anerkennung vor dem Kauf konkret bei der Kasse klären"
             ]
           ],
-          "note": "Grundlage: TK-Satzung Anlage 4 und TK-Leistungsinformation zu Fitnessstudio-Kursen, Abruf 07.10.2026. Preise nennt der jeweilige Anbieter. Für Fahrradmodelle wird hier kein eigener Leistungskatalog erfunden."
+          "note": "Grundlage: TK-Satzung Anlage 4 und TK-Leistungsinformation zu Fitnessstudio-Kursen, Abruf 01.01.2027. Preise nennt der jeweilige Anbieter. Für Fahrradmodelle wird hier kein eigener Leistungskatalog erfunden."
         },
         {
           "type": "paragraph",
@@ -306,7 +309,7 @@ export const article = {
     }
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Studio-Mitgliedschaft, zertifizierter Präventionskurs und Bonusaktivität sind verschiedene Dinge. Bei der TK ermöglicht Anlage 4 einen zweckgebundenen Zuschuss zu anerkannten eigenen Fitnesskosten; dein Guthaben und deine nachgewiesene Ausgabe begrenzen die Erstattung.",
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 1. Januar 2027. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };
 
 export default article;

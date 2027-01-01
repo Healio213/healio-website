@@ -1,6 +1,7 @@
 /**
  * Welle C, Kasse/Bonus, CSV-Zeile 103. Quellen und Grenzen in gleichnamiger Belegdatei.
  * Geltende §§ 30 SGB IV, 53/65a/175/223/249 SGB V am 07.10.2026 gelesen.
+ * 01.01.2027: §§ 30 SGB IV, 53/65a/175/223/249 SGB V und TK-Anlagen 2 und 4 erneut gelesen, Aussagen unverändert.
  * Keine pauschale Unzulässigkeit aller Prämien behauptet: BAS-Grundsätze Rz.45a
  * betreffen konkret Wechselvorteile für Neumitglieder über beauftragte Anbieter;
  * Rz.35 betrifft tatsächliche Laienwerber, Rz.31 gekoppelte Halteprämien.
@@ -18,6 +19,8 @@ export const article = {
   "metaDescription": "Krankenkasse wechseln mit Prämie? Erfahre, wie sich Wechselversprechen, Gesundheitsbonus, Werberentschädigung und Wahltarif unterscheiden.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Wechselprämie: Welche Leistung steckt dahinter?",
   "listTeaser": "Gesundheitsbonus, Mitgliederwerbung und Wahltarif sind verschiedene Wege. Prüfe Voraussetzungen und Beitragskosten vor dem Wechsel.",
@@ -236,7 +239,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "DAK-Bonusprogramm 2026",
+              "title": "DAK-Bonusprogramm 2027",
               "text": "Ein konkretes Programm und seine Bedingungen einordnen.",
               "to": "/ratgeber/dak-bonusprogramm-2026",
               "icon": "document",
@@ -294,8 +297,8 @@ export const article = {
         "label": "Gesetzlicher Aufgabenrahmen und Mittelverwendung",
         "publisher": "SGB IV",
         "href": "https://www.gesetze-im-internet.de/sgb_4/__30.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Wettbewerbsgrundsätze, insbesondere Rz. 31, 35 und 45a",
@@ -315,22 +318,22 @@ export const article = {
         "label": "Bonus für gesundheitsbewusstes Verhalten",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "TK-Gesundheitsdividende, Anlage 2 und Leistungskatalog Anlage 4",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/f12d255c99f0c1b3194ebb217d31aa4f/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17. April 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
+        "stand": "Satzung mit 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Wahltarife und Mindestbindungen",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__53.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Selbstbehalt, Beitragsrückerstattung und Bindung",
@@ -343,22 +346,22 @@ export const article = {
         "label": "Hälftige Beitragstragung im regulären Beschäftigtenfall",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__249.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Beitragspflichtige Einnahmen und Beitragsbemessungsgrenze",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__223.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Kassenbindung, Fristen und elektronische Meldung",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zusatzbeitrag, Service und freiwillige Kassenleistungen vergleichen",
@@ -369,7 +372,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };
 
 export default article;

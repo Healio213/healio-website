@@ -1,4 +1,6 @@
 // Faktenprüfung: 7. Oktober 2026. Originalquellen und Claimnachweise in der zugehörigen .belege.md.
+// 01.01.2027: auf die Neufassung der Satzung zum 01.01.2027 umgestellt (§§ 22 bis 26 statt 14 bis 14d, § 14 Abs. 11
+// bis 13 statt § 12). Alle Beträge gleich, Nichtraucher-Nachweis gestrichen, Arbeitnehmerbonus mit Frist 31.03.
 // Sperrlisten-Kandidat für Google Ads/Analytics: Schwangerschaft und Kindervorsorge im Familienbonus.
 // 21.10.2026 (Auftrag Ratgeber-Zusatzversicherung stärken): Brücken-Absatz für Familien im Abschnitt
 // zuschuss, Links auf familienzimmer-krankenhaus und heilpraktiker-zusatzversicherung. Werte wie auf
@@ -11,14 +13,14 @@ export const article = {
   "slug": "bkk-firmus-bonusprogramm-2026",
   "kind": "ratgeber",
   "group": "kasse-bonus",
-  "metaTitle": "BKK firmus Bonusprogramm 2026: Beträge, Bonusheft, Frist | Healio",
-  "metaDescription": "BKK firmus Bonusprogramm 2026: 30 EUR für Verhalten, 5 EUR je Vorsorge, Familienbonus und Fristen. Mit Nachweisen und einer ehrlichen Gegenrechnung.",
+  "metaTitle": "BKK firmus Bonusprogramm 2027: Beträge, Bonusheft, Frist | Healio",
+  "metaDescription": "BKK firmus Bonusprogramm 2027: 30 EUR für Verhalten, 5 EUR je Vorsorge, Familienbonus und Fristen. Mit Nachweisen und einer ehrlichen Gegenrechnung.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 9,
-  "listTitle": "BKK firmus Bonusprogramm 2026: Beträge, Bonusheft und Fristen",
+  "listTitle": "BKK firmus Bonusprogramm 2027: Beträge, Bonusheft und Fristen",
   "listTeaser": "Was die BKK firmus laut Satzung zahlt, wie das Bonusheft funktioniert und was ein günstiger Zusatzbeitrag im Vergleich ausmacht.",
-  "headline": "BKK firmus Bonusprogramm 2026: Beträge, Bonusheft und Fristen",
+  "headline": "BKK firmus Bonusprogramm 2027: Beträge, Bonusheft und Fristen",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -32,11 +34,11 @@ export const article = {
       },
       {
         "value": "5 EUR",
-        "label": "je Vorsorgemaßnahme, ohne Mindestanzahl (§ 14a)"
+        "label": "je Vorsorgemaßnahme, ohne Mindestanzahl (§ 23)"
       },
       {
-        "value": "31.03.2027",
-        "label": "Frist für Verhalten und Vorsorge des Jahres 2026"
+        "value": "31.03.2028",
+        "label": "Frist für Verhalten und Vorsorge des Jahres 2027"
       }
     ],
     "text": "Die BKK firmus überweist den erreichten Versichertenbonus nach dem Antrag auf dein Konto. Ein zweckgebundener Zuschuss zum Beitrag einer Zusatzversicherung ist bei diesen Bonusprogrammen nicht vorgesehen.",
@@ -46,19 +48,19 @@ export const article = {
       "label": "Zum Kassenbonus-Vergleich"
     }
   },
-  "lead": "Die BKK firmus zahlt 30 EUR, wenn du drei Maßnahmen in einem Kalenderjahr erfüllst und mindestens Sport oder ein Präventionskurs dabei ist. Für jede anerkannte Vorsorgemaßnahme gibt es 5 EUR. Beide Programme haben für 2026 die Antragsfrist 31. März 2027. Der Familienbonus und die betriebliche Gesundheitsförderung haben zusätzliche Voraussetzungen; ein Beitragszuschuss für eine Zusatzversicherung ist bei den Versichertenboni nicht geregelt.",
+  "lead": "Die BKK firmus zahlt 30 EUR, wenn du drei Maßnahmen in einem Kalenderjahr erfüllst und mindestens Sport oder ein Präventionskurs dabei ist. Für jede anerkannte Vorsorgemaßnahme gibt es 5 EUR. Beide Programme haben für 2027 die Antragsfrist 31. März 2028. Der Familienbonus und die betriebliche Gesundheitsförderung haben zusätzliche Voraussetzungen; ein Beitragszuschuss für eine Zusatzversicherung ist bei den Versichertenboni nicht geregelt.",
   "sections": [
     {
       "id": "ueberblick",
-      "heading": "Wie funktioniert das BKK firmus Bonusprogramm 2026?",
+      "heading": "Wie funktioniert das BKK firmus Bonusprogramm 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Das Programm läuft kalenderjährlich vom 01.01. bis zum 31.12. (§ 14 Abs. IV und § 14a Abs. V der Satzung). Du kannst auch unterjährig einsteigen und sammelst in dieser Zeit deine Nachweise. Ausgezahlt wird nur einmal abschließend für das jeweilige Kalenderjahr. Die BKK firmus nennt zwei Bonusvarianten, den Bonus für gesundheitsbewusstes Verhalten mit 30 EUR und den Vorsorgebonus mit 5 EUR je Maßnahme."
+          "text": "Das Programm läuft kalenderjährlich vom 01.01. bis zum 31.12. (§ 22 Abs. 4 und § 23 Abs. 5 der Satzung). Du kannst auch unterjährig einsteigen und sammelst in dieser Zeit deine Nachweise. Ausgezahlt wird nur einmal abschließend für das jeweilige Kalenderjahr. Die BKK firmus nennt zwei Bonusvarianten, den Bonus für gesundheitsbewusstes Verhalten mit 30 EUR und den Vorsorgebonus mit 5 EUR je Maßnahme."
         },
         {
           "type": "paragraph",
-          "text": "Anspruch hast du, wenn bei Antragstellung eine gültige Mitgliedschaft oder eine Familienversicherung besteht (§ 14 Abs. III). Beim Vorsorgebonus und beim Familienbonus kommt es auf den Zeitpunkt der Durchführung an (§ 14a Abs. IV, § 14b Abs. I). Als Antragstellung gilt der Tag, an dem du das ausgefüllte Bonusheft bei der BKK firmus einreichst. Die BKK firmus ist in zehn Bundesländern wählbar, nämlich Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Sachsen und Sachsen-Anhalt."
+          "text": "Anspruch hast du, wenn bei Antragstellung eine gültige Mitgliedschaft oder eine Familienversicherung besteht (§ 22 Abs. 3). Beim Familienbonus kommt es auf den Zeitpunkt der Durchführung an (§ 24 Abs. 1). Als Antragstellung gilt der Tag, an dem du das ausgefüllte Bonusheft bei der BKK firmus einreichst. Die BKK firmus ist in zehn Bundesländern wählbar, nämlich Baden-Württemberg, Bayern, Berlin, Bremen, Hamburg, Hessen, Niedersachsen, Nordrhein-Westfalen, Sachsen und Sachsen-Anhalt."
         }
       ]
     },
@@ -68,12 +70,12 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Du brauchst drei von sechs Punkten innerhalb eines Kalenderjahres, und einer der ersten beiden muss dabei sein. Die Maßnahmen 3 bis 6 zählen nur zusammen mit Maßnahme 1 oder 2 (§ 14 Abs. I). Den Bonus gibt es höchstens einmal pro Kalenderjahr."
+          "text": "Du brauchst drei von fünf Punkten innerhalb eines Kalenderjahres, und einer der ersten beiden muss dabei sein. Die Maßnahmen 3 bis 5 zählen nur zusammen mit Maßnahme 1 oder 2 (§ 22 Abs. 1). Der Nichtraucher-Nachweis zählt seit 2027 nicht mehr. Den Bonus gibt es höchstens einmal pro Kalenderjahr."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Maßnahmen für den Bonus für gesundheitsbewusstes Verhalten laut § 14 der Satzung",
+          "caption": "Maßnahmen für den Bonus für gesundheitsbewusstes Verhalten laut § 22 der Satzung",
           "head": [
             "Nr.",
             "Maßnahme",
@@ -104,18 +106,13 @@ export const article = {
               "5",
               "Leistungsabzeichen des Deutschen Schwimmverbands oder der DLRG",
               "Quittierung im Bonusheft"
-            ],
-            [
-              "6",
-              "Nichtraucher seit mindestens 6 Monaten",
-              "Ärztliche Bescheinigung"
             ]
           ],
-          "note": "Quelle: Satzung der BKK firmus, Stand 17.07.2026, § 14 (Seite 36) und Bonusheft „Gesundheitsbewusstes Verhalten“, abgerufen am 07.10.2026. Quittiert wird laut Satzung mit Datum, Stempel und Unterschrift der Praxis oder des Anbieters."
+          "note": "Quelle: Satzung der BKK firmus, Stand 01.01.2027, § 22 (Seite 31) und Bonusheft „Gesundheitsbewusstes Verhalten“ 2027, abgerufen am 01.01.2027. Quittiert wird laut Satzung mit Datum, Stempel und Unterschrift der Praxis oder des Anbieters."
         },
         {
           "type": "paragraph",
-          "text": "Du kannst die Kombination frei wählen, solange mindestens Maßnahme 1 oder 2 dabei ist, zum Beispiel 1, 2 und 3 oder 2, 4 und 5. Drei Maßnahmen allein aus den Nummern 3 bis 6 lösen den Bonus nicht aus. Bei erfülltem Bonus erstattet die BKK firmus laut Bonusheft 30 EUR auf dein Konto. Der BMI-Bereich ist ein Kriterium dieses Bonushefts und keine persönliche Gesundheitsempfehlung."
+          "text": "Du kannst die Kombination frei wählen, solange mindestens Maßnahme 1 oder 2 dabei ist, zum Beispiel 1, 2 und 3 oder 2, 4 und 5. Drei Maßnahmen allein aus den Nummern 3 bis 5 lösen den Bonus nicht aus. Bei erfülltem Bonus erstattet die BKK firmus laut Bonusheft 30 EUR auf dein Konto. Der BMI-Bereich ist ein Kriterium dieses Bonushefts und keine persönliche Gesundheitsempfehlung."
         }
       ]
     },
@@ -125,12 +122,12 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Für jede anerkannte Einzelmaßnahme aus den fünf Bereichen des § 14a zahlt die BKK firmus 5 EUR. Schon eine Maßnahme kann zählen. Entscheidend sind die für dich vorgesehenen Untersuchungen und Intervalle; die Zahl der Felder im Heft begründet keinen beliebigen Anspruch auf zusätzliche Termine."
+          "text": "Für jede anerkannte Einzelmaßnahme aus den fünf Bereichen des § 23 zahlt die BKK firmus 5 EUR. Schon eine Maßnahme kann zählen. Entscheidend sind die für dich vorgesehenen Untersuchungen und Intervalle; die Zahl der Felder im Heft begründet keinen beliebigen Anspruch auf zusätzliche Termine."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Vorsorgemaßnahmen mit je 5 EUR laut § 14a der Satzung",
+          "caption": "Vorsorgemaßnahmen mit je 5 EUR laut § 23 der Satzung",
           "head": [
             "Nr.",
             "Maßnahme",
@@ -163,11 +160,11 @@ export const article = {
               "Impfungen gemäß der Empfehlung der STIKO"
             ]
           ],
-          "note": "Satzung vom 17. Juli 2026, § 14a, PDF-Seite und gedruckte Seite 37; aktuelles Bonusheft Vorsorge. Das Heft ist ein Nachweisformular. Maßgeblich für den Bonus sind die Satzung und die gesetzlichen Untersuchungsansprüche."
+          "note": "Satzung, Stand 1. Januar 2027, § 23, gedruckte Seite 32; Bonusheft Vorsorge 2027. Das Heft ist ein Nachweisformular. Maßgeblich für den Bonus sind die Satzung und die gesetzlichen Untersuchungsansprüche."
         },
         {
           "type": "paragraph",
-          "text": "Zwei Regeln der Satzung sind wichtig. Bei Schutzimpfungen zählt die Maßnahme erst mit dem Abschluss der Immunisierung, und Kombinationsimpfungen gelten nur als eine Maßnahme (§ 14a Abs. III). Außerdem nennt das Bonusheft mehrere Felder je Bereich, die Satzung zahlt aber „je Einzelmaßnahme nach Nr. 1 bis 5“ und sagt nicht ausdrücklich, wie oft ein Bereich im Jahr zählt. Plane deshalb vorsichtig mit je einer Maßnahme je Bereich und frag bei der BKK firmus nach, wenn du mehr einreichen willst."
+          "text": "Zwei Regeln der Satzung sind wichtig. Bei Schutzimpfungen zählt die Maßnahme erst mit dem Abschluss der Immunisierung, und Kombinationsimpfungen gelten nur als eine Maßnahme (§ 23 Abs. 3). Außerdem nennt das Bonusheft mehrere Felder je Bereich, die Satzung zahlt aber „je Einzelmaßnahme nach Nr. 1 bis 5“ und sagt nicht ausdrücklich, wie oft ein Bereich im Jahr zählt. Plane deshalb vorsichtig mit je einer Maßnahme je Bereich und frag bei der BKK firmus nach, wenn du mehr einreichen willst."
         }
       ]
     },
@@ -182,7 +179,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Rechenbeispiele zum Bonus der BKK firmus 2026",
+          "caption": "Rechenbeispiele zum Bonus der BKK firmus 2027",
           "head": [
             "Beispiel",
             "Rechnung",
@@ -195,8 +192,8 @@ export const article = {
               "20 EUR"
             ],
             [
-              "Nur Verhalten: Sport im Verein, ein Präventionskurs und Nichtraucher seit mindestens 6 Monaten",
-              "drei Punkte nach § 14",
+              "Nur Verhalten: Sport im Verein, ein Präventionskurs und ein ärztlich bestätigter BMI im Normbereich",
+              "drei Punkte nach § 22",
               "30 EUR"
             ],
             [
@@ -209,7 +206,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für Familien kommt der Bonus nach § 14b hinzu. In der Schwangerschaft und im ersten Lebensjahr zahlt die BKK firmus 100 EUR für die Inanspruchnahme aller nach den Mutterschaftsrichtlinien vorgesehenen Maßnahmen (Kopie des Mutterpasses), 50 EUR für einen Kurs Rückbildungsgymnastik und 100 EUR für den Nachweis aller Kindervorsorgeuntersuchungen U1 bis U6. Die Fristen laufen je Tatbestand bis zum 31.03. des Jahres, das auf die letzte Maßnahme, das Kursende oder die U6 folgt. Beim Arbeitnehmerbonus nach § 14d müssen die Angebote qualitätsgesichert, nach § 20 Abs. 5 SGB V zertifiziert und vom Arbeitgeber angeboten sein. Eine Bescheinigung über mindestens 90 Prozent Teilnahme ist erforderlich. Dafür gibt es 10 EUR je Maßnahme, höchstens für zwei Maßnahmen pro Kalenderjahr. Für die Familienleistungen ist der jeweilige eigene Nachweis nötig; das allgemeine Bonusheft allein ersetzt etwa die verlangte Mutterpasskopie nicht."
+          "text": "Für Familien kommt der Bonus nach § 24 hinzu. In der Schwangerschaft und im ersten Lebensjahr zahlt die BKK firmus 100 EUR für die Inanspruchnahme aller nach den Mutterschaftsrichtlinien vorgesehenen Maßnahmen (Kopie des Mutterpasses), 50 EUR für einen Kurs Rückbildungsgymnastik und 100 EUR für den Nachweis aller Kindervorsorgeuntersuchungen U1 bis U6. Die Fristen laufen je Tatbestand bis zum 31.03. des Jahres, das auf die letzte Maßnahme, das Kursende oder die U6 folgt. Beim Arbeitnehmerbonus nach § 26 müssen die Angebote qualitätsgesichert, nach § 20 Abs. 5 SGB V zertifiziert und vom Arbeitgeber angeboten sein. Eine Bescheinigung über mindestens 90 Prozent Teilnahme ist erforderlich. Dafür gibt es 10 EUR je Maßnahme, höchstens für zwei Maßnahmen pro Kalenderjahr. Auch diesen Bonus beantragst du seit 2027 bis zum 31.03. des Folgejahres. Für die Familienleistungen ist der jeweilige eigene Nachweis nötig; das allgemeine Bonusheft allein ersetzt etwa die verlangte Mutterpasskopie nicht."
         },
         { "type": "bonustipp", "gegen": "die BKK firmus" }
       ]
@@ -220,7 +217,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bei den Versichertenboni nach §§ 14, 14a, 14b und 14d ist kein zweckgebundener Zuschuss zum Beitrag einer Zusatzversicherung geregelt. Die Bonushefte nennen die Erstattung auf dein Konto. Der gesonderte Arbeitgeberbonus nach § 14c ist dagegen für betriebliche Gesundheitsförderung gebunden; er ist kein Versicherungsbeitragszuschuss für dich."
+          "text": "Bei den Versichertenboni nach §§ 22, 23, 24 und 26 ist kein zweckgebundener Zuschuss zum Beitrag einer Zusatzversicherung geregelt. Die Bonushefte nennen die Erstattung auf dein Konto. Der gesonderte Arbeitgeberbonus nach § 25 ist dagegen für betriebliche Gesundheitsförderung gebunden; er ist kein Versicherungsbeitragszuschuss für dich."
         },
         {
           "type": "paragraph",
@@ -230,7 +227,7 @@ export const article = {
           "type": "segments",
           "segments": [
             {
-              "text": "Für Familien heißt das: Auch der Familienbonus nach § 14b ist kein Zuschuss zum Beitrag einer Zusatzversicherung. Teuer wird es an anderer Stelle. Das Familienzimmer nach der Geburt zahlst du in der Regel selbst. Und muss dein Kind ins Krankenhaus, zahlt die Kasse deine Übernachtung ab seinem neunten Geburtstag nur noch, wenn sie medizinisch notwendig ist. Ein Klinikschutz für dein Kind kann sie übernehmen, ein eigener Klinikschutz das Familienzimmer, wenn er schon vor der Schwangerschaft besteht. Wie das zusammenhängt, steht im Ratgeber "
+              "text": "Für Familien heißt das: Auch der Familienbonus nach § 24 ist kein Zuschuss zum Beitrag einer Zusatzversicherung. Teuer wird es an anderer Stelle. Das Familienzimmer nach der Geburt zahlst du in der Regel selbst. Und muss dein Kind ins Krankenhaus, zahlt die Kasse deine Übernachtung ab seinem neunten Geburtstag nur noch, wenn sie medizinisch notwendig ist. Ein Klinikschutz für dein Kind kann sie übernehmen, ein eigener Klinikschutz das Familienzimmer, wenn er schon vor der Schwangerschaft besteht. Wie das zusammenhängt, steht im Ratgeber "
             },
             {
               "text": "Familienzimmer im Krankenhaus",
@@ -263,7 +260,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die BKK firmus stellt je ein PDF-Heft für Vorsorge und gesundheitsbewusstes Verhalten bereit. Die Praxis oder der Anbieter bestätigt die Maßnahmen mit Datum, Stempel und Unterschrift. Für diese beiden Programme gilt: Bonusjahr 2026 und Eingang des ausgefüllten Hefts spätestens 31. März 2027. Nach Fristablauf ist der Anspruch nach der Satzung ausgeschlossen. Beim Familienbonus gelten die zuvor beschriebenen Fristen nach dem Abschluss des jeweiligen Tatbestands."
+          "text": "Die BKK firmus stellt je ein PDF-Heft für Vorsorge und gesundheitsbewusstes Verhalten bereit. Die Praxis oder der Anbieter bestätigt die Maßnahmen mit Datum, Stempel und Unterschrift. Für diese beiden Programme gilt: Bonusjahr 2027 und Eingang des ausgefüllten Hefts spätestens 31. März 2028. Hefte für 2026 nimmt die Kasse noch bis zum 31. März 2027 an. Nach Fristablauf ist der Anspruch nach der Satzung ausgeschlossen. Beim Familienbonus gelten die zuvor beschriebenen Fristen nach dem Abschluss des jeweiligen Tatbestands."
         },
         {
           "type": "steps",
@@ -295,7 +292,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Außerhalb des Bonusprogramms gewährt § 12 Abschnitt XII bis zu 100 EUR je Kalenderjahr für professionelle Zahnreinigung beim Vertragszahnarzt oder einem nach § 13 Abs. 4 SGB V berechtigten Zahnarzt, höchstens die tatsächlichen Kosten. Abschnitt XIII erstattet medizinisch geeignete, ärztlich verordnete Osteopathie für höchstens drei Sitzungen im Kalenderjahr mit bis zu 50 EUR je Sitzung. Erforderlich sind Originalrechnung und ärztliche Verordnung. Behandeln dürfen die satzungsgemäß berechtigten Ärzte oder Physiotherapeuten mit abgeschlossener osteopathischer Ausbildung in den parietalen, viszeralen und cranialen Bereichen samt Prüfung sowie Verbandsmitgliedschaft oder Beitrittsberechtigung. Ein beliebiger Osteopath genügt nicht. Beide Abschnitte stehen auf PDF-Seite und gedruckter Seite 26."
+          "text": "Außerhalb des Bonusprogramms gewährt § 14 Abs. 11 bis zu 100 EUR je Kalenderjahr für professionelle Zahnreinigung beim Vertragszahnarzt oder einem nach § 13 Abs. 4 SGB V berechtigten Zahnarzt, höchstens die tatsächlichen Kosten. § 14 Abs. 12 erstattet medizinisch geeignete, ärztlich verordnete Osteopathie für höchstens drei Sitzungen im Kalenderjahr mit bis zu 50 EUR je Sitzung. Erforderlich sind Rechnung und ärztliche Verordnung. Behandeln dürfen die satzungsgemäß berechtigten Ärzte oder Physiotherapeuten mit abgeschlossener osteopathischer Ausbildung in den parietalen, viszeralen und cranialen Bereichen samt Prüfung sowie Verbandsmitgliedschaft oder Beitrittsberechtigung. Ein beliebiger Osteopath genügt nicht. Beide Absätze stehen auf der gedruckten Seite 25."
         },
         {
           "type": "paragraph",
@@ -345,7 +342,7 @@ export const article = {
               "plus 112,30 EUR"
             ]
           ],
-          "note": "Eigene Modellrechnung nach IKK-§ 34 Abs. 2, 7 und 8 in der Fassung des 81. Nachtrags: 2 × 10 EUR + 3 × 10 EUR ergeben 50 EUR Berechnungsbasis und dreifach 150 EUR Zuschuss. Vier weitere anerkannte Maßnahmen × 25 EUR ergeben insgesamt 150 EUR Basis und dreifach 450 EUR, unter dem Höchstbetrag von 500 EUR. Alle Maßnahmen müssen im Jahr möglich, qualitätsgesichert und belegt sein; Blutdruck ist an eine passende Aktivität gekoppelt. Der nutzbare Zuschuss setzt mindestens entsprechende anerkannte Eigenkosten voraus. Saldo = IKK-Zuschuss − 287,70 EUR Mehrbeitrag − 50 EUR firmus-Bonus. Die eigenen Kostenbeispiele sind keine Marktpreise."
+          "note": "Eigene Modellrechnung nach IKK-§ 34 Abs. 2, 7 und 8 der Satzung, Stand 1. Januar 2027: 2 × 10 EUR + 3 × 10 EUR ergeben 50 EUR Berechnungsbasis und dreifach 150 EUR Zuschuss. Vier weitere anerkannte Maßnahmen × 25 EUR ergeben insgesamt 150 EUR Basis und dreifach 450 EUR, unter dem Höchstbetrag von 500 EUR. Alle Maßnahmen müssen im Jahr möglich, qualitätsgesichert und belegt sein; Blutdruck ist an eine passende Aktivität gekoppelt. Der nutzbare Zuschuss setzt mindestens entsprechende anerkannte Eigenkosten voraus. Saldo = IKK-Zuschuss − 287,70 EUR Mehrbeitrag − 50 EUR firmus-Bonus. Die eigenen Kostenbeispiele sind keine Marktpreise."
         },
         {
           "type": "segments",
@@ -354,7 +351,7 @@ export const article = {
               "text": "Die Rechnung der IKK classic steht im Ratgeber "
             },
             {
-              "text": "IKK classic Bonusprogramm 2026",
+              "text": "IKK classic Bonusprogramm 2027",
               "to": "/ratgeber/ikk-classic-bonusprogramm-2026"
             },
             {
@@ -406,7 +403,7 @@ export const article = {
             {
               "icon": "bonus",
               "tone": "mint",
-              "title": "IKK classic Bonusprogramm 2026",
+              "title": "IKK classic Bonusprogramm 2027",
               "text": "Alle Positionen, Nachweise und der dreifache Zuschuss.",
               "to": "/ratgeber/ikk-classic-bonusprogramm-2026",
               "linkLabel": "Ratgeber lesen"
@@ -435,12 +432,12 @@ export const article = {
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Auf healio.de/ambulant wird Ambulant 100 / AP1 mit bis zu 3.000 EUR in zwei Jahren für versicherte Leistungen wie Naturheilverfahren, Sehhilfen, Vorsorge und gesetzliche Zuzahlungen beschrieben. Getrennte Höchstbeträge, Rechnungen und Tarifbedingungen bestimmen die Erstattung. Ein dafür vorgesehener Kassenbonus kann als zweckgebundener Zuschuss den Beitrag mittragen, höchstens bis zu den anerkannten eigenen Kosten. kassenboost.de vergleicht Bonusprogramme anhand der Satzungen. Bei den beschriebenen Versichertenboni der BKK firmus ist ein zweckgebundener Beitragszuschuss nicht geregelt.",
   "faqs": [
     {
-      "question": "Wie viel Bonus zahlt die BKK firmus 2026?",
-      "answer": "30 EUR, wenn du drei der sechs Maßnahmen des § 14 nachweist (mindestens Sport oder Präventionskurs dabei), und 5 EUR je nachgewiesener Vorsorgemaßnahme nach § 14a. Dazu kommen der Familienbonus nach § 14b und der Arbeitnehmerbonus nach § 14d."
+      "question": "Wie viel Bonus zahlt die BKK firmus 2027?",
+      "answer": "30 EUR, wenn du drei der fünf Maßnahmen des § 22 nachweist (mindestens Sport oder Präventionskurs dabei), und 5 EUR je nachgewiesener Vorsorgemaßnahme nach § 23. Dazu kommen der Familienbonus nach § 24 und der Arbeitnehmerbonus nach § 26."
     },
     {
       "question": "Bis wann muss ich das Bonusheft der BKK firmus einreichen?",
-      "answer": "Für Verhalten und Vorsorge des Bonusjahres 2026 muss das ausgefüllte Heft bis 31. März 2027 eingehen. Die Maßnahmen müssen zum betreffenden Kalenderjahr gehören. Beim Familienbonus richtet sich die Frist dagegen nach der letzten Mutterschaftsvorsorge, dem Kursende oder der U6. Der Arbeitnehmerbonus hat seine eigenen Nachweisregeln."
+      "answer": "Für Verhalten und Vorsorge des Bonusjahres 2027 muss das ausgefüllte Heft bis 31. März 2028 eingehen. Die Maßnahmen müssen zum betreffenden Kalenderjahr gehören. Beim Familienbonus richtet sich die Frist dagegen nach der letzten Mutterschaftsvorsorge, dem Kursende oder der U6. Den Arbeitnehmerbonus beantragst du bis zum 31. März des Folgejahres, mit eigenen Nachweisen."
     },
     {
       "question": "Kann ich das Bonusheft der BKK firmus per App einreichen?",
@@ -448,11 +445,11 @@ export const article = {
     },
     {
       "question": "Gibt es bei der BKK firmus einen Zuschuss für die Zusatzversicherung?",
-      "answer": "Die Versichertenboni nach §§ 14, 14a, 14b und 14d sehen keinen zweckgebundenen Beitragszuschuss vor. Die Bonushefte nennen eine Erstattung auf das Konto. Der zweckgebundene Arbeitgeberbonus nach § 14c betrifft betriebliche Gesundheitsförderung und ist davon zu unterscheiden."
+      "answer": "Die Versichertenboni nach §§ 22, 23, 24 und 26 sehen keinen zweckgebundenen Beitragszuschuss vor. Die Bonushefte nennen eine Erstattung auf das Konto. Der zweckgebundene Arbeitgeberbonus nach § 25 betrifft betriebliche Gesundheitsförderung und ist davon zu unterscheiden."
     },
     {
-      "question": "Zählt die Nichtraucher-Regel allein für den 30-EUR-Bonus?",
-      "answer": "Nein. Die Maßnahmen 3 bis 6, also auch der Nichtraucher-Nachweis, zählen nur zusammen mit Sport oder Präventionskurs, und insgesamt müssen drei Maßnahmen erfüllt sein."
+      "question": "Zählt Nichtrauchen noch für den 30-EUR-Bonus?",
+      "answer": "Nein. Seit 2027 steht der Nichtraucher-Nachweis nicht mehr in der Satzung. Die Maßnahmen 3 bis 5 zählen nur zusammen mit Sport oder Präventionskurs, und insgesamt müssen drei Maßnahmen erfüllt sein."
     },
     {
       "question": "Wo ist die BKK firmus wählbar?",
@@ -489,32 +486,32 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "items": [
       {
-        "label": "BKK firmus: Satzung, Stand 17. Juli 2026",
+        "label": "BKK firmus: Satzung, Stand 1. Januar 2027",
         "publisher": "BKK firmus",
-        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus__Stand_17.07.2026.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus_01.01.2027.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "BKK firmus: Bonusprogramm und Einreichung",
         "publisher": "BKK firmus",
         "href": "https://www.bkk-firmus.de/leistungen/bonusprogramm",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "BKK firmus: Bonusheft Vorsorge",
+        "label": "BKK firmus: Bonusheft Vorsorge 2027",
         "publisher": "BKK firmus",
-        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/downloads/Bonusheft_Vorsorge.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/downloads/Bonusheft_Vorsorge_2027.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "BKK firmus: Bonusheft Verhalten",
+        "label": "BKK firmus: Bonusheft Verhalten 2027",
         "publisher": "BKK firmus",
-        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/downloads/Bonusheft_Gesundheitsbewusstes_Verhalten.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/downloads/Bonusheft_Gesundheitsbewusstes_Verhalten_2027.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "GKV-Spitzenverband: aktuelle Kassenliste",
@@ -523,10 +520,10 @@ export const article = {
         "accessedAt": "2027-01-01"
       },
       {
-        "label": "IKK classic: aktuelle Satzung, § 34",
+        "label": "IKK classic: Satzung, Stand 1. Januar 2027, § 34",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "SGB V § 249: hälftige Beiträge für Beschäftigte",
@@ -548,5 +545,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur BKK firmus nach Satzung und Bonusheften vom 7. Oktober 2026, maßgeblich sind immer die Originaldokumente der Kasse."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur BKK firmus nach der Satzung ab 1. Januar 2027 und den Bonusheften 2027, maßgeblich sind immer die Originaldokumente der Kasse."
 };

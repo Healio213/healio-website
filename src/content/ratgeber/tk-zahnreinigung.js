@@ -4,8 +4,8 @@
  * Grenzen: Keine konkreten UKV-PZR-Leistungswerte, weil im aktuellen Live-Abruf nicht sichtbar. Keine erfundenen Praxispreise; Restrechnung ausschließlich aus veröffentlichter KZBV-Spanne. Keine medizinische Empfehlung und keine Bearbeitungsfrist. Dividendenregel ohne erfundene Bonusbeträge.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "tk-zahnreinigung",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -307,16 +307,16 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Quellenstand und Leistungsgrenzen sind unten genannt. Satzungszuschuss, Bonus und private Zusatzversicherung werden getrennt betrachtet.",
     "items": [
       {
         "label": "TK-Satzung: Professionelle Zahnreinigung und Bonus",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17.04.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zahlt die TK die professionelle Zahnreinigung?",

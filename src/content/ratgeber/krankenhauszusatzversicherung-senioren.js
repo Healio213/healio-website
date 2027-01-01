@@ -622,9 +622,9 @@ export const article = {
       {
         "label": "Satzung der IKK classic (Bonusprogramm, Zuschusswerte)",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "01.08.2026",
-        "accessedAt": "21.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Altersgrenzen und private Ergänzung zur GKV",

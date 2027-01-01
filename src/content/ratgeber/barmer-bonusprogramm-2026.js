@@ -1,5 +1,5 @@
 /**
- * Ratgeberartikel BARMER Bonusprogramm 2026. Organischer Ratgeber, keine
+ * Ratgeberartikel BARMER Bonusprogramm 2027. Organischer Ratgeber, keine
  * bezahlte Werbung: Die Seite soll über die Google-Suche gefunden und in
  * KI-Antworten zitiert werden. Eingebaut seit 05.10.2026 in index.js,
  * seo-routes.mjs, sitemap.xml und llms.txt. Kein interner Button
@@ -19,7 +19,15 @@
  * 100 EUR bzw. Zuschuss bis 300 EUR für zwei Kalenderjahre), § 38a
  * (Erfolgsbonus Kinder, 60 EUR), § 39 (BGF-Bonus, höchstens 100 EUR).
  *
- * Stand des Artikels: 05.10.2026.
+ * Umstellung auf das Bonusjahr 2027 am 01.01.2027: 41. und 42. Nachtrag (ab
+ * 01.01.2027, VR 18.12.2026). § 37 und seine Punktwerte bleiben gleich, Teil 4
+ * der Anlage nennt zusätzlich Babykurse. § 38: Schrittzahl und VO2max als neue
+ * Gesundheitswerte; der Zuschuss bis 300 EUR für zwei Kalenderjahre braucht nur
+ * noch drei statt vier Faktoren und gilt für den ganzen Katalog aus Teil 4,
+ * also auch für private Zusatzversicherungen. Familie Plus (§ 28d Abs. 3) 400
+ * statt 200 EUR. Die Adresse der Seite bleibt -2026.
+ *
+ * Stand des Artikels: 01.01.2027.
  *
  * Suchbegriffe (Semrush DE, Phrase Match, 05.10.2026, Volumen je Monat):
  *   barmer bonusprogramm 5.400, bonusprogramm barmer 2.400,
@@ -55,11 +63,10 @@
  *     (strenge Lesart barmer.k6), ohne die Auslegungsfrage auszubreiten.
  *   - Erfolgsbonus: Ob 100 EUR (§ 38 Abs. 10) und Zuschuss (§ 38 Abs. 11) im
  *     selben Jahr nebeneinander gehen, regelt die Satzung nicht ausdrücklich;
- *     der Text addiert sie deshalb nie. Grenzwerte der Gesundheitswerte aus
- *     der Anlage zu § 38 stehen nicht in der Belegkette und fehlen.
+ *     der Text addiert sie deshalb nie. Von den Grenzwerten der Anlage zu
+ *     § 38 nennt er nur die 7.000 Schritte.
  *   - § 39 nennt keine Antragsfrist; der Text erfindet keine.
- *   - Rückwirkend: Für 2025 nennt der Text kein Fristdatum, weil die
- *     Belegkette nur die Fassung für das Programmjahr 2026 abbildet.
+ *   - Rückwirkend: Für 2026 gilt § 37 Abs. 6, also der 31.12.2027.
  *   - Zusatzbeitrag, Steuerfragen und Auszahlungsdauer stehen nicht in der
  *     Belegkette und sind deshalb weggelassen.
  *
@@ -106,9 +113,9 @@ export const article = {
   slug: 'barmer-bonusprogramm-2026',
   kind: 'ratgeber',
 
-  metaTitle: 'BARMER Bonusprogramm 2026: Punkte, Maßnahmen, Frist | Healio',
+  metaTitle: 'BARMER Bonusprogramm 2027: Punkte, Maßnahmen, Frist | Healio',
   metaDescription:
-    'BARMER Bonus 2026 laut Satzung: Punkte je Maßnahme, je nach Aktivität bis zu 100 EUR Geld oder 200 EUR Zuschuss, auch für die Zusatzversicherung, Fristen.',
+    'BARMER Bonus 2027 laut Satzung: Punkte je Maßnahme, je nach Aktivität bis zu 100 EUR Geld oder 200 EUR Zuschuss, auch für die Zusatzversicherung, Fristen.',
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
@@ -116,14 +123,14 @@ export const article = {
   updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 10,
 
-  listTitle: 'BARMER Bonusprogramm 2026: Maßnahmen, Punkte, Nachweise und Fristen',
+  listTitle: 'BARMER Bonusprogramm 2027: Maßnahmen, Punkte, Nachweise und Fristen',
   listTeaser:
     'Was die BARMER laut Satzung je Maßnahme an Punkten gibt, wie der doppelte Zuschuss funktioniert und wie er den Beitrag einer Zusatzversicherung mitfinanzieren kann.',
 
   headline:
-    'BARMER Bonusprogramm 2026: alle Maßnahmen, Punkte und wie der Zuschuss eine Zusatzversicherung mitfinanzieren kann',
+    'BARMER Bonusprogramm 2027: alle Maßnahmen, Punkte und wie der Zuschuss eine Zusatzversicherung mitfinanzieren kann',
   lead:
-    'Bei der BARMER sammelst du 2026 Bonuspunkte für Vorsorge, Impfungen, Zahnkontrollen und Sport. 10 Punkte entsprechen 1 EUR Geldbonus. Wählst du statt Geld den zweckgebundenen Zuschuss, bekommst du laut Satzung das Doppelte, höchstens 200 EUR im Jahr. Weil die private Krankenzusatzversicherung ausdrücklich im Zuschusskatalog steht, kann der Bonus den Beitrag dafür mitfinanzieren; wie viel zusammenkommt, hängt von deinen Maßnahmen und deinen nachgewiesenen Kosten ab.',
+    'Bei der BARMER sammelst du 2027 Bonuspunkte für Vorsorge, Impfungen, Zahnkontrollen und Sport. 10 Punkte entsprechen 1 EUR Geldbonus. Wählst du statt Geld den zweckgebundenen Zuschuss, bekommst du laut Satzung das Doppelte, höchstens 200 EUR im Jahr. Weil die private Krankenzusatzversicherung ausdrücklich im Zuschusskatalog steht, kann der Bonus den Beitrag dafür mitfinanzieren; wie viel zusammenkommt, hängt von deinen Maßnahmen und deinen nachgewiesenen Kosten ab.',
 
   sections: [
     {
@@ -150,8 +157,8 @@ export const article = {
               text: 'Private Kranken- und Pflegezusatzversicherungen gehören laut Anlage zu § 37 zu den zuschussfähigen Aufwendungen, ebenso etwa Osteopathie, Sehhilfen und der Beitrag fürs Fitnessstudio.',
             },
             {
-              lead: 'Antrag für 2026 bis 31.12.2027,',
-              text: 'für den Erfolgsbonus bis 31.03.2027. Endet deine Versicherung bei der BARMER, verfallen alle Ansprüche.',
+              lead: 'Antrag für 2027 bis 31.12.2028,',
+              text: 'für den Erfolgsbonus bis 31.03.2028. Endet deine Versicherung bei der BARMER, verfallen alle Ansprüche.',
             },
           ],
         },
@@ -159,11 +166,11 @@ export const article = {
     },
     {
       id: 'funktionsweise',
-      heading: 'Wie funktioniert das BARMER Bonusprogramm 2026?',
+      heading: 'Wie funktioniert das BARMER Bonusprogramm 2027?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Grundlage ist § 37 der Satzung. Du sammelst im Kalenderjahr 2026 Punkte für Vorsorge, Schutzimpfungen, Zahnvorsorge und sportliche Aktivitäten. Anmelden musst du dich dafür nicht, den Anspruch hast du als Versicherte oder Versicherter der BARMER direkt aus der Satzung. Ausgezahlt wird aber nur auf Antrag.',
+          text: 'Grundlage ist § 37 der Satzung. Du sammelst im Kalenderjahr 2027 Punkte für Vorsorge, Schutzimpfungen, Zahnvorsorge und sportliche Aktivitäten. Anmelden musst du dich dafür nicht, den Anspruch hast du als Versicherte oder Versicherter der BARMER direkt aus der Satzung. Ausgezahlt wird aber nur auf Antrag.',
         },
         {
           type: 'paragraph',
@@ -192,7 +199,7 @@ export const article = {
       blocks: [
         {
           type: 'table',
-          caption: 'Bonusmaßnahmen der BARMER 2026 laut Anlage zu § 37 Teil 2 und 3',
+          caption: 'Bonusmaßnahmen der BARMER 2027 laut Anlage zu § 37 Teil 2 und 3',
           head: ['Maßnahme', 'Punkte', 'Geldbonus', 'Zuschuss'],
           rows: [
             ['Früherkennung nach §§ 25, 25a, 26 SGB V, etwa Check-up oder Krebsfrüherkennung', '100 je Leistung', '10 EUR', '20 EUR'],
@@ -269,7 +276,7 @@ export const article = {
           caption: 'Zuschussfähige Aufwendungen laut Anlage zu § 37 Teil 4',
           head: ['Bereich', 'Aufwendungen'],
           rows: [
-            ['Behandlungen, Untersuchungen, Sehhilfen und Heilmittel', 'Osteopathie, Akupunktur, professionelle Zahnreinigung, Krebsfrüherkennungsleistungen, Sehhilfen, großes Blutbild, Bestimmung von Vitamin B12 und D, sportmedizinische Untersuchung, kinesiologisches Taping, erweiterte zahnmedizinische Leistungen'],
+            ['Behandlungen, Untersuchungen, Sehhilfen und Heilmittel', 'Osteopathie, Akupunktur, professionelle Zahnreinigung, Krebsfrüherkennungsleistungen, Sehhilfen, großes Blutbild, Bestimmung von Vitamin B12 und D, sportmedizinische Untersuchung, kinesiologisches Taping, erweiterte zahnmedizinische Leistungen, Babykurse im ersten Lebensjahr'],
             ['Sport und Gesundheit im Alltag, soweit nicht anderweitig übernommen', 'Mitgliedsbeiträge für Sportverein und Fitnessstudio, Geräte zur Messung des Fitness- und Gesundheitsstatus, Sport- und Fitnessausrüstung, Sport- und Gesundheitsapps, Home-Testkits zur Gesundheitskontrolle'],
             ['Versicherungen, soweit nicht anderweitig übernommen', 'private Krankenzusatzversicherung nach § 194 Abs. 1a SGB V, private Pflegezusatzversicherung nach § 47 Abs. 2 SGB XI'],
           ],
@@ -297,7 +304,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Der Zuschuss aus dem Erfolgsbonus nach § 38 Abs. 11 gilt dagegen nicht für Versicherungen, sondern nur für professionelle Zahnreinigung, Osteopathie, Akupunktur und sportmedizinische Untersuchung. Dieselbe Rechnung darf nicht in beiden Programmen erstattet werden.',
+          text: 'Neu seit 2027: Auch der Zuschuss aus dem Erfolgsbonus nach § 38 Abs. 11 gilt für alles aus diesem Katalog, also auch für die private Zusatzversicherung. Er beträgt höchstens 300 EUR für zwei Kalenderjahre und hat eigene Bedingungen, die weiter unten stehen. Dieselbe Rechnung darf nicht in beiden Programmen erstattet werden.',
         },
         {
           type: 'segments',
@@ -317,7 +324,7 @@ export const article = {
     },
     {
       id: 'realistisch',
-      heading: 'Wie viel BARMER Bonus ist 2026 realistisch drin?',
+      heading: 'Wie viel BARMER Bonus ist 2027 realistisch drin?',
       blocks: [
         {
           type: 'paragraph',
@@ -325,7 +332,7 @@ export const article = {
         },
         {
           type: 'table',
-          caption: 'Durchgerechnete Bonusszenarien BARMER 2026',
+          caption: 'Durchgerechnete Bonusszenarien BARMER 2027',
           head: ['Szenario', 'Punkte', 'Geldbonus', 'Zuschuss'],
           rows: [
             ['Vorsorge-Einstieg: Check-up, zwei Zahnkontrollen, eine Schutzimpfung', '400', '40 EUR', 'bis zu 80 EUR'],
@@ -339,7 +346,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Der Erfolgsbonus nach § 38, der Kinder-Erfolgsbonus nach § 38a und der Bonus für betriebliche Gesundheitsförderung nach § 39 sind eigene Ansprüche und können hinzukommen. Einen Zuschuss zum Beitrag deiner Zusatzversicherung gibt es aber nur aus dem Punkteprogramm nach § 37. Wie viel du tatsächlich bekommst, hängt von deinen Maßnahmen ab. Die Beträge gelten nur für die BARMER, andere Kassen haben eigene Programme mit eigenen Beträgen und Regeln.',
+          text: 'Der Erfolgsbonus nach § 38, der Kinder-Erfolgsbonus nach § 38a und der Bonus für betriebliche Gesundheitsförderung nach § 39 sind eigene Ansprüche und können hinzukommen. Einen Zuschuss zum Beitrag deiner Zusatzversicherung gibt es aus dem Punkteprogramm nach § 37 und, wenn du mindestens drei Faktoren nachweist, aus dem Erfolgsbonus nach § 38. Wie viel du tatsächlich bekommst, hängt von deinen Maßnahmen ab. Die Beträge gelten nur für die BARMER, andere Kassen haben eigene Programme mit eigenen Beträgen und Regeln.',
         },
       ],
     },
@@ -355,7 +362,7 @@ export const article = {
           type: 'list',
           items: [
             'regelmäßige qualitätsgesicherte sportliche Betätigung, sie muss immer dabei sein',
-            'Gesundheitswerte im Normbereich laut Anlage zu § 38, also Blutdruck, Blutzucker und BMI oder Taille-Hüfte-Verhältnis',
+            'Gesundheitswerte im Normbereich laut Anlage zu § 38, also Blutdruck, Blutzucker, BMI oder Taille-Hüfte-Verhältnis, seit 2027 auch im Monatsschnitt mindestens 7.000 Schritte am Tag oder der Ausdauerwert VO2max',
             'ein nachgewiesener Versorgungsstatus',
             'Nichtraucherstatus',
             'vollständige verhaltensbezogene Prävention',
@@ -363,11 +370,11 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Weist du Sport und einen weiteren Faktor nach, bekommst du insgesamt 100 EUR für das Kalenderjahr. Danach gibt es ihn frühestens für das übernächste Kalenderjahr wieder. Wer ihn für 2025 bekommen hat, kann ihn also für 2026 nicht beantragen, sondern erst wieder für 2027. Bei vier Faktoren, darunter der Sport, gibt es einen Zuschuss von höchstens 300 EUR für zwei Kalenderjahre, und zwar nur für professionelle Zahnreinigung, Osteopathie, Akupunktur oder sportmedizinische Untersuchung.',
+          text: 'Weist du Sport und einen weiteren Faktor nach, bekommst du insgesamt 100 EUR für das Kalenderjahr. Danach gibt es ihn frühestens für das übernächste Kalenderjahr wieder. Wer ihn für 2026 bekommen hat, kann ihn also für 2027 nicht beantragen, sondern erst wieder für 2028. Bei drei Faktoren, darunter der Sport, gibt es einen Zuschuss von höchstens 300 EUR für zwei Kalenderjahre, und zwar für alle Leistungen und Versicherungen aus dem Katalog oben. Bis 2026 waren dafür vier Faktoren nötig. Die Erfolge musst du für beide Kalenderjahre nachweisen.',
         },
         {
           type: 'paragraph',
-          text: 'Für Kinder von 6 bis 14 Jahren gibt es nach § 38a 60 EUR im Kalenderjahr, wenn sie regelmäßig qualitätsgesichert Sport treiben und eine vollständige verhaltensbezogene Prävention nach § 20 Abs. 5 SGB V nachweisen. Für beide Erfolgsboni gilt eine kürzere Frist: Der Antrag für 2026 muss bis zum 31.03.2027 gestellt sein.',
+          text: 'Für Kinder von 6 bis 14 Jahren gibt es nach § 38a 60 EUR im Kalenderjahr, wenn sie regelmäßig qualitätsgesichert Sport treiben und eine vollständige verhaltensbezogene Prävention nach § 20 Abs. 5 SGB V nachweisen. Für beide Erfolgsboni gilt eine kürzere Frist: Der Antrag für 2027 muss bis zum 31.03.2028 gestellt sein, der für 2026 noch bis zum 31.03.2027.',
         },
       ],
     },
@@ -381,7 +388,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Außerhalb des Bonusprogramms stehen in der Satzung weitere Leistungen mit eigenen Voraussetzungen, etwa Barmer Familie Plus mit 200 EUR je Schwangerschaft nach §§ 28a und 28d, eine Leistung zur Zahnversiegelung bei kieferorthopädischer Behandlung von einmalig höchstens 50 EUR und ein Haut-Check für Versicherte unter 35 Jahren. Diese Leistungen fließen nicht in die Bonuspunkte ein.',
+          text: 'Außerhalb des Bonusprogramms stehen in der Satzung weitere Leistungen mit eigenen Voraussetzungen, etwa Barmer Familie Plus mit 400 EUR je Schwangerschaft nach § 28d (für Osteopathie beim Neugeborenen nach § 28a sind es zusammen mit den Leistungen aus der Schwangerschaft höchstens 200 EUR), eine Leistung zur Zahnversiegelung bei kieferorthopädischer Behandlung von einmalig höchstens 50 EUR und ein Haut-Check für Versicherte unter 35 Jahren. Diese Leistungen fließen nicht in die Bonuspunkte ein.',
         },
         {
           type: 'paragraph',
@@ -395,7 +402,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden willst, ist die IKK classic für uns ein besonders starker Weg. Unter den von kassenboost.de geprüften Satzungen ist sie die einzige Kasse, die ihren gesamten Bonus wahlweise in dreifacher Höhe als Zuschuss zahlt, auch für den Jahresbeitrag einer privaten Zusatzversicherung. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR; ausgezahlt wird dabei höchstens der Beitrag, den du tatsächlich gezahlt hast.',
+          text: 'Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden willst, ist die IKK classic für uns ein besonders starker Weg. Unter den von kassenboost.de geprüften Satzungen ist sie die einzige frei wählbare Kasse, die ihren gesamten Bonus wahlweise in dreifacher Höhe als Zuschuss zahlt, auch für den Jahresbeitrag einer privaten Zusatzversicherung. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR; ausgezahlt wird dabei höchstens der Beitrag, den du tatsächlich gezahlt hast.',
         },
         {
           type: 'paragraph',
@@ -405,7 +412,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Die Rechnung steht im Ratgeber ' },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm 2027', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: ', den Vergleich der Satzungen findest du auf ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: ', und du kannst genauso bei der BARMER bleiben, denn ein Wechsel lohnt sich nicht für jeden.' },
@@ -415,26 +422,26 @@ export const article = {
     },
     {
       id: 'fristen',
-      heading: 'Bis wann muss ich den BARMER Bonus 2026 einreichen?',
+      heading: 'Bis wann muss ich den BARMER Bonus 2027 einreichen?',
       blocks: [
         {
           type: 'list',
           items: [
             {
-              lead: '01.01. bis 31.12.2026.',
+              lead: '01.01. bis 31.12.2027.',
               text: 'In diesem Kalenderjahr müssen deine Maßnahmen stattfinden, die BARMER rechnet den Bonus je Kalenderjahr.',
             },
             {
               lead: 'Keine Anmeldung nötig.',
-              text: 'Jede bonusfähige Maßnahme aus 2026 zählt, auch wenn du erst später vom Bonus erfährst. Gezahlt wird aber nur auf Antrag.',
+              text: 'Jede bonusfähige Maßnahme aus 2027 zählt, auch wenn du erst später vom Bonus erfährst. Gezahlt wird aber nur auf Antrag.',
             },
             {
-              lead: '31.12.2027.',
-              text: 'Bis spätestens zu diesem Tag muss dein Antrag für das Bonusprogramm 2026 nach § 37 bei der BARMER sein, für Geldbonus wie für Zuschuss.',
+              lead: '31.12.2028.',
+              text: 'Bis spätestens zu diesem Tag muss dein Antrag für das Bonusprogramm 2027 nach § 37 bei der BARMER sein, für Geldbonus wie für Zuschuss. Für Maßnahmen aus 2026 läuft die Frist noch bis zum 31.12.2027.',
             },
             {
-              lead: '31.03.2027.',
-              text: 'Bis dahin läuft die Frist für den Erfolgsbonus nach § 38 und den Erfolgsbonus für Kinder nach § 38a.',
+              lead: '31.03.2028.',
+              text: 'Bis dahin läuft die Frist für den Erfolgsbonus 2027 nach § 38 und den Erfolgsbonus für Kinder nach § 38a.',
             },
             {
               lead: 'Vor einem Kassenwechsel einreichen.',
@@ -482,19 +489,19 @@ export const article = {
         'Für den Nachweis brauchst du laut Satzung keine App, die Bestätigung der Praxis, des Vereins oder des Kursanbieters reicht. Nur die Schritt- und die Radchallenge setzen eine qualitätsgesicherte Gesundheitsapp voraus. Welche Antragswege es gibt, erklärt die BARMER auf ihrer Bonusseite.',
     },
     {
-      question: 'Wie viel Geld gibt es beim BARMER Bonusprogramm 2026?',
+      question: 'Wie viel Geld gibt es beim BARMER Bonusprogramm 2027?',
       answer:
         '10 Punkte entsprechen 1 EUR. Die Umrechnung endet bei 1.000 Punkten, das sind 100 EUR Geldbonus oder 200 EUR Zuschuss. Dazu können der Erfolgsbonus mit 100 EUR und bei einem Arbeitgeber mit Vertrag zur Gesundheitsförderung bis zu 100 EUR kommen. Wie viel es bei dir wird, hängt von deinen Maßnahmen ab.',
     },
     {
       question: 'Kann ich den BARMER Bonus rückwirkend beantragen?',
       answer:
-        'Für 2026 ja, in einem festen Rahmen: Du musst dich nicht vorab anmelden, jede bonusfähige Maßnahme aus 2026 zählt, und den Antrag kannst du bis zum 31.12.2027 stellen. Maßnahmen aus 2025 zählen nicht für 2026, sie gehören in den Antrag für das Bonusjahr 2025. Bis wann das noch geht, klärst du am besten direkt mit der BARMER.',
+        'Ja, in einem festen Rahmen: Du musst dich nicht vorab anmelden, jede bonusfähige Maßnahme aus 2027 zählt, und den Antrag kannst du bis zum 31.12.2028 stellen. Für Maßnahmen aus 2026 stellst du einen eigenen Antrag, dafür hast du bis zum 31.12.2027 Zeit.',
     },
     {
       question: 'Zahlt die BARMER einen Zuschuss zur Zusatzversicherung?',
       answer:
-        'Ja. Private Kranken- und Pflegezusatzversicherungen stehen im Zuschusskatalog der Satzung, ohne dass sie einen bestimmten Versicherer nennt. Der Zuschuss ist doppelt so hoch wie der Geldbonus, höchstens 200 EUR im Jahr, und nie höher als der Beitrag, den du mit Vertrag oder bezahlter Beitragsrechnung nachweist. Ob die BARMER deinen Tarif anerkennt, entscheidet sie bei der Erstattung. Wie viel du bekommst, hängt von deinen Maßnahmen ab.',
+        'Ja. Private Kranken- und Pflegezusatzversicherungen stehen im Zuschusskatalog der Satzung, ohne dass sie einen bestimmten Versicherer nennt. Der Zuschuss aus dem Punkteprogramm ist doppelt so hoch wie der Geldbonus, höchstens 200 EUR im Jahr, und nie höher als der Beitrag, den du mit Vertrag oder bezahlter Beitragsrechnung nachweist. Seit 2027 gilt auch der Zuschuss aus dem Erfolgsbonus für Zusatzversicherungen, höchstens 300 EUR für zwei Jahre. Ob die BARMER deinen Tarif anerkennt, entscheidet sie bei der Erstattung. Wie viel du bekommst, hängt von deinen Maßnahmen ab.',
     },
     {
       question: 'Zählt die professionelle Zahnreinigung beim BARMER Bonus?',
@@ -504,7 +511,7 @@ export const article = {
     {
       question: 'Gibt es bei der BARMER einen Bonus in der Schwangerschaft?',
       answer:
-        'Die vollständige Schwangerschafts- und Mutterschaftsvorsorge bringt 100 Punkte, Rückbildungsgymnastik, Babyschwimmkurs und Eltern-Baby-Kurs je 150 Punkte. Außerhalb des Bonusprogramms nennt die Satzung Barmer Familie Plus mit 200 EUR je Schwangerschaft, mit eigenen Voraussetzungen.',
+        'Die vollständige Schwangerschafts- und Mutterschaftsvorsorge bringt 100 Punkte, Rückbildungsgymnastik, Babyschwimmkurs und Eltern-Baby-Kurs je 150 Punkte. Außerhalb des Bonusprogramms nennt die Satzung Barmer Familie Plus mit 400 EUR je Schwangerschaft, mit eigenen Voraussetzungen.',
     },
   ],
 
@@ -526,7 +533,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach der Satzung der BARMER, Stand 21.07.2026 in der Fassung des 38. Nachtrages, vor allem §§ 37, 38, 38a und 39 samt Anlagen, zum Bonusjahr 2026. Maßgeblich sind immer die Originaldokumente der Kasse.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach der Satzung der BARMER, in der Fassung des 42. Nachtrages, gültig ab 1. Januar 2027, vor allem §§ 37, 38, 38a und 39 samt Anlagen, zum Bonusjahr 2027. Maßgeblich sind immer die Originaldokumente der Kasse.',
 };
 
 export default article;

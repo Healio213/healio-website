@@ -9,7 +9,7 @@ export const article = {
   "slug": "ikk-zahnreinigung",
   "kind": "ratgeber",
   "group": "zaehne",
-  "metaTitle": "IKK Zahnreinigung: Zuschuss und Kosten 2026 | Healio",
+  "metaTitle": "IKK Zahnreinigung: Zuschuss und Kosten 2027 | Healio",
   "metaDescription": "IKK Zahnreinigung: Bis zu 40 EUR Zuschuss nach Satzung, DentNet als eigener Weg und die Gegenrechnung mit Zusatzbeitrag und privaten Tarifleistungen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
@@ -44,7 +44,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§ 34j der Satzung der IKK classic in der Fassung vom 1. August 2026 regelt den Zuschuss zur professionellen Zahnreinigung, kurz PZR. Er beträgt höchstens 40 EUR pro Versicherten und Kalenderjahr, begrenzt auf die tatsächlich entstandenen Kosten. Die Behandlung muss ein Vertragszahnarzt oder ein nach § 13 Absatz 4 SGB V berechtigter zahnärztlicher Leistungserbringer durchführen. Zur Erstattung ist die Rechnung einzureichen."
+          "text": "§ 34j der Satzung der IKK classic in der Fassung vom 1. Januar 2027 regelt den Zuschuss zur professionellen Zahnreinigung, kurz PZR. Er beträgt höchstens 40 EUR pro Versicherten und Kalenderjahr, begrenzt auf die tatsächlich entstandenen Kosten. Die Behandlung muss ein Vertragszahnarzt oder ein nach § 13 Absatz 4 SGB V berechtigter zahnärztlicher Leistungserbringer durchführen. Zur Erstattung ist die Rechnung einzureichen."
         },
         {
           "type": "paragraph",
@@ -281,15 +281,15 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Die IKK classic gewährt nach § 34j einen PZR-Zuschuss bis zu 40 EUR im Kalenderjahr. Rechnung, Praxisberechtigung, ein möglicher Netzwerkweg und die Gegenrechnung mit Beitrag oder Wahltarif gehören zur Prüfung.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Originalquellen und Leistungsregeln für diesen Entwurf direkt gelesen. Eigene Rechenbeispiele sind ausdrücklich als Annahmen gekennzeichnet.",
     "items": [
       {
         "label": "§ 34j: Professionelle Zahnreinigung",
-        "publisher": "IKK classic, Satzung Stand 01.08.2026",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "accessedAt": "2026-10-07",
+        "publisher": "IKK classic, Satzung Stand 01.01.2027",
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {

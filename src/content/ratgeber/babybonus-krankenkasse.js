@@ -1,6 +1,6 @@
 /**
  * Familien-Ratgeber (Serie, Stapel krankenhaus-familie), Seite: Babybonus der
- * Krankenkassen 2026, wer zahlt was.
+ * Krankenkassen 2027, wer zahlt was.
  *
  * SCHWANGERSCHAFTSSEITE, SPERRLISTEN-KANDIDAT (Google Ads, Entscheidung der
  * Marktanalyse-Sitzung 07.10.2026): Der Pfad /ratgeber/babybonus-krankenkasse gehört in
@@ -20,6 +20,13 @@
  * und die *-bonus-2026.server.ts geprüft (ohne Abweichung), Stichprobe auf den
  * Kassenseiten mkk, AOK Rheinland/Hamburg, AOK Hessen, AOK PLUS und IKK classic
  * ohne Abweichung. Im Text steht der Stand "Satzungen ausgewertet im August 2026".
+ *
+ * Umstellung auf 2027 am 01.01.2027: alle zwölf Zeilen gegen die Satzungen in der
+ * Fassung ab 01.01.2027 geprüft. Geändert: Barmer Familie Plus 400 statt 200 EUR
+ * (§ 28d Abs. 3, 41. Nachtrag), mkk mit dem neuen meinBonus Baby (190 EUR plus je
+ * 10 EUR für zwei Kurse, Teilnahmebedingungen 2027; die Satzung 2027 ist noch nicht
+ * veröffentlicht), BKK Melitta HMR mit gemeinsam+ Baby und gemeinsam+ Mama (§ 14
+ * Abs. 3 und 4). Die übrigen neun Kassen nennen dieselben Beträge wie 2026.
  *
  * Bewusste Grenzen:
  *   - Die Tabelle zeigt zwölf Kassen mit belegten Werten und Fundstelle. Sie ist
@@ -56,9 +63,9 @@ export const article = {
   rechner: false,
   group: 'familie',
 
-  metaTitle: 'Babybonus Krankenkasse 2026: wer zahlt was | Healio',
+  metaTitle: 'Babybonus Krankenkasse 2027: wer zahlt was | Healio',
   metaDescription:
-    'Babybonus der Krankenkassen 2026: Was IKK classic, TK, Barmer, DAK, mkk und AOKs zahlen, mit Fundstelle in der Satzung, Musterrechnung und Rechenweg.',
+    'Babybonus der Krankenkassen 2027: Was IKK classic, TK, Barmer, DAK, mkk und AOKs zahlen, mit Fundstelle in der Satzung, Musterrechnung und Rechenweg.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
@@ -66,11 +73,11 @@ export const article = {
   updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 11,
 
-  listTitle: 'Babybonus Krankenkasse 2026: wer zahlt was',
+  listTitle: 'Babybonus Krankenkasse 2027: wer zahlt was',
   listTeaser:
     'Was Krankenkassen rund um Schwangerschaft und Baby zahlen, mit Fundstelle in der Satzung, Musterrechnung und der Gegenrechnung mit dem Zusatzbeitrag.',
 
-  headline: 'Babybonus Krankenkasse 2026: wer zahlt was',
+  headline: 'Babybonus Krankenkasse 2027: wer zahlt was',
 
   author: 'frank-steinfurt',
   toc: 'auto',
@@ -81,10 +88,10 @@ export const article = {
     icon: 'bonus',
     facts: [
       { value: 'Je Kasse anders', label: 'Einen Babybonus zahlt nicht jede Kasse, die Satzung entscheidet' },
-      { value: '190 EUR einmalig', label: 'Babybonus der mkk nach § 15 Abs. 3 ihrer Satzung' },
+      { value: '190 EUR einmalig', label: 'Babybonus der mkk laut ihren Teilnahmebedingungen 2027' },
       { value: '400 bis 500 EUR', label: 'IKK classic, realistischer Zuschusswert im Jahr, aus der Beratung' },
     ],
-    text: 'Ein Babybonus ist eine freiwillige Leistung der Kasse und steht in ihrer Satzung. In der Tabelle reichen die Beträge von einmalig 50 EUR bis zu Budgets von 500 EUR je Schwangerschaft. Wie viel für dich zusammenkommt, hängt von Kasse und Bedingungen ab.',
+    text: 'Ein Babybonus ist eine freiwillige Leistung der Kasse und steht in ihrer Satzung. In der Tabelle liegen die eigentlichen Babyboni zwischen 100 und 210 EUR je Kind, Budgets für Zusatzleistungen gehen bis 500 EUR und mehr. Wie viel für dich zusammenkommt, hängt von Kasse und Bedingungen ab.',
     path: { to: '/stationaer', text: 'Wie der Bonus beim Zusatzschutz helfen kann', label: 'Klinik-Tarife ansehen' },
   },
 
@@ -97,7 +104,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Der Begriff meint bei jeder Kasse etwas anderes. Die mkk beschreibt ihren Babybonus als freiwillige Satzungsleistung und weist darauf hin, dass nicht alle Krankenkassen einen Babybonus zahlen, weil die Leistung nicht gesetzlich vorgeschrieben ist. Die Rechtsgrundlage ist breit gefasst: Eine Kasse kann in ihrer Satzung zusätzliche Leistungen vorsehen, unter anderem bei den Leistungen von Hebammen bei Schwangerschaft und Mutterschaft, und muss dann Art, Dauer und Umfang bestimmen (§ 11 Abs. 6 SGB V).',
+          text: 'Der Begriff meint bei jeder Kasse etwas anderes. Nicht alle Krankenkassen zahlen einen Babybonus, weil die Leistung nicht gesetzlich vorgeschrieben ist. Die Rechtsgrundlage ist breit gefasst: Eine Kasse kann in ihrer Satzung zusätzliche Leistungen vorsehen, unter anderem bei den Leistungen von Hebammen bei Schwangerschaft und Mutterschaft, und muss dann Art, Dauer und Umfang bestimmen (§ 11 Abs. 6 SGB V).',
         },
         {
           type: 'list',
@@ -115,7 +122,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Die Tabelle zeigt zwölf Kassen mit belegtem Betrag und der Fundstelle in der Satzung, wie sie KassenBoost ausweist. Stand: Satzungen ausgewertet im August 2026. Eine Rangliste ist das nicht, und vollständig ist sie auch nicht.',
+          text: 'Die Tabelle zeigt zwölf Kassen mit belegtem Betrag und der Fundstelle in der Satzung, wie sie KassenBoost ausweist. Stand: Satzungen in der Fassung ab 1. Januar 2027. Eine Rangliste ist das nicht, und vollständig ist sie auch nicht.',
         },
         {
           type: 'table',
@@ -123,20 +130,20 @@ export const article = {
           caption: 'Babybonus und Zusatzleistungen rund um Schwangerschaft und Baby bei zwölf Krankenkassen mit Fundstelle in der Satzung',
           head: ['Krankenkasse', 'Was die Satzung vorsieht', 'Fundstelle laut KassenBoost'],
           rows: [
-            ['IKK classic', 'Bonus für die vollständige Mutterschaftsvorsorge pauschal 100 EUR, als Zuschuss zu einer Zusatzversicherung 300 EUR, insgesamt höchstens 500 EUR Zuschuss im Jahr. Dazu Hebammen-Rufbereitschaft bis 250 EUR je Schwangerschaft und Zusatztests bis 100 EUR je Schwangerschaft.', 'Satzung Stand 01.08.2026, § 34 Abs. 2 Nr. 1 b, §§ 34c, 34g, 34h'],
-            ['TK', 'Vollständige Vorsorge 5.000 Punkte, das sind 50 EUR, als Gesundheitsdividende 100 EUR bis zur Höhe nachgewiesener Kosten. Rufbereitschaft bis 250 EUR, Partnerkurs 80 Prozent bis 100 EUR.', 'Anlage 3 (Seite 34), Anlage 2 Ziffer 2 (Dividende), § 27g Abs. 2, § 27l'],
-            ['Barmer', 'Vollständige Vorsorge 100 Punkte, das sind 10 EUR, als Zuschuss 20 EUR. Barmer Familie Plus bis 200 EUR je Schwangerschaft für alle Leistungen zusammen.', 'Anlage zu § 37 Teil 2, § 37 Abs. 3 Satz 2, § 28d Abs. 1 bis 3'],
+            ['IKK classic', 'Bonus für die vollständige Mutterschaftsvorsorge pauschal 100 EUR, als Zuschuss zu einer Zusatzversicherung 300 EUR, insgesamt höchstens 500 EUR Zuschuss im Jahr. Dazu Hebammen-Rufbereitschaft bis 250 EUR je Schwangerschaft und Zusatztests bis 100 EUR je Schwangerschaft.', 'Satzung Stand 01.01.2027, § 34 Abs. 2 Nr. 1 b und Abs. 8, §§ 34g, 34h'],
+            ['TK', 'Vollständige Vorsorge 5.000 Punkte, das sind 50 EUR, als Gesundheitsdividende 100 EUR bis zur Höhe nachgewiesener Kosten. Rufbereitschaft bis 250 EUR, Partnerkurs 80 Prozent bis 100 EUR.', 'Anlage 3 (131. Nachtrag), Anlage 2 Ziffer 2 (Dividende), § 27g Abs. 2, § 27l'],
+            ['Barmer', 'Vollständige Vorsorge 100 Punkte, das sind 10 EUR, als Zuschuss 20 EUR. Barmer Familie Plus bis 400 EUR je Schwangerschaft für alle Leistungen zusammen; kommt Osteopathie fürs Neugeborene dazu, gilt zusammen eine Grenze von 200 EUR.', 'Anlage zu § 37 Teil 2, § 37 Abs. 3 Satz 2, § 28d Abs. 1 bis 3, § 28a Abs. 4'],
             ['DAK', 'Vollständige Vorsorge 15 Punkte, ein Punkt entspricht 1 EUR. Rufbereitschaft bis 500 EUR je Schwangerschaft.', 'Anlage zu § 25, § 25 Abs. 3, § 19a Abs. 1 bis 10 (Betrag in Abs. 3)'],
-            ['mkk', 'Babybonus 190 EUR einmalig, wenn Mutter und Kind bei der mkk versichert sind, alle Vorsorgen, U1 bis U6 und die Impfungen im ersten Lebensjahr nachgewiesen sind und der Antrag bis zum 14. Lebensmonat vorliegt. Dazu bis 600 EUR je Kalenderjahr für Rufbereitschaft, Tests, Arzneimittel und Partnerkurs.', '§ 15 Abs. 3 (Seite 41), § 13 Abs. 11 Nr. 3 mit Abs. 20 bis 23'],
+            ['mkk', 'Babybonus 190 EUR einmalig, wenn Mutter und Kind bei der mkk versichert sind, alle Vorsorgen, U1 bis U6 und die Impfungen im ersten Lebensjahr nachgewiesen sind und der Antrag bis zum Ende des 14. Lebensmonats vorliegt. Babyschwimmen und ein Eltern-Baby-Kurs bringen je 10 EUR dazu, zusammen bis 210 EUR. Dazu ein Budget von 600 EUR für Rufbereitschaft, Tests, Arzneimittel und Partnerkurs.', 'Teilnahmebedingungen meinBonus 2027, Ziffer 7, Budget laut Seite der mkk'],
             ['AOK Rheinland/Hamburg', 'Baby-Bonus: Budget 250 EUR je Schwangerschaft, 80 Prozent der nachgewiesenen Kosten, 100 Prozent bei erreichter Belastungsgrenze. Dazu Rufbereitschaft bis 250 EUR.', '§ 12a, § 12c Abs. 2'],
-            ['AOK Hessen', 'Baby-Bonus: Kostenerstattung bis 150 EUR für Babykurse im ersten Lebensjahr, gebunden an vollständige U1 bis U6 und eine Impfung. Das Schwangerschaftspaket zahlt bis zu 400 EUR je Schwangerschaft.', '§ 32 (Satzungsseite 37), Paket laut Seite der AOK Hessen'],
+            ['AOK Hessen', 'Baby-Bonus: Kostenerstattung bis 150 EUR für Babykurse im ersten Lebensjahr, gebunden an vollständige U1 bis U6 und eine Impfung. Das Schwangerschaftspaket zahlt bis zu 400 EUR je Schwangerschaft.', '§ 32 (Satzungsseite 36), Paket § 12b Abs. 2'],
             ['AOK PLUS', 'SchwangerschaftPLUS: Budget bis 500 EUR je Schwangerschaft, darin die Rufbereitschaft mit höchstens 250 EUR.', '§ 11a Abs. 1 und 2 (Seiten 16 und 17)'],
-            ['AOK Bayern', 'Einzelzuschüsse je Schwangerschaft: Rufbereitschaft bis 250 EUR, Partnerkurs bis 75 EUR, Folsäure, Magnesium und Eisen bis 100 EUR.', '§ 10e Abs. 1 bis 8'],
+            ['AOK Bayern', 'Einzelzuschüsse je Schwangerschaft: Rufbereitschaft bis 250 EUR, Partnerkurs bis 75 EUR, Folsäure, Magnesium und Eisen bis 100 EUR.', '§ 10e Abs. 2 und 3, § 10m'],
             ['BKK Salzgitter', 'Babybonus 100 EUR für die Mutter bei allen Vorsorgeuntersuchungen, 100 EUR für das Kind bei U1 und U2 in den ersten 10 Lebenstagen.', 'Anlage III 1.2 (Seite 38)'],
-            ['BKK VDN', 'Babybonus 150 EUR bei vollständigen U1 bis U6 und Schutzimpfungen im ersten Lebensjahr, nur einmal.', '§ 16b Abs. V (Seite 31)'],
-            ['BKK Melitta HMR', 'Baby-Bonus 50 EUR einmal je Geburt bei vollständiger Vorsorge nach dem Mutterpass, nur für weibliche Versicherte.', '§ 14d'],
+            ['BKK VDN', 'Babybonus 150 EUR bei vollständigen U1 bis U6 und Schutzimpfungen im ersten Lebensjahr, nur einmal.', '§ 16b Abs. V (Seite 32)'],
+            ['BKK Melitta HMR', 'Baby-Bonus bis 100 EUR für Kinder, die ab 2027 geboren sind: je 25 EUR für eine Impfung im ersten Lebensjahr, U1 bis U3, das Neugeborenen-Screening und U4 bis U6. Dazu bis 50 EUR für die Mutter: je 25 EUR für die Vorsorge in der Schwangerschaft und den Rückbildungskurs.', '§ 14 Abs. 3 und 4'],
           ],
-          note: 'Quellen: KassenBoost (Satzungsbelege mit Fundstelle, Satzungen ausgewertet im August 2026) und die Seiten der Kassen, abgerufen am 07.10.2026. Beträge in EUR je Schwangerschaft oder Geburt, wo nicht anders genannt. Bedingungen und Nachweise stehen in der jeweiligen Satzung, Satzungen ändern sich. Die Tabelle ist kein Marktquerschnitt, weitere Kassen und die übrigen AOKs sind nicht aufgeführt.',
+          note: 'Quellen: KassenBoost (Satzungsbelege mit Fundstelle, Satzungen in der Fassung ab 1. Januar 2027) und die Seiten der Kassen, abgerufen am 01.01.2027. Beträge in EUR je Schwangerschaft oder Geburt, wo nicht anders genannt. Bedingungen und Nachweise stehen in der jeweiligen Satzung, Satzungen ändern sich. Die Tabelle ist kein Marktquerschnitt, weitere Kassen und die übrigen AOKs sind nicht aufgeführt.',
         },
       ],
     },
@@ -156,7 +163,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Alle Positionen, Nachweise und Fristen stehen im Ratgeber ' },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm 2027', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '.' },
           ],
         },
@@ -183,7 +190,7 @@ export const article = {
             ['Hebamme in der Rufbereitschaft', 'bis 250 EUR je Schwangerschaft laut Satzung', 'der Rest der Rechnung', 'Für diese Schwangerschaft zahlt kein Klinik-Tarif auf healio.de/stationaer zusätzlich, wenn du beim Antrag schon schwanger bist'],
             ['Entbindung im Krankenhaus', 'die medizinisch notwendige Versorgung', 'was über die Kassenleistung hinausgeht', 'Der Tarif zahlt diese Entbindung nicht, wenn du beim Antrag schon schwanger bist'],
           ],
-          note: 'Musterrechnung, keine Preisangabe und kein Versprechen. Eigene Rechnung: 1 mal 100 EUR, 3 mal 100 EUR, 2 mal 30 EUR, 3,20 EUR mal 12 Monate. Bonus nach § 34 der Satzung der IKK classic in der Fassung des 81. Nachtrags, Rufbereitschaft nach der Satzung der IKK classic, Stand 01.08.2026, §§ 34c, 34g, 34h, Werte der U-Untersuchungen nach KassenBoost. Der Beitrag fürs Kind nach healio.de/stationaer, Stand 09/2026, Altersgruppe bis 15 Jahre. Welche Beiträge die Kasse als zuschussfähig anerkennt, regelt ihre Satzung. Annahmen: gesetzlich versichert, Tarif vor dem Versicherungsfall abgeschlossen.',
+          note: 'Musterrechnung, keine Preisangabe und kein Versprechen. Eigene Rechnung: 1 mal 100 EUR, 3 mal 100 EUR, 2 mal 30 EUR, 3,20 EUR mal 12 Monate. Bonus nach § 34 und Rufbereitschaft nach § 34h der Satzung der IKK classic, Stand 01.01.2027. Der Beitrag fürs Kind nach healio.de/stationaer, Stand 09/2026, Altersgruppe bis 15 Jahre. Welche Beiträge die Kasse als zuschussfähig anerkennt, regelt ihre Satzung. Annahmen: gesetzlich versichert, Tarif vor dem Versicherungsfall abgeschlossen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -237,7 +244,7 @@ export const article = {
           items: [
             { lead: 'Ein Babybonus ist keine Pflichtleistung.', text: 'Manche Kasse zahlt einen, manche nicht. Was bei dir gilt, steht in der Satzung deiner Kasse, nicht auf dieser Seite.' },
             { lead: 'Die Werte sind Satzungswerte, keine Zusage.', text: 'Bei der IKK classic liegt der Höchstbetrag für den Zuschuss ab 2027 bei 500 EUR im Jahr, in der Regel sind 400 bis 500 EUR realistisch, und das ist eine Einschätzung aus der Beratung.' },
-            { lead: 'Manche Satzungen sperren die Doppelnutzung.', text: 'Bei der mkk können Nachweise für den Babybonus laut § 15 Abs. 3 ihrer Satzung nicht zusätzlich beim Bonusprogramm eingereicht werden. Prüf das vor der Anmeldung.' },
+            { lead: 'Manche Kassen sperren die Doppelnutzung.', text: 'Was bei der mkk für den Babybonus gezählt hat, kannst du später beim Bonusprogramm für Kinder nicht noch einmal einreichen. Bei der BKK Melitta HMR gilt das genauso. Prüf das vor dem Antrag.' },
             { lead: 'Eine Entbindung zahlt kein Klinik-Tarif, wenn du beim Antrag schon schwanger bist.', text: 'Das steht für beide Versicherer auf healio.de/stationaer. Für das Baby gilt die Nachversicherung mit den genannten Fristen.' },
           ],
         },
@@ -306,7 +313,7 @@ export const article = {
     {
       question: 'Welche Krankenkasse zahlt einen Babybonus?',
       answer:
-        'Das ist je Kasse verschieden, weil der Babybonus keine gesetzliche Pflichtleistung ist. In der Tabelle dieser Seite zahlen zum Beispiel die mkk 190 EUR einmalig, die BKK Salzgitter 100 EUR für Mutter und 100 EUR fürs Kind, die BKK VDN 150 EUR und die BKK Melitta HMR 50 EUR. Die AOK Rheinland/Hamburg hat ein Baby-Bonus-Budget von 250 EUR je Schwangerschaft.',
+        'Das ist je Kasse verschieden, weil der Babybonus keine gesetzliche Pflichtleistung ist. In der Tabelle dieser Seite zahlen zum Beispiel die mkk 190 EUR einmalig, die BKK Salzgitter 100 EUR für Mutter und 100 EUR fürs Kind, die BKK VDN 150 EUR und die BKK Melitta HMR bis 100 EUR fürs Kind und bis 50 EUR für die Mutter. Die AOK Rheinland/Hamburg hat ein Baby-Bonus-Budget von 250 EUR je Schwangerschaft.',
     },
     {
       question: 'Wie viel Bonus gibt es bei der IKK classic in der Schwangerschaft?',
@@ -349,72 +356,72 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Beträge und Fundstellen stammen aus den Satzungen, wie KassenBoost sie belegt, und von den Seiten der Kassen, die Rechenregeln aus dem Gesetz und der amtlichen Kassenliste.',
     items: [
       {
         label: 'Satzungsbelege und Bonusmodule der Krankenkassen mit Fundstelle',
         publisher: 'KassenBoost',
         href: 'https://kassenboost.de/',
-        stand: 'Satzungen ausgewertet im August 2026 (Satzungsleistungen am 26.08.2026), Kassenmodule 2026',
-        accessedAt: '07.10.2026',
+        stand: 'Satzungen in der Fassung ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
-        label: 'Babybonus: 190 Euro für eure Gesundheit',
+        label: 'meinBonus Baby: Babybonus und Kurse',
         publisher: 'mkk meine krankenkasse',
-        href: 'https://www.meine-krankenkasse.de/leistungen/unsere-leistungen/leistungen-von-a-bis-z/babybonus',
-        stand: 'Seite abgerufen 07.10.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.meine-krankenkasse.de/leistungen/unsere-leistungen/leistungen-von-a-bis-z/bonusprogramm/meinbonus-baby',
+        stand: 'Seite und Teilnahmebedingungen 2027, abgerufen 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'AOK-Baby-Bonus',
         publisher: 'AOK Rheinland/Hamburg',
         href: 'https://www.aok.de/pk/rh/baby-bonus/',
-        stand: 'Seite abgerufen 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Seite abgerufen 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Schwangerschaftspaket',
         publisher: 'AOK Hessen',
         href: 'https://www.aok.de/pk/hessen/schwangerschaftspaket/',
-        stand: 'Seite abgerufen 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Seite abgerufen 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: '500 Euro für die Vorsorge in der Schwangerschaft (SchwangerschaftPLUS)',
         publisher: 'AOK PLUS',
         href: 'https://www.aok.de/pk/plus/schwangerschaftplus-paket/',
-        stand: 'Seite abgerufen 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Seite abgerufen 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Vorsorge in der Schwangerschaft',
         publisher: 'IKK classic',
         href: 'https://www.ikk-classic.de/pk/leistungen/schwangerschaft-geburt/vorsorge-schwangerschaft',
-        stand: 'Seite abgerufen 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Seite abgerufen 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 11 Leistungsarten, Absatz 6 (Satzungsleistungen)',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__11.html',
-        stand: 'Abruf 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Abruf 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 65a Bonus für gesundheitsbewusstes Verhalten',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__65a.html',
-        stand: 'Abruf 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Abruf 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 175 Ausübung des Wahlrechts',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/sgb_5/__175.html',
-        stand: 'Abruf 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Abruf 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Krankenkassenliste mit Zusatzbeiträgen',
@@ -422,14 +429,13 @@ export const article = {
         href: 'https://www.gkv-spitzenverband.de/service/krankenkassenliste/krankenkassen.jsp',
         stand: 'Listenstand 01.01.2027',
         accessedAt: '01.01.2027',
-        note: 'Abzug der Liste in KassenBoost, Stand der Seite 05.10.2026',
-      },
+              },
       {
         label: 'VVG § 198 Kindernachversicherung',
         publisher: 'gesetze-im-internet.de (BMJV)',
         href: 'https://www.gesetze-im-internet.de/vvg_2008/__198.html',
-        stand: 'Abruf 07.10.2026',
-        accessedAt: '07.10.2026',
+        stand: 'Abruf 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Klinik-Tarife SDK und Bayerische, Produktseite von Healio',
@@ -443,7 +449,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den Satzungen, ausgewertet im August 2026, und den genannten Quellen mit dem dort genannten Stand, Satzungen ändern sich. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den Satzungen in der Fassung ab 1. Januar 2027 und den genannten Quellen mit dem dort genannten Stand, Satzungen ändern sich. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

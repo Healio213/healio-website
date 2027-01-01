@@ -1,11 +1,14 @@
-// Osteopathie-Zuschüsse von 15 Kassen für Erwachsene, aus
+// Osteopathie-Zuschüsse von 15 Kassen für Erwachsene. Ausgangspunkt war
 // Website Healio/praxisverzeichnis/outputs/ortsdaten-20261109/kassenwerte.json
-// (Satzungsprüfung 09.11.2026, alle Werte Status „bestätigt“). Nichts geschätzt.
+// (Satzungsprüfung 09.11.2026). Am 01.01.2027 alle 15 an den jetzt geltenden
+// Satzungen nachgelesen, Beträge unverändert. Nichts geschätzt. DAK § 19 Abs. 2
+// und TK § 27b sind von den Nachträgen zum Jahreswechsel nicht berührt. BARMER:
+// Satzung Stand 15.10.2026 mit 41. Nachtrag, beide auf der verlinkten Seite.
 // Nach PRUEFEN_BIS zeigt der Rechner die Liste nicht mehr (gleiche Grenze wie
 // praxisverzeichnis/src/content/kassenwerte.ts). Seitenplan:
 // Healio/Ambulant-Mikroseiten/SEITENPLAN-OSTEOPATHIE.md, Abschnitt 4.3.
-export const OSTEOPATHIE_KASSEN_GEPRUEFT_AM = '2026-11-09';
-export const PRUEFEN_BIS = '2027-01-31';
+export const OSTEOPATHIE_KASSEN_GEPRUEFT_AM = '2027-01-01';
+export const PRUEFEN_BIS = '2027-04-30';
 
 export const OSTEOPATHIE_KASSEN = [
   {
@@ -18,12 +21,12 @@ export const OSTEOPATHIE_KASSEN = [
     jahresdeckel: 300,
     behandler: { heilpraktiker: false, arzt: true, physio: true },
     bescheinigung: true,
-    bedingung: 'Bedingungen: Überweisung durch einen Kassenarzt, Behandlung durch eine Ärztin, einen Arzt oder einen zugelassenen Physiotherapeuten mit osteopathischer Ausbildung. Bis zu 60 EUR je Sitzung, höchstens 300 EUR im Jahr, gemeinsam mit Reiseimpfungen und alternativen Arzneimitteln.',
+    bedingung: 'Bedingungen: Überweisung durch einen Kassenarzt, Behandlung durch eine Ärztin, einen Arzt oder einen zugelassenen Physiotherapeuten mit osteopathischer Ausbildung. Bis zu 60 EUR je Sitzung, höchstens 300 EUR im Jahr, gemeinsam mit Reiseimpfungen und pflanzlichen Arzneimitteln.',
     hinweis: {
       heilpraktiker: 'Die AOK Baden-Württemberg nennt in ihrer Satzung für Osteopathie Ärzte und zugelassene Physiotherapeuten, keine Heilpraktiker. Der Rechner rechnet deshalb mit 0 EUR von der Kasse.',
     },
     fundstelle: '§ 14 Abs. 2 und 7',
-    stand: '97. Satzungsänderung, Stand 01.01.2026',
+    stand: '98. Satzungsänderung, Stand 01.01.2027',
     quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/baden-wuerttemberg/pdf/Satzung.pdf',
   },
   {
@@ -41,7 +44,7 @@ export const OSTEOPATHIE_KASSEN = [
       erwachsene: 'Die AOK Bayern zahlt Osteopathie laut Satzung nur bis zum 18. Geburtstag und in der Schwangerschaft. Für Erwachsene rechnet der Rechner deshalb mit 0 EUR von der Kasse.',
     },
     fundstelle: '§ 10j Abs. 1 bis 3, § 10e Abs. 7',
-    stand: '71. Nachtrag, Stand 27.02.2026',
+    stand: '72. Nachtrag, Stand 01.01.2027',
     quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf',
   },
   {
@@ -59,8 +62,8 @@ export const OSTEOPATHIE_KASSEN = [
       physio: 'Die AOK Bremen/Bremerhaven verlangt einen Behandler mit Erlaubnis zur Heilkunde. Ein Physiotherapeut ohne Heilpraktikererlaubnis hat sie nicht. Der Rechner rechnet deshalb mit 0 EUR von der Kasse.',
     },
     fundstelle: '§ 10a Abs. 1 und 2, § 10 Abs. 1',
-    stand: '55. Änderung, Stand 01.04.2026',
-    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/2026/PDF/55._%C3%84nderung_der_Satzung_Stand_01.04.2026.pdf',
+    stand: '56. Änderung, Stand 01.01.2027',
+    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/56._%C3%84nderung_der_Satzung_Stand_01.01.2027.pdf',
   },
   {
     id: 'aok-hessen',
@@ -76,9 +79,9 @@ export const OSTEOPATHIE_KASSEN = [
     hinweis: {
       physio: 'Die AOK Hessen nennt in ihrer Satzung für Osteopathie Ärzte und Heilpraktiker, keine Physiotherapeuten. Der Rechner rechnet deshalb mit 0 EUR von der Kasse.',
     },
-    fundstelle: '§ 12f Abs. 5 Buchst. a',
-    stand: 'Lesefassung, Stand 01.07.2026',
-    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/satzung-kv.pdf',
+    fundstelle: '§ 12f Abs. 5',
+    stand: 'Lesefassung, Stand 01.01.2027',
+    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/Satzung_AOK_Hessen_KV_5.___6._Nachtrag_01.01.2027.pdf',
   },
   {
     id: 'aok-niedersachsen',
@@ -93,7 +96,7 @@ export const OSTEOPATHIE_KASSEN = [
     bedingung: 'Bedingungen: Behandler ist Mitglied in einem Osteopathenverband oder hat eine Ausbildung, die zum Beitritt berechtigt. 80 Prozent, bis zu 75 EUR je Behandlung, bis zu 4 Behandlungen im Jahr, zählt auf einen gemeinsamen Jahrestopf von 500 EUR.',
     hinweis: {},
     fundstelle: '§ 10b Abs. 1 bis 3, § 10a Abs. 1',
-    stand: '142. Änderung, Stand 10.03.2026',
+    stand: '145. Änderung, Stand 06.10.2026',
     quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/niedersachsen/pdf/Satzung_AOK_Niedersachsen.pdf',
   },
   {
@@ -109,8 +112,8 @@ export const OSTEOPATHIE_KASSEN = [
     bedingung: 'Bedingungen: ärztliche Bescheinigung, Behandler mit abgeschlossener osteopathischer Weiterbildung oder Ausbildung, die zum Verbandsbeitritt berechtigt. Bis zu 40 EUR im Jahr, zählt auf einen gemeinsamen Deckel von 218 EUR.',
     hinweis: {},
     fundstelle: '§ 19b Abs. 1 bis 4, § 19 Abs. 2',
-    stand: '52. Nachtrag, Stand 01.07.2026',
-    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/aok-no-satzung-krankenkasse.pdf',
+    stand: '53. Nachtrag, Stand 01.01.2027',
+    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/Satzung_Krankenkasse_53._Nachtrag_01.01.2027_Final.pdf',
   },
   {
     id: 'aok-nordwest',
@@ -125,8 +128,8 @@ export const OSTEOPATHIE_KASSEN = [
     bedingung: 'Bedingungen: ärztliche Bescheinigung, Behandlung durch Ärzte, Heilpraktiker oder Physiotherapeuten mit abgeschlossener osteopathischer Ausbildung. Bis zu 50 EUR je Behandlung, bis zu 6 Behandlungen im Jahr, zählt auf einen gemeinsamen Jahrestopf von 500 EUR.',
     hinweis: {},
     fundstelle: '§ 8c Abs. 1 bis 3, § 8 Abs. 3 Nr. 3',
-    stand: '41. Nachtrag, Stand 16.12.2025',
-    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf',
+    stand: '42. Nachtrag, Stand 15.12.2026',
+    quelleUrl: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf',
   },
   {
     id: 'aok-plus',
@@ -156,7 +159,7 @@ export const OSTEOPATHIE_KASSEN = [
     bescheinigung: true,
     bedingung: '',
     hinweis: {
-      erwachsene: 'Die AOK Rheinland/Hamburg zahlt Erwachsenen Osteopathie laut Satzung nur, wenn sie im Vorjahr Kostenerstattung gewählt hatten. Dann gibt es bis zu 200 EUR im Jahr, gemeinsam mit Arznei- und Heilmitteln. Der Rechner rechnet deshalb mit 0 EUR von der Kasse.',
+      erwachsene: 'Die AOK Rheinland/Hamburg zahlt Erwachsenen Osteopathie laut Satzung nur, wenn sie im Vorjahr überwiegend Kostenerstattung gewählt hatten und höchstens in einem Quartal ambulant beim Arzt waren. Dann gibt es bis zu 200 EUR im Jahr, gemeinsam mit Arznei- und Heilmitteln. Der Rechner rechnet deshalb mit 0 EUR von der Kasse.',
     },
     fundstelle: '§ 12b Abs. 1 und 2 Buchst. b',
     stand: '18. Nachtrag, Stand 01.07.2026',
@@ -209,8 +212,8 @@ export const OSTEOPATHIE_KASSEN = [
       erwachsene: 'Die BARMER zahlt Osteopathie laut Satzung nur für Babys im ersten Lebensjahr und in der Schwangerschaft. Für Erwachsene rechnet der Rechner deshalb mit 0 EUR von der Kasse.',
     },
     fundstelle: '§ 28a Abs. 1, 2 und 4, § 28d',
-    stand: '39. und 40. Nachtrag, Stand 15.10.2026',
-    quelleUrl: 'https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf',
+    stand: '41. Nachtrag, Stand 01.01.2027',
+    quelleUrl: 'https://www.barmer.de/ueberuns/barmer/satzungen-1003580',
   },
   {
     id: 'dak',
@@ -225,7 +228,7 @@ export const OSTEOPATHIE_KASSEN = [
     bedingung: 'Bedingungen: ärztliche Anordnung (nicht nötig, wenn ein Kassenarzt selbst behandelt), Osteopath mit Abschlussprüfung und Verbandsmitgliedschaft. Bis zu 40 EUR je Sitzung, bis zu 3 Sitzungen im Jahr, Antrag bis 31. März des Folgejahres.',
     hinweis: {},
     fundstelle: '§ 19 Abs. 2',
-    stand: '67. Nachtrag, Stand 01.09.2026',
+    stand: '67. Nachtrag, Stand 01.09.2026, mit 70. Nachtrag vom 28.12.2026',
     quelleUrl: 'https://caas.content.dak.de/caas/v1/media/227064/data/a7fdcf5826965a284c8e25e049c6dfbf/satzung-der-dak-gesundheit-vom-01-07-2016-in-der-fassung-67-nachtrag-stand-01-09-2026.pdf',
   },
   {
@@ -241,8 +244,8 @@ export const OSTEOPATHIE_KASSEN = [
     bedingung: 'Bedingungen: schriftliche ärztliche Anordnung (nicht nötig, wenn ein Arzt behandelt), Behandler mit abgeschlossener osteopathischer Ausbildung und Verbandsmitgliedschaft. Bis zu 40 EUR je Sitzung, bis zu 4 Sitzungen im Jahr.',
     hinweis: {},
     fundstelle: '§ 34f Abs. 1 und 2',
-    stand: 'Stand 15.10.2026',
-    quelleUrl: 'https://cdn.ikk-classic.de/exporter/20152-satzung-kv-incl-sana-81-2026-10-15.pdf',
+    stand: 'Stand 01.01.2027',
+    quelleUrl: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf',
   },
   {
     id: 'tk',
@@ -257,7 +260,7 @@ export const OSTEOPATHIE_KASSEN = [
     bedingung: 'Bedingungen: schriftliche ärztliche Anordnung und Originalrechnung, Osteopath mit Abschlussprüfung und Verbandsmitgliedschaft. Bis zu 40 EUR je Sitzung, bis zu 3 Sitzungen im Jahr.',
     hinweis: {},
     fundstelle: '§ 27b Abs. 1 und 2',
-    stand: '131. Nachtrag, Stand 01.10.2026',
+    stand: 'Stand 01.10.2026 mit 131. bis 134. Nachtrag',
     quelleUrl: 'https://www.tk.de/resource/blob/2077108/4e7ed5157f5fdbdc74cf14a044c0afdc/tk-satzung-data.pdf',
   },
 ];

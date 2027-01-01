@@ -3,7 +3,7 @@
  * (Welle A, Hauptbegriff "zahnreinigung dak").
  *
  * Quellen (Abruf 07.10.2026, Belege je Aussage in dak-zahnreinigung.belege.md):
- *   - Satzung der DAK-Gesundheit, 66. Nachtrag, Stand 01.08.2026: § 19 Abs. 6
+ *   - Satzung der DAK-Gesundheit mit 70. Nachtrag, Stand 01.01.2027: § 19 Abs. 6
  *     (Zuschuss PZR 60 EUR je Kalenderjahr, Frist 31.03.), § 25 (Bonusprogramm). PDF am 07.10.2026 neu geladen, SHA-256
  *     identisch mit der KassenBoost-Belegkette dak-bonus-2026.server.ts.
  *   - Anlage zu § 25 (Stand 25.07.2026): Punktekatalog, Faktor 1,2 für
@@ -31,6 +31,8 @@
  *     für DAK-Versicherte außer der gekennzeichneten Beispielrechnung.
  *
  * Faktenprüfung 07.10.2026: PRUEFBERICHT-zahn-kasse-partner.md.
+ * 01.01.2027: 70. Nachtrag (ab 01.01.2027) geprüft, § 19 Abs. 6 und die Punktwerte
+ * der Anlage zu § 25 unverändert.
  */
 
 export const article = {
@@ -98,7 +100,7 @@ export const article = {
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Zuschuss der DAK-Gesundheit zur professionellen Zahnreinigung laut Satzung (66. Nachtrag, Stand 01.08.2026)',
+          caption: 'Zuschuss der DAK-Gesundheit zur professionellen Zahnreinigung laut Satzung (70. Nachtrag, Stand 01.01.2027)',
           head: ['Regel', 'Was laut Satzung gilt', 'Fundstelle'],
           rows: [
             ['Höhe', '60 EUR je Kalenderjahr, höchstens die durch Rechnung nachgewiesenen tatsächlichen Kosten', '§ 19 Abs. 6'],
@@ -107,7 +109,7 @@ export const article = {
             ['Frist', 'Rechnungen mit Ausstellungsdatum bis 31.12. müssen bis 31.03. des Folgejahres beantragt sein, sonst verfällt der Anspruch', '§ 19 Abs. 6'],
             ['Altersgrenze', 'Die Regel nennt keine', '§ 19 Abs. 6'],
           ],
-          note: 'Maßgeblich ist die Satzung der DAK-Gesundheit in der jeweils geltenden Fassung. Stand des Abrufs: 7. Oktober 2026.',
+          note: 'Maßgeblich ist die Satzung der DAK-Gesundheit in der jeweils geltenden Fassung. Stand des Abrufs: 1. Januar 2027.',
         },
       ],
     },
@@ -146,7 +148,7 @@ export const article = {
             ['Eine Reinigung für 120 EUR', '60 EUR (DAK-Zuschuss)', '60 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
             ['Zwei Reinigungen im Jahr, zusammen 200 EUR', '60 EUR, mehr gibt es im Kalenderjahr nicht', '140 EUR', 'Der Tarif erstattet den erstattungsfähigen Rest'],
           ],
-          note: 'Beispiel, keine Preisangabe. Zuschuss: DAK-Satzung § 19 Abs. 6, 66. Nachtrag, Stand 01.08.2026. Die Rechnungsbeträge liegen in der Spanne, die die KZBV bei durchschnittlichem Aufwand nennt (80 bis 120 EUR, Stand Mai 2025); Rest ohne Tarif ist eigene Rechnung. Annahmen: Du bist bei der DAK versichert und reichst rechtzeitig ein. Tarif nach den Unterlagen auf healio.de/zahn, was im Einzelfall erstattungsfähig ist, steht in den Tarifbedingungen.',
+          note: 'Beispiel, keine Preisangabe. Zuschuss: DAK-Satzung § 19 Abs. 6, 70. Nachtrag, Stand 01.01.2027. Die Rechnungsbeträge liegen in der Spanne, die die KZBV bei durchschnittlichem Aufwand nennt (80 bis 120 EUR, Stand Mai 2025); Rest ohne Tarif ist eigene Rechnung. Annahmen: Du bist bei der DAK versichert und reichst rechtzeitig ein. Tarif nach den Unterlagen auf healio.de/zahn, was im Einzelfall erstattungsfähig ist, steht in den Tarifbedingungen.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -226,7 +228,7 @@ export const article = {
           items: [
             { lead: 'Die 60 EUR sind ein Jahresbetrag.', text: 'Mehr als deine Rechnung zahlt die DAK nie, und bei einer Reinigung für 100 EUR bleibt ein Rest bei dir.' },
             { lead: 'Die Frist ist hart.', text: 'Wer die Rechnung nach dem 31. März des Folgejahres einreicht, bekommt laut Satzung nichts mehr.' },
-            { lead: 'Satzungen ändern sich.', text: 'Diese Seite nutzt die Satzung in der Fassung des 66. Nachtrags, Stand 1. August 2026. Die DAK kann den Zuschuss ändern, maßgeblich ist die Satzung zum Zeitpunkt deiner Rechnung.' },
+            { lead: 'Satzungen ändern sich.', text: 'Diese Seite nutzt die Satzung in der Fassung des 70. Nachtrags, Stand 1. Januar 2027. Die DAK kann den Zuschuss ändern, maßgeblich ist die Satzung zum Zeitpunkt deiner Rechnung.' },
             { lead: 'Ein Zahntarif ist für künftige Kosten da.', text: 'Gab es in den letzten 2 Jahren einen Heil- und Kostenplan oder wurde die Behandlung angeraten, ist genau diese Behandlung nicht versichert. Liegt das länger als 2 Jahre zurück, ist sie wieder versichert.' },
             { lead: 'Wie oft eine Reinigung sinnvoll ist, sagt deine Praxis.', text: 'Dieser Ratgeber gibt dazu keine Empfehlung.' },
           ],
@@ -273,7 +275,7 @@ export const article = {
     {
       question: 'Wie viel zahlt die DAK für die professionelle Zahnreinigung?',
       answer:
-        'Die DAK-Gesundheit gibt laut Satzung 60 EUR je Kalenderjahr dazu, höchstens bis zur Höhe der nachgewiesenen Kosten (§ 19 Abs. 6, 66. Nachtrag, Stand 01.08.2026). Die Rechnung reichst du bis zum 31. März des Folgejahres ein.',
+        'Die DAK-Gesundheit gibt laut Satzung 60 EUR je Kalenderjahr dazu, höchstens bis zur Höhe der nachgewiesenen Kosten (§ 19 Abs. 6, 70. Nachtrag, Stand 01.01.2027). Die Rechnung reichst du bis zum 31. März des Folgejahres ein.',
     },
     {
       question: 'Wie oft zahlt die DAK die Zahnreinigung?',
@@ -311,16 +313,16 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Zuschuss, Frist und Bonusregeln stammen aus der Satzung der DAK, die Kosten aus neutralen Quellen.',
     items: [
       {
         label: 'Satzung der DAK-Gesundheit, § 19 Abs. 6 und § 25',
         publisher: 'DAK-Gesundheit',
-        href: 'https://caas.content.dak.de/caas/v1/media/154844/data/8ba8688d145d424a196e94b034a00ed7/satzung-der-dak-gesundheit-in-der-fassung-des-66-nachtrag-stand-01-08-2026.pdf',
-        stand: '66. Nachtrag, Stand 01.08.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.dak.de/dak/unternehmen/verwaltungsrat/satzungen-und-bekanntmachungen_12060',
+        stand: '67. Nachtrag, Stand 01.09.2026, mit 70. Nachtrag ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Anlage zu § 25 der Satzung, Bonusprogramm und Gesundheitsleistungen',
@@ -387,7 +389,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur DAK nach der am 7. Oktober 2026 abgerufenen Satzung, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur DAK nach der am 1. Januar 2027 abgerufenen Satzung, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

@@ -3,6 +3,7 @@
  * Belege: aok-osteopathie.belege.md. Fünf ausgewählte AOK-Beispiele, keine vollständige Liste und keine AOK-weite Leistung.
  * Gesundheits-, Säuglings- und Schwangerschaftsbezug: Sperrlisten-Kandidat für Google Ads/Analytics. Claude prüft vor Einbau.
  * Quellenkarte _arbeit/kasse-c-1/VORBEREITUNG-aok-osteopathie.md, aktuelle Originale am 07.10.2026. Nordost-Readerproblem transparent in Belegen, aktuelles Original-PDF vom selben Tag gelesen.
+ * Umstellung 01.01.2027: alle fünf Satzungen in der 2027 geltenden Fassung gelesen, Beträge unverändert.
  */
 export const article = {
   "slug": "aok-osteopathie",
@@ -12,6 +13,8 @@ export const article = {
   "metaDescription": "AOK-Osteopathie nach regionaler Satzung prüfen: fünf Beispiele mit Sitzungsgrenzen, Arztbescheinigung, Qualifikation, gemeinsamen Budgets und Fristen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "AOK und Osteopathie: regionale Zuschüsse prüfen",
   "listTeaser": "Die AOK-Erstattung für Osteopathie hängt von deiner regionalen AOK und ihren konkreten Satzungsbedingungen ab. Kläre vor dem Termin Betrag, ärztlichen Nachweis, Behandlerqualifikation und ein möglicherweise bereits genutztes gemeinsames Budget.",
@@ -66,7 +69,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Regionale Beispiele, Satzungsstand am 7. Oktober 2026",
+          "caption": "Regionale Beispiele, Satzungsstand am 1. Januar 2027",
           "head": [
             "AOK und Fundstelle",
             "Osteopathiegrenze",
@@ -99,7 +102,7 @@ export const article = {
               "Erwachsenenweg nur mit engen Vorjahres-/Kostenerstattungsvoraussetzungen; Säuglingsweg getrennt und grundsätzlich 80 Prozent"
             ]
           ],
-          "note": "Keine Praxispreise. Originalsatzungen: NordWest 16.12.2025, PLUS 17.09.2026, Bayern 27.02.2026, Nordost 52. Nachtrag ab 01.07.2026, Rheinland/Hamburg 18. Nachtrag ab 01.07.2026. Fundstellen und Quellenlinks stehen im Quellenblock und in den Belegen."
+          "note": "Keine Praxispreise. Originalsatzungen: NordWest 42. Nachtrag vom 15.12.2026, PLUS 17.09.2026, Bayern 72. Nachtrag ab 01.01.2027, Nordost 53. Nachtrag ab 01.01.2027, Rheinland/Hamburg 18. Nachtrag ab 01.07.2026. Fundstellen und Quellenlinks stehen im Quellenblock und in den Belegen."
         },
         {
           "type": "paragraph",
@@ -302,44 +305,44 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Fünf ausgewählte regionale Originalsatzungen mit konkreten Fundstellen; keine vollständige Liste sämtlicher AOKs und keine bundesweite Leistung. Private Aussage nur nach aktuell gelesener Produktseite.",
     "items": [
       {
         "label": "NordWest: § 8c und § 8 Abs. 3",
         "publisher": "AOK NordWest",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf",
-        "stand": "41. Nachtrag, 16.12.2025",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf",
+        "stand": "42. Nachtrag, 15.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "PLUS: § 11f",
         "publisher": "AOK PLUS",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf",
         "stand": "17.09.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Bayern: § 10j und § 10e Abs. 7/8",
         "publisher": "AOK Bayern",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf",
-        "stand": "27.02.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "72. Nachtrag, ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Nordost: § 19b und § 19 Abs. 2/4",
         "publisher": "AOK Nordost",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/aok-no-satzung-krankenkasse.pdf",
-        "stand": "52. Nachtrag, ab 01.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/Satzung_Krankenkasse_53._Nachtrag_01.01.2027_Final.pdf",
+        "stand": "53. Nachtrag, ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Rheinland/Hamburg: § 12b und § 12a Buchst. c",
         "publisher": "AOK Rheinland/Hamburg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf",
         "stand": "18. Nachtrag, ab 01.07.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Ambulante Ergänzung: Naturheilverfahren",

@@ -328,7 +328,7 @@ export const article = {
             {
               "icon": "bonus",
               "tone": "butter",
-              "title": "TK Bonusprogramm 2026",
+              "title": "TK Bonusprogramm",
               "text": "Punkte, Gesundheitsdividende und Fristen der Techniker.",
               "to": "/ratgeber/tk-bonusprogramm-2026",
               "linkLabel": "Ratgeber lesen"

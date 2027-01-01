@@ -411,17 +411,17 @@ export const article = {
         "publisher": "AOK PLUS",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf",
         "stand": "Satzung Stand 17.09.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "IKK classic: U10, U11 und J2, § 34o",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Satzung Stand 01.08.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Neue U10: Beschluss und noch fehlendes Inkrafttreten",
+        "label": "Neue U10: Beschluss und Inkrafttreten",
         "publisher": "Gemeinsamer Bundesausschuss",
         "href": "https://www.g-ba.de/beschluesse/7982/",
         "stand": "in Kraft seit 18.12.2026, BAnz AT 17.12.2026 B4",

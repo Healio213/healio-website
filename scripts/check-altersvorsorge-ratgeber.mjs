@@ -134,7 +134,7 @@ assert.ok(/vorläufige Gleichstellung/.test(parentalText) && /vierten Geburtstag
 assert.ok(parentalArticle.sources.items.some((source) => source.href.includes('0010a_2027_01_01')), 'Berechtigungsausnahme braucht die direkte Gesetzesfassung für 2027');
 const bonusBody = JSON.stringify(bonusAdvertorial.sections);
 assert.ok(!/Body-Mass-Index und Nichtrauchen/.test(bonusBody), 'IKK-Beispiel darf keinen bloßen Nichtraucherstatus bonifizieren');
-assert.ok(bonusBody.includes('19125-infoblatt-ikkbonus.pdf'), 'IKK-Beispiel braucht den Original-Maßnahmenkatalog 2026');
+assert.ok(bonusBody.includes('20379-teilnahmebedingungen-ikk-bonus-2027.pdf'), 'IKK-Beispiel braucht die Original-Teilnahmebedingungen 2027');
 if (process.argv.includes('--built')) {
   const html = fs.readFileSync(new URL(`../dist${ALTERSVORSORGE_HUB_PATH}/index.html`, import.meta.url), 'utf8');
   for (const slug of expectedSlugs) assert.ok(html.includes(`/ratgeber/${slug}`), `Artikel im ausgelieferten Hub nicht erreichbar: ${slug}`);

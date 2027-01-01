@@ -330,7 +330,7 @@ export const article = {
             { text: 'Mehr dazu, was bei einer Lücke noch geht, steht im Ratgeber ' },
             { text: 'Zahnzusatzversicherung bei fehlendem Zahn', to: '/ratgeber/zahnzusatzversicherung-fehlender-zahn' },
             { text: '. Wie viel Bonus deine Kasse als Zuschuss zum Beitrag zahlt, regelt ihre Satzung. Ein Beispiel rechnet der ' },
-            { text: 'Ratgeber zum IKK-Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'Ratgeber zum IKK-Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: ', und ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: ' vergleicht Bonusprogramme quellenbelegt anhand der Satzungen.' },
@@ -382,7 +382,7 @@ export const article = {
         "icon": "dental",
         "tone": "mint",
         "title": "AOK Zahnreinigung: Welche regionale AOK zahlt wie viel?",
-        "text": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 7. Oktober 2026.",
+        "text": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 1. Januar 2027.",
         "to": "/ratgeber/aok-zahnreinigung",
         "linkLabel": "Ratgeber lesen"
       },
@@ -752,7 +752,7 @@ export const article = {
       {
         "icon": "dental",
         "tone": "mint",
-        "title": "Zahnzusatzversicherung sofort 2026",
+        "title": "Zahnzusatzversicherung sofort",
         "text": "Ohne Wartezeit, Leistungsstaffel im ersten Jahr und der Sofortbaustein für schon angeratene Behandlungen.",
         "to": "/ratgeber/zahnzusatzversicherung-sofort-2026",
         "linkLabel": "Ratgeber lesen"
@@ -760,7 +760,7 @@ export const article = {
       {
         "icon": "dental",
         "tone": "sky",
-        "title": "Zahnzusatzversicherung mit Zahnreinigung 2026",
+        "title": "Zahnzusatzversicherung mit Zahnreinigung",
         "text": "Welche Zahntarife die professionelle Zahnreinigung zahlen und mit welchem Deckel.",
         "to": "/ratgeber/zahnzusatzversicherung-zahnreinigung-2026",
         "linkLabel": "Ratgeber lesen"
@@ -818,7 +818,7 @@ export const article = {
       { text: 'Such dir oben den Ratgeber zu deiner Behandlung aus und lass dir vom Zahnarzt den Heil- und Kostenplan geben. Welcher Weg bei deiner Zahnsituation offen ist, siehst du in einer Minute auf ' },
       { text: 'healio.de/zahn', to: '/zahn' },
       { text: '. Wie dein Kassenbonus den Beitrag mittragen kann, steht im ' },
-      { text: 'Ratgeber zum IKK-Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+      { text: 'Ratgeber zum IKK-Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
       { text: '.' },
     ],
   },

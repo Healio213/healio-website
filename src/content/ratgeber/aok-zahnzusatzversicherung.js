@@ -42,6 +42,8 @@
  *     Anspruch auf Vollständigkeit.
  *
  * Faktenprüfung 07.10.2026: PRUEFBERICHT-zahn-kasse-partner.md.
+ * 01.01.2027: alle elf AOK-Satzungen in der Fassung 2027 geprüft; geändert hat sich
+ * bei der Zahnreinigung nur Bremen/Bremerhaven (§ 10i, 60 auf 75 EUR, 56. Änderung).
  */
 
 export const article = {
@@ -74,7 +76,7 @@ export const article = {
     icon: 'dental',
     facts: [
       { value: '50 Prozent', label: 'Festzuschuss ohne Bonusheft, bei Bewilligung ab 2027' },
-      { value: 'bis 60 EUR', label: 'je Zahnreinigung, zweimal im Jahr: AOK Hessen und Bremen' },
+      { value: 'bis 75 EUR', label: 'je Zahnreinigung, zweimal im Jahr: AOK Bremen/Bremerhaven' },
       { value: '2 von 11 AOKs', label: 'sehen den Bonus als Zuschuss für Zusatzversicherungen vor' },
     ],
     text: 'Beim Zahnersatz gilt für alle AOKs derselbe gesetzliche Festzuschuss. Bei Zahnreinigung und Bonus unterscheiden sich die elf AOKs je nach Region.',
@@ -136,16 +138,16 @@ export const article = {
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Zuschuss zur professionellen Zahnreinigung laut Satzung, regionale AOKs, Satzungen abgerufen am 7. Oktober 2026',
+          caption: 'Zuschuss zur professionellen Zahnreinigung laut Satzung, regionale AOKs, Satzungen abgerufen am 1. Januar 2027',
           head: ['AOK', 'Zuschuss laut Satzung', 'Fundstelle'],
           rows: [
-            ['AOK Baden-Württemberg', 'Kein Zuschuss in der Satzung, die Reinigung steht nur im Bonusprogramm', '97. Satzungsänderung, 01.01.2026'],
-            ['AOK Bayern', 'Zweimal je bis zu 50 EUR im Jahr, ab 15 Jahren', '§ 10o, 71. Nachtrag, 27.02.2026'],
-            ['AOK Bremen/Bremerhaven', 'Zweimal je bis zu 60 EUR im Jahr, höchstens die tatsächlichen Kosten', '§ 10i, 55. Änderung, 16.03.2026'],
-            ['AOK Hessen', 'Zweimal je bis zu 60 EUR im Jahr, ab 18 Jahren', '§ 16, Lesefassung 01.07.2026'],
-            ['AOK Niedersachsen', '80 % der Rechnung, zwei Behandlungen im Jahr, im Gesamtdeckel von 500 EUR mit weiteren Leistungen geteilt', '§ 10g, § 10a Abs. 1, 142. Änderung, 10.03.2026'],
-            ['AOK Nordost', 'Bis zu 50 EUR im Jahr, geteilt mit Füllungen, Versiegelung und Analgosedierung', '§ 19h Abs. 1 Nr. 2 und Abs. 4, 52. Nachtrag, 01.07.2026'],
-            ['AOK NordWest', 'Zweimal je bis zu 50 EUR im Jahr', '§ 8b Abs. 1 und 2, 41. Nachtrag, 16.12.2025'],
+            ['AOK Baden-Württemberg', 'Kein Zuschuss in der Satzung, die Reinigung steht nur im Bonusprogramm', '98. Satzungsänderung, 01.01.2027'],
+            ['AOK Bayern', 'Zweimal je bis zu 50 EUR im Jahr, ab 15 Jahren', '§ 10o, 72. Nachtrag, 01.01.2027'],
+            ['AOK Bremen/Bremerhaven', 'Zweimal je bis zu 75 EUR im Jahr, höchstens die tatsächlichen Kosten', '§ 10i, 56. Änderung, 01.01.2027'],
+            ['AOK Hessen', 'Zweimal je bis zu 60 EUR im Jahr, ab 18 Jahren', '§ 16, Lesefassung 01.01.2027'],
+            ['AOK Niedersachsen', '80 % der Rechnung, zwei Behandlungen im Jahr, im Gesamtdeckel von 500 EUR mit weiteren Leistungen geteilt', '§ 10g, § 10a Abs. 1, 145. Änderung, 06.10.2026'],
+            ['AOK Nordost', 'Bis zu 50 EUR im Jahr, geteilt mit Füllungen, Versiegelung und Analgosedierung', '§ 19h Abs. 1 Nr. 2 und Abs. 4, 53. Nachtrag, 01.01.2027'],
+            ['AOK NordWest', 'Zweimal je bis zu 50 EUR im Jahr', '§ 8b Abs. 1 und 2, 42. Nachtrag, 15.12.2026'],
             ['AOK PLUS', 'Bis zu 40 EUR im Kalenderjahr, ab 18 Jahren', '§ 11c Abs. 1, Fassung vom 17.09.2026'],
             ['AOK Rheinland/Hamburg', 'Bis zu 35 EUR, eine Leistung im Jahr, grundsätzlich von 16 bis 25 Jahren', '§ 12f Abs. 1 und 2, 18. Nachtrag, 07.07.2026'],
             ['AOK Rheinland-Pfalz/Saarland', '100 % der Rechnung, bis zu 50 EUR im Jahr, ab 18 Jahren', '§ 31 u Abs. 1 bis 3, Stand 29.07.2026'],
@@ -183,7 +185,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Was jede der elf AOKs für die Zahnvorsorge gibt und welche Fristen gelten, steht im Ratgeber ' },
-            { text: 'AOK Bonusprogramm 2026', to: '/ratgeber/aok-bonusprogramm-2026' },
+            { text: 'AOK Bonusprogramm', to: '/ratgeber/aok-bonusprogramm-2026' },
             { text: '. Die Stufen des Zahn-Bonusheftes erklärt der Ratgeber ' },
             { text: 'Bonusheft beim Zahnarzt', to: '/ratgeber/bonusheft-zahnarzt' },
             { text: '.' },
@@ -223,7 +225,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Die Rechnung steht im Ratgeber ' },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: ', einen Vergleich nach Satzungen bietet ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: '.' },
@@ -359,7 +361,7 @@ export const article = {
     {
       question: 'Wie viel zahlt die AOK für die Zahnreinigung?',
       answer:
-        'Das hängt von der AOK ab. Die AOK Hessen und die AOK Bremen/Bremerhaven zahlen je Reinigung bis zu 60 EUR, zweimal im Jahr, die AOK PLUS bis zu 40 EUR im Jahr, die AOK Baden-Württemberg hat keinen Zuschuss in der Satzung. Alle elf stehen in der Tabelle oben.',
+        'Das hängt von der AOK ab. Die AOK Bremen/Bremerhaven zahlt je Reinigung bis zu 75 EUR und die AOK Hessen bis zu 60 EUR, jeweils zweimal im Jahr, die AOK PLUS bis zu 40 EUR im Jahr, die AOK Baden-Württemberg hat keinen Zuschuss in der Satzung. Alle elf stehen in der Tabelle oben.',
     },
     {
       question: 'Gilt das Bonusheft vom Zahnarzt auch bei der AOK?',
@@ -387,8 +389,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Festzuschuss und Härtefall stammen aus Gesetz und G-BA-Richtlinie, die Zuschüsse und Bonusregeln aus den Satzungen der AOKs.',
     items: [
       { label: 'Sozialversicherungsrechengrößen-Verordnung 2027, § 1 (Bezugsgröße 4.130 EUR im Monat)', publisher: 'Gesetze im Internet, BMJV', href: 'https://www.gesetze-im-internet.de/svbezgrv_2027/BJNR1830A0026.html', stand: '18.12.2026, BGBl. 2026 I Nr. 387, in Kraft seit 01.01.2027', accessedAt: '01.01.2027' },
@@ -454,57 +456,57 @@ export const article = {
         label: 'Satzung AOK Baden-Württemberg',
         publisher: 'AOK',
         href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/baden-wuerttemberg/pdf/Satzung.pdf',
-        stand: '97. Satzungsänderung, 01.01.2026',
-        accessedAt: '07.10.2026',
+        stand: '98. Änderung, 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Bayern',
         publisher: 'AOK',
         href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf',
-        stand: '71. Nachtrag, 27.02.2026',
-        accessedAt: '07.10.2026',
+        stand: '72. Nachtrag, 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Bremen/Bremerhaven',
         publisher: 'AOK',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/2026/PDF/55._%C3%84nderung_der_Satzung_Stand_01.04.2026.pdf',
-        stand: '55. Änderung vom 16.03.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/56._%C3%84nderung_der_Satzung_Stand_01.01.2027.pdf',
+        stand: '56. Änderung, Stand 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Hessen',
         publisher: 'AOK',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/satzung-kv.pdf',
-        stand: 'Lesefassung 01.07.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/Satzung_AOK_Hessen_KV_5.___6._Nachtrag_01.01.2027.pdf',
+        stand: 'Lesefassung 01.01.2027, 5. und 6. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Niedersachsen',
         publisher: 'AOK',
         href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/niedersachsen/pdf/Satzung_AOK_Niedersachsen.pdf',
-        stand: '142. Änderung vom 10.03.2026',
-        accessedAt: '07.10.2026',
+        stand: '145. Änderung vom 06.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Nordost',
         publisher: 'AOK',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/aok-no-satzung-krankenkasse.pdf',
-        stand: '52. Nachtrag, ab 01.07.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/Satzung_Krankenkasse_53._Nachtrag_01.01.2027_Final.pdf',
+        stand: '53. Nachtrag, 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK NordWest',
         publisher: 'AOK',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf',
-        stand: '41. Nachtrag, 16.12.2025',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf',
+        stand: '42. Nachtrag, 15.12.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK PLUS, § 11c, § 19a',
         publisher: 'AOK',
         href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf',
         stand: 'Fassung vom 17.09.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Teilnahmebedingungen Bonusprogramm mit PLUS Leistungsverzeichnis',
@@ -516,23 +518,23 @@ export const article = {
       {
         label: 'Satzung AOK Rheinland/Hamburg mit Anhang 3',
         publisher: 'AOK',
-        href: 'https://www.aok.de/pk/fileadmin/user_upload/AOK-Rheinland-Hamburg/05-Content-PDF/satzung_kk_aokrhh.pdf',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf',
         stand: '18. Nachtrag vom 07.07.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Rheinland-Pfalz/Saarland',
         publisher: 'AOK',
         href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-pfalz-saarland/pdf/Satzung/Satzung_29072026.pdf',
         stand: 'Datei vom 29.07.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung AOK Sachsen-Anhalt',
         publisher: 'AOK',
         href: 'https://www.deine-gesundheitswelt.de/die-aok/satzung/satzung-der-aok-sachsen-anhalt-die-gesundheitskasse',
         stand: '52. Änderung, Änderungsübersicht bis 01.07.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Krankenkassenliste mit Zusatzbeiträgen',
@@ -542,10 +544,10 @@ export const article = {
         accessedAt: '01.01.2027',
       },
       {
-        label: 'Bonusregeln der elf AOKs 2026, Belegketten für kassenboost.de',
+        label: 'Bonusregeln der elf AOKs 2027, Belegketten für kassenboost.de',
         publisher: 'KassenBoost',
-        stand: '26.08.2026, nachgeprüft 06.10.2026',
-        note: 'Beträge je Maßnahme wie im Ratgeber zum AOK-Bonusprogramm 2026.',
+        stand: '26.08.2026, nachgeprüft 01.01.2027',
+        note: 'Beträge je Maßnahme wie im Ratgeber zum AOK-Bonusprogramm.',
       },
       {
         label: 'Tarifunterlagen UKV ZahnPRIVAT und Highlightblatt ZAHN Sofort, wie auf healio.de/zahn',
@@ -556,7 +558,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu den AOKs nach den am 7. Oktober 2026 abgerufenen Satzungen, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu den AOKs nach den am 1. Januar 2027 abgerufenen Satzungen, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer die Satzung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

@@ -40,11 +40,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "ikk-classic-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "IKK classic Bonusprogramm 2026: Bonusheft, alle Positionen, Nachweise und Fristen",
+    "listTitle": "IKK classic Bonusprogramm 2027: Bonusheft, alle Positionen, Nachweise und Fristen",
     "listTeaser": "Jede bonusfähige Position mit Betrag, die Regeln für den dreifachen Zuschuss und die Gegenrechnung mit dem Zusatzbeitrag.",
     "readingTimeMinutes": 8,
-    "metaTitle": "IKK classic Bonusprogramm 2026: Bonussystem, Bonusheft | Healio",
-    "metaDescription": "IKK Bonussystem 2026 mit Bonusheft der IKK classic: Antrag per App oder Papier, alle Positionen mit Beträgen, Frist 31.03.2027 und wie der Zuschuss den Beitrag senkt.",
+    "metaTitle": "IKK classic Bonusprogramm 2027: Bonussystem, Bonusheft | Healio",
+    "metaDescription": "IKK Bonussystem 2027 mit Bonusheft der IKK classic: Antrag per App oder Papier, alle Positionen mit Beträgen, Frist 31.03.2028 und wie der Zuschuss den Beitrag senkt.",
     "publishedAt": "2026-09-22",
     "updatedAt": "2027-01-01"
   },
@@ -52,11 +52,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "mkk-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "mkk Bonusprogramm 2026: alle Maßnahmen, Zuschuss zur Zusatzversicherung und Fristen",
-    "listTeaser": "Was die mkk laut Satzung je Maßnahme zahlt, wann der Vollständigkeitsbonus greift und wie bis zu 100 EUR Zuschuss in eine Zusatzversicherung fließen können.",
+    "listTitle": "mkk Bonusprogramm 2027: alle Maßnahmen, Zuschuss zur Zusatzversicherung und Fristen",
+    "listTeaser": "Was die mkk mit dem neuen meinBonus je Maßnahme zahlt, wie viel im Jahr zusammenkommt und wie bis zu 30 EUR Zuschuss in eine Zusatzversicherung fließen können.",
     "readingTimeMinutes": 8,
-    "metaTitle": "mkk Bonusprogramm 2026: Beträge, Zuschuss, Formulare | Healio",
-    "metaDescription": "mkk Bonus 2026 laut Satzung: 5 EUR je Vorsorge, 70 EUR Geld oder bis zu 100 EUR Zuschuss zur Zusatzversicherung, Nachweise und Frist 30.04.2027.",
+    "metaTitle": "mkk Bonusprogramm 2027: Beträge, Zuschuss, Formulare | Healio",
+    "metaDescription": "mkk Bonus 2027: 10 EUR je Maßnahme, höchstens 200 EUR im Jahr, darin bis zu 30 EUR Zuschuss für die Zusatzversicherung. Mit Nachweisen und Frist.",
     "publishedAt": "2026-10-05",
     "updatedAt": "2027-01-01"
   },
@@ -64,11 +64,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "aok-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "AOK Bonusprogramm 2026: alle elf AOKs mit Beträgen, Bonusheft und Fristen",
+    "listTitle": "AOK Bonusprogramm 2027: alle elf AOKs mit Beträgen, Bonusheft und Fristen",
     "listTeaser": "Welche AOK für dich zuständig ist, was sie je Maßnahme zahlt, bis wann du einreichst und wo der Bonus als Zuschuss in eine Zusatzversicherung fließen kann.",
     "readingTimeMinutes": 18,
-    "metaTitle": "AOK Bonusprogramm 2026: alle 11 AOKs im Vergleich | Healio",
-    "metaDescription": "AOK Bonus 2026: Jede der elf AOKs hat ein eigenes Programm. Beträge, Bonusheft, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann.",
+    "metaTitle": "AOK Bonusprogramm 2027: alle 11 AOKs im Vergleich | Healio",
+    "metaDescription": "AOK Bonus 2027: Jede der elf AOKs hat ein eigenes Programm. Beträge, Bonusheft, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann.",
     "publishedAt": "2026-10-05",
     "updatedAt": "2027-01-01"
   },
@@ -76,11 +76,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "tk-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "TK Bonusprogramm 2026: Punkte, Gesundheitsdividende, Nachweise und Fristen",
+    "listTitle": "TK Bonusprogramm 2027: Punkte, Gesundheitsdividende, Nachweise und Fristen",
     "listTeaser": "Was jede Maßnahme laut Satzung an Punkten bringt, wofür du die doppelte Gesundheitsdividende einlösen kannst und wie sie den Beitrag einer Zusatzversicherung mittragen kann.",
     "readingTimeMinutes": 9,
-    "metaTitle": "TK Bonusprogramm 2026: Punkte, Gesundheitsdividende | Healio",
-    "metaDescription": "TK Bonus 2026 laut Satzung: 100 Punkte sind 1 EUR, die Gesundheitsdividende doppelt so viel. Wofür du sie einlöst, Fristen und der Weg zur Zusatzversicherung.",
+    "metaTitle": "TK Bonusprogramm 2027: Punkte, Gesundheitsdividende | Healio",
+    "metaDescription": "TK Bonus 2027 laut Satzung: 100 Punkte sind 1 EUR, die Gesundheitsdividende doppelt so viel. Wofür du sie einlöst, Fristen und der Weg zur Zusatzversicherung.",
     "publishedAt": "2026-10-05",
     "updatedAt": "2027-01-01"
   },
@@ -88,11 +88,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "barmer-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "BARMER Bonusprogramm 2026: Maßnahmen, Punkte, Nachweise und Fristen",
+    "listTitle": "BARMER Bonusprogramm 2027: Maßnahmen, Punkte, Nachweise und Fristen",
     "listTeaser": "Was die BARMER laut Satzung je Maßnahme an Punkten gibt, wie der doppelte Zuschuss funktioniert und wie er den Beitrag einer Zusatzversicherung mitfinanzieren kann.",
     "readingTimeMinutes": 10,
-    "metaTitle": "BARMER Bonusprogramm 2026: Punkte, Maßnahmen, Frist | Healio",
-    "metaDescription": "BARMER Bonus 2026 laut Satzung: Punkte je Maßnahme, je nach Aktivität bis zu 100 EUR Geld oder 200 EUR Zuschuss, auch für die Zusatzversicherung, Fristen.",
+    "metaTitle": "BARMER Bonusprogramm 2027: Punkte, Maßnahmen, Frist | Healio",
+    "metaDescription": "BARMER Bonus 2027 laut Satzung: Punkte je Maßnahme, je nach Aktivität bis zu 100 EUR Geld oder 200 EUR Zuschuss, auch für die Zusatzversicherung, Fristen.",
     "publishedAt": "2026-10-05",
     "updatedAt": "2027-01-01"
   },
@@ -163,7 +163,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Präventionskurse: Zuschuss der Krankenkasse | Healio",
     "metaDescription": "Präventionskurse nach § 20 SGB V: anerkannte Kurse finden, Zuschuss prüfen und Teilnahme belegen. IKK-Beispiel mit Satzung und klaren Grenzen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "guenstigste-krankenkasse",
@@ -216,13 +217,13 @@ export const RATGEBER_ENTRIES = [
     "slug": "dak-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "DAK Bonusprogramm 2026: Wie nutzt du die Punkte?",
-    "listTeaser": "DAK Bonusprogramm 2026 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
+    "listTitle": "DAK Bonusprogramm 2027: Wie nutzt du die Punkte?",
+    "listTeaser": "DAK Bonusprogramm 2027 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
     "readingTimeMinutes": 7,
-    "metaTitle": "DAK Bonusprogramm 2026: Punkte und Zuschüsse | Healio",
-    "metaDescription": "DAK Bonusprogramm 2026 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
+    "metaTitle": "DAK Bonusprogramm 2027: Punkte und Zuschüsse | Healio",
+    "metaDescription": "DAK Bonusprogramm 2027 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenkasse-zuschuss-fitnessstudio",
@@ -233,7 +234,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Krankenkasse Zuschuss Fitnessstudio: Regeln | Healio",
     "metaDescription": "Ein Zuschuss zum Fitnessstudio läuft häufig über den Kassenbonus. So unterscheidest du Mitgliedschaft, Präventionskurs, Fitnesstracker und Sportausrüstung.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zuzahlungsbefreiung-chronisch-krank",
@@ -303,7 +305,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "Krankenkasse wechseln: Prämie und Bonus prüfen | Healio",
     "metaDescription": "Krankenkasse wechseln mit Prämie? Erfahre, wie sich Wechselversprechen, Gesundheitsbonus, Werberentschädigung und Wahltarif unterscheiden.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "hkk-bonusprogramm-2026",
@@ -312,20 +315,22 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "HKK-Bonusprogramm: Was zählt für deinen Gesundheitszuschuss?",
     "listTeaser": "Aktivitäten, Fristen und anerkannte Ausgaben nach der aktuellen Satzungsanlage prüfen.",
     "readingTimeMinutes": 7,
-    "metaTitle": "HKK-Bonusprogramm 2026: Zuschuss und Fristen | Healio",
-    "metaDescription": "HKK-Bonusprogramm 2026: Aktivitäten, Gesundheitszuschuss und Tracker-Regeln nach Satzung. Nachweise, Fristen und Rechnungsgrenzen klar erklärt.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "HKK-Bonusprogramm 2027: Zuschuss und Fristen | Healio",
+    "metaDescription": "HKK-Bonusprogramm 2027: Aktivitäten, Gesundheitszuschuss und Tracker-Regeln nach Satzung. Nachweise, Fristen und Rechnungsgrenzen klar erklärt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "hek-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
     "listTitle": "HEK-Bonusprogramm: Welche Zuschussstufe passt zu dir?",
-    "listTeaser": "Vorsorge, Sport und anerkannte Ausgaben nach dem aktuellen 117. Nachtrag prüfen.",
+    "listTeaser": "Vorsorge, Sport und anerkannte Ausgaben nach dem aktuellen 118. Nachtrag prüfen.",
     "readingTimeMinutes": 6,
-    "metaTitle": "HEK-Bonusprogramm 2026: Zuschüsse und Nachweise | Healio",
-    "metaDescription": "HEK-Bonusprogramm 2026: Vorsorge- und Gesundheitszuschuss nach aktueller Satzung. Stufen, zwölfmonatiger Zeitraum und anerkannte Ausgaben erklärt.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "HEK-Bonusprogramm 2027: Zuschüsse und Nachweise | Healio",
+    "metaDescription": "HEK-Bonusprogramm 2027: Vorsorge- und Gesundheitszuschuss nach aktueller Satzung. Stufen, zwölfmonatiger Zeitraum und anerkannte Ausgaben erklärt.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "abnehmen-krankenkasse",
@@ -336,7 +341,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "Abnehmen mit der Krankenkasse: Kurse und Zuschüsse | Healio",
     "metaDescription": "Welche Hilfe zahlt die Krankenkasse beim Abnehmen? Prüfe zertifizierte Kurse, Ernährungstherapie, den TK-Zuschuss und zweckgebundene Bonusleistungen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "beitragserhoehung-krankenkasse",
@@ -355,12 +361,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "kasse-bonus",
     "listTitle": "Mobil Krankenkasse Bonusprogramm: Aktivitäten und Einreichen",
-    "listTeaser": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2026 endet die Nachreichfrist am 31. März 2027.",
+    "listTeaser": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2027 reichst du deine Nachweise bis zum 31. März 2028 ein.",
     "readingTimeMinutes": 7,
     "metaTitle": "Mobil-Bonusprogramm: Aktiv-Konto und Nachweise | Healio",
-    "metaDescription": "Mobil-Bonusprogramm: So prüfst du Aktivitäten, Aktiv-Konto und zweckgebundene Zuschüsse. Mit Nachweisen, Kostenbeispiel und Frist für 2026.",
+    "metaDescription": "Mobil-Bonusprogramm: So prüfst du Aktivitäten, Aktiv-Konto und zweckgebundene Zuschüsse. Mit Nachweisen, Kostenbeispiel und Frist für 2027.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zuzahlungsbefreiung",
@@ -426,11 +432,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "bkk-firmus-bonusprogramm-2026",
     "kind": "ratgeber",
     "group": "kasse-bonus",
-    "listTitle": "BKK firmus Bonusprogramm 2026: Beträge, Bonusheft und Fristen",
+    "listTitle": "BKK firmus Bonusprogramm 2027: Beträge, Bonusheft und Fristen",
     "listTeaser": "Was die BKK firmus laut Satzung zahlt, wie das Bonusheft funktioniert und was ein günstiger Zusatzbeitrag im Vergleich ausmacht.",
     "readingTimeMinutes": 9,
-    "metaTitle": "BKK firmus Bonusprogramm 2026: Beträge, Bonusheft, Frist | Healio",
-    "metaDescription": "BKK firmus Bonusprogramm 2026: 30 EUR für Verhalten, 5 EUR je Vorsorge, Familienbonus und Fristen. Mit Nachweisen und einer ehrlichen Gegenrechnung.",
+    "metaTitle": "BKK firmus Bonusprogramm 2027: Beträge, Bonusheft, Frist | Healio",
+    "metaDescription": "BKK firmus Bonusprogramm 2027: 30 EUR für Verhalten, 5 EUR je Vorsorge, Familienbonus und Fristen. Mit Nachweisen und einer ehrlichen Gegenrechnung.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2027-01-01"
   },
@@ -455,7 +461,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "Krankenzusatzversicherung vergleichen: die Kriterien | Healio",
     "metaDescription": "Krankenzusatzversicherung vergleichen: Welche Kriterien zählen, welcher Baustein zuerst passt und wie dein Kassenbonus den Beitrag mittragen kann.",
-    "publishedAt": "2026-10-14"
+    "publishedAt": "2026-10-14",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenkasse-2027-aenderungen",
@@ -559,7 +566,7 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Zahnzusatzversicherung bei fehlendem Zahn: was noch geht und was nicht",
     "listTeaser": "Ein Versicherer nimmt bis zu drei Lücken an, ein anderer lehnt schon bei einer ab. Und angeratener Ersatz ist noch einmal eine ganz andere Frage.",
     "readingTimeMinutes": 6,
-    "metaTitle": "Zahnzusatzversicherung trotz fehlender Zähne 2026 | Healio",
+    "metaTitle": "Zahnzusatzversicherung trotz fehlender Zähne | Healio",
     "metaDescription": "Zahnzusatzversicherung trotz fehlender Zähne: welcher Versicherer bis zu drei fehlende Zähne annimmt, was der Zuschlag je Zahn kostet und wo der Sofortschutz endet.",
     "publishedAt": "2026-09-22",
     "updatedAt": "2026-10-10"
@@ -711,12 +718,12 @@ export const RATGEBER_ENTRIES = [
     "kind": "ratgeber",
     "group": "zaehne",
     "listTitle": "AOK Zahnreinigung: Welche regionale AOK zahlt wie viel?",
-    "listTeaser": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 7. Oktober 2026.",
+    "listTeaser": "Der Zuschuss zur AOK-Zahnreinigung hängt von deiner regionalen AOK und ihrer Satzung ab. Es gibt keine einheitliche Leistung für alle AOK-Versicherten; die Tabelle zeigt Beträge, Altersgrenzen und gemeinsame Budgets mit Stand 1. Januar 2027.",
     "readingTimeMinutes": 7,
-    "metaTitle": "AOK Zahnreinigung 2026: Zuschuss aller 11 AOKs | Healio",
-    "metaDescription": "AOK Zahnreinigung: Je nach Region zahlt deine AOK 35 bis 120 EUR im Jahr, Niedersachsen 80 Prozent. Mit Tabelle aller 11 AOKs, Altersgrenzen und Fristen.",
+    "metaTitle": "AOK Zahnreinigung 2027: Zuschuss aller 11 AOKs | Healio",
+    "metaDescription": "AOK Zahnreinigung: Je nach Region zahlt deine AOK 35 bis 150 EUR im Jahr, Niedersachsen 80 Prozent. Mit Tabelle aller 11 AOKs, Altersgrenzen und Fristen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-zahnreinigung",
@@ -728,7 +735,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "TK Zahnreinigung: Zuschuss und Erstattung | Healio",
     "metaDescription": "TK Zahnreinigung: bis zu 40 EUR im Kalenderjahr ab 18 Jahren. So reichst du die Rechnung ein und ordnest Bonus und Zusatzversicherung ein.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "barmer-zahnreinigung",
@@ -740,7 +747,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Barmer Zahnreinigung: Bonus und Erstattung | Healio",
     "metaDescription": "Barmer Zahnreinigung: Zuschuss über Bonusnachweise, Sonderregel für Schwangere und private Ergänzung. Mit Satzungsgrenzen und Antragswegen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-zahnzusatzversicherung",
@@ -869,7 +876,7 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "IKK Zahnreinigung: Wie viel übernimmt die IKK classic?",
     "listTeaser": "Die IKK classic erstattet für professionelle Zahnreinigung nach ihrer aktuellen Satzung die tatsächlichen Kosten bis zu 40 EUR je Versicherten und Kalenderjahr. Voraussetzung sind eine berechtigte Zahnarztpraxis und die eingereichte Rechnung; ein DentNet-Angebot ist ein gesonderter Leistungsweg.",
     "readingTimeMinutes": 6,
-    "metaTitle": "IKK Zahnreinigung: Zuschuss und Kosten 2026 | Healio",
+    "metaTitle": "IKK Zahnreinigung: Zuschuss und Kosten 2027 | Healio",
     "metaDescription": "IKK Zahnreinigung: Bis zu 40 EUR Zuschuss nach Satzung, DentNet als eigener Weg und die Gegenrechnung mit Zusatzbeitrag und privaten Tarifleistungen.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2027-01-01"
@@ -955,7 +962,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 12,
     "metaTitle": "Zahnspange Kosten: Kinder, KIG und Eigenanteil | Healio",
     "metaDescription": "Was eine Zahnspange kostet: Kassenleistung bei Beginn vor 18 ab KIG 3, 20 Prozent Eigenanteil mit Rückzahlung, Extras und mögliche Kassenzuschüsse.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnspange-erwachsene",
@@ -1010,29 +1018,31 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "Zahnreinigung: Was zahlt die Krankenkasse? | Healio",
     "metaDescription": "Zahnreinigung und Krankenkasse: Was TK, BARMER, DAK, AOK und IKK classic laut Satzung zur PZR zahlen, wie du den Zuschuss bekommst und was ein Zahntarif leistet.",
-    "publishedAt": "2026-10-14"
+    "publishedAt": "2026-10-14",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zahnzusatzversicherung-sofort-2026",
     "kind": "ratgeber",
     "group": "zaehne",
-    "listTitle": "Zahnzusatzversicherung sofort 2026: Was ab Tag eins zahlt",
+    "listTitle": "Zahnzusatzversicherung sofort: Was ab Tag eins zahlt",
     "listTeaser": "Ohne Wartezeit, ab dem ersten Jahr voll oder für die schon angeratene Krone: was „sofort“ bei Zahntarifen wirklich heißt.",
     "readingTimeMinutes": 8,
-    "metaTitle": "Zahnzusatzversicherung sofort 2026: was ab Tag 1 zahlt | Healio",
-    "metaDescription": "Zahnzusatzversicherung sofort 2026: was ohne Wartezeit ab Tag eins gilt, was ZAHN Sofort bei angeratener Behandlung zahlt und wo die Staffel bremst.",
+    "metaTitle": "Zahnzusatzversicherung sofort: was ab Tag 1 zahlt | Healio",
+    "metaDescription": "Zahnzusatzversicherung sofort: was ohne Wartezeit ab Tag eins gilt, was ZAHN Sofort bei angeratener Behandlung zahlt und wo die Staffel bremst.",
     "publishedAt": "2026-10-14"
   },
   {
     "slug": "zahnzusatzversicherung-zahnreinigung-2026",
     "kind": "ratgeber",
     "group": "zaehne",
-    "listTitle": "Zahnzusatzversicherung mit Zahnreinigung 2026",
+    "listTitle": "Zahnzusatzversicherung mit Zahnreinigung",
     "listTeaser": "Welche Zahntarife die professionelle Zahnreinigung zahlen, mit welchem Deckel und warum die PZR allein selten den Beitrag trägt.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Zahnzusatzversicherung Zahnreinigung 2026: PZR-Tarife | Healio",
-    "metaDescription": "Zahnzusatzversicherung mit Zahnreinigung 2026: welche Tarife die PZR zahlen, wie hoch der Deckel je Jahr ist und wann sich das gegen den Beitrag rechnet.",
-    "publishedAt": "2026-10-14"
+    "metaTitle": "Zahnzusatzversicherung Zahnreinigung: PZR-Tarife | Healio",
+    "metaDescription": "Zahnzusatzversicherung mit Zahnreinigung: welche Tarife die PZR zahlen, wie hoch der Deckel je Jahr ist und wann sich das gegen den Beitrag rechnet.",
+    "publishedAt": "2026-10-14",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "heilpraktiker-kosten",
@@ -1056,7 +1066,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Heilpraktiker Zusatzversicherung: Kosten & Wartezeit | Healio",
     "metaDescription": "Zusatzversicherung Heilpraktiker: bis 100 % und 1.000 EUR in zwei Jahren, keine Wartezeit laut Bedingungen, Beiträge nach Alter in der Tabelle, Kassenbonus-Tipp.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "ambulante-zusatzversicherung",
@@ -1079,7 +1089,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Akupunktur Kosten: wann die Kasse zahlt, sonst privat | Healio",
     "metaDescription": "Akupunktur Kosten: Kassenleistung bei chronischen Schmerzen der Lendenwirbelsäule oder im Knie laut G-BA, Abrechnung privat und was ein Tarif erstattet.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-osteopathie",
@@ -1089,8 +1100,9 @@ export const RATGEBER_ENTRIES = [
     "listTeaser": "Die TK zahlt 40 EUR je Sitzung, höchstens dreimal im Jahr. Hier steht, was du vorher brauchst, wie du Osteopathen findest und wie du die Rechnung einreichst.",
     "readingTimeMinutes": 8,
     "metaTitle": "Techniker Krankenkasse Osteopathie: Zuschuss, Ablauf | Healio",
-    "metaDescription": "TK Osteopathie 2026: 40 EUR je Sitzung, höchstens 3 Sitzungen und 120 EUR im Jahr, ärztliche Bescheinigung vor Beginn, Osteopathen finden und Rechnung einreichen.",
-    "publishedAt": "2026-10-07"
+    "metaDescription": "TK Osteopathie 2027: 40 EUR je Sitzung, höchstens 3 Sitzungen und 120 EUR im Jahr, ärztliche Bescheinigung vor Beginn, Osteopathen finden und Rechnung einreichen.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "chiropraktiker-kosten",
@@ -1101,7 +1113,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 9,
     "metaTitle": "Chiropraktiker Kosten: wer behandelt und wer zahlt | Healio",
     "metaDescription": "Chiropraktiker Kosten: wann die Kasse beim Arzt zahlt, warum der Heilpraktiker meist privat ist, was Satzungen bezuschussen und was ein Zusatztarif erstattet.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "physiotherapie-zuzahlung",
@@ -1135,7 +1148,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "Osteopathie: Kosten, Zuschuss und Eigenanteil | Healio",
     "metaDescription": "Osteopathie-Kosten einordnen: Praxisrechnung, Kassenzuschuss und eigener Anteil. Mit Rechnungstabelle und Tarifgrenzen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "naturheilkunde",
@@ -1155,10 +1169,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Osteopathie: Welche Krankenkasse übernimmt welche Kosten?",
     "listTeaser": "Viele Krankenkassen bezuschussen Osteopathie nach ihrer Satzung: Die TK nennt bis 40 EUR für höchstens drei Sitzungen im Kalenderjahr, die KKH bis 60 EUR für höchstens vier Sitzungen. Ob du einen Zuschuss erhältst, hängt außerdem von ärztlichem Nachweis, Behandlerqualifikation, möglichen Altersgrenzen und einem noch verfügbaren gemeinsamen Budget ab.",
     "readingTimeMinutes": 16,
-    "metaTitle": "Osteopathie Krankenkasse: Welche Kasse zahlt 2026? | Healio",
-    "metaDescription": "Welche Krankenkasse zahlt Osteopathie? 45 Kassen mit Euro je Sitzung, Sitzungen im Jahr und Nachweisen, dazu was eine Zusatzversicherung erstattet.",
+    "metaTitle": "Osteopathie Krankenkasse: Welche Kasse zahlt 2027? | Healio",
+    "metaDescription": "Welche Krankenkasse zahlt Osteopathie? 44 Kassen mit Euro je Sitzung, Sitzungen im Jahr und Nachweisen, dazu was eine Zusatzversicherung erstattet.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-11-10"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "physiotherapie-kosten",
@@ -1181,7 +1195,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "Akupunktur auf Krankenkasse: wann zahlt die Kasse? | Healio",
     "metaDescription": "Wann Akupunktur Kassenleistung ist: passende Diagnosen, Sitzungsgrenzen und Arztqualifikation. Mit TK-Bonusweg und Prüfung privater Kosten.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "aok-osteopathie",
@@ -1192,7 +1207,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "AOK und Osteopathie: regionale Erstattung | Healio",
     "metaDescription": "AOK-Osteopathie nach regionaler Satzung prüfen: fünf Beispiele mit Sitzungsgrenzen, Arztbescheinigung, Qualifikation, gemeinsamen Budgets und Fristen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tcm-krankenkasse",
@@ -1226,7 +1242,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "AOK-Heilpraktiker-Zusatzversicherung: Leistungen | Healio",
     "metaDescription": "Was zahlt die AOK beim Heilpraktiker? Regionale Satzung, Osteopathiezuschuss und private Zusatzversicherung unterscheiden. Mit Kostenwegen und FAQ.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "zusatzversicherung-osteopathie",
@@ -1235,10 +1252,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Zusatzversicherung für Osteopathie prüfen",
     "listTeaser": "Eine Zusatzversicherung für Osteopathie kann versicherte Behandlungskosten nach den Bedingungen des gewählten Tarifs ergänzen. Prüfe zuerst den Zuschuss deiner gesetzlichen Kasse und vergleiche danach Behandleranforderungen, Erstattungsumfang und verfügbares Teilbudget des privaten Vertrags.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Osteopathie Zusatzversicherung 2026: Leistungen | Healio",
-    "metaDescription": "Osteopathie Zusatzversicherung 2026: Kassenzuschuss, Naturheilverfahren-Topf ohne Wartezeit, Behandler, Rechnung und Tarifgrenzen verständlich vergleichen.",
+    "metaTitle": "Osteopathie Zusatzversicherung 2027: Leistungen | Healio",
+    "metaDescription": "Osteopathie Zusatzversicherung 2027: Kassenzuschuss, Naturheilverfahren-Topf ohne Wartezeit, Behandler, Rechnung und Tarifgrenzen verständlich vergleichen.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-14"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "heilpraktiker-zusatzversicherung-ohne-wartezeit",
@@ -1258,9 +1275,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Barmer und Osteopathie: passende Erstattungswege",
     "listTeaser": "Die Barmer-Satzung sieht besondere Osteopathiewege für Säuglinge und während der Schwangerschaft vor; einen pauschalen Zuschuss für sämtliche Erwachsenen belegen diese Regeln nicht. Daneben kannst du einen zweckgebundenen Bonuszuschuss prüfen, für den eigene Teilnahme-, Nachweis- und Kostenbedingungen gelten.",
     "readingTimeMinutes": 6,
-    "metaTitle": "Barmer Osteopathie: Wer bis 200 EUR bekommt | Healio",
-    "metaDescription": "Barmer Osteopathie: Schwangere und Babys im ersten Lebensjahr bekommen aus einem Topf bis 200 EUR. Sonst hilft der Bonuszuschuss beim Zusatzschutz.",
-    "publishedAt": "2026-10-07"
+    "metaTitle": "Barmer Osteopathie: Wer bis 400 EUR bekommt | Healio",
+    "metaDescription": "Barmer Osteopathie: Schwangere bekommen aus einem Topf bis 400 EUR, Babys im ersten Lebensjahr bis 200 EUR. Sonst hilft der Bonuszuschuss beim Zusatzschutz.",
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-heilpraktiker",
@@ -1283,17 +1301,18 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 5,
     "metaTitle": "Mobil Krankenkasse: Osteopathie und Zuschuss | Healio",
     "metaDescription": "Mobil erstattet Osteopathie unter Satzungsbedingungen: drei Sitzungen bis 60 EUR im gemeinsamen Jahrestopf. Prüfe Verordnung, Qualifikation und Frist.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "krankenzusatzversicherung-ohne-gesundheitsfragen-2026",
     "kind": "ratgeber",
     "group": "ambulant",
-    "listTitle": "Krankenzusatzversicherung ohne Gesundheitsfragen 2026",
+    "listTitle": "Krankenzusatzversicherung ohne Gesundheitsfragen",
     "listTeaser": "Trotz Vorerkrankung angenommen werden: wo das bei den Tarifen von Healio klappt und wo nicht.",
     "readingTimeMinutes": 8,
-    "metaTitle": "Krankenzusatzversicherung ohne Gesundheitsfragen 2026 | Healio",
-    "metaDescription": "Krankenzusatzversicherung ohne Gesundheitsfragen oder ohne Gesundheitsprüfung? Im ambulanten SDK-Tarif wirst du 2026 trotz Vorerkrankung sicher angenommen.",
+    "metaTitle": "Krankenzusatzversicherung ohne Gesundheitsfragen | Healio",
+    "metaDescription": "Krankenzusatzversicherung ohne Gesundheitsfragen oder ohne Gesundheitsprüfung? Im ambulanten SDK-Tarif wirst du trotz Vorerkrankung sicher angenommen.",
     "publishedAt": "2026-10-14",
     "updatedAt": "2026-10-27"
   },
@@ -1301,11 +1320,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "heilpraktiker-zusatzversicherung-vergleich-2026",
     "kind": "ratgeber",
     "group": "ambulant",
-    "listTitle": "Heilpraktiker Zusatzversicherung Vergleich 2026",
+    "listTitle": "Heilpraktiker Zusatzversicherung Vergleich",
     "listTeaser": "Bekannte ambulante Tarife nebeneinander, mit Quelle zu jedem Wert und einer Auswahlhilfe nach deinem Schwerpunkt.",
     "readingTimeMinutes": 9,
-    "metaTitle": "Heilpraktiker Zusatzversicherung Vergleich 2026 | Healio",
-    "metaDescription": "Heilpraktiker Zusatzversicherung Vergleich 2026: acht ambulante Tarife mit Erstattung, Höchstbetrag, Wartezeit, Brille und Annahme, jeder Wert mit Quelle.",
+    "metaTitle": "Heilpraktiker Zusatzversicherung Vergleich | Healio",
+    "metaDescription": "Heilpraktiker Zusatzversicherung Vergleich: acht ambulante Tarife mit Erstattung, Höchstbetrag, Wartezeit, Brille und Annahme, jeder Wert mit Quelle.",
     "publishedAt": "2026-10-15"
   },
   {
@@ -1504,7 +1523,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 13,
     "metaTitle": "Zusatzversicherung vor der Schwangerschaft abschließen | Healio",
     "metaDescription": "Baby geplant? Warum der Klinikschutz vor der Schwangerschaft stehen muss, was die Wartezeit von 8 Monaten bedeutet und die Checkliste in der richtigen Reihenfolge.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "neugeborenes-versichern",
@@ -1527,17 +1547,17 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Familienzimmer Krankenhaus Kosten: 135 bis 150 EUR | Healio",
     "metaDescription": "Familienzimmer im Krankenhaus: rund 135 bis 150 EUR je Nacht, die Kasse zahlt meist nicht. Wann ein Klinikschutz einspringt und was für dein Kind geht.",
     "publishedAt": "2026-10-07",
-    "updatedAt": "2026-10-21"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "babybonus-krankenkasse",
     "kind": "ratgeber",
     "group": "familie",
-    "listTitle": "Babybonus Krankenkasse 2026: wer zahlt was",
+    "listTitle": "Babybonus Krankenkasse 2027: wer zahlt was",
     "listTeaser": "Was Krankenkassen rund um Schwangerschaft und Baby zahlen, mit Fundstelle in der Satzung, Musterrechnung und der Gegenrechnung mit dem Zusatzbeitrag.",
     "readingTimeMinutes": 11,
-    "metaTitle": "Babybonus Krankenkasse 2026: wer zahlt was | Healio",
-    "metaDescription": "Babybonus der Krankenkassen 2026: Was IKK classic, TK, Barmer, DAK, mkk und AOKs zahlen, mit Fundstelle in der Satzung, Musterrechnung und Rechenweg.",
+    "metaTitle": "Babybonus Krankenkasse 2027: wer zahlt was | Healio",
+    "metaDescription": "Babybonus der Krankenkassen 2027: Was IKK classic, TK, Barmer, DAK, mkk und AOKs zahlen, mit Fundstelle in der Satzung, Musterrechnung und Rechenweg.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2027-01-01"
   },
@@ -1560,10 +1580,10 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Schwanger: welcher Zusatzschutz jetzt noch geht und welcher zu spät kommt",
     "listTeaser": "Die Trennlinie verläuft zwischen Vorsorge und Entbindung. Was ambulant noch möglich ist, was stationär nicht mehr, und was fürs Kind gilt.",
     "readingTimeMinutes": 8,
-    "metaTitle": "Zusatzversicherung Schwangerschaft 2026: was jetzt geht | Healio",
-    "metaDescription": "Zusatzversicherung Schwangerschaft 2026: Was der ambulante Vorsorgetopf ab Versicherungsbeginn zahlt, warum die Geburt stationär zu spät ist und was fürs Kind gilt.",
+    "metaTitle": "Zusatzversicherung Schwangerschaft: was jetzt geht | Healio",
+    "metaDescription": "Zusatzversicherung Schwangerschaft: Was der ambulante Vorsorgetopf ab Versicherungsbeginn zahlt, warum die Geburt stationär zu spät ist und was fürs Kind gilt.",
     "publishedAt": "2026-09-28",
-    "updatedAt": "2026-10-14"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "schwangerschaft-was-steht-mir-zu",
@@ -1575,7 +1595,7 @@ export const RATGEBER_ENTRIES = [
     "metaTitle": "Was steht mir in der Schwangerschaft zu? Leistungen | Healio",
     "metaDescription": "Was steht dir in der Schwangerschaft zu? Kassenleistungen, Extras von AOK, TK, Barmer, IKK classic und mkk, dazu die Fristen.",
     "publishedAt": "2026-10-06",
-    "updatedAt": "2026-10-27"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "hebamme-kosten-krankenkasse",
@@ -1598,7 +1618,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "Geburtsvorbereitungskurs: Kosten, Kasse und Beginn | Healio",
     "metaDescription": "Geburtsvorbereitungskurs: früh anmelden, Kassenleistung und Partnergebühr trennen. Erfahre, was bei Präsenz, Live-Onlinekurs und Videos gilt.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "familienversicherung-krankenkasse",
@@ -1621,7 +1642,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 6,
     "metaTitle": "AOK-Babybonus: Zuschüsse und regionale Regeln | Healio",
     "metaDescription": "AOK-Babybonus einordnen: Hessen, Rheinland/Hamburg, Bayern, Baden-Württemberg, Niedersachsen und PLUS, mit Kostenwegen, Nachweisen und Grenzen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "geburtsvorbereitungskurs-partner",
@@ -1632,7 +1654,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "Geburtsvorbereitungskurs Partner: Zuschuss je Kasse | Healio",
     "metaDescription": "Geburtsvorbereitungskurs für Partner: Die TK erstattet 80 Prozent, höchstens 100 EUR. Was Barmer, DAK, firmus und IKK zahlen und welche Belege du brauchst.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "schwangerschaft-krankenkasse-melden",
@@ -1655,7 +1678,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "TK und Schwangerschaft: Leistungen und Extras | Healio",
     "metaDescription": "Was die TK in der Schwangerschaft zahlt: Vorsorge, Hebammenhilfe, Rufbereitschaft, bestimmte Arzneimittel und Partnerkurs mit Voraussetzungen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "vorsorgeuntersuchung",
@@ -1701,7 +1725,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "Hautkrebsscreening: ab wann die Kasse zahlt, Kosten | Healio",
     "metaDescription": "Hautkrebsscreening: Die Kasse zahlt es ab 35 alle zwei Jahre, auch mit Dermatoskop. Was unter 35 privat kostet, was Kassen dazugeben und wie es abläuft.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "tk-reiseimpfung",
@@ -1747,7 +1772,8 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 7,
     "metaTitle": "TK-Hautkrebsscreening: Alter und Kosten | Healio",
     "metaDescription": "TK-Hautkrebsscreening: Altersgrenzen, Vertragsprogramme und Rechnungserstattung unterscheiden. So prüfst du Kassenleistung und private Kosten.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "vorsorgeuntersuchungen-kinder",
@@ -1770,17 +1796,18 @@ export const RATGEBER_ENTRIES = [
     "readingTimeMinutes": 8,
     "metaTitle": "AOK-Reiseimpfung: Kosten und regionale Regeln | Healio",
     "metaDescription": "AOK-Reiseimpfungen: Kostenübernahme in Bayern, Baden-Württemberg und bei PLUS prüfen. Mit Satzungsgrenzen, Unterlagen und Kostenwegen.",
-    "publishedAt": "2026-10-07"
+    "publishedAt": "2026-10-07",
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "vorsorge-zusatzversicherung-2026",
     "kind": "ratgeber",
     "group": "vorsorge",
-    "listTitle": "Vorsorge Zusatzversicherung 2026: Tarife im Vergleich",
+    "listTitle": "Vorsorge Zusatzversicherung: Tarife im Vergleich",
     "listTeaser": "Was private Tarife für Check-ups und Impfungen zahlen, wo die Anlaufstaffel bremst und welcher Tarif zu deinem Bedarf passt.",
     "readingTimeMinutes": 8,
-    "metaTitle": "Vorsorge Zusatzversicherung 2026: Tarife im Vergleich | Healio",
-    "metaDescription": "Vorsorge Zusatzversicherung 2026: was private Tarife für Check-ups, Impfungen und Krebsfrüherkennung zahlen, mit Staffel, Wartezeit und Beitrag nebeneinander.",
+    "metaTitle": "Vorsorge Zusatzversicherung: Tarife im Vergleich | Healio",
+    "metaDescription": "Vorsorge Zusatzversicherung: was private Tarife für Check-ups, Impfungen und Krebsfrüherkennung zahlen, mit Staffel, Wartezeit und Beitrag nebeneinander.",
     "publishedAt": "2026-10-15"
   },
   {
@@ -1802,7 +1829,7 @@ export const RATGEBER_ENTRIES = [
     "listTitle": "Brillenversicherung: lohnt sie sich? Beitrag, Erstattung und Selbstzahlung",
     "listTeaser": "Welche Arten von Brillenversicherung es gibt, was der ambulante Tarif bei der Brille erstattet und wann Selbstzahlen die günstigere Rechnung ist.",
     "readingTimeMinutes": 9,
-    "metaTitle": "Brillenversicherung Vergleich 2026: lohnt sie sich? | Healio",
+    "metaTitle": "Brillenversicherung Vergleich: lohnt sie sich? | Healio",
     "metaDescription": "Brillenversicherung im Vergleich: Optiker-Police, Zuschuss-Police oder ambulanter Tarif mit Sehhilfen-Topf, was sie erstatten, kosten und wann Selbstzahlen reicht.",
     "publishedAt": "2026-10-07",
     "updatedAt": "2026-10-14"
@@ -1916,11 +1943,11 @@ export const RATGEBER_ENTRIES = [
     "slug": "fielmann-brillenversicherung-kuendigen-2026",
     "kind": "ratgeber",
     "group": "brille",
-    "listTitle": "Fielmann Brillenversicherung kündigen 2026",
+    "listTitle": "Fielmann Brillenversicherung kündigen",
     "listTeaser": "Frist, Adresse und Vorlage nach den Bedingungen der HanseMerkur, dazu was du verlierst und welche Brillenleistung danach passt.",
     "readingTimeMinutes": 7,
-    "metaTitle": "Fielmann Brillenversicherung kündigen 2026: Frist | Healio",
-    "metaDescription": "Fielmann Brillenversicherung kündigen 2026: Frist ein Monat zum Ende des Versicherungsjahres, Adresse, Vorlage und welche Brillenleistung danach passt.",
+    "metaTitle": "Fielmann Brillenversicherung kündigen: Frist | Healio",
+    "metaDescription": "Fielmann Brillenversicherung kündigen: Frist ein Monat zum Ende des Versicherungsjahres, Adresse, Vorlage und welche Brillenleistung danach passt.",
     "publishedAt": "2026-10-14"
   },
   {

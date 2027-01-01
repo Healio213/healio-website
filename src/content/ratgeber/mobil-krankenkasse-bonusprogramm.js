@@ -1,21 +1,23 @@
 /**
- * Welle C, Feld Kasse und Bonus. Direkte Originalquellenprüfung 07.10.2026. Keine Prognose für 2027; Bonus ausschließlich zweckgebunden. Keine individuelle Finanzberatung.
+ * Welle C, Feld Kasse und Bonus. Direkte Originalquellenprüfung 07.10.2026, am 01.01.2027 auf die Satzung mit den
+ * Nachträgen 40 und 41 umgestellt. Beträge gleich. Fristen: Anlage 1 Nr. 2 nennt jetzt sechs Monate zum Einreichen des
+ * Bonusheftes, Nr. 5 verlangt die Nachweise weiter binnen drei Monaten. Der Text rät deshalb zum 31. März. Bonus ausschließlich zweckgebunden. Keine individuelle Finanzberatung.
  * Grenzen und Einzelbelege: mobil-krankenkasse-bonusprogramm.belege.md.
  */
 
 export const article = {
-  updatedAt: "2026-10-08",
-  updatedAtLabel: "8. Oktober 2026",
+  updatedAt: "2027-01-01",
+  updatedAtLabel: "1. Januar 2027",
   "slug": "mobil-krankenkasse-bonusprogramm",
   "kind": "ratgeber",
   "group": "kasse-bonus",
   "metaTitle": "Mobil-Bonusprogramm: Aktiv-Konto und Nachweise | Healio",
-  "metaDescription": "Mobil-Bonusprogramm: So prüfst du Aktivitäten, Aktiv-Konto und zweckgebundene Zuschüsse. Mit Nachweisen, Kostenbeispiel und Frist für 2026.",
+  "metaDescription": "Mobil-Bonusprogramm: So prüfst du Aktivitäten, Aktiv-Konto und zweckgebundene Zuschüsse. Mit Nachweisen, Kostenbeispiel und Frist für 2027.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
   "readingTimeMinutes": 7,
   "listTitle": "Mobil Krankenkasse Bonusprogramm: Aktivitäten und Einreichen",
-  "listTeaser": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2026 endet die Nachreichfrist am 31. März 2027.",
+  "listTeaser": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2027 reichst du deine Nachweise bis zum 31. März 2028 ein.",
   "headline": "Mobil Krankenkasse Bonusprogramm: Aktivitäten und Einreichen",
   "author": "frank-steinfurt",
   "toc": "auto",
@@ -29,15 +31,15 @@ export const article = {
         "label": "Aktiv-Konto bei anerkannten eigenen Kosten"
       },
       {
-        "value": "31.03.2027",
-        "label": "Nachreichfrist für das Bonusjahr 2026"
+        "value": "31.03.2028",
+        "label": "Nachweisfrist für das Bonusjahr 2027"
       },
       {
         "value": "Nach Rechnungen",
         "label": "Zuschuss höchstens bis zu den tatsächlichen Aufwendungen"
       }
     ],
-    "text": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2026 endet die Nachreichfrist am 31. März 2027.",
+    "text": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2027 reichst du deine Nachweise bis zum 31. März 2028 ein.",
     "path": {
       "to": "/kassenbonus",
       "text": "Bonus gesammelt? Sieh, wofür du ihn nutzen kannst",
@@ -176,11 +178,11 @@ export const article = {
     },
     {
       "id": "frist",
-      "heading": "Welche Frist gilt für den Mobil-Bonus 2026?",
+      "heading": "Welche Frist gilt für den Mobil-Bonus 2027?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Der Teilnahmezeitraum entspricht dem Kalenderjahr. Die Nachreichfrist beträgt drei Monate. Für Maßnahmen des Bonusjahrs 2026 ergibt sich daraus der 31. März 2027. Die Maßnahmen müssen zum richtigen Teilnahmezeitraum gehören; die Nachreichfrist verlängert das Aktivitätsjahr nicht."
+          "text": "Der Teilnahmezeitraum entspricht dem Kalenderjahr. Deine Maßnahmen weist du spätestens drei Monate nach Jahresende nach, sonst entsteht kein Anspruch. Für Maßnahmen des Bonusjahrs 2027 ist das der 31. März 2028, für Maßnahmen aus 2026 noch der 31. März 2027. Für das Einreichen des Bonusheftes nennt die Satzung seit 2027 zwar sechs Monate, mit dem 31. März bist du aber bei beiden Fristen pünktlich. Die Maßnahmen müssen zum richtigen Teilnahmezeitraum gehören; die Nachreichfrist verlängert das Aktivitätsjahr nicht."
         },
         {
           "type": "paragraph",
@@ -282,8 +284,8 @@ export const article = {
       "answer": "Du brauchst Bestätigungen der anerkannten Aktivitäten und Rechnungen für die zulässigen eigenen Kosten. Die Teilnahme kann schriftlich oder elektronisch erklärt werden. Prüfe den aktuellen Einreichweg direkt bei Mobil."
     },
     {
-      "question": "Bis wann reichst du den Mobil-Bonus 2026 ein?",
-      "answer": "Aus Kalenderjahr und dreimonatiger Nachreichfrist ergibt sich der 31. März 2027. Deine Aktivitäten gehören weiterhin zum Bonusjahr 2026. Prüfe auch die erforderlichen Rechnungen für den Verwendungszweck."
+      "question": "Bis wann reichst du den Mobil-Bonus 2027 ein?",
+      "answer": "Weise deine Maßnahmen bis zum 31. März 2028 nach, drei Monate nach dem Ende des Bonusjahrs. Deine Aktivitäten gehören weiterhin zum Bonusjahr 2027. Prüfe auch die erforderlichen Rechnungen für den Verwendungszweck."
     },
     {
       "question": "Kannst du nach abschließender Einreichung weiter sammeln?",
@@ -292,23 +294,23 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Healio hilft dir, einen zweckgebundenen Kassenbonus mit deinem tatsächlichen Bedarf zu vergleichen. Beim Mobil-Aktiv-Konto sind erreichter Maßnahmenwert und anerkannte eigene Kosten zwei getrennte Voraussetzungen. Prüfe anschließend den Beitrag deiner Kasse und bei einer privaten Zusatzversicherung deren eigenen Vertrag. Ein rechnerischer Bonuswert ersetzt diese Gegenrechnung nicht.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Originalsatzungen und neutrale Grundlagen direkt gelesen. Beispielbeträge sind eigene Rechnungen mit den ausdrücklich genannten Annahmen.",
     "items": [
       {
         "label": "Satzung, § 11f und Anlagen 1 bis 3",
         "publisher": "Mobil Krankenkasse",
-        "href": "https://mobil-krankenkasse.de/dam/jcr:a3a5e774-f11a-4137-abf1-9e0bace283bf/Satzung%20i.%20d.%20F.%20d.%20Nachtr%C3%A4ge%20Nr.%2037%20bis%20Nr.%2039_Stand%2001.01.2026.pdf",
-        "stand": "01.01.2026, Nachträge 37 bis 39",
-        "accessedAt": "2026-10-07"
+        "href": "https://mobil-krankenkasse.de/dam/jcr:db9f2ebd-575a-495e-88e1-810fe2f67358/Satzung%20i.%20d.%20F.%20d.%20Nachtr%C3%A4ge%20Nr.%2040%20und%20Nr.%2041_Stand%2001.01.2027.pdf",
+        "stand": "01.01.2027, Nachträge 40 und 41",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "§ 65a SGB V: Bonus für gesundheitsbewusstes Verhalten",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
         "stand": "geltende Fassung am Abrufdatum",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Bonusprogramme: Regeln und realistischer Aufwand",

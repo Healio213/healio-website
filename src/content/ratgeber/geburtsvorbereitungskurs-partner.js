@@ -6,7 +6,8 @@
  * TK § 27l: Leistung der versicherten Schwangeren, keine erfundene
  * zusätzliche TK-Mitgliedschaft der Begleitperson. Quote und Grenze getrennt.
  * Aktueller Hebammenhilfevertrag ab 01.04.2026, schriftliche private Wahlleistung.
- * Barmer gemeinsamer Topf; firmus Antrag bis 31.03.; DAK § 19a Abs. 1/2
+ * Barmer gemeinsamer Topf, seit 01.01.2027 400 EUR (41. Nachtrag, § 28d Abs. 3);
+ * firmus § 14 Abs. 9 Nr. 1 ohne eigene Frist (Stand 01.01.2027); DAK § 19a Abs. 1/2
  * getrennt von 500 EUR Rufbereitschaft in Abs. 3; IKK zweckgebundener Zuschuss.
  * Keine erfundenen Partnerpreise, keine besonderen privaten Tarifzusagen.
  */
@@ -21,6 +22,8 @@ export const article = {
   "metaDescription": "Geburtsvorbereitungskurs für Partner: Die TK erstattet 80 Prozent, höchstens 100 EUR. Was Barmer, DAK, firmus und IKK zahlen und welche Belege du brauchst.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "Geburtsvorbereitung mit Partner: Was erstattet die Kasse?",
   "listTeaser": "Die TK erstattet einen Teil der Partnergebühr. Andere Kassen haben eigene Regeln zu Mitgliedschaft, Nachweisen und gemeinsam genutzten Zuschüssen.",
@@ -118,7 +121,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Absatz 3 begrenzt sämtliche Leistungen aus Absatz 1 und 2 gemeinsam auf 200 EUR je Schwangerschaft. Dieser Betrag steht also nicht allein für den Partnerkurs neu zur Verfügung. Wenn andere Leistungen aus dieser Regel bereits berücksichtigt wurden, fällt der verbleibende Rahmen kleiner aus."
+          "text": "Absatz 3 begrenzt sämtliche Leistungen aus Absatz 1 und 2 gemeinsam auf 400 EUR je Schwangerschaft. Dieser Betrag steht also nicht allein für den Partnerkurs neu zur Verfügung. Wenn andere Leistungen aus dieser Regel bereits berücksichtigt wurden, fällt der verbleibende Rahmen kleiner aus."
         },
         {
           "type": "paragraph",
@@ -132,11 +135,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Nach § 12 Abschnitt X Absatz 1 erstattet BKK firmus die Teilnahme des Ehepartners oder Lebenspartners der schwangeren Versicherten an einem Geburtsvorbereitungskurs einer berechtigten Hebamme. Die Kosten sind auf 100 EUR je Schwangerschaft begrenzt und durch eine Rechnung nachzuweisen."
+          "text": "Nach § 14 Absatz 9 Nummer 1 erstattet BKK firmus die Teilnahme des Ehepartners oder Lebenspartners der schwangeren Versicherten an einem Geburtsvorbereitungskurs einer berechtigten Hebamme. Die Erstattung ist auf 100 EUR je Schwangerschaft begrenzt. Heb die Rechnung für den Antrag auf."
         },
         {
           "type": "paragraph",
-          "text": "Den Antrag musst du nach der Satzung bis zum 31. März des Folgejahres stellen. Andernfalls verfällt der Erstattungsanspruch. Die Frist solltest du zusammen mit dem Kursende notieren und die Unterlagen rechtzeitig sammeln. Die TK-Formulierung beliebige Begleitperson darfst du nicht auf firmus übertragen: Die hier genannte persönliche Beziehung ist enger beschrieben."
+          "text": "Für den Partnerkurs nennt die Satzung keine eigene Antragsfrist. Reiche die Rechnung trotzdem bald nach dem Kursende ein, denn für andere Leistungen rund um die Schwangerschaft endet die Frist bei BKK firmus am 31. März des Folgejahres. Die TK-Formulierung beliebige Begleitperson darfst du nicht auf firmus übertragen: Die hier genannte persönliche Beziehung ist enger beschrieben."
         }
       ]
     },
@@ -169,7 +172,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Belegte Regeln, Stand 7. Oktober 2026",
+          "caption": "Belegte Regeln, Stand 1. Januar 2027",
           "head": [
             "Kostenweg",
             "Erstattung oder Grenze",
@@ -188,13 +191,13 @@ export const article = {
             ],
             [
               "Barmer, § 28d",
-              "Gemeinsame Grenze von 200 EUR je Schwangerschaft.",
+              "Gemeinsame Grenze von 400 EUR je Schwangerschaft.",
               "Passende Anspruchsperson, verbleibender Topf, Nachweise und Frist."
             ],
             [
               "BKK firmus",
               "Bis zu 100 EUR je Schwangerschaft.",
-              "Ehe- oder Lebenspartner, Rechnung, Antrag bis 31. März Folgejahr."
+              "Ehe- oder Lebenspartner, Rechnung, Kurs bei einer zugelassenen oder berechtigten Hebamme."
             ],
             [
               "DAK, § 19a Abs. 1/2",
@@ -336,10 +339,10 @@ export const article = {
   },
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Beim TK-Partnerkurs zählt die Versicherung der Schwangeren: § 27l erstattet 80 Prozent der nachgewiesenen Kosten der Begleitperson, höchstens 100 EUR. Die Rechnung läuft über ihr TK-Versicherungskonto.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "heading": "Quellen und Stand",
-    "intro": "Aktuelle Satzungen und Hebammenvertragsregeln, unmittelbar geprüft am 7. Oktober 2026. Beispiele ersetzen die Prüfung deines konkreten Anspruchs nicht.",
+    "intro": "Aktuelle Satzungen und Hebammenvertragsregeln, Kassenregeln geprüft am 1. Januar 2027. Beispiele ersetzen die Prüfung deines konkreten Anspruchs nicht.",
     "items": [
       {
         "label": "Hebammenhilfe für die Schwangere, § 24d",
@@ -379,44 +382,51 @@ export const article = {
       {
         "label": "Partner-Geburtsvorbereitungskurs, § 27l",
         "publisher": "TK, Satzung",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, 17. April 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, dazu 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Begleitperson und Einreichen der Partnerrechnung",
         "publisher": "TK",
         "href": "https://www.tk.de/techniker/versicherung/tk-leistungen/schwangerschaft-und-familie/leistungen-schwangerschaft-geburt/leistungen-rund-um-die-geburt/kostenuebernahme-leistungen-geburtsvorbereitung-schwangerschaft-2007794",
         "stand": "5. Februar 2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zusätzliche Leistungen für Familien, § 28d",
         "publisher": "Barmer, Satzung",
         "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "stand": "38. Nachtrag, 21. Juli 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "39. und 40. Nachtrag, 15. Oktober 2026",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "Schwangerschaftsleistungen, § 12 Abschnitt X",
+        "label": "41. Nachtrag zur Satzung, § 28d Absatz 3",
+        "publisher": "Barmer",
+        "href": "https://www.barmer.de/resource/blob/1547746/ce1e5e702f03c2f49c271415db026723/barmer-satzungsnachtrag-41-barrierefrei-data.pdf",
+        "stand": "Gültig ab 1. Januar 2027",
+        "accessedAt": "01.01.2027"
+      },
+      {
+        "label": "Schwangerschaftsleistungen, § 14 Absatz 9",
         "publisher": "BKK firmus, Satzung",
-        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus__Stand_17.07.2026.pdf",
-        "stand": "17. Juli 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus_01.01.2027.pdf",
+        "stand": "1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Begleitperson am Geburtsvorbereitungskurs, § 19a",
         "publisher": "DAK-Gesundheit, Satzung",
         "href": "https://caas.content.dak.de/caas/v1/media/227064/data/a7fdcf5826965a284c8e25e049c6dfbf/satzung-der-dak-gesundheit-vom-01-07-2016-in-der-fassung-67-nachtrag-stand-01-09-2026.pdf",
-        "stand": "67. Nachtrag, 1. September 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "67. Nachtrag, 1. September 2026, dazu 68. bis 70. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Partnerkurs als Verwendungszweck des Zuschusses, § 34",
         "publisher": "IKK classic, Satzung",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Gültig ab 1. August 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Gültig ab 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Ambulante Zusatzversicherung: individuelle Vertragsprüfung",
@@ -426,5 +436,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 1. Januar 2027. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };

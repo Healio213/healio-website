@@ -63,7 +63,7 @@ export const article = {
         "label": "§ 53 SGB V: Wahltarife",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__53.html",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -104,8 +104,8 @@ export const article = {
       {
         "label": "TK-Satzung: Ende von Bonusansprüchen",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/f12d255c99f0c1b3194ebb217d31aa4f/tk-satzung-data.pdf",
-        "accessedAt": "2026-10-07",
+        "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
+        "accessedAt": "2027-01-01",
         "note": "Anlage 2 Nr. 4; konkretes Beispiel, keine Regel für alle Kassen"
       },
       {

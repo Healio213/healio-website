@@ -53,7 +53,7 @@ export const QUELLEN = {
 // Titel der Ratgeber (listTitle aus dem Ratgeber-Register, vom Prüfskript gegengelesen).
 export const RATGEBER_TITEL = {
   'zahnzusatzversicherung-laufende-behandlung': 'Zahnzusatzversicherung bei laufender Behandlung: Was geht?',
-  'zahnzusatzversicherung-sofort-2026': 'Zahnzusatzversicherung sofort 2026: Was ab Tag eins zahlt',
+  'zahnzusatzversicherung-sofort-2026': 'Zahnzusatzversicherung sofort: Was ab Tag eins zahlt',
   'heil-und-kostenplan': 'Heil- und Kostenplan: Wie liest du ihn richtig?',
   'bayerische-zahnzusatzversicherung': 'Bayerische Zahnzusatzversicherung mit ZAHN Sofort im Überblick',
   'bonusheft-zahnarzt': 'Bonusheft beim Zahnarzt: so viel mehr zahlt die Kasse',

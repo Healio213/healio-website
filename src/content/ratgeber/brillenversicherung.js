@@ -7,7 +7,7 @@
  * Private Zusatzversicherungen, Artikel vom 17.03.2018), ZVA-Presseinformation
  * 01/2026 (Durchschnittspreis), SGB V § 33 und Hilfsmittel-Richtlinie des G-BA
  * (Anspruch Erwachsene und Kinder), Verbraucherzentrale (Stand 11.06.2025),
- * TK-Satzung Stand 17.04.2026 (Anlage 4). Tarifaussagen wortgleich mit
+ * TK-Satzung Stand 01.10.2026 (Anlage 4). Tarifaussagen wortgleich mit
  * src/components/sections/ambulant/ambulantFaqs.js, ambulant.json
  * (vorsorgeBaustein) und AmbulantConversionFlow.jsx (Töpfe je Stufe);
  * Beiträge nach src/data/sdkAmbulantBeitraege.js (Stand 29.09.2026), am
@@ -48,7 +48,7 @@ export const article = {
   kind: 'ratgeber',
   group: 'brille',
 
-  metaTitle: 'Brillenversicherung Vergleich 2026: lohnt sie sich? | Healio',
+  metaTitle: 'Brillenversicherung Vergleich: lohnt sie sich? | Healio',
   metaDescription:
     'Brillenversicherung im Vergleich: Optiker-Police, Zuschuss-Police oder ambulanter Tarif mit Sehhilfen-Topf, was sie erstatten, kosten und wann Selbstzahlen reicht.',
 
@@ -263,7 +263,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Alle Beiträge sind altersabhängig, für 31 bis 40 Jahre sind es in Ambulant 100 39,19 EUR im Monat (SDK-Beiträge, Stand 29.09.2026). Ein Kassenbonus kann den Beitrag ganz oder teilweise ausgleichen. Entscheidend sind deine Krankenkasse, deine nachgewiesenen Aktivitäten, der gewählte Tarif und die Bonusbedingungen. Bei der TK stehen Brillengläser und Kontaktlinsen im Katalog der Gesundheitsdividende (Satzung, Anlage 4, Stand 17.04.2026).',
+          text: 'Alle Beiträge sind altersabhängig, für 31 bis 40 Jahre sind es in Ambulant 100 39,19 EUR im Monat (SDK-Beiträge, Stand 29.09.2026). Ein Kassenbonus kann den Beitrag ganz oder teilweise ausgleichen. Entscheidend sind deine Krankenkasse, deine nachgewiesenen Aktivitäten, der gewählte Tarif und die Bonusbedingungen. Bei der TK stehen Brillengläser und Kontaktlinsen im Katalog der Gesundheitsdividende (Satzung, Anlage 4, Stand 01.10.2026).',
         },
         {
           type: 'path',
@@ -451,9 +451,9 @@ export const article = {
       {
         label: 'Satzung der Techniker Krankenkasse, Anlage 4 (Leistungskatalog der TK-Gesundheitsdividende)',
         publisher: 'Techniker Krankenkasse',
-        href: 'https://www.tk.de/tk/unternehmen-und-karriere/ueber-die-tk/satzung-der-tk/149038',
-        stand: 'Stand 17.04.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400',
+        stand: 'Stand 01.10.2026, 131. bis 134. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Allgemeine Versicherungsbedingungen Teil II: Tarife AP5, AP7, AP9 und AP1 (1.753a), Sehhilfen und Wartezeiten',

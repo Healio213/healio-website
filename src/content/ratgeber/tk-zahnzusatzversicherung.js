@@ -334,8 +334,8 @@ export const article = {
   },
   "sources": {
     "heading": "Quellen und Prüfstand",
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "Geprüft am 7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "Geprüft am 1. Januar 2027",
     "items": [
       {
         "label": "§ 55 SGB V: Festzuschuss, Bonus und Härtefall",
@@ -356,10 +356,10 @@ export const article = {
         "accessedAt": "2026-10-07"
       },
       {
-        "label": "Satzung, Stand 17. April 2026, Anlagen 2 und 4",
+        "label": "Satzung, Stand 1. Oktober 2026, Anlagen 2 und 4",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Leistungskatalog der TK-Gesundheitsdividende",

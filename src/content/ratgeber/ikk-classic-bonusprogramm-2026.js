@@ -43,15 +43,19 @@
  * lasen sich wie "ohne Obergrenze" (Sperrliste) und hoben den Satzungswert
  * daneben wieder auf. Seit dem 81. Satzungsnachtrag gilt ab 2027 ohnehin der
  * Höchstbetrag von 500 EUR.
+ *
+ * 01.01.2027: Titel und Frist auf das Bonusjahr 2027 gestellt, gegen die Satzung mit Stand
+ * 01.01.2027 (§ 34) und die Teilnahmebedingungen IKK Bonus 2027 geprüft. Neu daraus: Antrag
+ * über die App oder per Post, Z1 bis Z6 ohne Nachweispflicht. Adresse der Seite bleibt -2026.
  */
 
 export const article = {
   slug: 'ikk-classic-bonusprogramm-2026',
   kind: 'ratgeber',
 
-  metaTitle: 'IKK classic Bonusprogramm 2026: Bonussystem, Bonusheft | Healio',
+  metaTitle: 'IKK classic Bonusprogramm 2027: Bonussystem, Bonusheft | Healio',
   metaDescription:
-    'IKK Bonussystem 2026 mit Bonusheft der IKK classic: Antrag per App oder Papier, alle Positionen mit Beträgen, Frist 31.03.2027 und wie der Zuschuss den Beitrag senkt.',
+    'IKK Bonussystem 2027 mit Bonusheft der IKK classic: Antrag per App oder Papier, alle Positionen mit Beträgen, Frist 31.03.2028 und wie der Zuschuss den Beitrag senkt.',
 
   publishedAt: '2026-09-22',
   publishedAtLabel: '22. September 2026',
@@ -59,12 +63,12 @@ export const article = {
   updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 8,
 
-  listTitle: 'IKK classic Bonusprogramm 2026: Bonusheft, alle Positionen, Nachweise und Fristen',
+  listTitle: 'IKK classic Bonusprogramm 2027: Bonusheft, alle Positionen, Nachweise und Fristen',
   listTeaser:
     'Jede bonusfähige Position mit Betrag, die Regeln für den dreifachen Zuschuss und die Gegenrechnung mit dem Zusatzbeitrag.',
 
   headline:
-    'IKK classic Bonusprogramm 2026: alle Positionen, Nachweise und wie der Bonus den Beitrag einer Zusatzversicherung senken kann',
+    'IKK classic Bonusprogramm 2027: alle Positionen, Nachweise und wie der Bonus den Beitrag einer Zusatzversicherung senken kann',
   answerBlock: {
     question: 'Kann der IKK-classic-Bonus eine Zusatzversicherung bezahlen?',
     answer:
@@ -119,7 +123,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Beim Antrag entscheidest du dich für genau eine von zwei Auszahlungsarten, den Geldbonus aufs Konto oder den zweckgebundenen Zuschuss in dreifacher Höhe, höchstens 500 EUR im Jahr. Beides zusammen geht nicht. Jede Maßnahme muss zwischen dem 01.01.2027 und dem 31.12.2027 stattfinden, der vollständige Antrag muss bis zum 31.03.2028 vorliegen, per App, Onlinefiliale, Post oder persönlich.',
+          text: 'Beim Antrag entscheidest du dich für genau eine von zwei Auszahlungsarten, den Geldbonus aufs Konto oder den zweckgebundenen Zuschuss in dreifacher Höhe, höchstens 500 EUR im Jahr. Beides zusammen geht nicht. Jede Maßnahme muss zwischen dem 01.01.2027 und dem 31.12.2027 stattfinden, der vollständige Antrag muss bis zum 31.03.2028 vorliegen, per App oder per Post.',
         },
       ],
     },
@@ -140,7 +144,7 @@ export const article = {
             },
             {
               lead: 'Mit dem Papierantrag.',
-              text: 'Du reichst ihn persönlich, per Post, per E-Mail oder als Upload in der Onlinefiliale ein. Auf Papier brauchst du für die Maßnahmen ohne Nachweispflicht Stempel und Unterschrift der Praxis.',
+              text: 'Du schickst ihn per Post an die IKK classic, 04063 Leipzig. Auf Papier brauchst du für die Maßnahmen ohne Nachweispflicht Stempel und Unterschrift der Praxis.',
             },
           ],
         },
@@ -154,7 +158,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Das IKK Bonusheft ausdrucken, so wie viele danach suchen, geht deshalb nur zum Teil. Zum Ausdrucken stehen auf der Bonusseite das Infoblatt, die Teilnahmebedingungen und der Fotonachweis bereit. Den Fotonachweis lässt du in der Praxis stempeln, wenn dir kein anderer Beleg vorliegt, und lädst ihn dann in der App hoch. Einen Papierantrag bietet die Bonusseite nicht als Download an (Stand 14.10.2026); wer auf Papier sammeln will, fragt ihn bei der IKK classic an. Hast du bisher auf Papier gesammelt, kannst du laut IKK classic in die App wechseln und überträgst die Nachweise dann einmalig dorthin.',
+          text: 'Das IKK Bonusheft ausdrucken, so wie viele danach suchen, geht deshalb nur zum Teil. Zum Ausdrucken stehen auf der Bonusseite das Infoblatt, die Teilnahmebedingungen und der Fotonachweis bereit. Den Fotonachweis lässt du in der Praxis stempeln, wenn dir kein anderer Beleg vorliegt, und lädst ihn dann in der App hoch. Das Infoblatt dort zeigt noch die Beträge für 2026, für das Bonusjahr 2027 gelten die Werte auf dieser Seite. Einen Papierantrag bietet die Bonusseite nicht als Download an (Stand 01.01.2027); wer auf Papier sammeln will, fragt ihn bei der IKK classic an. Hast du bisher auf Papier gesammelt, kannst du laut IKK classic in die App wechseln und überträgst die Nachweise dann einmalig dorthin.',
         },
         {
           type: 'paragraph',
@@ -191,7 +195,7 @@ export const article = {
             ['Zahnvorsorge, je Halbjahr eine Kontrolle ab 6 Jahren (10, 11)', 'je 10 EUR', 'je 30 EUR'],
             ['Kindervorsorge U1 bis U11, J1, J2 (12 bis 25)', 'je 10 EUR', 'je 30 EUR'],
             ['Zahnärztliche Früherkennung Z1 bis Z6 (26)', 'je 10 EUR', 'je 30 EUR'],
-            ['Amblyopie-Screening, neu 2026 (27)', 'je 10 EUR', 'je 30 EUR'],
+            ['Amblyopie-Screening (27)', 'je 10 EUR', 'je 30 EUR'],
             ['Gesundheitskurs, Studio, Sportverein, angeleiteter Gemeinschaftssport, Rückbildung (40 bis 44)', 'je 25 EUR', 'je 75 EUR'],
             ['Sportabzeichen (mit regelmäßiger qualitätsgesicherter Vorbereitung), Leistungsabzeichen, BMI, Blutdruck (50 bis 53)', 'je 25 EUR', 'je 75 EUR'],
           ],
@@ -293,7 +297,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Es gibt zwei Klassen. Für Aktivitäten, Statuswerte, Schutzimpfungen, Mutterschaftsvorsorgen, U1 bis U9 und Z1 bis Z6 ist ein schriftlicher Nachweis Pflicht. Für alle übrigen Maßnahmen genügt in der App die Eingabe der Praxisdaten und des Datums; auf dem Papierantrag brauchst du dort Stempel und Unterschrift.',
+          text: 'Es gibt zwei Klassen. Für Aktivitäten, Statuswerte, Schutzimpfungen, die Mutterschaftsvorsorge und U1 bis U9 ist ein schriftlicher Nachweis Pflicht. Für alle übrigen Maßnahmen genügt in der App die Eingabe der Praxisdaten und des Datums; auf dem Papierantrag brauchst du dort Stempel und Unterschrift.',
         },
         {
           type: 'paragraph',
@@ -404,12 +408,12 @@ export const article = {
     {
       question: 'Kann ich das IKK Bonusheft ausdrucken?',
       answer:
-        'Ausdrucken kannst du von der Bonusseite das Infoblatt, die Teilnahmebedingungen und den Fotonachweis, den die Praxis stempelt. Einen Papierantrag bietet die Seite nicht als Download an (Stand 14.10.2026), ihn fragst du bei der IKK classic an. Einfacher ist die App: Dort trägst du die Maßnahmen ein und lädst die Nachweise als Foto hoch.',
+        'Ausdrucken kannst du von der Bonusseite das Infoblatt, die Teilnahmebedingungen und den Fotonachweis, den die Praxis stempelt. Einen Papierantrag bietet die Seite nicht als Download an (Stand 01.01.2027), ihn fragst du bei der IKK classic an. Einfacher ist die App: Dort trägst du die Maßnahmen ein und lädst die Nachweise als Foto hoch.',
     },
     {
       question: 'Gibt es das IKK classic Bonusheft als PDF?',
       answer:
-        'Ein gedrucktes Bonusheft nennt die IKK classic auf ihrer Bonusseite nicht. Als PDF stehen dort das Infoblatt und die Teilnahmebedingungen. Den Antrag stellst du in der IKK classic-App oder auf dem Papierantrag, den du persönlich, per Post, per E-Mail oder in der Onlinefiliale einreichst.',
+        'Ein gedrucktes Bonusheft nennt die IKK classic auf ihrer Bonusseite nicht. Als PDF stehen dort das Infoblatt und die Teilnahmebedingungen. Den Antrag stellst du in der IKK classic-App oder auf dem Papierantrag, den du per Post einreichst.',
     },
     {
       question: 'Wie oft zahlt die IKK classic den Bonus aus?',
@@ -481,7 +485,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach Satzung einschließlich 81. Nachtrag, Teilnahmebedingungen und Infoblatt der IKK classic, maßgeblich sind immer die Originaldokumente der Kasse.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach der Satzung, Stand 1. Januar 2027, und den Teilnahmebedingungen 2027 der IKK classic, maßgeblich sind immer die Originaldokumente der Kasse.',
 };
 
 export default article;

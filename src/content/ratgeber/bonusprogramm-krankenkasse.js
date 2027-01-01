@@ -1,4 +1,4 @@
-// Faktenprüfung: 7. Oktober 2026. Originalquellen und Claimnachweise in der zugehörigen .belege.md.
+// Faktenprüfung: 7. Oktober 2026, Tabelle und Fristen am 1. Januar 2027 auf das Bonusjahr 2027 umgestellt. Originalquellen und Claimnachweise in der zugehörigen .belege.md.
 export const article = {
   updatedAt: "2027-01-01",
   updatedAtLabel: "1. Januar 2027",
@@ -29,8 +29,8 @@ export const article = {
         "label": "TK-Gesundheitsdividende für anerkannte eigene Kosten"
       },
       {
-        "value": "31.03.2027",
-        "label": "IKK und firmus: Antrag für das Bonusjahr 2026"
+        "value": "31.03.2028",
+        "label": "IKK, mkk und firmus: Antrag für das Bonusjahr 2027"
       }
     ],
     "text": "Ein Bonusprogramm belohnt Vorsorge, Impfungen und Aktivitäten. Wie viel und in welcher Form, regelt die Satzung deiner Kasse. Zahlt sie auf Wunsch einen zweckgebundenen Zuschuss, kann der Bonus den Beitrag einer Zusatzversicherung mittragen.",
@@ -102,19 +102,19 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Bonusprogramme von IKK classic, TK, BARMER, AOK, mkk und BKK firmus 2026 im Überblick",
+          "caption": "Bonusprogramme von IKK classic, TK, BARMER, AOK, mkk und BKK firmus 2027 im Überblick",
           "head": [
             "Kasse",
             "Berechnung und Voraussetzungen",
             "Zusatzversicherung und Grenzen",
-            "Antragsfrist für 2026"
+            "Antragsfrist für 2027"
           ],
           "rows": [
             [
               "IKK classic",
               "Dreifacher Wert der nach § 34 anerkannten Berechnungsbasis, ab 2027 höchstens 500 EUR im Jahr; einzelne Maßnahmen haben eigene Bedingungen.",
               "Unter anderem private Krankenzusatzversicherungen; anerkannte Kosten nachweisen. Gesetzliche Zuzahlungen sind ausgeschlossen.",
-              "31.03.2027"
+              "31.03.2028"
             ],
             [
               "Techniker Krankenkasse",
@@ -126,7 +126,7 @@ export const article = {
               "BARMER",
               "Zweckgebundener Zuschuss nach § 37: 50 Punkte ergeben 10 EUR; insgesamt bis zu 1.000 Punkten je Kalenderjahr.",
               "Höchstens 200 EUR jährlich für anerkannte Kosten; private Kranken- und Pflegezusatzversicherung sind im Katalog.",
-              "31.12.2027 für das Bonusjahr 2026; Anspruch verfällt bei Versicherungsende."
+              "31.12.2028 für das Bonusjahr 2027; Anspruch verfällt bei Versicherungsende."
             ],
             [
               "AOK: regionale Programme",
@@ -136,18 +136,18 @@ export const article = {
             ],
             [
               "mkk",
-              "Bonusvariante 2: alle für dein Alter vorgesehenen einmaligen und regelmäßigen Vorsorgen sowie Zahnvorsorge nachweisen.",
-              "Bis zu 100 EUR je Kalenderjahr für Katalogleistungen, darunter private Krankenzusatzversicherung. Bereits gewährte Einzelboni werden angerechnet.",
-              "30.04.2027"
+              "Neues Programm meinBonus: 10 EUR je nachgewiesener Maßnahme. Ab zwei Vorsorgen kommt ein Zuschuss dazu.",
+              "Zuschuss bis zu 30 EUR je Kalenderjahr für Katalogleistungen, darunter private Krankenzusatzversicherung. Er kommt zu den 10 EUR je Maßnahme hinzu.",
+              "31.03.2028"
             ],
             [
               "BKK firmus",
               "Verhalten: 30 EUR für drei passende Maßnahmen, mit Sport oder Präventionskurs; Vorsorge: 5 EUR je anerkannte Maßnahme.",
               "Kein zweckgebundener Beitragszuschuss bei diesen Versichertenboni. Die Satzung sieht eine Kontoerstattung vor; das ist kein Healio-Zuschussmodell.",
-              "31.03.2027 für Verhalten und Vorsorge 2026."
+              "31.03.2028 für Verhalten und Vorsorge 2027."
             ]
           ],
-          "note": "Direkt geprüfte Originalsatzungen, Abruf 7. Oktober 2026: IKK classic § 34, TK § 26 und Anlagen 2 bis 4, Barmer § 37 und Anlage, AOK Rheinland/Hamburg § 38 und Anhang 3, mkk § 15 und Anlage, firmus §§ 14 und 14a. Es gelten die jeweiligen Maßnahmen, Versicherungszeitpunkte und Kostenbedingungen. Auch ein rechtzeitiger Antrag erhält einen Anspruch bei Versicherungsende nicht automatisch."
+          "note": "Direkt geprüfte Satzungen und Teilnahmebedingungen, Abruf 1. Januar 2027: IKK classic § 34, TK § 26 und Anlagen 2 bis 4, Barmer § 37 und Anlage, AOK Rheinland/Hamburg § 38 und Anhang 3, mkk Teilnahmebedingungen meinBonus 2027, firmus §§ 22 und 23. Für Nachweise aus 2026 enden die Fristen bei IKK classic und firmus am 31.03.2027, bei der mkk am 30.04.2027 und bei der BARMER am 31.12.2027. Es gelten die jeweiligen Maßnahmen, Versicherungszeitpunkte und Kostenbedingungen. Auch ein rechtzeitiger Antrag erhält einen Anspruch bei Versicherungsende nicht automatisch."
         },
         {
           "type": "paragraph",
@@ -162,7 +162,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Healio betrachtet den zweckgebundenen Zuschuss als möglichen Beitrag zu passendem Zusatzschutz. Bei der IKK classic ist er dreimal so hoch wie die anerkannte Berechnungsbasis, ab 2027 höchstens 500 EUR im Jahr, bei TK und Barmer doppelt. Bei mkk hat die beschriebene Variante ihren eigenen Höchstbetrag von 100 EUR. Alle diese Wege verlangen passende Kosten aus dem jeweiligen Katalog. Der Bonus bleibt eine Leistung der Krankenkasse; die Zusatzversicherung entscheidet über ihre versicherten Leistungen nach ihrem Vertrag."
+          "text": "Healio betrachtet den zweckgebundenen Zuschuss als möglichen Beitrag zu passendem Zusatzschutz. Bei der IKK classic ist er dreimal so hoch wie die anerkannte Berechnungsbasis, ab 2027 höchstens 500 EUR im Jahr, bei TK und Barmer doppelt. Bei der mkk sind es ab zwei Vorsorgen bis zu 30 EUR im Jahr, zusätzlich zu den 10 EUR je Maßnahme. Alle diese Wege verlangen passende Kosten aus dem jeweiligen Katalog. Der Bonus bleibt eine Leistung der Krankenkasse; die Zusatzversicherung entscheidet über ihre versicherten Leistungen nach ihrem Vertrag."
         },
         {
           "type": "paragraph",
@@ -308,7 +308,7 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "IKK classic Bonusprogramm 2026",
+        "title": "IKK classic Bonusprogramm 2027",
         "text": "Alle Positionen, Nachweise und der dreifache Zuschuss.",
         "to": "/ratgeber/ikk-classic-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
@@ -316,15 +316,15 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "mkk Bonusprogramm 2026",
-        "text": "Einzelboni, Vollständigkeitsbonus und Zuschuss.",
+        "title": "mkk Bonusprogramm 2027",
+        "text": "10 EUR je Maßnahme, Zuschuss und Fristen.",
         "to": "/ratgeber/mkk-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
       },
       {
         "icon": "bonus",
         "tone": "lavender",
-        "title": "AOK Bonusprogramm 2026",
+        "title": "AOK Bonusprogramm 2027",
         "text": "Regionale Programme, Zuschusswege und Nachweisbedingungen.",
         "to": "/ratgeber/aok-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
@@ -332,7 +332,7 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "sky",
-        "title": "TK Bonusprogramm 2026",
+        "title": "TK Bonusprogramm 2027",
         "text": "Punkte, Gesundheitsdividende und Fristen der Techniker.",
         "to": "/ratgeber/tk-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
@@ -340,7 +340,7 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "butter",
-        "title": "BARMER Bonusprogramm 2026",
+        "title": "BARMER Bonusprogramm 2027",
         "text": "Punkte, Zuschuss und Fristen der Barmer.",
         "to": "/ratgeber/barmer-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
@@ -364,8 +364,8 @@ export const article = {
       {
         "icon": "bonus",
         "tone": "mint",
-        "title": "DAK Bonusprogramm 2026: Wie nutzt du die Punkte?",
-        "text": "DAK Bonusprogramm 2026 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
+        "title": "DAK Bonusprogramm 2027: Wie nutzt du die Punkte?",
+        "text": "DAK Bonusprogramm 2027 erklärt: Punkte sammeln, Zuschüsse zu Gesundheitsleistungen nutzen, Nachweise beachten und die jährliche Grenze verstehen.",
         "to": "/ratgeber/dak-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
       },
@@ -388,7 +388,7 @@ export const article = {
         "icon": "bonus",
         "tone": "mint",
         "title": "HEK-Bonusprogramm: Welche Zuschussstufe passt zu dir?",
-        "text": "Vorsorge, Sport und anerkannte Ausgaben nach dem aktuellen 117. Nachtrag prüfen.",
+        "text": "Vorsorge, Sport und anerkannte Ausgaben nach dem aktuellen 118. Nachtrag prüfen.",
         "to": "/ratgeber/hek-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
       },
@@ -396,14 +396,14 @@ export const article = {
         "icon": "bonus",
         "tone": "mint",
         "title": "Mobil Krankenkasse Bonusprogramm: Aktivitäten und Einreichen",
-        "text": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2026 endet die Nachreichfrist am 31. März 2027.",
+        "text": "Im Mobil-Bonusprogramm kannst du mit dem Aktiv-Konto zweckgebundene Zuschüsse für anerkannte eigene Kosten nutzen; die maßgeblichen Bonuswerte werden dafür verdoppelt. Du brauchst sowohl passende Aktivitätsnachweise als auch Rechnungen, und für das Bonusjahr 2027 reichst du deine Nachweise bis zum 31. März 2028 ein.",
         "to": "/ratgeber/mobil-krankenkasse-bonusprogramm",
         "linkLabel": "Ratgeber lesen"
       },
       {
         "icon": "bonus",
         "tone": "sky",
-        "title": "BKK firmus Bonusprogramm 2026",
+        "title": "BKK firmus Bonusprogramm 2027",
         "text": "30 EUR, 5 EUR je Vorsorge und das Bonusheft.",
         "to": "/ratgeber/bkk-firmus-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
@@ -699,62 +699,62 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "items": [
       {
         "label": "SGB V § 65a: rechtlicher Bonusrahmen",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "SGB V § 62: Belastungsgrenze",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__62.html",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "SGB V § 249: hälftige Beschäftigtenbeiträge",
         "publisher": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__249.html",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "IKK classic: Satzung, § 34",
+        "label": "IKK classic: Satzung, Stand 01.01.2027, § 34",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "TK: aktuell verlinkte Satzung, § 26 und Anlagen",
+        "label": "TK: Satzung mit 131. bis 134. Nachtrag, § 26 und Anlagen",
         "publisher": "TK",
-        "href": "https://www.tk.de/resource/blob/2077108/df958be607a0c115705d55743368981f/tk-satzung-data.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "Barmer: Satzung, § 37 und Anlage",
+        "label": "Barmer: Satzung mit 39. bis 42. Nachtrag, § 37 und Anlage",
         "publisher": "Barmer",
-        "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.barmer.de/ueberuns/barmer/satzungen-1003580",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "AOK Rheinland/Hamburg: Satzung und Anhang 3",
         "publisher": "AOK Rheinland/Hamburg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "mkk: Satzung Januar 2026, § 15 und Anlage",
+        "label": "mkk: Teilnahmebedingungen meinBonus 2027",
         "publisher": "mkk",
-        "href": "https://www.meine-krankenkasse.de/fileadmin/Dokumente/Infothek/Ueber_die_mkk/satzung-mkk-januar-2026.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.meine-krankenkasse.de/fileadmin/Dokumente/Formulare/Leistungen/meinBonus-Teilnahmebedingungen_2027.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
-        "label": "BKK firmus: Satzung, §§ 14 und 14a",
+        "label": "BKK firmus: Satzung, Stand 01.01.2027, §§ 22 und 23",
         "publisher": "BKK firmus",
-        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus__Stand_17.07.2026.pdf",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus_01.01.2027.pdf",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "GKV-Spitzenverband: aktuelle Kassenliste",
@@ -766,19 +766,19 @@ export const article = {
         "label": "Healio: ambulantes Produkt und Bonusorientierung",
         "publisher": "Healio",
         "href": "https://healio.de/ambulant",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Healio: Kassenbonus",
         "publisher": "Healio",
         "href": "https://healio.de/kassenbonus",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "KassenBoost: Vergleich",
         "publisher": "KassenBoost",
         "href": "https://kassenboost.de/",
-        "accessedAt": "2026-10-07"
+        "accessedAt": "2027-01-01"
       }
     ]
   },

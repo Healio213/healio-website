@@ -104,7 +104,7 @@ export const article = {
             { text: 'Was dir rund um Schwangerschaft und Baby zusteht, steht im Ratgeber ' },
             { text: 'Was steht mir in der Schwangerschaft zu?', to: '/ratgeber/schwangerschaft-was-steht-mir-zu' },
             { text: ', die Zusatzleistungen mancher Kassen im Ratgeber ' },
-            { text: 'Babybonus Krankenkasse 2026', to: '/ratgeber/babybonus-krankenkasse' },
+            { text: 'Babybonus Krankenkasse', to: '/ratgeber/babybonus-krankenkasse' },
             { text: '.' },
           ],
         },
@@ -257,7 +257,7 @@ export const article = {
         "icon": "bonus",
         "tone": "lavender",
         "eyebrow": "Baby",
-        "title": "Babybonus Krankenkasse 2026",
+        "title": "Babybonus Krankenkasse",
         "text": "Wer wie viel zahlt, mit Fundstelle in der Satzung.",
         "to": "/ratgeber/babybonus-krankenkasse",
         "linkLabel": "Ratgeber lesen"

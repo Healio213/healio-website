@@ -112,7 +112,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Welche Kasse rund um Schwangerschaft und Baby Extras zahlt, steht im Ratgeber ' },
-            { text: 'Babybonus Krankenkasse 2026', to: '/ratgeber/babybonus-krankenkasse' },
+            { text: 'Babybonus Krankenkasse', to: '/ratgeber/babybonus-krankenkasse' },
             { text: '.' },
           ],
         },
@@ -319,7 +319,7 @@ export const article = {
             {
               icon: 'bonus',
               tone: 'butter',
-              title: 'Babybonus Krankenkasse 2026',
+              title: 'Babybonus Krankenkasse',
               text: 'Was die Kassen rund um Schwangerschaft und Baby zahlen.',
               to: '/ratgeber/babybonus-krankenkasse',
               linkLabel: 'Ratgeber lesen',

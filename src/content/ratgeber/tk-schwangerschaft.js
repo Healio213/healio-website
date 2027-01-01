@@ -16,6 +16,8 @@ export const article = {
   "metaDescription": "Was die TK in der Schwangerschaft zahlt: Vorsorge, Hebammenhilfe, Rufbereitschaft, bestimmte Arzneimittel und Partnerkurs mit Voraussetzungen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "TK und Schwangerschaft: Leistungen und Extras",
   "listTeaser": "Bei der TK bekommst du die gesetzliche Schwangerschaftsvorsorge und Hebammenhilfe sowie bestimmte Extras nach ihrer Satzung. Dazu zählen unter Voraussetzungen Rufbereitschaft bis 250 EUR je Schwangerschaft, bestimmte verordnete Arzneimittel und ein Zuschuss zum Partnerkurs.",
@@ -297,16 +299,16 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Bei der TK sind gesetzliche Schwangerschaftsvorsorge und zusätzliche Satzungsleistungen getrennte Wege. Die Rufbereitschaft, bestimmte Arzneimittel und der Partnerkurs haben jeweils eigene Voraussetzungen und Nachweise. Ein ausgewiesener Erstattungsbetrag ist kein pauschaler Anspruch auf diesen Betrag und kein frei verwendbares Budget.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Grundlage, aktuelle G-BA-Richtlinie und TK-Satzung direkt geprüft. Private Leistungen werden nur als allgemeine Vertragsprüfung eingeordnet.",
     "items": [
       {
         "label": "TK-Satzung: Rufbereitschaft, Arzneimittel und Partnerkurs",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, 17. April 2026, §§ 27g, 27j und 27l",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, dazu 131. bis 134. Nachtrag, §§ 27g, 27j und 27l",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Gesetzliche Betreuung, Hebammenhilfe und Entbindung",
@@ -351,5 +353,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 1. Januar 2027, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
 };

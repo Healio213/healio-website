@@ -17,6 +17,8 @@ export const article = {
   "metaDescription": "AOK-Reiseimpfungen: Kostenübernahme in Bayern, Baden-Württemberg und bei PLUS prüfen. Mit Satzungsgrenzen, Unterlagen und Kostenwegen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "AOK-Reiseimpfungen: regionale Kostenübernahme prüfen",
   "listTeaser": "Bayern, Baden-Württemberg und PLUS unterscheiden sich bei Erstattung und Abrechnung. Prüfe den passenden Weg vor dem Termin.",
@@ -110,7 +112,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für diesen Weg gilt eine Erstattung von höchstens 300 EUR je Kalenderjahr. Der Betrag ist gemeinsam mit den in derselben Satzungsregel vorgesehenen Osteopathieleistungen und alternativen Arzneimitteln begrenzt. Bereits genutzte Leistungen können den verbleibenden Rahmen verringern. Du hast deshalb nicht für jede dieser Kategorien einen neuen vollständigen Jahrestopf."
+          "text": "Für diesen Weg gilt eine Erstattung von höchstens 300 EUR je Kalenderjahr. Der Betrag ist gemeinsam mit den in derselben Satzungsregel vorgesehenen Osteopathieleistungen und pflanzlichen Arzneimitteln begrenzt. Bereits genutzte Leistungen können den verbleibenden Rahmen verringern. Du hast deshalb nicht für jede dieser Kategorien einen neuen vollständigen Jahrestopf."
         },
         {
           "type": "paragraph",
@@ -147,7 +149,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Regionale Regeln: Stand 7. Oktober 2026",
+          "caption": "Regionale Regeln: Stand 1. Januar 2027",
           "head": [
             "Kostenweg",
             "Belegte Regel",
@@ -279,7 +281,7 @@ export const article = {
       ]
     }
   ],
-  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Bei der AOK Baden-Württemberg teilen sich Reiseleistungen, bestimmte Osteopathieleistungen und alternative Arzneimittel nach § 14 denselben allgemeinen Rahmen von 300 EUR je Kalenderjahr. Der verbleibende Betrag hängt deshalb auch von bereits genutzten Leistungen ab.",
+  "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Bei der AOK Baden-Württemberg teilen sich Reiseleistungen, bestimmte Osteopathieleistungen und pflanzliche Arzneimittel nach § 14 denselben allgemeinen Rahmen von 300 EUR je Kalenderjahr. Der verbleibende Betrag hängt deshalb auch von bereits genutzten Leistungen ab.",
   "faqs": [
     {
       "question": "Bezahlt jede AOK dieselben Reiseimpfungen?",
@@ -291,7 +293,7 @@ export const article = {
     },
     {
       "question": "Sind die 300 EUR in Baden-Württemberg nur für Reiseimpfungen vorgesehen?",
-      "answer": "Der allgemeine Topf nach § 14 ist gemeinsam mit den dort geregelten Osteopathieleistungen und alternativen Arzneimitteln begrenzt. Bereits genutzte Leistungen können den verfügbaren Betrag verringern. Außerdem gelten Verordnung, Rechnungsnachweise und die Satzungsregel zum Vorrang einer vorhandenen privaten Zusatzversicherung."
+      "answer": "Der allgemeine Topf nach § 14 ist gemeinsam mit den dort geregelten Osteopathieleistungen und pflanzlichen Arzneimitteln begrenzt. Bereits genutzte Leistungen können den verfügbaren Betrag verringern. Außerdem gelten Verordnung, Rechnungsnachweise und die Satzungsregel zum Vorrang einer vorhandenen privaten Zusatzversicherung."
     },
     {
       "question": "Erstattet AOK PLUS jede private Reiseimpfrechnung vollständig?",
@@ -318,8 +320,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Aktuelle regionale Satzungen und offizielle Ausführungsangaben getrennt geprüft. Gesetz und G-BA bestimmen den Pflichtanspruch; individuelle Kosten müssen vor dem Termin geklärt werden.",
     "items": [
       {
@@ -340,29 +342,29 @@ export const article = {
         "label": "Zusätzliche Schutzimpfungen, § 10a",
         "publisher": "AOK Bayern, Satzung",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf",
-        "stand": "Fassung 27. Februar 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "72. Nachtrag, 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Reiseimpfungen: aktuelle offizielle Ausführungsangaben",
         "publisher": "AOK Bayern",
         "href": "https://www.aok.de/pk/bayern/aok-gesundheitsvorteil/",
-        "stand": "20. März 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "14. Dezember 2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Reiseschutzmaßnahmen und gemeinsames Gesundheitskonto, § 14",
         "publisher": "AOK Baden-Württemberg, Satzung",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/baden-wuerttemberg/pdf/Satzung.pdf",
-        "stand": "97. Änderung, 1. Januar 2026, veröffentlicht 14. August 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "98. Änderung, 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zusatzimpfungen nach Vertrag und Malariaprophylaxe, § 10",
         "publisher": "AOK PLUS, Satzung",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf",
         "stand": "17. September 2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Kosteninformation vor der Behandlung, § 630c",

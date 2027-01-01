@@ -1,6 +1,7 @@
 /**
  * Welle B, Feld kasse_bonus. Recherche und Entwurf: 7. Oktober 2026.
  * Quellen und Einzelbelege: praeventionskurs-krankenkasse.belege.md.
+ * 01.01.2027: § 23 der IKK-Satzung, Stand 01.01.2027, geprüft, Werte unverändert (90 EUR, zwei Kurse).
  * Bewusste Grenzen: Keine allgemeinen Kurspreise erfunden. IKK-Beträge ausschließlich aus aktueller Satzung; kein individueller Behandlungsrat. Keine TK-Erstattungsbeträge aus veralteter Satzungsdatei übernommen: offizieller Sucheinstieg reicht für die Suchabsicht. Bonusanerkennung nur als gesonderte Prüfung, kein konkreter Bonusanspruch behauptet.
  */
 export const article = {
@@ -11,6 +12,8 @@ export const article = {
   "metaDescription": "Präventionskurse nach § 20 SGB V: anerkannte Kurse finden, Zuschuss prüfen und Teilnahme belegen. IKK-Beispiel mit Satzung und klaren Grenzen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "Präventionskurse: Was zahlt die Krankenkasse und wie findest du sie?",
   "listTeaser": "Die Krankenkasse kann zertifizierte Präventionskurse nach § 20 SGB V bezuschussen, die Höhe und Bedingungen regelt ihre Satzung. Die IKK classic erstattet im üblichen Kursangebot laut aktueller Satzung höchstens zwei Maßnahmen im Kalenderjahr mit jeweils bis zu 90 EUR.",
@@ -119,7 +122,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Reguläre Kursförderung der IKK classic nach § 23 Absatz 3, Satzung ab 01.08.2026",
+          "caption": "Reguläre Kursförderung der IKK classic nach § 23 Absatz 3, Satzung Stand 01.01.2027",
           "head": [
             "Kostenpunkt",
             "IKK-Regel",
@@ -147,7 +150,7 @@ export const article = {
               "Preis des Anbieters und bewilligter Betrag"
             ]
           ],
-          "note": "Quelle: § 23 Absatz 3 IKK-Satzung, Fassung 01.08.2026. 180 EUR ist die eigene Multiplikation von zweimal bis zu 90 EUR und wird auch auf der IKK-Kursseite genannt. Besondere Kooperationsangebote können abweichende Zuschussregeln haben. Die Tabelle zeigt keine privaten Durchschnittspreise."
+          "note": "Quelle: § 23 Absatz 3 IKK-Satzung, Stand 01.01.2027. 180 EUR ist die eigene Multiplikation von zweimal bis zu 90 EUR und wird auch auf der IKK-Kursseite genannt. Besondere Kooperationsangebote können abweichende Zuschussregeln haben. Die Tabelle zeigt keine privaten Durchschnittspreise."
         },
         {
           "type": "paragraph",
@@ -267,14 +270,14 @@ export const article = {
             },
             {
               "icon": "document",
-              "title": "IKK-Bonusprogramm 2026",
+              "title": "IKK-Bonusprogramm 2027",
               "text": "Die gesonderten Voraussetzungen des Bonusprogramms.",
               "to": "/ratgeber/ikk-classic-bonusprogramm-2026",
               "linkLabel": "Ratgeber lesen"
             },
             {
               "icon": "document",
-              "title": "TK-Bonusprogramm 2026",
+              "title": "TK-Bonusprogramm 2027",
               "text": "Kursförderung und Bonus auseinanderhalten.",
               "to": "/ratgeber/tk-bonusprogramm-2026",
               "linkLabel": "Ratgeber lesen"
@@ -319,44 +322,44 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Regeln, aktuelle Beitragsstände und Leistungsbedingungen sind unten verlinkt. Beispielbeträge sind eigene Rechnungen mit ausdrücklich genannten Annahmen.",
     "items": [
       {
         "label": "SGB V § 20: Primäre Prävention und Gesundheitsförderung",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__20.html",
-        "stand": "geltende Fassung am 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "geltende Fassung am 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zertifizierung und Erstattungsregeln für Präventionsangebote",
         "publisher": "Zentrale Prüfstelle Prävention",
         "href": "https://www.zentrale-pruefstelle-praevention.de/",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "IKK-Satzung § 23: Prävention und Gesundheitsförderung",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Satzung ab 1. August 2026, gedruckte Seiten 25 und 26",
-        "accessedAt": "07.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Satzung, Stand 1. Januar 2027, gedruckte Seite 27",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Kostenübernahme von Gesundheitskursen",
         "publisher": "IKK classic",
         "href": "https://www.ikk-classic.de/pk/leistungen/kurse/gesundheitskurse-kosten",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Erstattung von Gesundheitskursen",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/gesundheitskurse/anspruch-kostenerstattung-gesundheitskurs-2004194",
-        "stand": "19. November 2025, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "30. November 2026, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       }
     ]
   },

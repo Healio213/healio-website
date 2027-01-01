@@ -23,6 +23,8 @@ export const article = {
   "metaDescription": "Geburtsvorbereitungskurs: früh anmelden, Kassenleistung und Partnergebühr trennen. Erfahre, was bei Präsenz, Live-Onlinekurs und Videos gilt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "Geburtsvorbereitungskurs: Beginn und Kosten klären",
   "listTeaser": "Geburtsvorbereitungskurs: früh anmelden, Kassenleistung und Partnergebühr trennen. Erfahre, was bei Präsenz, Live-Onlinekurs und Videos gilt.",
@@ -305,8 +307,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Kassenleistung und Online-Formate stammen aus dem aktuellen Hebammenhilfevertrag. Partnererstattung wird als separates Satzungsbeispiel beschrieben; private Preise werden nicht geschätzt.",
     "items": [
       {
@@ -354,23 +356,23 @@ export const article = {
       {
         "label": "TK-Satzung, § 27l: Begleitperson im Kurs",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17. April 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, dazu 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Aktuell veröffentlichte TK-Satzungsfassung",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
-        "stand": "17. April 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "1. Oktober 2026, dazu 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Partnerrechnung, Erstattungsweg und Grenzen privater Videokurse",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/versicherung/tk-leistungen/schwangerschaft-und-familie/leistungen-schwangerschaft-geburt/leistungen-rund-um-die-geburt/kostenuebernahme-leistungen-geburtsvorbereitung-schwangerschaft-2007794",
-        "stand": "5. Februar 2026; aktuell abgerufen 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "5. Februar 2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Allgemeine Prüfung ambulanten Zusatzschutzes",

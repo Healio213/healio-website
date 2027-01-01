@@ -359,7 +359,7 @@ export const article = {
   "sources": {
     "checkedAt": "2027-01-01",
     "checkedAtLabel": "1. Januar 2027",
-    "intro": "Gesetzliche Voraussetzungen und jährliche Rechengrößen bilden die Grundlage. Die folgenden Quellen wurden für den Entwurf geprüft.",
+    "intro": "Gesetzliche Voraussetzungen und jährliche Rechengrößen bilden die Grundlage. Hier findest du die Quellen.",
     "items": [
       { "label": "SGB IV § 8: Geringfügigkeitsgrenze beim Minijob", "publisher": "Gesetze im Internet, BMJV", "href": "https://www.gesetze-im-internet.de/sgb_4/__8.html", "stand": "Mindestlohn 2027: 14,60 EUR, Fünfte Mindestlohnanpassungsverordnung", "accessedAt": "01.01.2027" },
       {

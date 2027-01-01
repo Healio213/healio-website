@@ -300,7 +300,7 @@ export const article = {
   {
     "icon": "bonus",
     "tone": "butter",
-    "title": "BARMER Bonusprogramm 2026",
+    "title": "BARMER Bonusprogramm",
     "text": "Punkte, Zuschuss und Fristen der Barmer.",
     "to": "/ratgeber/barmer-bonusprogramm-2026",
     "linkLabel": "Ratgeber lesen"

@@ -11,8 +11,8 @@
  *     0,97 EUR je km, Materialpauschalen 60100, 60200, 61200).
  *   - Vorsorge-Rhythmus: Mutterschafts-Richtlinie § 2 Abs. 8, Ultraschall
  *     § 2 Abs. 9 (geltende Fassung, zuletzt geaendert 16.07.2026).
- *   - Rufbereitschaft: GKV-Spitzenverband, Zahlen, Daten, Fakten (Okt. 2025)
- *     S. 3; Preis Hamburg laut Website einer Beleghebammen-Praxis, abgerufen
+ *   - Rufbereitschaft: GKV-Spitzenverband, Zahlen, Daten, Fakten (29.10.2026,
+ *     Rechenbeispiel mit 800 EUR Pauschale); Preis Hamburg laut Website einer Beleghebammen-Praxis, abgerufen
  *     05.10.2026; IKK classic Satzung § 34h (bis 250 EUR), TK bis 250 EUR.
  *   - Bayerische: AVB B 275000 § 2 Abs. 1 und 2, § 3 Abs. 2; Tarifbedingungen
  *     Komfort B 275005 und Prestige B 275006 Ziff. 2.1 und 2.7; IPID;
@@ -34,8 +34,8 @@
  *     Kassenvorbehalt), nicht als eigene Hebammenleistung. Laufende
  *     Schwangerschaft nur im Wortlaut der Gesundheitsfrage (Produktsteckbrief
  *     B 275010 S. 2) und AVB § 2 Abs. 1, ohne eigene Schlussfolgerung.
- *     Rufbereitschaft: "mit dem vollen Zuschuss bleiben 750 EUR", weil die
- *     IKK classic bis zu 250 EUR zahlt.
+ *     Rufbereitschaft: Mit dem vollen Zuschuss bleiben 1.000 EUR (1.250 EUR
+ *     minus 250 EUR der IKK classic, Stand 01.01.2027).
  *
  * Inhaltliche Grenze: Keine Aussage, dass eine Zusatzversicherung ambulante
  * Hebammenkosten oder die Rufbereitschaft zahlt, weil das nicht in den
@@ -296,7 +296,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Richtig ins Geld geht die Rufbereitschaft. Wer mit der eigenen Hebamme in der Klinik, zu Hause oder im Geburtshaus entbindet, bezahlt dafür, dass sie Tag und Nacht abrufbereit ist. Die Geburt selbst zahlt die Kasse, die Bereitschaft davor nicht. In Hamburg nimmt eine Beleghebammen-Praxis zum Beispiel seit dem 1. November 2026 1.250 EUR. Dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft und fährt zur Geburt mit in die Klinik. Bist du bei der IKK classic versichert, gibt deine Kasse bis zu 250 EUR je Schwangerschaft dazu. Mit dem vollen Zuschuss bleiben bei dir 750 EUR, ab November 1.000 EUR. In seinem Rechenbeispiel für eine Geburtshausgeburt setzt der GKV-Spitzenverband 500 EUR Rufbereitschaft an. Entbindest du mit den Hebammen des Kreißsaals, fällt keine Rufbereitschaft an.',
+          text: 'Richtig ins Geld geht die Rufbereitschaft. Wer mit der eigenen Hebamme in der Klinik, zu Hause oder im Geburtshaus entbindet, bezahlt dafür, dass sie Tag und Nacht abrufbereit ist. Die Geburt selbst zahlt die Kasse, die Bereitschaft davor nicht. In Hamburg nimmt eine Beleghebammen-Praxis zum Beispiel seit dem 1. November 2026 1.250 EUR. Dafür ist das Team ab 15 Wochen vor dem Termin in Rufbereitschaft und fährt zur Geburt mit in die Klinik. Bist du bei der IKK classic versichert, gibt deine Kasse bis zu 250 EUR je Schwangerschaft dazu. Mit dem vollen Zuschuss bleiben bei dir 1.000 EUR. In seinem Rechenbeispiel für eine Geburtshausgeburt setzt der GKV-Spitzenverband 800 EUR Rufbereitschaft an. Entbindest du mit den Hebammen des Kreißsaals, fällt keine Rufbereitschaft an.',
         },
       ],
     },
@@ -372,7 +372,7 @@ export const article = {
             {
               text: 'Alle bonusfähigen Positionen mit Beträgen, Nachweisen und der Rechnung, wie der Zuschuss den Beitrag einer Zusatzversicherung senkt, stehen im ',
             },
-            { text: 'Ratgeber zum IKK-Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'Ratgeber zum IKK-Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '.' },
           ],
         },

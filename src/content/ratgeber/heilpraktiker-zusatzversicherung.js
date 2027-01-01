@@ -104,8 +104,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
-  updatedAt: '2026-10-21',
-  updatedAtLabel: '21. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 15,
 
   listTitle: 'Heilpraktiker-Zusatzversicherung: Kriterien, Grenzen und ein Rechenbeispiel',
@@ -217,7 +217,7 @@ export const article = {
             { text: 'Wie dein Kassenbonus den Beitrag mittragen kann, steht am Ende dieser Seite. Für die anderen Töpfe gibt es eigene Ratgeber: ' },
             { text: 'Brillenversicherung', to: '/ratgeber/brillenversicherung' },
             { text: ' für die Brille, ' },
-            { text: 'Vorsorge Zusatzversicherung 2026', to: '/ratgeber/vorsorge-zusatzversicherung-2026' },
+            { text: 'Vorsorge Zusatzversicherung', to: '/ratgeber/vorsorge-zusatzversicherung-2026' },
             { text: ' zu den Vorsorge-Töpfen verschiedener Anbieter und ' },
             { text: 'Zusatzversicherung für Kinder', to: '/ratgeber/zusatzversicherung-kinder' },
             { text: ' für die Familie.' },
@@ -265,7 +265,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Wie die SDK neben Barmenia, ARAG, HanseMerkur, SIGNAL IDUNA, DKV und UKV abschneidet, zeigt der ' },
-            { text: 'Heilpraktiker Zusatzversicherung Vergleich 2026', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
+            { text: 'Heilpraktiker Zusatzversicherung Vergleich', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
             { text: ' mit Quelle zu jedem Wert.' },
           ],
         },
@@ -385,7 +385,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: `Der größte Hebel liegt oft beim Bonusprogramm deiner Kasse. Ein Beispiel mit den Satzungswerten der IKK classic: Check-up, Krebsfrüherkennung, zwei Zahnkontrollen, eine Impfung, dazu Fitnessstudio, Sportverein, BMI und Blutdruck ergeben als Zuschuss 450 EUR im Jahr. Der Jahresbeitrag für Ambulant 100 liegt in der Altersgruppe 21 bis 30 bei ${eur(runden(BEISPIEL.AP1 * 12))} EUR. Der Zuschuss, laut Satzung auf 500 EUR im Jahr begrenzt, kann ihn in diesem Fall ganz tragen, erstattet wird aber höchstens der gezahlte Beitrag. Ausgezahlt wird erst nach dem Antrag im Folgejahr, bis dahin zahlst du den Beitrag selbst. Gegenzurechnen ist der Zusatzbeitrag der IKK classic von 3,85 Prozent. Alle Positionen und die Rechnung dazu stehen im Ratgeber ` },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '.' },
           ],
         },
@@ -484,7 +484,7 @@ export const article = {
             {
               icon: 'comparison',
               tone: 'sky',
-              title: 'Heilpraktiker Zusatzversicherung Vergleich 2026',
+              title: 'Heilpraktiker Zusatzversicherung Vergleich',
               text: 'Bekannte Tarife mit Erstattung, Wartezeit und Brille nebeneinander.',
               to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026',
               linkLabel: 'Ratgeber lesen',
@@ -671,12 +671,12 @@ export const article = {
         accessedAt: '21.10.2026',
       },
       {
-        label: 'Satzung der IKK classic, § 34 Bonusprogramm, und Infoblatt zum IKK Bonus 2026',
+        label: 'Satzung der IKK classic, § 34 Bonusprogramm und § 13a Zusatzbeitragssatz',
         publisher: 'IKK classic',
-        href: 'https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf',
-        stand: '04/2026',
-        accessedAt: '14.10.2026',
-        note: 'Beträge des Zuschussbeispiels, Zusatzbeitrag laut Beitragsseite der IKK classic',
+        href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf',
+        stand: '01.01.2027',
+        accessedAt: '01.01.2027',
+        note: 'Beträge des Zuschussbeispiels und Zusatzbeitrag von 3,85 Prozent',
       },
       {
         label: 'Beitragstabelle und Tarifstufen der ambulanten SDK-Tarife, alle Altersgruppen, wie auf healio.de/ambulant',

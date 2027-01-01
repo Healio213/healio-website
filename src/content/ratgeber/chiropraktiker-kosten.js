@@ -5,8 +5,8 @@
  * Quellen (Abruf 07.10.2026, Belege in chiropraktiker-kosten.belege.md):
  * DAK (Chirotherapie, Stand 01.10.2026), Bundesärztekammer (Muster-Kursbuch
  * Manuelle Medizin), Satzung AOK Rheinland/Hamburg (18. Nachtrag, § 12 b),
- * BAHN-BKK (Broschüre Alternative Heilmethoden, Stand Juli 2024; Satzung § 22 b
- * laut KassenBoost-Erhebung 26.08.2026), GOÄ Anlage und § 5, Anlage 2 BBhV,
+ * BAHN-BKK (Satzung § 22 b, Nachtrag 120, Stand 01.01.2027: Chiropraktik nur noch
+ * durch zugelassene Ärzte und Physiotherapeuten, keine Heilpraktiker), GOÄ Anlage und § 5, Anlage 2 BBhV,
  * SDK AVB Teil I und Teil II.
  *
  * Bewusste Grenzen:
@@ -42,6 +42,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Chiropraktiker Kosten: wer behandelt, wer zahlt und was bei dir bleibt',
@@ -103,9 +105,9 @@ export const article = {
           head: ['Kasse und Fundstelle', 'Was die Satzung vorsieht', 'Wichtige Bedingungen'],
           rows: [
             ['AOK Rheinland/Hamburg, § 12 b', 'Chiropraktische Leistungen, auch durch Heilpraktiker, bis zu 200 EUR im Kalenderjahr, gemeinsamer Deckel mit rezeptfreien Arzneimitteln, Osteopathie, Shiatsu und weiteren Massagen', 'Verordnung durch einen Vertragsarzt; Zugang nur, wenn im Vorjahr überwiegend Kostenerstattung gewählt und höchstens in einem Quartal ambulante ärztliche Versorgung genutzt wurde; Behandler mit Verbandsmitgliedschaft oder Heilpraktikererlaubnis; Leistungen privater Krankenversicherungen werden vorrangig angerechnet'],
-            ['BAHN-BKK, § 22 b', '80 Prozent der Kosten für Osteopathie, Chiropraktik und kinesiologisches Taping zusammen, höchstens 200 EUR im Jahr', 'Ärztliche Verordnung, 20 Prozent Eigenanteil bleiben; Heilpraktiker sind für Chiropraktik ausdrücklich genannt'],
+            ['BAHN-BKK, § 22 b', '80 Prozent der Kosten für Osteopathie, Chiropraktik und kinesiologisches Taping zusammen, höchstens 200 EUR im Jahr, im ersten Lebensjahr 100 EUR zusätzlich', 'Ärztliche Verordnung, 20 Prozent Eigenanteil bleiben; Chiropraktik nur bei zugelassenen Ärzten und Physiotherapeuten mit Chiropraktikausbildung, nicht beim Heilpraktiker'],
           ],
-          note: 'Quellen: Satzung der AOK Rheinland/Hamburg in der Fassung des 18. Nachtrags vom 07.07.2026, § 12 b Abs. 1 und 2 (Inkrafttreten 01.07.2026); BAHN-BKK, Broschüre Alternative Heilmethoden (Stand Juli 2024) und Satzung § 22 b laut Erhebung von KassenBoost vom 26.08.2026. Beispiele, keine Kassenübersicht: Andere Kassen sehen in ihrer Satzung gar nichts dafür vor.',
+          note: 'Quellen: Satzung der AOK Rheinland/Hamburg in der Fassung des 18. Nachtrags vom 07.07.2026, § 12 b Abs. 1 und 2 (Inkrafttreten 01.07.2026); Satzung der BAHN-BKK mit Nachtrag 120, § 22 b Abs. I und III bis V (Stand 01.01.2027). Beispiele, keine Kassenübersicht: Andere Kassen sehen in ihrer Satzung gar nichts dafür vor.',
         },
         {
           type: 'paragraph',
@@ -149,7 +151,7 @@ export const article = {
             ['Behandlung durch einen Vertragsarzt mit Zusatzbezeichnung Chirotherapie', 'die Behandlung als Kassenleistung', 'nur, was die Praxis privat dazu berechnet', 'Privat berechnete Naturheilverfahren nach GOÄ aus dem Topf Naturheilverfahren, soweit erstattungsfähig'],
             ['Behandlung schon vor dem Versicherungsbeginn gestartet', 'meist nichts', 'die ganze Rechnung', 'Nicht versichert, wenn der Versicherungsfall vor dem Beginn eingetreten ist'],
           ],
-          note: 'Rechenbeispiel mit angenommenen Preisen, keine Preisangabe. Die 200 EUR entsprechen dem Jahresdeckel der Beispiele aus den Satzungen oben, deine Kasse kann anders regeln. Bei der AOK Rheinland/Hamburg werden Leistungen privater Krankenversicherungen vorrangig angerechnet (§ 12 b Abs. 2). Tarifwerte nach den SDK-Bedingungen Teil II, Stand 01.01.2023, Abschnitt I.5, Anrechnung nach Teil I, Stand 01.01.2022, Abschnitt A.8 Abs. 4.',
+          note: 'Rechenbeispiel mit angenommenen Preisen, keine Preisangabe. Die 200 EUR entsprechen dem Jahresdeckel der Beispiele aus den Satzungen oben, deine Kasse kann anders regeln. Beim Heilpraktiker zahlt von beiden nur die AOK Rheinland/Hamburg. Bei der AOK Rheinland/Hamburg werden Leistungen privater Krankenversicherungen vorrangig angerechnet (§ 12 b Abs. 2). Tarifwerte nach den SDK-Bedingungen Teil II, Stand 01.01.2023, Abschnitt I.5, Anrechnung nach Teil I, Stand 01.01.2022, Abschnitt A.8 Abs. 4.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.',
         },
       ],
@@ -273,7 +275,7 @@ export const article = {
     {
       question: 'Welche Kassen bezuschussen Chiropraktik?',
       answer:
-        'Das regelt jede Kasse in ihrer Satzung. Beispiele sind die AOK Rheinland/Hamburg mit bis zu 200 EUR im Kalenderjahr im gemeinsamen Deckel und die BAHN-BKK mit 80 Prozent der Kosten bis 200 EUR im Jahr. Andere Kassen sehen dafür gar nichts vor.',
+        'Das regelt jede Kasse in ihrer Satzung. Beispiele sind die AOK Rheinland/Hamburg mit bis zu 200 EUR im Kalenderjahr im gemeinsamen Deckel und die BAHN-BKK mit 80 Prozent der Kosten bis 200 EUR im Jahr, wenn ein zugelassener Arzt oder Physiotherapeut behandelt. Andere Kassen sehen dafür gar nichts vor.',
     },
     {
       question: 'Erstattet eine Zusatzversicherung die Chiropraktik?',
@@ -303,8 +305,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Die Aussagen zur Kassenleistung stammen von der DAK und aus den Satzungen, die Gebührenrechnung aus der GOÄ und der Bundesbeihilfeverordnung, die Tarifregeln aus den SDK-Bedingungen.',
     items: [
       {
@@ -312,7 +314,7 @@ export const article = {
         publisher: 'DAK-Gesundheit',
         href: 'https://www.dak.de/dak/leistungen/alternative-heilmethoden/chirotherapie-wir-tragen-die-kosten_10722',
         stand: '01.10.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: '(Muster-)Kursbuch Manuelle Medizin',
@@ -326,15 +328,14 @@ export const article = {
         publisher: 'AOK Rheinland/Hamburg',
         href: 'https://www.aok.de/pk/fileadmin/user_upload/AOK-Rheinland-Hamburg/05-Content-PDF/satzung_kk_aokrhh.pdf',
         stand: '18. Nachtrag vom 07.07.2026, in Kraft seit 01.07.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
-        label: 'Alternative Heilmethoden (Broschüre)',
+        label: 'Satzung der BAHN-BKK, § 22 b Alternative Heilmittel',
         publisher: 'BAHN-BKK',
-        href: 'https://bahn-bkk.de/_Resources/Persistent/0bb294b48034c815d914e98d8100a00afb26c62f/422074_Broschuere%20AlternativeHeilmethoden.pdf',
-        stand: 'Juli 2024',
-        accessedAt: '07.10.2026',
-        note: 'Die Satzungsfundstelle § 22 b stammt aus der KassenBoost-Erhebung vom 26.08.2026',
+        href: 'https://www.bahn-bkk.de/_Resources/Persistent/e78f3b37cf190f23226076f6ca5266f75bee1a47/Satzung%20der%20BAHN-BKK%20einschl.%20SN%20120_Stand%2001.01.2027.pdf',
+        stand: 'Nachtrag 120, Stand 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Gebührenverzeichnis für Heilpraktiker (GebüH), Register: Chiropraktik Nr. 34.1 bis 34.2',
@@ -392,7 +393,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 1. Januar 2027, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

@@ -283,8 +283,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-06',
-    checkedAtLabel: '6. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Stufen und Regeln stammen aus dem Gesetz, die Beträge aus der Festzuschuss-Richtlinie, der Umgang mit dem verlorenen Heft aus der Patienteninformation der KZBV.',
     items: [
       {
@@ -325,10 +325,10 @@ export const article = {
       {
         label: 'Bonusprogramm der IKK classic',
         publisher: 'IKK classic',
-        href: 'https://www.ikk-classic.de/pk/rv/produkte/bonusprogramm',
-        stand: 'Satzung 2026',
-        accessedAt: '06.10.2026',
-        note: 'Zuschusswert laut Satzung und Zusatzbeitrag wie im Ratgeber zum IKK-Bonusprogramm 2026 ausgewertet.',
+        href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf',
+        stand: 'Satzung, Stand 01.01.2027, §§ 13a und 34',
+        accessedAt: '01.01.2027',
+        note: 'Zuschusswert laut Satzung und Zusatzbeitrag wie im Ratgeber zum IKK-Bonusprogramm ausgewertet.',
       },
       {
         label: 'Tarifunterlagen UKV ZahnPRIVAT und Highlightblatt ZAHN Sofort, wie auf healio.de/zahn',

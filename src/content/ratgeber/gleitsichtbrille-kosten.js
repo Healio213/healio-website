@@ -250,7 +250,7 @@ export const article = {
             {
               icon: 'document',
               tone: 'lavender',
-              title: 'TK-Bonusprogramm 2026',
+              title: 'TK-Bonusprogramm',
               text: 'Was die TK-Gesundheitsdividende für Brillengläser einlösen lässt.',
               to: '/ratgeber/tk-bonusprogramm-2026',
               linkLabel: 'Ratgeber lesen',

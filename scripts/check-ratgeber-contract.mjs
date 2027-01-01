@@ -259,9 +259,10 @@ for (const [slug, expected] of Object.entries(INTERNAL_BUTTONS)) {
     ? { iso: '2027-01-01', label: '1. Januar 2027' }
     : slug === ZAHN_SLUG
       ? { iso: '2026-10-10', label: '10. Oktober 2026' }
-      // Ausbau Suchbegriff "zusatzversicherung schwangerschaft" (SEO Thema B, 14.10.2026).
+      // Ausbau Suchbegriff "zusatzversicherung schwangerschaft" (SEO Thema B, 14.10.2026),
+      // zum Jahreswechsel auf die IKK-Satzung Stand 01.01.2027 umgestellt.
       : slug === SCHWANGER_SLUG
-        ? { iso: '2026-10-14', label: '14. Oktober 2026' }
+        ? { iso: '2027-01-01', label: '1. Januar 2027' }
         : { iso: '2026-10-05', label: '5. Oktober 2026' };
   expect(article.updatedAt === expectedStand.iso && article.updatedAtLabel === expectedStand.label, `${slug} trägt Stand ${expectedStand.iso} / ${expectedStand.label}.`);
   expect(
@@ -316,7 +317,7 @@ if (schwanger) {
   const kurz = schwanger.sections[0].blocks.flatMap((block) => (block.items || []).map((item) => (typeof item === 'string' ? item : `${item.lead} ${item.text}`)));
   const bonusPoint = kurz.find((item) => /bis zu 500 EUR Zuschuss im Jahr/.test(item));
   expect(Boolean(bonusPoint) && /Ab 2027/.test(bonusPoint) && /In der Regel liegen aktive Versicherte bei 400 bis 500 EUR im Jahr\./.test(bonusPoint), '"Kurz gesagt" nennt ab 2027 bis zu 500 EUR und die Regel mit 400 bis 500 EUR im Jahr.');
-  expect(schwanger.updatedAt === '2026-10-14', 'Der Schwangerschaftsartikel traegt das Aenderungsdatum 2026-10-14.');
+  expect(schwanger.updatedAt === '2027-01-01', 'Der Schwangerschaftsartikel traegt das Aenderungsdatum 2027-01-01.');
 }
 
 // /ambulant: Der freiwillige UKV-Baustein bleibt im Einstieg kurz. Der Hinweis
@@ -556,10 +557,10 @@ expect(Boolean(wasSteht), `Ratgeberartikel fehlt im Inhaltsregister: ${WAS_STEHT
 if (wasSteht) {
   const text = renderArticleText(wasSteht);
   expect(wasSteht.publishedAt === '2026-10-06', `${WAS_STEHT_SLUG} traegt publishedAt 2026-10-06.`);
-  expect(wasSteht.updatedAt === '2026-10-27', `${WAS_STEHT_SLUG}: Der neue Familien-/Altersvorsorgeverweis trägt sein tatsächliches Änderungsdatum.`);
+  expect(wasSteht.updatedAt === '2027-01-01', `${WAS_STEHT_SLUG}: Die Umstellung auf die Kassenwerte 2027 trägt ihr tatsächliches Änderungsdatum.`);
   expect(
-    new RegExp(`<loc>https://healio\\.de${WAS_STEHT_PATH}</loc>\\s*<lastmod>2026-10-27</lastmod>`).test(sitemap),
-    `Die Sitemap nennt fuer ${WAS_STEHT_SLUG} lastmod 2026-10-27.`,
+    new RegExp(`<loc>https://healio\\.de${WAS_STEHT_PATH}</loc>\\s*<lastmod>2027-01-01</lastmod>`).test(sitemap),
+    `Die Sitemap nennt fuer ${WAS_STEHT_SLUG} lastmod 2027-01-01.`,
   );
   expect(!/NIPT|Ersttrimester|Nackenfalt|Kinderwunsch|\bERGO\b|DA Direkt|\bLKH\b/i.test(text), `${WAS_STEHT_SLUG}: gesperrtes Thema oder gesperrter Anbietername.`);
   expect(
@@ -1161,16 +1162,16 @@ const SERIEN_ZIELBEGRIFFE = {
   "krankenkasse-2027-aenderungen": new RegExp("(?=.*krankenkasse)(?=.*2027)", 'i'),
   "vorsorgeuntersuchungen-kinder": new RegExp("(?=.*vorsorgeuntersuchungen)(?=.*kind)", 'i'),
   // SEO-Umsetzung Thema C, neue Ratgeber (14.10.2026)
-  'krankenzusatzversicherung-ohne-gesundheitsfragen-2026': /krankenzusatzversicherung ohne gesundheitsfragen 2026/i,
+  'krankenzusatzversicherung-ohne-gesundheitsfragen-2026': /krankenzusatzversicherung ohne gesundheitsfragen/i,
   'krankenzusatzversicherung-vergleichen': /krankenzusatzversicherung vergleichen/i,
   'zahnreinigung-krankenkasse': /zahnreinigung.*krankenkasse/i,
   // SEO-Umsetzung Thema D, neue Keyword-Seiten (14.10.2026)
-  'zahnzusatzversicherung-sofort-2026': /zahnzusatzversicherung sofort 2026/i,
-  'zahnzusatzversicherung-zahnreinigung-2026': /zahnzusatzversicherung (?:mit )?zahnreinigung 2026/i,
-  'fielmann-brillenversicherung-kuendigen-2026': /fielmann brillenversicherung kündigen 2026/i,
+  'zahnzusatzversicherung-sofort-2026': /zahnzusatzversicherung sofort/i,
+  'zahnzusatzversicherung-zahnreinigung-2026': /zahnzusatzversicherung (?:mit )?zahnreinigung/i,
+  'fielmann-brillenversicherung-kuendigen-2026': /fielmann brillenversicherung kündigen/i,
   // Tarifvergleich ambulant (15.10.2026)
-  'heilpraktiker-zusatzversicherung-vergleich-2026': /heilpraktiker zusatzversicherung vergleich 2026/i,
-  'vorsorge-zusatzversicherung-2026': /vorsorge zusatzversicherung 2026/i,
+  'heilpraktiker-zusatzversicherung-vergleich-2026': /heilpraktiker zusatzversicherung vergleich/i,
+  'vorsorge-zusatzversicherung-2026': /vorsorge zusatzversicherung/i,
 
 };
 

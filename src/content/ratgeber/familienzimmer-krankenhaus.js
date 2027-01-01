@@ -76,6 +76,8 @@
  *     bis zu 500 EUR, in der Regel 400 bis 500 EUR, Schwangere 300 EUR aus
  *     der Mutterschaftsvorsorge, Gegenrechnung mit dem Zusatzbeitrag 3,85 Prozent (Seite der
  *     IKK classic zu den Beitragssätzen, wie im IKK-Ratgeber).
+ *   - Umstellung 01.01.2027: AOK NordWest 42. Nachtrag (Stand 15.12.2026) und
+ *     IKK classic Satzung Stand 01.01.2027 gelesen, Werte unverändert.
  *   - Elternzimmer als Wort in Text und FAQ, AOK-Frage mit der vorhandenen
  *     Satzungsstelle der AOK NordWest.
  */
@@ -91,8 +93,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
-  updatedAt: '2026-10-21',
-  updatedAtLabel: '21. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 17,
 
   listTitle: 'Familienzimmer im Krankenhaus: Kosten und wer zahlt',
@@ -492,7 +494,7 @@ export const article = {
     {
       question: 'Zahlt die AOK das Familienzimmer?',
       answer:
-        'Das hängt von deiner AOK ab, denn jede regelt solche Extras in ihrer eigenen Satzung. Die AOK NordWest nennt die Unterbringung einer Begleitperson im Familienzimmer als Mehrleistung für Schwangere (§ 8e Abs. 4). Die Kasse erstattet 80 Prozent je Rechnung, zusammen mit ihren anderen Mehrleistungen höchstens 500 EUR je Kalenderjahr (§ 8 Abs. 3, Satzung Stand 16.12.2025). Bist du bei einer anderen AOK, schau vor der Geburt in deren Satzung oder frag dort nach.',
+        'Das hängt von deiner AOK ab, denn jede regelt solche Extras in ihrer eigenen Satzung. Die AOK NordWest nennt die Unterbringung einer Begleitperson im Familienzimmer als Mehrleistung für Schwangere (§ 8e Abs. 4). Die Kasse erstattet 80 Prozent je Rechnung, zusammen mit ihren anderen Mehrleistungen höchstens 500 EUR je Kalenderjahr (§ 8 Abs. 3, Satzung Stand 15.12.2026). Bist du bei einer anderen AOK, schau vor der Geburt in deren Satzung oder frag dort nach.',
     },
     {
       question: 'Was ist der Unterschied zwischen Familienzimmer und Rooming-in?',
@@ -540,9 +542,9 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-21',
-    checkedAtLabel: '21. Oktober 2026',
-    intro: 'Die Preise, die Regeln der Kasse und die Leistungen der Tarife stammen aus diesen Quellen. Die Preislisten aus Mainz und Dessau, die Kinderbeiträge, die Nachversicherung und die Wartezeit der ambulanten SDK-Tarife haben wir am 21. Oktober 2026 noch einmal nachgelesen.',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
+    intro: 'Die Preise, die Regeln der Kasse und die Leistungen der Tarife stammen aus diesen Quellen. Die Preislisten aus Mainz und Dessau, die Kinderbeiträge, die Nachversicherung und die Wartezeit der ambulanten SDK-Tarife haben wir am 21. Oktober 2026 noch einmal nachgelesen, die Satzungen der AOK NordWest und der IKK classic am 1. Januar 2027.',
     items: [
       {
         label: 'Wahlleistungspreise Unterkunft, Familienzimmer Geburtshilfe',
@@ -614,9 +616,9 @@ export const article = {
       {
         label: 'Satzung der AOK NordWest, § 8 Abs. 3 und § 8e Abs. 4 (Familienzimmer, 80 Prozent, 500 EUR je Kalenderjahr)',
         publisher: 'AOK NordWest',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf',
-        stand: '16.12.2025 (41. Nachtrag)',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf',
+        stand: '15.12.2026 (42. Nachtrag)',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Gesundheitsbudget, Schwangerschaft und Geburt',
@@ -686,9 +688,9 @@ export const article = {
       {
         label: 'Satzung der IKK classic (Bonusprogramm, Zuschusswerte)',
         publisher: 'IKK classic',
-        href: 'https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf',
-        stand: '01.08.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf',
+        stand: '01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Beitragssätze, Zusatzbeitrag 3,85 Prozent seit 1. August 2026',

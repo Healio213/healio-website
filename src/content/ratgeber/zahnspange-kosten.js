@@ -15,6 +15,8 @@ export const article = {
   "metaDescription": "Was eine Zahnspange kostet: Kassenleistung bei Beginn vor 18 ab KIG 3, 20 Prozent Eigenanteil mit Rückzahlung, Extras und mögliche Kassenzuschüsse.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 12,
   "listTitle": "Zahnspange für Kinder: Kosten, KIG-Stufen und Eigenanteil",
   "listTeaser": "Wann die Kasse die Zahnspange zahlt, wie der Eigenanteil von 20 Prozent zurückkommt und was Extras kosten, mit den Zahlen aus Gesetz, Richtlinie und hkk-Studie.",
@@ -291,31 +293,31 @@ export const article = {
               "TK",
               "Glattflächenversiegelung einmal bis zu 50 EUR, gesamte festsitzende Retainerversorgung einmal bis zu 100 EUR",
               "Versiegelung selbst vor 18 und vor erstmaligen Brackets bei TK-Kassenbehandlung; Retainer nach erfolgreichem Abschluss, KFO-Beginn vor 18, TK-Versicherung beim Einsatz, spätestens zwölf Monate nach Abschlussbestätigung, spezifizierte Rechnung, keine Reparaturen; zugelassener oder nach § 13 Abs. 4 SGB V berechtigter Zahnarzt",
-              "§ 27i, 130. Nachtrag vom 17.04.2026"
+              "§ 27i, Stand 01.10.2026"
             ],
             [
               "SBK",
               "festsitzender Retainer 150 EUR je Kiefer",
               "höchstens die tatsächlichen Kosten, spezifizierte Rechnung nach erfolgreichem Abschluss der Behandlung",
-              "§ 22e, Satzung vom 01.01.2026, Stand 19.03.2026"
+              "§ 22e, Satzung mit 3. und 4. Nachtrag, Stand 01.01.2027"
             ],
             [
               "energie-BKK",
               "festsitzender Retainer einmalig 100,00 EUR je Kiefer",
               "Kasse trug die bis zum 18. Lebensjahr begonnene erfolgreiche Behandlung, kein Unterkiefer-Retainer, den die Richtlinie als Kassenleistung vorsieht, Nachweis des Abschlusses und spezifizierte Rechnung; weitere Kosten einschließlich Reparaturen mit Zuschuss abgegolten",
-              "§ 13a Nr. 9, Nachtrag 18, genehmigt 21.07.2026"
+              "§ 13a Nr. 9, Nachtrag 19, genehmigt 23.10.2026"
             ],
             [
               "IKK gesund plus",
               "Glattflächenversiegelung einmalig 100 EUR, festsitzender Retainer 50 EUR je Kiefer",
               "Versiegelung vor Vollendung von 18 bei IKK-getragener Multibandbehandlung; Retainer zu Beginn der Retention nur, soweit nicht schon Regelleistung und wenn die IKK die vorherige Behandlung zuletzt getragen hat; höchstens tatsächliche Kosten, spezifizierte Rechnung eines zugelassenen oder nach § 13 Abs. 4 SGB V berechtigten Leistungserbringers",
-              "§ 13g, Satzung Stand 01.10.2026"
+              "§ 13g, Satzung Stand 01.01.2027"
             ],
             [
               "Mobil Krankenkasse",
               "festsitzender Retainer 100 Prozent der Rechnung, höchstens 150 EUR je Kalenderjahr",
-              "Retainerbeginn vor dem 18. Geburtstag, Ausnahme schwere Kieferanomalie gemäß § 28 Abs. 2 Satz 7; zugelassener oder nach § 13 Abs. 4 SGB V berechtigter Leistungserbringer und spezifizierte Rechnung; gemeinsamer Jahresdeckel 200 EUR mit Zahnreinigung und Osteopathie, Unterlagen bis Ende des ersten Quartals des Folgejahres",
-              "§ 10b Absatz 8 Nr. 3, Stand 01.01.2026"
+              "Retainerbeginn vor dem 18. Geburtstag, Ausnahme schwere Kieferanomalie gemäß § 28 Abs. 2 Satz 7; zugelassener oder nach § 13 Abs. 4 SGB V berechtigter Leistungserbringer und spezifizierte Rechnung; gemeinsamer Jahresdeckel 200 EUR mit Zahnreinigung und Osteopathie, Unterlagen bis Ende des zweiten Quartals des Folgejahres",
+              "§ 10b Absatz 8 Nr. 3, Stand 01.01.2027"
             ]
           ],
           "note": "Beispiele, keine vollständige Übersicht. Zuschüsse sind Höchstbeträge und nie mehr als deine Rechnung. Maßgeblich ist die Satzung deiner Kasse."
@@ -553,8 +555,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Kassenregeln, Kosten, Eigenanteil und die Zuschüsse der Tabelle stammen aus diesen Quellen.",
     "items": [
       {
@@ -644,9 +646,9 @@ export const article = {
       {
         "label": "TK-Satzung: § 27i und Anlage 2/4 zum Bonuszweck",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag vom 17.04.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "HGB § 93, Maklerstatus",
@@ -665,34 +667,34 @@ export const article = {
       {
         "label": "SBK-Satzung, § 22e Retainer",
         "publisher": "SBK",
-        "href": "https://www.sbk.org/fileadmin/user_upload/UK/03_Satzung/Krankenkasse/Satzung_SBK_vom_1.1.2026_Stand_19.3.2026_mit_1._SN.pdf",
-        "stand": "01.01.2026, Stand 19.03.2026 mit 1. Nachtrag",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.sbk.org/fileadmin/user_upload/UK/03_Satzung/Krankenkasse/Satzung_SBK_vom_1.1.2026_Stand_22.07.2026_mit_3._und_4._SN.pdf",
+        "stand": "Mit 3. und 4. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "energie-BKK Satzung, § 13a Nr. 9 Retainer",
         "publisher": "energie-BKK",
         "href": "https://www.energie-bkk.de/downloads/satzung_der_energie-bkk.pdf",
-        "stand": "18. Nachtrag, genehmigt 21.07.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "19. Nachtrag, genehmigt 23.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "IKK gesund plus Satzung, § 13g KFO-Mehrleistungen",
         "publisher": "IKK gesund plus",
-        "href": "https://www.ikk-gesundplus.de/fileadmin/redaktion/ikk-gesundplus.de/dokumente/Satzungen/Sa20261001.pdf",
-        "stand": "01.10.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.ikk-gesundplus.de/fileadmin/redaktion/ikk-gesundplus.de/dokumente/Satzungen/Sa20270101.pdf",
+        "stand": "01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Mobil-Satzung, § 10b Abs. 8 Nr. 3 Retainer",
         "publisher": "Mobil Krankenkasse",
-        "href": "https://mobil-krankenkasse.de/dam/jcr:a3a5e774-f11a-4137-abf1-9e0bace283bf/Satzung%20i.%20d.%20F.%20d.%20Nachtr%C3%A4ge%20Nr.%2037%20bis%20Nr.%2039_Stand%2001.01.2026.pdf",
-        "stand": "Nachträge 37 bis 39, Stand 01.01.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://mobil-krankenkasse.de/dam/jcr:db9f2ebd-575a-495e-88e1-810fe2f67358/Satzung%20i.%20d.%20F.%20d.%20Nachtr%C3%A4ge%20Nr.%2040%20und%20Nr.%2041_Stand%2001.01.2027.pdf",
+        "stand": "Nachträge 40 und 41, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen mit Stand 1. Januar 2027, zu Tarifen nach dem Stand der Unterlagen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers."
 };
 
 export default article;

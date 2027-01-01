@@ -245,7 +245,7 @@ export const article = {
             {
               text: 'Ob sich das rechnet, hängt auch am Zusatzbeitrag deiner Kasse. Ein hoher Bonus bei einer teuren Kasse kann unter dem Strich schlechter sein als ein kleinerer bei einer günstigen. Alle bonusfähigen Positionen mit Beträgen, Nachweisen und der Gegenrechnung stehen im ',
             },
-            { text: 'Ratgeber zum IKK-Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'Ratgeber zum IKK-Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '.' },
           ],
         },

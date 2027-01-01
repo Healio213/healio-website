@@ -11,7 +11,7 @@
  * Verbraucherzentrale (Stand 11.06.2025), GKV-Spitzenverband (Festbeträge
  * aufgehoben zum 01.03.2025), Satzungen der Kassen (Fundstellen in der
  * Tabelle, Datei GKV-Vergleichskampagne/website/app/satzungs-leistungen.server.ts)
- * und TK-Satzung Stand 17.04.2026 (selbst gelesen). Tarifaussagen wortgleich
+ * und TK-Satzung Stand 01.10.2026 (selbst gelesen). Tarifaussagen wortgleich
  * mit ambulantFaqs.js und der Produktseite /ambulant.
  *
  * Bewusste Grenzen:
@@ -25,7 +25,8 @@
  *     sind eigene Rechnung.
  *   - Satzungstabelle gegen KassenBoost geprüft (satzungs-leistungen.server.ts,
  *     erhoben 26.08.2026: 4 von 39 Kassen mit Zuschuss, 35 ohne); im Text
- *     "Satzungen ausgewertet im August 2026". Stichprobe kkh.de (Sportbrille
+ *     seit 01.01.2027 "zum 1. Januar 2027 ausgewertet" (4 von 37 Kassen,
+ *     Werte der vier Kassen unverändert). Stichprobe kkh.de (Sportbrille
  *     50 EUR einmalig ab 18) am 07.10.2026 deckungsgleich.
  *   - Zuzahlung heute 10 Prozent, mindestens 5, höchstens 10 EUR; ab
  *     01.01.2027 mindestens 7,50 und höchstens 15 EUR (BGBl. 2026 I Nr. 228,
@@ -204,30 +205,30 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei wenigen Kassen und dann meist nur für die Sportbrille. Satzungsleistungen sind freiwillige Mehrleistungen, die jede Kasse selbst festlegt. Von 39 Kassensatzungen, die kassenboost.de im August 2026 ausgewertet hat, sehen vier einen Zuschuss zur Sehhilfe vor. Bei der TK, der BARMER, der DAK-Gesundheit, der IKK classic und der hkk steht keiner in der Satzung.',
+          text: 'Bei wenigen Kassen und dann meist nur für die Sportbrille. Satzungsleistungen sind freiwillige Mehrleistungen, die jede Kasse selbst festlegt. Von 37 Kassensatzungen, die kassenboost.de zum 1. Januar 2027 ausgewertet hat, sehen vier einen Zuschuss zur Sehhilfe vor. Bei der TK, der BARMER, der DAK-Gesundheit, der IKK classic und der hkk steht keiner in der Satzung.',
         },
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Satzungszuschüsse zur Brille, Satzungen ausgewertet im August 2026',
+          caption: 'Satzungszuschüsse zur Brille, Satzungen mit Stand 1. Januar 2027',
           head: ['Kasse', 'Zuschuss laut Satzung', 'Bedingungen', 'Fundstelle'],
           rows: [
             ['BKK24', '100 Prozent bis zu 150 EUR innerhalb von zwei Kalenderjahren', 'nur bis zur Vollendung des 18. Lebensjahres, nur für Sehhilfen, die beim Sport getragen werden können', '§ 11 Abschnitt VII Nr. 6 „Sehhilfen“'],
-            ['BKK GILDEMEISTER SEIDENSTICKER', 'einmalig 100 EUR, höchstens die nachgewiesenen Kosten', 'Sportbrille bis 18 Jahre mit augenärztlicher Verordnung, ab 18 nur bei Sehbeeinträchtigung Stufe 1 oder mehr als 6 beziehungsweise 4 Dioptrien', '§ 12d Abs. 7, Stand 11.08.2026'],
+            ['BKK GILDEMEISTER SEIDENSTICKER', 'einmalig 100 EUR, höchstens die nachgewiesenen Kosten', 'Sportbrille bis 18 Jahre mit augenärztlicher Verordnung, ab 18 nur bei Sehbeeinträchtigung Stufe 1 oder mehr als 6 beziehungsweise 4 Dioptrien', '§ 12d Abs. 7, Stand 01.01.2027'],
             ['KKH', 'einmalig 50 EUR für eine Sportbrille', 'ab 18 Jahren, Sehbeeinträchtigung Stufe 1 oder mehr als 6 beziehungsweise 4 Dioptrien', '§ 29n Abs. 1 bis 3'],
-            ['HEK', 'einmalig 20 EUR zu einer Sportbrille, höchstens die tatsächlichen Kosten', 'ab 18 Jahren, Sehbeeinträchtigung Stufe 1 oder mehr als 6 beziehungsweise 4 Dioptrien', '§ 24g Abs. 1 bis 3, Stand 31.07.2026'],
+            ['HEK', 'einmalig 20 EUR zu einer Sportbrille, höchstens die tatsächlichen Kosten', 'ab 18 Jahren, Sehbeeinträchtigung Stufe 1 oder mehr als 6 beziehungsweise 4 Dioptrien', '§ 24g Abs. 1 bis 3, Stand 01.01.2027'],
           ],
-          note: 'Zuschüsse sind Höchstbeträge und nie mehr als deine Rechnung. Für die Alltagsbrille gibt es in diesen Satzungen nichts, bei KKH und HEK läuft sie nur über den Bonus-Katalog. Satzungen ausgewertet im August 2026, Stand der einzelnen Satzung laut Fundstelle. Maßgeblich ist die Satzung deiner Kasse.',
+          note: 'Zuschüsse sind Höchstbeträge und nie mehr als deine Rechnung. Für die Alltagsbrille gibt es in diesen Satzungen nichts, bei KKH und HEK läuft sie nur über den Bonus-Katalog. Satzungen mit Stand 1. Januar 2027. Maßgeblich ist die Satzung deiner Kasse.',
         },
         {
           type: 'paragraph',
-          text: 'Eine zweite Tür ist der Bonus. Bei der TK gehören Brillengläser und Kontaktlinsen zur Verbesserung der Sehstärke und der Sehtest zum Katalog der Gesundheitsdividende (Satzung, Anlage 4, Stand 17.04.2026). Wie das Bonusprogramm funktioniert, erklärt der Ratgeber zur TK, und der Bonus kann auch den Beitrag einer Zusatzversicherung mittragen.',
+          text: 'Eine zweite Tür ist der Bonus. Bei der TK gehören Brillengläser und Kontaktlinsen zur Verbesserung der Sehstärke und der Sehtest zum Katalog der Gesundheitsdividende (Satzung, Anlage 4, Stand 01.10.2026). Wie das Bonusprogramm funktioniert, erklärt der Ratgeber zur TK, und der Bonus kann auch den Beitrag einer Zusatzversicherung mittragen.',
         },
         {
           type: 'segments',
           segments: [
             { text: 'Das Prinzip steht im ' },
-            { text: 'Ratgeber zum TK-Bonusprogramm 2026', to: '/ratgeber/tk-bonusprogramm-2026' },
+            { text: 'Ratgeber zum TK-Bonusprogramm', to: '/ratgeber/tk-bonusprogramm-2026' },
             { text: ', die Übersicht über Bonus und Zusatzversicherung im ' },
             { text: 'Ratgeber Kassenbonus und Zusatzversicherung', to: '/ratgeber/krankenkassen-bonus-zusatzversicherung' },
             { text: '.' },
@@ -376,7 +377,7 @@ export const article = {
       {
         "icon": "glasses",
         "tone": "sky",
-        "title": "Fielmann Brillenversicherung kündigen 2026",
+        "title": "Fielmann Brillenversicherung kündigen",
         "text": "Frist, Adresse und Vorlage nach den Bedingungen der HanseMerkur und welche Brillenleistung danach passt.",
         "to": "/ratgeber/fielmann-brillenversicherung-kuendigen-2026",
         "linkLabel": "Ratgeber lesen"
@@ -439,8 +440,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Anspruch, Messwerte und nicht erstattungsfähige Posten stammen aus Gesetz und Richtlinie, Verfahren und Zuzahlung aus der Verbraucherzentrale, die Zuschüsse aus den Satzungen der Kassen.',
     items: [
       {
@@ -481,14 +482,14 @@ export const article = {
       {
         label: 'Satzung der Techniker Krankenkasse, § 27 ff. und Anlage 4 (Leistungskatalog der TK-Gesundheitsdividende)',
         publisher: 'Techniker Krankenkasse',
-        href: 'https://www.tk.de/tk/unternehmen-und-karriere/ueber-die-tk/satzung-der-tk/149038',
-        stand: 'Stand 17.04.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400',
+        stand: 'Stand 01.10.2026, 131. bis 134. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzungen von BKK24, BKK GILDEMEISTER SEIDENSTICKER, KKH, HEK, BARMER, DAK-Gesundheit, IKK classic und hkk, Fundstellen in der Tabelle',
         publisher: 'Krankenkassen',
-        stand: 'Satzungen ausgewertet im August 2026, Stand der einzelnen Satzung laut Fundstelle',
+        stand: 'Satzungen in der am 01.01.2027 geltenden Fassung',
         note: 'Es gilt immer die aktuelle Satzung deiner Kasse',
       },
       {

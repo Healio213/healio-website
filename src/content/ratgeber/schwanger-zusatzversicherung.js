@@ -66,14 +66,14 @@ export const article = {
   slug: 'schwanger-zusatzversicherung',
   kind: 'ratgeber',
 
-  metaTitle: 'Zusatzversicherung Schwangerschaft 2026: was jetzt geht | Healio',
+  metaTitle: 'Zusatzversicherung Schwangerschaft: was jetzt geht | Healio',
   metaDescription:
-    'Zusatzversicherung Schwangerschaft 2026: Was der ambulante Vorsorgetopf ab Versicherungsbeginn zahlt, warum die Geburt stationär zu spät ist und was fürs Kind gilt.',
+    'Zusatzversicherung Schwangerschaft: Was der ambulante Vorsorgetopf ab Versicherungsbeginn zahlt, warum die Geburt stationär zu spät ist und was fürs Kind gilt.',
 
   publishedAt: '2026-09-28',
   publishedAtLabel: '28. September 2026',
-  updatedAt: '2026-10-14',
-  updatedAtLabel: '14. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 8,
 
   listTitle: 'Schwanger: welcher Zusatzschutz jetzt noch geht und welcher zu spät kommt',
@@ -331,8 +331,8 @@ export const article = {
             { text: ' (Stand 11/2024), die Kindernachversicherung aus ' },
             { text: '§ 198 VVG', href: 'https://www.gesetze-im-internet.de/vvg_2008/__198.html' },
             { text: ', die Bonusregeln aus der ' },
-            { text: 'Satzung der IKK classic', href: 'https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf' },
-            { text: ' (Stand 01.08.2026). Beiträge nach der SDK-Beitragstabelle wie auf healio.de/ambulant, Stand 29.09.2026.' },
+            { text: 'Satzung der IKK classic', href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf' },
+            { text: ' (Stand 01.01.2027). Beiträge nach der SDK-Beitragstabelle wie auf healio.de/ambulant, Stand 29.09.2026.' },
           ],
         },
       ],

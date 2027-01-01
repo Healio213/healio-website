@@ -199,14 +199,14 @@ export const article = {
   slug: 'vorsorge-zusatzversicherung-2026',
   kind: 'ratgeber',
   group: 'vorsorge',
-  metaTitle: 'Vorsorge Zusatzversicherung 2026: Tarife im Vergleich | Healio',
-  metaDescription: 'Vorsorge Zusatzversicherung 2026: was private Tarife für Check-ups, Impfungen und Krebsfrüherkennung zahlen, mit Staffel, Wartezeit und Beitrag nebeneinander.',
+  metaTitle: 'Vorsorge Zusatzversicherung: Tarife im Vergleich | Healio',
+  metaDescription: 'Vorsorge Zusatzversicherung: was private Tarife für Check-ups, Impfungen und Krebsfrüherkennung zahlen, mit Staffel, Wartezeit und Beitrag nebeneinander.',
   publishedAt: '2026-10-15',
   publishedAtLabel: '15. Oktober 2026',
   readingTimeMinutes: 8,
-  listTitle: 'Vorsorge Zusatzversicherung 2026: Tarife im Vergleich',
+  listTitle: 'Vorsorge Zusatzversicherung: Tarife im Vergleich',
   listTeaser: 'Was private Tarife für Check-ups und Impfungen zahlen, wo die Anlaufstaffel bremst und welcher Tarif zu deinem Bedarf passt.',
-  headline: 'Vorsorge Zusatzversicherung 2026: welcher Tarif Check-ups und Impfungen zahlt',
+  headline: 'Vorsorge Zusatzversicherung: welcher Tarif Check-ups und Impfungen zahlt',
   author: 'frank-steinfurt',
   toc: 'auto',
   faqStyle: 'accordion',
@@ -242,7 +242,7 @@ export const article = {
     },
     {
       id: 'vergleich',
-      heading: 'Welche Vorsorge-Tarife gibt es 2026?',
+      heading: 'Welche Vorsorge-Tarife gibt es?',
       blocks: [
         { type: 'paragraph', text: 'Es gibt reine Vorsorgetarife und ambulante Tarife, in denen Vorsorge ein Baustein von mehreren ist. Beide Arten stehen hier zusammen, damit du siehst, was du für deinen Beitrag bekommst.' },
         {
@@ -320,7 +320,7 @@ export const article = {
       ]
     }
   ],
-  factNugget: 'Healio ist ein unabhängiger Versicherungsmakler. Eine Vorsorge Zusatzversicherung erstattet 2026 je nach Tarif 500 bis 1.000 EUR für ärztliche Vorsorge, je Jahr oder je zwei Jahre. UKV VorsorgePRIVAT und Münchener Verein 172 starten mit einer Anlaufstaffel, ARAG V100 und DKV KABN mit drei Monaten Wartezeit. Die SDK Ambulant 100 hat 500 EUR Vorsorge in zwei Jahren neben eigenen Töpfen für Heilpraktiker, Brille und Zuzahlungen.',
+  factNugget: 'Healio ist ein unabhängiger Versicherungsmakler. Eine Vorsorge Zusatzversicherung erstattet je nach Tarif 500 bis 1.000 EUR für ärztliche Vorsorge, je Jahr oder je zwei Jahre. UKV VorsorgePRIVAT und Münchener Verein 172 starten mit einer Anlaufstaffel, ARAG V100 und DKV KABN mit drei Monaten Wartezeit. Die SDK Ambulant 100 hat 500 EUR Vorsorge in zwei Jahren neben eigenen Töpfen für Heilpraktiker, Brille und Zuzahlungen.',
   faqs: [
     { question: 'Was ist eine Vorsorge Zusatzversicherung?', answer: 'Ein privater Tarif, der ärztliche Früherkennung und oft Impfungen erstattet, die die Kasse nicht oder nicht so oft zahlt. Es gibt reine Vorsorgetarife und ambulante Tarife mit Vorsorge als Baustein.' },
     { question: 'Zahlt eine Vorsorge Zusatzversicherung auch Untersuchungen beim Heilpraktiker?', answer: 'In der Regel nicht. Die Vorsorgebausteine zahlen ärztliche Untersuchungen nach der Gebührenordnung für Ärzte. Heilpraktiker laufen in ambulanten Tarifen über einen eigenen Topf für Naturheilverfahren.' },

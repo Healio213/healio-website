@@ -395,7 +395,7 @@ export const article = {
     {
       question: 'Zahlt die Krankenkasse 2027 noch Homöopathie?',
       answer:
-        'Nein. Auf Kassenrezept gibt es Homöopathie schon seit dem 30. Juli 2026 nicht mehr. Seit dem 1. Januar 2027 dürfen die Kassen homöopathische und anthroposophische Mittel und Behandlungen auch nicht mehr als freiwillige Extraleistung bezahlen.',
+        'Als Kassenleistung nicht mehr. Auf Kassenrezept gibt es Homöopathie schon seit dem 30. Juli 2026 nicht mehr. Seit dem 1. Januar 2027 dürfen die Kassen homöopathische und anthroposophische Mittel und Behandlungen auch nicht mehr als freiwillige Extraleistung bezahlen. Beim Bonus geht es noch: KKH und SECURVITA nennen Homöopathie 2027 weiter als Leistung, für die du deinen Bonuszuschuss einsetzen kannst.',
     },
     {
       question: 'Wie viel zahlt die Kasse 2027 beim Zahnersatz?',

@@ -4,8 +4,8 @@
  * Grenzen: Sperrlisten-Kandidat Google Ads und Analytics wegen Schwangerschaftsleistung und medizinischer Voraussetzungen. Keine Behandlungsempfehlung. Kein Partnertarif der Kasse genannt. Geteilte Budgets und Bonuswege nicht addiert; keine konkret nicht live sichtbaren UKV-PZR-Werte.
  */
 export const article = {
-  updatedAtLabel: "8. Oktober 2026",
-  updatedAt: "2026-10-08",
+  updatedAtLabel: "1. Januar 2027",
+  updatedAt: "2027-01-01",
   "slug": "barmer-zahnreinigung",
   "kind": "ratgeber",
   "group": "zaehne",
@@ -95,7 +95,7 @@ export const article = {
             ],
             [
               "Schwangerschaftsleistung nach § 28d",
-              "Gemeinsamer Topf bis 200 EUR je Schwangerschaft",
+              "Gemeinsamer Topf bis 400 EUR je Schwangerschaft",
               "Individueller Anlass oder Gefährdungsbezug, Verordnung und Rechnung"
             ],
             [
@@ -140,7 +140,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Für sämtliche Leistungen nach § 28d Absätze 1 und 2 gilt zusammen eine Grenze von 200 EUR je Schwangerschaft. Bereits genutzte andere Leistungen aus diesem Topf verringern den verfügbaren Betrag. Es handelt sich daher nicht um 200 EUR nur für die PZR. Rechnung und schriftliche ärztliche Verordnung müssen spätestens bis zum 31. März des Folgejahres eingereicht werden."
+          "text": "Für sämtliche Leistungen nach § 28d Absätze 1 und 2 gilt zusammen eine Grenze von 400 EUR je Schwangerschaft. Bereits genutzte andere Leistungen aus diesem Topf verringern den verfügbaren Betrag. Es handelt sich daher nicht um 400 EUR nur für die PZR. Rechnung und schriftliche ärztliche Verordnung müssen spätestens bis zum 31. März des Folgejahres eingereicht werden."
         },
         {
           "type": "paragraph",
@@ -278,7 +278,7 @@ export const article = {
       "answer": "Die Anlage zu § 37 sieht einmal jährlich 100 Punkte vor. Im zweckgebundenen Zuschussweg entspricht das 20 EUR. Der volle Zuschuss aus dem Bonusprogramm erfordert weitere nachgewiesene Aktivitäten und passende Kostenbelege."
     },
     {
-      "question": "Sind 200 EUR in der Schwangerschaft ausschließlich für PZR gedacht?",
+      "question": "Sind 400 EUR in der Schwangerschaft ausschließlich für PZR gedacht?",
       "answer": "Die Grenze gilt gemeinsam für sämtliche Leistungen nach § 28d Absätze 1 und 2. Andere bereits erstattete Leistungen können den verfügbaren Topf verringern. Für PZR sind zudem die besonderen Voraussetzungen, die Rechnung und die ärztliche Verordnung maßgeblich."
     },
     {
@@ -303,16 +303,16 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Quellenstand und Leistungsgrenzen sind unten genannt. Satzungszuschuss, Bonus und private Zusatzversicherung werden getrennt betrachtet.",
     "items": [
       {
         "label": "Barmer-Satzung: Bonus und Familienleistungen",
         "publisher": "Barmer",
-        "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "stand": "38. Nachtrag, Stand 21.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.barmer.de/ueberuns/barmer/satzungen-1003580",
+        "stand": "Stand 01.01.2027, mit 41. und 42. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Professionelle Zahnreinigung und Erstattung",

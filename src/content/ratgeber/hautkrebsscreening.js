@@ -9,7 +9,7 @@
  *
  * Faktenprüfung 07.10.2026 (PRÜFBERICHT-brille-vorsorge.md): Satzungstabelle
  * gegen KassenBoost geprüft (satzungs-leistungen.server.ts, erhoben
- * 26.08.2026), im Text "Satzungen ausgewertet im August 2026"; Stichproben
+ * 26.08.2026), Satzungen am 01.01.2027 neu gelesen; Stichproben
  * dak.de (01.10.2026: 17 bis 34 Jahre, Satzung laut KassenBoost 18 bis 34,
  * Satzung maßgeblich), hkk.de und sbk.org deckungsgleich. IKK classic:
  * Hautkrebs ist § 34q. Statusangabe wie Zahn-Welle 1.
@@ -20,7 +20,7 @@
  * Stand 25.03.2025; Check-up, Stand 06.10.2025), Verbraucherzentrale (Stand
  * 09.06.2026: Dermatoskop seit April 2020, privat unter 35, Nutzen unklar),
  * IGeL-Monitor (Dermatoskopie, Stand 07.12.2020), Satzungen der Kassen
- * (Fundstellen in der Tabelle; TK-Satzung Stand 17.04.2026 selbst gelesen).
+ * (Fundstellen in der Tabelle; TK-Satzung Stand 01.10.2026 selbst gelesen).
  * Tarifaussagen wortgleich mit src/i18n/locales/de/ambulant.json
  * (vorsorgeBaustein) und der Töpfe-Anzeige auf /ambulant.
  *
@@ -48,6 +48,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 8,
 
   listTitle: 'Hautkrebsscreening: ab wann die Kasse zahlt und was es privat kostet',
@@ -162,22 +164,22 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei vielen Kassen ja, aber meist nur mit belegten Risikofaktoren und mit festen Höchstbeträgen. Die Tabelle zeigt Beispiele aus den Satzungen, die kassenboost.de im August 2026 ausgewertet hat.',
+          text: 'Bei vielen Kassen ja, aber meist nur mit belegten Risikofaktoren und mit festen Höchstbeträgen. Die Tabelle zeigt Beispiele aus den Satzungen, die kassenboost.de zum 1. Januar 2027 ausgewertet hat.',
         },
         {
           type: 'table',
           mobile: 'cards',
-          caption: 'Zuschuss zur Hautkrebsuntersuchung vor dem 35. Lebensjahr laut Satzung, Satzungen ausgewertet im August 2026',
+          caption: 'Zuschuss zur Hautkrebsuntersuchung vor dem 35. Lebensjahr laut Satzung, Satzungen mit Stand 1. Januar 2027',
           head: ['Kasse', 'Zuschuss laut Satzung', 'Bedingungen', 'Fundstelle'],
           rows: [
-            ['TK', 'tatsächliche Kosten, höchstens 30 EUR, von 15 bis 34 Jahren alle zwei Jahre', 'erhöhtes Risiko, etwa Hauttyp I und II, aktinische Keratose, Immunsuppression oder viele beziehungsweise atypische Pigmentmale, spezifizierte Rechnung', '§ 27n, Stand 17.04.2026'],
-            ['DAK-Gesundheit', '60 EUR alle zwei Kalenderjahre, von 18 bis 34 Jahren', 'belegte Risikofaktoren, zum Beispiel Hauttyp 1, mehr als 50 Leberflecken oder Immunsuppression', '§ 19 Abs. 3'],
-            ['IKK classic', '30 EUR, einmal in zwei Kalenderjahren', 'belegte Risikofaktoren, nur bis zum vollendeten 35. Lebensjahr und nur beim Hautfacharzt', '§ 34q, Stand 01.08.2026'],
-            ['KKH', '50 EUR alle zwei Jahre, von 18 bis 34 Jahren', 'ärztlich bestätigte Risikofaktoren, etwa heller Hauttyp I, Melanom bei Verwandten ersten Grades oder untypische Leberflecke', '§ 29r'],
-            ['SBK', '50 EUR je Untersuchung, frühestens nach zwei Jahren erneut', 'Risikofaktoren wie auffällige Muttermale oder erbliche Veranlagung, nur beim Hautfacharzt, nur zwischen Volljährigkeit und 35 Jahren', '§ 22b, § 22f und § 22g, Stand 19.03.2026'],
-            ['hkk', 'bis zu 100 EUR je Versichertem in zwei Kalenderjahren, nach dem 18. und vor dem 35. Lebensjahr', 'bereits bestehende Risikofaktoren, zum Beispiel familiäre Vorerkrankungen', '§ 25b Abs. 3, 4, 6 und 7, Stand 27.05.2026'],
+            ['TK', 'tatsächliche Kosten, höchstens 30 EUR, von 15 bis 34 Jahren alle zwei Jahre', 'erhöhtes Risiko, etwa Hauttyp I und II, aktinische Keratose, Immunsuppression oder viele beziehungsweise atypische Pigmentmale, spezifizierte Rechnung', '§ 27n, Stand 01.10.2026'],
+            ['DAK-Gesundheit', '60 EUR alle zwei Kalenderjahre, von 18 bis 34 Jahren', 'belegte Risikofaktoren, zum Beispiel Hauttyp 1, mehr als 50 Leberflecken oder Immunsuppression, Rechnung bis zum 31. März des Folgejahres einreichen', '§ 19 Abs. 3, Stand 01.01.2027'],
+            ['IKK classic', '30 EUR, einmal in zwei Kalenderjahren', 'belegte Risikofaktoren, nur bis zum vollendeten 35. Lebensjahr und nur beim Hautfacharzt', '§ 34q, Stand 01.01.2027'],
+            ['KKH', '50 EUR alle zwei Jahre, von 18 bis 34 Jahren', 'ärztlich bestätigte Risikofaktoren, etwa heller Hauttyp I, Melanom bei Verwandten ersten Grades oder untypische Leberflecke', '§ 29r, Stand 01.01.2027'],
+            ['SBK', '50 EUR je Untersuchung, frühestens nach zwei Jahren erneut', 'Risikofaktoren wie auffällige Muttermale oder erbliche Veranlagung, nur beim Hautfacharzt, nur zwischen Volljährigkeit und 35 Jahren', '§ 22f, Stand 01.01.2027'],
+            ['hkk', 'bis zu 100 EUR je Versichertem in zwei Kalenderjahren, nach dem 18. und vor dem 35. Lebensjahr', 'bereits bestehende Risikofaktoren, zum Beispiel familiäre Vorerkrankungen', '§ 25b Abs. 4, Stand 30.12.2026'],
           ],
-          note: 'Zuschüsse sind Höchstbeträge und nie mehr als deine Rechnung. Satzungen ausgewertet im August 2026, Stand der einzelnen Satzung laut Fundstelle. Nicht aufgeführte Kassen haben eigene Regeln. Maßgeblich ist die Satzung deiner Kasse.',
+          note: 'Zuschüsse sind Höchstbeträge und nie mehr als deine Rechnung. Stand der einzelnen Satzung laut Fundstelle. Nicht aufgeführte Kassen haben eigene Regeln. Maßgeblich ist die Satzung deiner Kasse.',
         },
         {
           type: 'segments',
@@ -272,7 +274,7 @@ export const article = {
             {
               icon: 'bonus',
               tone: 'butter',
-              title: 'AOK-Bonusprogramm 2026',
+              title: 'AOK-Bonusprogramm',
               text: 'Wie Vorsorge und Hautkrebsscreening im Bonus zählen.',
               to: '/ratgeber/aok-bonusprogramm-2026',
               linkLabel: 'Ratgeber lesen',
@@ -333,8 +335,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Alter, Abstand und Inhalt stammen aus der Richtlinie des G-BA und gesund.bund.de, Privatleistung und Nutzen aus der Verbraucherzentrale, die Zuschüsse aus den Satzungen.',
     items: [
       {
@@ -375,14 +377,14 @@ export const article = {
       {
         label: 'Satzung der Techniker Krankenkasse, § 27n (Erweiterte Vorsorgeleistungen bei Risikofaktoren)',
         publisher: 'Techniker Krankenkasse',
-        href: 'https://www.tk.de/tk/unternehmen-und-karriere/ueber-die-tk/satzung-der-tk/149038',
-        stand: 'Stand 17.04.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400',
+        stand: 'Stand 01.10.2026, 131. bis 134. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzungen von DAK-Gesundheit, IKK classic, KKH, SBK und hkk, Fundstellen in der Tabelle',
         publisher: 'Krankenkassen',
-        stand: 'Satzungen ausgewertet im August 2026, Stand der einzelnen Satzung laut Fundstelle',
+        stand: 'Satzungen in der am 01.01.2027 geltenden Fassung',
         note: 'Es gilt immer die aktuelle Satzung deiner Kasse',
       },
       {
@@ -395,7 +397,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Unterlagen. Dieser Ratgeber ersetzt keine ärztliche Beratung. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zu Kassenleistungen nach den genannten Quellen mit Stand 1. Januar 2027, zu Tarifen nach dem Stand der Unterlagen. Dieser Ratgeber ersetzt keine ärztliche Beratung. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

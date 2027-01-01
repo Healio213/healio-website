@@ -95,7 +95,7 @@ export const article = {
             ['Früherkennungsuntersuchungen U1 bis U9, zehn Untersuchungen in den ersten sechs Lebensjahren (U2, U3 und U7a gehören dazu)', 'von der Geburt bis zum Alter von rund fünf Jahren, die U9 im 60. bis 64. Lebensmonat', 'je Untersuchung in festen Zeiträumen, zum Beispiel U2 am 3. bis 10. Lebenstag, U6 im 10. bis 12. Lebensmonat', 'G-BA, Kinder-Richtlinie, § 2, in Kraft seit 01.01.2026'],
             ['Jugendgesundheitsuntersuchung J1', 'zwischen dem vollendeten 13. und 14. Lebensjahr', 'einmalig, mit zwölf Monaten Toleranz davor und danach', 'G-BA, Jugendgesundheitsuntersuchungs-Richtlinie, Nr. 2'],
           ],
-          note: 'Die geltende Kinder-Richtlinie nennt U1 bis U9. Eine neue U10 für Kinder von 9 bis 10 Jahren hat der G-BA am 20.08.2026 beschlossen. Der Beschluss ist seit 18.12.2026 in Kraft, anbieten können die Praxen sie frühestens sechs Monate später und wenn auch die ärztliche Vergütung festgelegt ist. U10, U11 und J2 zahlen einige Kassen bisher über ihre Satzung, die IKK classic zum Beispiel einmalig 61 EUR je Untersuchung (Satzung Stand 01.08.2026, §§ 34o bis 34r, ausgewertet im August 2026).',
+          note: 'Die geltende Kinder-Richtlinie nennt U1 bis U9. Eine neue U10 für Kinder von 9 bis 10 Jahren hat der G-BA am 20.08.2026 beschlossen. Der Beschluss ist seit 18.12.2026 in Kraft, anbieten können die Praxen sie frühestens sechs Monate später und wenn auch die ärztliche Vergütung festgelegt ist. U10, U11 und J2 zahlen einige Kassen bisher über ihre Satzung, die IKK classic zum Beispiel einmalig 61 EUR je Untersuchung (Satzung Stand 01.01.2027, § 34o).',
         },
         {
           type: 'table',
@@ -229,7 +229,7 @@ export const article = {
               icon: 'bonus',
               tone: 'coral',
               title: 'mkk',
-              text: 'Jede nachgewiesene Vorsorgeuntersuchung, die Zahnkontrolle und jede Schutzimpfung zählen.',
+              text: 'Nachgewiesene Vorsorgeuntersuchungen, die Zahnkontrolle und bis zu drei Schutzimpfungen im Jahr zählen.',
               to: '/ratgeber/mkk-bonusprogramm-2026',
               linkLabel: 'Ratgeber lesen',
             },
@@ -395,7 +395,7 @@ export const article = {
       {
         "icon": "comparison",
         "tone": "mint",
-        "title": "Vorsorge Zusatzversicherung 2026",
+        "title": "Vorsorge Zusatzversicherung",
         "text": "Private Tarife für Check-ups und Impfungen im Vergleich, mit Staffel und Beitrag.",
         "to": "/ratgeber/vorsorge-zusatzversicherung-2026",
         "linkLabel": "Zum Vergleich"
@@ -464,7 +464,7 @@ export const article = {
   sources: {
     checkedAt: '2026-10-07',
     checkedAtLabel: '7. Oktober 2026',
-    intro: 'Alter, Abstand und Leistung stammen aus den Richtlinien des G-BA und gesund.bund.de, die Einordnung der Selbstzahlerleistungen aus der Verbraucherzentrale, der Bonus aus dem Gesetz und den Kassen-Ratgebern. Der Mammographie-Beschluss wurde am 27.10.2026 nachgeprüft; der übrige Quellenstand bleibt der 07.10.2026.',
+    intro: 'Alter, Abstand und Leistung stammen aus den Richtlinien des G-BA und gesund.bund.de, die Einordnung der Selbstzahlerleistungen aus der Verbraucherzentrale, der Bonus aus dem Gesetz und den Kassen-Ratgebern. Der Mammographie-Beschluss wurde am 27.10.2026 nachgeprüft, die Satzungen von TK und IKK classic am 01.01.2027; der übrige Quellenstand bleibt der 07.10.2026.',
     items: [
       { label: 'Mammographie-Screening: Erweiterung der unteren Altersgrenze', publisher: 'Gemeinsamer Bundesausschuss (G-BA), Beschluss', href: 'https://www.g-ba.de/beschluesse/8061/', stand: '15.10.2026, noch nicht in Kraft', accessedAt: '27.10.2026' },
       { label: 'Mammographie-Screening künftig auch für Frauen von 45 bis 49 Jahren', publisher: 'Gemeinsamer Bundesausschuss (G-BA), Pressemitteilung', href: 'https://www.g-ba.de/presse/pressemitteilungen-meldungen/1356/', stand: '15.10.2026, Teilnahme voraussichtlich ab 01.08.2027 vorbehaltlich Rechtsprüfung', accessedAt: '27.10.2026' },
@@ -574,11 +574,11 @@ export const article = {
         accessedAt: '07.10.2026',
       },
       {
-        label: 'Satzung der Techniker Krankenkasse, Anlage 3 (Bonus) und § 19; Satzung der IKK classic, Stand 01.08.2026, §§ 34o bis 34r',
+        label: 'Satzung der Techniker Krankenkasse, Anlage 3 (Bonus) und § 19; Satzung der IKK classic, Stand 01.01.2027, § 34o',
         publisher: 'Techniker Krankenkasse, IKK classic',
-        href: 'https://www.tk.de/tk/unternehmen-und-karriere/ueber-die-tk/satzung-der-tk/149038',
-        stand: 'TK-Satzung Stand 17.04.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400',
+        stand: 'Stand 01.10.2026, 131. bis 134. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Tarifunterlagen SDK Ambulant und UKV Vorsorge-Baustein, wie auf healio.de/ambulant',

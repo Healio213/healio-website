@@ -39,6 +39,8 @@ export const article = {
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 9,
 
   listTitle: 'Akupunktur Kosten: wann die Kasse zahlt, was privat bleibt und was ein Tarif erstattet',
@@ -141,7 +143,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Ein Beispiel ist die AOK Nordost. Nach ihrer Satzung (52. Nachtrag, gültig ab 01.07.2026, § 19b Abs. 5 und 7) erstattet sie Akupunktur über die gesetzlich anerkannten Indikationen hinaus auch bei Migräne und Allergien, wenn ein zugelassener Arzt mit der Zusatzbezeichnung Akupunktur behandelt. Zusammen mit kinesiologischen Tapings zahlt sie dafür höchstens 40 EUR je Kalenderjahr. Andere Kassen regeln es anders oder gar nicht. Wer Akupunktur über die Kasse sucht, liest die Satzung der eigenen Kasse.',
+          text: 'Ein Beispiel ist die AOK Nordost. Nach ihrer Satzung (53. Nachtrag, gültig ab 01.01.2027, § 19b Abs. 5 und 7) erstattet sie Akupunktur über die gesetzlich anerkannten Indikationen hinaus auch bei Migräne und Allergien, wenn ein zugelassener Arzt mit der Zusatzbezeichnung Akupunktur behandelt. Zusammen mit kinesiologischen Tapings zahlt sie dafür höchstens 40 EUR je Kalenderjahr. Andere Kassen regeln es anders oder gar nicht. Wer Akupunktur über die Kasse sucht, liest die Satzung der eigenen Kasse.',
         },
         {
           type: 'path',
@@ -285,8 +287,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Die Kassenleistung stammt aus der Richtlinie des G-BA, die Hinweise zu Heilpraktikern und Satzungsleistungen von der Verbraucherzentrale, die Gebühren aus GOÄ und Bundesbeihilfeverordnung, die Tarifregeln aus den SDK-Bedingungen.',
     items: [
       {
@@ -345,9 +347,9 @@ export const article = {
       {
         label: 'Satzung der AOK Nordost, § 19b Alternative Heilmethoden, Absätze 5 und 7',
         publisher: 'AOK Nordost',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/aok-no-satzung-krankenkasse.pdf',
-        stand: '52. Nachtrag, beschlossen am 19.06.2026, gültig ab 01.07.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/Satzung_Krankenkasse_53._Nachtrag_01.01.2027_Final.pdf',
+        stand: '53. Nachtrag, gültig ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Gebührenverzeichnis für Heilpraktiker (GebüH), Register: Akupunktur Nr. 21',

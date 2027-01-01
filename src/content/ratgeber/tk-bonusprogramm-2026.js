@@ -92,15 +92,21 @@
  * Zusatzbeitrags) vor den Fristen. Beleg: KassenBoost-Prüfung IKK classic gegen
  * den Markt, Zusatzbeiträge aus website/app/funds.ts, Stand 05.10.2026. Frank
  * 05.10.2026: kein Hinweis auf eine Zusammenarbeit mit der IKK classic.
+ *
+ * 01.01.2027: auf 2027 umgestellt. Satzung ab 01.10.2026 mit den Nachträgen 131 bis 134.
+ * Anlage 3 (131. Nachtrag) nennt dieselben Punkte und jetzt ausdrücklich die Häufigkeit:
+ * Präventionskurs einmal je Handlungsfeld, jede abgeschlossene TK-Challenge zählt. Der
+ * Vergleich je Maßnahme mit der IKK classic ist neu gerechnet (Zahnvorsorge und Impfung
+ * dort seit 2027 10 EUR, dreifach 30 EUR). Die Adresse der Seite bleibt -2026.
  */
 
 export const article = {
   slug: 'tk-bonusprogramm-2026',
   kind: 'ratgeber',
 
-  metaTitle: 'TK Bonusprogramm 2026: Punkte, Gesundheitsdividende | Healio',
+  metaTitle: 'TK Bonusprogramm 2027: Punkte, Gesundheitsdividende | Healio',
   metaDescription:
-    'TK Bonus 2026 laut Satzung: 100 Punkte sind 1 EUR, die Gesundheitsdividende doppelt so viel. Wofür du sie einlöst, Fristen und der Weg zur Zusatzversicherung.',
+    'TK Bonus 2027 laut Satzung: 100 Punkte sind 1 EUR, die Gesundheitsdividende doppelt so viel. Wofür du sie einlöst, Fristen und der Weg zur Zusatzversicherung.',
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
@@ -108,12 +114,12 @@ export const article = {
   updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 9,
 
-  listTitle: 'TK Bonusprogramm 2026: Punkte, Gesundheitsdividende, Nachweise und Fristen',
+  listTitle: 'TK Bonusprogramm 2027: Punkte, Gesundheitsdividende, Nachweise und Fristen',
   listTeaser:
     'Was jede Maßnahme laut Satzung an Punkten bringt, wofür du die doppelte Gesundheitsdividende einlösen kannst und wie sie den Beitrag einer Zusatzversicherung mittragen kann.',
 
   headline:
-    'TK Bonusprogramm 2026: Punkte, Gesundheitsdividende und wie der Bonus eine Zusatzversicherung mitfinanzieren kann',
+    'TK Bonusprogramm 2027: Punkte, Gesundheitsdividende und wie der Bonus eine Zusatzversicherung mitfinanzieren kann',
   lead:
     'Die Techniker Krankenkasse (TK) vergibt für Vorsorge, Impfungen und Sport Bonuspunkte; 100 Punkte sind laut Satzung 1 EUR wert. Gezählt wird in einem Teilnahmejahr von zwölf Monaten, das mit deiner Teilnahmeerklärung beginnt. Statt Geld kannst du die TK-Gesundheitsdividende wählen: Dann gibt es den doppelten Wert als Zuschuss zu Leistungen aus einem festen Katalog, in dem ausdrücklich auch private Kranken- und Pflegezusatzversicherungen stehen. So kann die Dividende deinen Beitrag mitfinanzieren, je nach gesammelten Maßnahmen und höchstens bis zu deinen nachgewiesenen Kosten.',
 
@@ -151,7 +157,7 @@ export const article = {
     },
     {
       id: 'funktionsweise',
-      heading: 'Wie funktioniert das TK Bonusprogramm 2026?',
+      heading: 'Wie funktioniert das TK Bonusprogramm 2027?',
       blocks: [
         {
           type: 'paragraph',
@@ -177,7 +183,7 @@ export const article = {
         },
         {
           type: 'table',
-          caption: 'Bonusfähige Maßnahmen der TK 2026 mit Punkten und Gegenwert',
+          caption: 'Bonusfähige Maßnahmen der TK 2027 mit Punkten und Gegenwert',
           head: ['Maßnahme', 'Punkte', 'Geldbonus', 'Gesundheitsdividende'],
           rows: [
             ['Gesundheits-Check-up', '1.000', '10 EUR', '20 EUR'],
@@ -189,8 +195,8 @@ export const article = {
             ['Kinder: U3 bis U11 einschließlich U7a, je Untersuchung', 'je 1.000', 'je 10 EUR', 'je 20 EUR'],
             ['Zuschlag für lückenlose U1 bis U7', '2.000', '20 EUR', '40 EUR'],
             ['Jugenduntersuchung J1 und J2, je Untersuchung', 'je 1.000', 'je 10 EUR', 'je 20 EUR'],
-            ['Präventionskurs', '1.000', '10 EUR', '20 EUR'],
-            ['TK-Challenge', '1.000', '10 EUR', '20 EUR'],
+            ['Präventionskurs, einmal je Handlungsfeld', 'je 1.000', 'je 10 EUR', 'je 20 EUR'],
+            ['TK-Challenge, je abgeschlossene Challenge', 'je 1.000', 'je 10 EUR', 'je 20 EUR'],
             ['Fitnessstudio, Fitnessangebot, Sportverein, Betriebs- oder Hochschulsport', '1.000', '10 EUR', '20 EUR'],
             ['Sportveranstaltung unter qualifizierter Anleitung', '1.000', '10 EUR', '20 EUR'],
             ['Sportabzeichen (DOSB, DLRG)', '1.000', '10 EUR', '20 EUR'],
@@ -202,7 +208,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Mehrfach im selben Teilnahmejahr zählen laut Satzung zum Beispiel diese Positionen: die Zahnvorsorge bis zu zweimal, Schutzimpfungen einmal je Immunisierung (ein Kombinationsimpfstoff gilt als eine Impfung) und die Krebsfrüherkennung für jede durchgeführte Untersuchung. Fitnessstudio, Fitnessangebote, Sportverein sowie Betriebs- und Hochschulsport stehen dagegen als eine gemeinsame Position in der Satzung.',
+          text: 'Mehrfach im selben Teilnahmejahr zählen laut Satzung zum Beispiel diese Positionen: die Zahnvorsorge bis zu zweimal, Schutzimpfungen einmal je Immunisierung (ein Kombinationsimpfstoff gilt als eine Impfung), die Krebsfrüherkennung für jede durchgeführte Untersuchung, Präventionskurse einmal je Handlungsfeld und jede abgeschlossene TK-Challenge. Fitnessstudio, Fitnessangebote, Sportverein sowie Betriebs- und Hochschulsport stehen dagegen als eine gemeinsame Position in der Satzung.',
         },
         {
           type: 'paragraph',
@@ -366,17 +372,17 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden willst, ist die IKK classic für uns ein besonders starker Weg. Unter den von kassenboost.de geprüften Satzungen ist sie die einzige Kasse, die ihren gesamten Bonus wahlweise in dreifacher Höhe als Zuschuss zahlt, auch für den Jahresbeitrag einer privaten Zusatzversicherung. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR; ausgezahlt wird dabei höchstens der Beitrag, den du tatsächlich gezahlt hast.',
+          text: 'Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden willst, ist die IKK classic für uns ein besonders starker Weg. Unter den von kassenboost.de geprüften Satzungen ist sie die einzige frei wählbare Kasse, die ihren gesamten Bonus wahlweise in dreifacher Höhe als Zuschuss zahlt, auch für den Jahresbeitrag einer privaten Zusatzversicherung. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR; ausgezahlt wird dabei höchstens der Beitrag, den du tatsächlich gezahlt hast.',
         },
         {
           type: 'paragraph',
-          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 2,69 Prozent bei der TK (Stand 01.01.2027), also 1,16 Prozentpunkte mehr, bei 4.000 EUR Bruttogehalt im Monat rund 278 EUR Arbeitnehmeranteil im Jahr; diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Fair gerechnet spricht für die TK nicht nur der niedrigere Zusatzbeitrag: Bei Zahnvorsorge und Impfungen bringt die Gesundheitsdividende der TK je Maßnahme sogar etwas mehr als die IKK classic (20 statt 15 EUR), bei Vorsorgeuntersuchungen (20 statt 30 EUR) und bei Sport (20 statt 75 EUR) liegt die IKK classic vorn.',
+          text: 'Dagegen steht der Zusatzbeitrag: 3,85 Prozent bei der IKK classic, 2,69 Prozent bei der TK (Stand 01.01.2027), also 1,16 Prozentpunkte mehr, bei 4.000 EUR Bruttogehalt im Monat rund 278 EUR Arbeitnehmeranteil im Jahr; diesen Mehrbeitrag musst du gegen den Zuschuss rechnen. Fair gerechnet spricht für die TK der niedrigere Zusatzbeitrag. Je Maßnahme liegt die IKK classic vorn: Vorsorgeuntersuchungen, Zahnvorsorge und Impfungen bringen dort je 30 EUR Zuschuss statt 20 EUR, Sport 75 EUR statt 20 EUR.',
         },
         {
           type: 'segments',
           segments: [
             { text: 'Die Rechnung steht im Ratgeber ' },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm 2027', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: ', den Vergleich der Satzungen findest du auf ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: ', und du kannst deshalb genauso bei der TK bleiben, denn ein Wechsel lohnt sich nicht für jeden.' },
@@ -411,7 +417,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Ein Beispiel: Geht deine Teilnahmeerklärung im März 2026 bei der TK ein, beginnt dein Teilnahmejahr am 1. März 2026 und endet Ende Februar 2027. Deine Nachweise müssen dann spätestens drei Monate später eingereicht sein, also bis Ende Mai 2027. Notiere dir den Beginn deines Teilnahmejahres, denn daran hängen alle Fristen.',
+          text: 'Ein Beispiel: Geht deine Teilnahmeerklärung im März 2027 bei der TK ein, beginnt dein Teilnahmejahr am 1. März 2027 und endet Ende Februar 2028. Deine Nachweise müssen dann spätestens drei Monate später eingereicht sein, also bis Ende Mai 2028. Notiere dir den Beginn deines Teilnahmejahres, denn daran hängen alle Fristen.',
         },
       ],
     },
@@ -502,7 +508,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach der Satzung der Techniker Krankenkasse, Anlagen 2 bis 4, Stand laut Satzungsseite der TK 17.04.2026, maßgeblich sind immer die Originaldokumente der Kasse.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach der Satzung der Techniker Krankenkasse, Anlagen 2 bis 4, in der Fassung ab 1. Januar 2027 mit den Nachträgen 131 bis 134, maßgeblich sind immer die Originaldokumente der Kasse.',
 };
 
 export default article;

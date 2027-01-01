@@ -33,14 +33,16 @@ export const article = {
   slug: 'zahnzusatzversicherung-zahnreinigung-2026',
   kind: 'ratgeber',
   group: 'zaehne',
-  metaTitle: 'Zahnzusatzversicherung Zahnreinigung 2026: PZR-Tarife | Healio',
-  metaDescription: 'Zahnzusatzversicherung mit Zahnreinigung 2026: welche Tarife die PZR zahlen, wie hoch der Deckel je Jahr ist und wann sich das gegen den Beitrag rechnet.',
+  metaTitle: 'Zahnzusatzversicherung Zahnreinigung: PZR-Tarife | Healio',
+  metaDescription: 'Zahnzusatzversicherung mit Zahnreinigung: welche Tarife die PZR zahlen, wie hoch der Deckel je Jahr ist und wann sich das gegen den Beitrag rechnet.',
   publishedAt: '2026-10-14',
   publishedAtLabel: '14. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 7,
-  listTitle: 'Zahnzusatzversicherung mit Zahnreinigung 2026',
+  listTitle: 'Zahnzusatzversicherung mit Zahnreinigung',
   listTeaser: 'Welche Zahntarife die professionelle Zahnreinigung zahlen, mit welchem Deckel und warum die PZR allein selten den Beitrag trägt.',
-  headline: 'Zahnzusatzversicherung mit Zahnreinigung 2026: Welche Tarife die PZR zahlen',
+  headline: 'Zahnzusatzversicherung mit Zahnreinigung: Welche Tarife die PZR zahlen',
   author: 'frank-steinfurt',
   toc: 'auto',
   faqStyle: 'accordion',
@@ -97,7 +99,7 @@ export const article = {
       blocks: [
         { type: 'paragraph', text: 'Ein Beispiel macht den Unterschied sichtbar. Du bist bei der TK, gehst zweimal im Jahr zur Reinigung und zahlst je 100 EUR. Die TK gibt bis zu 40 EUR dazu, den Rest erstattet je nach Tarif die Zahnzusatzversicherung.' },
         { type: 'costCard', title: 'Zwei Zahnreinigungen zu je 100 EUR im Kalenderjahr', icon: 'calculator',
-          tariffLabel: 'Eigene Beispielrechnung für eine Person bei der TK, Kalenderjahr 2026. Annahmen: Rechnung voll erstattungsfähig, TK-Zuschuss zuerst, Kasse und Tarif zusammen höchstens die Rechnung.',
+          tariffLabel: 'Eigene Beispielrechnung für eine Person bei der TK, Kalenderjahr 2027. Annahmen: Rechnung voll erstattungsfähig, TK-Zuschuss zuerst, Kasse und Tarif zusammen höchstens die Rechnung.',
           caption: 'Kostenkarte: zwei Zahnreinigungen mit verschiedenen Tarifen',
           head: ['Tarif', 'Kasse zahlt', 'Du ohne Tarif', 'Du mit Tarif'],
           rows: [
@@ -106,7 +108,7 @@ export const article = {
             ['Bayerische ZAHN Prestige', 'bis zu 40 EUR', '160 EUR', 'nichts mehr, der Tarif zahlt den Rest von 160 EUR'],
             ['UKV ZahnPRIVAT 100', 'bis zu 40 EUR', '160 EUR', 'nichts mehr, der Tarif erstattet den erstattungsfähigen Rest']
           ],
-          note: 'Eigene Rechnung, keine Preisangabe. 100 EUR je Sitzung liegt in der KZBV-Spanne von 80 bis 120 EUR. TK-Zuschuss laut Satzung § 27o (130. Nachtrag), PZR-Grenzen laut Highlightblatt Zahn B 333551 und Tarifangaben der UKV. Ob eine Rechnung voll erstattungsfähig ist, hängt von GOZ-Satz und Tarifbedingungen ab.',
+          note: 'Eigene Rechnung, keine Preisangabe. 100 EUR je Sitzung liegt in der KZBV-Spanne von 80 bis 120 EUR. TK-Zuschuss laut Satzung § 27o (Stand 01.10.2026), PZR-Grenzen laut Highlightblatt Zahn B 333551 und Tarifangaben der UKV. Ob eine Rechnung voll erstattungsfähig ist, hängt von GOZ-Satz und Tarifbedingungen ab.',
           bonusNote: 'Dein Kassenbonus kann den Beitrag mittragen: Viele Kassen zahlen ihn auf Wunsch als Zuschuss zu einer Zusatzversicherung. Wie viel, hängt von deiner Kasse und deinen Aktivitäten ab.' }
       ]
     },
@@ -167,19 +169,19 @@ export const article = {
     ]
   },
   sources: {
-    checkedAt: '2026-10-14',
-    checkedAtLabel: '14. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Tarifleistungen, Kassenleistung, Kosten und Zuschuss stammen aus diesen Quellen. Die Kostenkarte ist eigene Rechnung.',
     items: [
       { label: 'Highlightblatt Zahnzusatzversicherung (B 333551), Tarifvarianten und PZR-Leistung', publisher: 'die Bayerische', href: 'https://www.diebayerische.de/dam/jcr:65e23042-960a-4478-90c7-a249e0b5f628/B%20333551%20Highlightblatt%20allgemein%20Stadt_Zahn.PDF', stand: '07.2026', accessedAt: '14.10.2026' },
       { label: 'Tarifunterlagen UKV ZahnPRIVAT, wie auf healio.de/zahn', publisher: 'UKV', href: 'https://healio.de/zahn', stand: 'Live-Abruf 14. Oktober 2026', accessedAt: '14.10.2026' },
       { label: 'Professionelle Zahnreinigung (Patienteninfo)', publisher: 'KZBV', href: 'https://www.kzbv.de/patienten/medizinische-infos/vorsorge/professionelle-zahnreinigung/', stand: 'Mai 2025', accessedAt: '14.10.2026' },
       { label: 'BEMA, Nr. 107', publisher: 'KZBV', href: 'https://www.kzbv.de/wp-content/uploads/KZBV_BEMA_2026-01-01.pdf', stand: '01.01.2026', accessedAt: '06.10.2026' },
-      { label: 'Satzung der TK, § 27o', publisher: 'Techniker Krankenkasse', href: 'https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf', stand: '130. Nachtrag, 17.04.2026', accessedAt: '07.10.2026' },
+      { label: 'Satzung der TK, § 27o', publisher: 'Techniker Krankenkasse', href: 'https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf', stand: 'Stand 01.10.2026, 131. bis 134. Nachtrag', accessedAt: '01.01.2027' },
       { label: 'Welche Vor- und Nachteile hat die professionelle Zahnreinigung?', publisher: 'IQWiG (gesundheitsinformation.de)', href: 'https://www.gesundheitsinformation.de/welche-vor-und-nachteile-hat-die-professionelle-zahnreinigung.html', stand: '23.08.2023', accessedAt: '06.10.2026' }
     ]
   },
-  footnote: 'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Tarifangaben nach den Unterlagen der Bayerischen und der UKV, Kassenzuschuss nach Satzung, Stand Oktober 2026. Maßgeblich sind Antrag, Versicherungsschein und Bedingungen des Versicherers.'
+  footnote: 'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Tarifangaben nach den Unterlagen der Bayerischen und der UKV, Kassenzuschuss nach Satzung, Stand Januar 2027. Maßgeblich sind Antrag, Versicherungsschein und Bedingungen des Versicherers.'
 };
 
 export default article;

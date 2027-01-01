@@ -82,8 +82,8 @@ export const article = {
         {
           type: 'segments',
           segments: [
-            { text: 'Welche Nachweise gelten, zeigt das ' },
-            { text: 'Original-Infoblatt der IKK classic für das Bonusjahr 2026', href: 'https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf' },
+            { text: 'Welche Nachweise gelten, zeigen die ' },
+            { text: 'Teilnahmebedingungen der IKK classic für das Bonusjahr 2027', href: 'https://cdn.ikk-classic.de/exporter/20379-teilnahmebedingungen-ikk-bonus-2027.pdf' },
             { text: '. Blutdruck und BMI zählen dort nur zusammen mit mindestens einer anerkannten regelmäßigen Aktivität. Ein bloßer Nichtraucherstatus steht nicht als eigene Bonusmaßnahme im Katalog.' },
           ],
         },
@@ -172,7 +172,7 @@ export const article = {
   ctaAfterSectionId: 'rechnung',
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Das IKK-Maßnahmenbeispiel wurde am 27. Oktober 2026 mit dem Original-Infoblatt zum Bonusjahr 2026, Stand April 2026, abgeglichen. Diese punktuelle Prüfung datiert die übrigen Aussagen nicht neu.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Das IKK-Maßnahmenbeispiel wurde am 1. Januar 2027 mit der Satzung, Stand 1. Januar 2027, und den Teilnahmebedingungen zum Bonusjahr 2027 abgeglichen. Diese punktuelle Prüfung datiert die übrigen Aussagen nicht neu.',
 };
 
 export default article;

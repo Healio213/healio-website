@@ -74,7 +74,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Die TK erstattet die tatsächlich entstandenen Kosten insgesamt bis zu 100 EUR pro Kalenderjahr und versicherter Person. Dafür sind die spezifizierten Originalrechnungen der Apotheke und die ärztliche Verordnung vorzulegen. Ausgeschlossene Arzneimittel werden nicht über diese Regel finanziert; bestehende gesetzliche Ansprüche bleiben unberührt. Der Betrag betrifft Arzneimittel und ist kein jährlicher Zuschuss zu Heilpraktikerhonoraren."
+          "text": "Die TK erstattet die tatsächlich entstandenen Kosten insgesamt bis zu 100 EUR pro Kalenderjahr und versicherter Person. Dafür sind die spezifizierte Rechnung der Apotheke und die ärztliche Verordnung vorzulegen. Ausgeschlossene Arzneimittel werden nicht über diese Regel finanziert; bestehende gesetzliche Ansprüche bleiben unberührt. Der Betrag betrifft Arzneimittel und ist kein jährlicher Zuschuss zu Heilpraktikerhonoraren."
         },
         {
           "type": "paragraph",
@@ -307,17 +307,24 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Bei der TK sind ein ärztlich verordnetes Arzneimittel, ein Osteopathiezuschuss, eine vereinbarte ambulante Leistung und die Gesundheitsdividende unterschiedliche Ansprüche. Eine private Heilpraktiker-Ergänzung ist ein separater Vertrag mit eigenem Leistungsumfang.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Aktuelle TK-Satzung und einschlägige Gesetze direkt gelesen; private Aussagen ausschließlich aus der aktuellen Healio-Ambulantseite.",
     "items": [
       {"label": "SDK AP-Tarife: Naturheilverfahren und Wartezeiten", "publisher": "SDK", "href": "https://www.sdk.de/downloads/Bedingungen/AVB-Zusatzversicherung-AP-Tarife-1.753a.pdf", "stand": "1.753a/01.23, Stand 1. Januar 2023, I.5/6/10 und II; frisch 07.10.2026 abgeglichen", "accessedAt": "07.10.2026"},
       {
         "label": "TK-Arzneimittel, Osteopathie und Gesundheitsdividende",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17. April 2026, §§ 26/27a/b/c und Anlagen 2/4",
-        "accessedAt": "2026-10-07"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 1. Oktober 2026, §§ 26/27a/b/c und Anlagen 2/4",
+        "accessedAt": "2027-01-01"
+      },
+      {
+        "label": "TK: 131. Nachtrag zur Satzung, § 27a Arzneimittel",
+        "publisher": "Techniker Krankenkasse",
+        "href": "https://www.tk.de/resource/blob/2226932/5f34d756a59c16c35650e3ec6b1811ee/tk-satzung-nachtrag-131-data.pdf",
+        "stand": "§ 27a, gültig ab 1. Januar 2027",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Ärztlicher Leistungsweg der GKV",
@@ -330,8 +337,8 @@ export const article = {
         "label": "Zusätzliche Kassenleistungen nach Satzung",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__11.html",
-        "stand": "§ 11 Abs. 6, geltende Fassung am 07.10.2026",
-        "accessedAt": "2026-10-07"
+        "stand": "§ 11 Abs. 6, geltende Fassung am 01.01.2027",
+        "accessedAt": "2027-01-01"
       },
       {
         "label": "Erlaubnis zur Ausübung der Heilkunde",

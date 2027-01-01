@@ -20,6 +20,14 @@ export const BLOG_JAHRESWERTE_2027 = {
     ['<td>2026: ärztlicher Versorgungsvertrag, Teilnahme erforderlich</td>', ''],
     ['<td>Ärztlicher Versorgungsvertrag, Teilnahme erforderlich</td>', ''],
     ['<td>Über Bonusprogramm möglich</td>', ''],
+    // Satzungen 2027: IKK classic § 34d nur noch pflanzliche Arzneimittel, BARMER § 28d Abs. 3 und § 28a Abs. 4.
+    ['Alternative Arzneimittel bis zu 50 EUR/Jahr', 'Pflanzliche Arzneimittel bis zu 50 EUR/Jahr'],
+    ['Familie Plus: gemeinsames Extra-Budget bis zu 200 EUR, unter anderem für Osteopathie bei Schwangeren und Babys', 'Familie Plus: gemeinsames Budget bis zu 400 EUR je Schwangerschaft, unter anderem für Osteopathie. Für Babys bis zum ersten Geburtstag sind es höchstens 200 EUR, Leistungen aus der Schwangerschaft zählen mit'],
+    ['Diese Krankenkassen zahlen 2026', 'Diese Krankenkassen zahlen 2027'],
+    ['Naturheilkunde und Krankenkasse 2026:', 'Naturheilkunde und Krankenkasse 2027:'],
+    ['Naturheilkunde-Zuschüsse 2026', 'Naturheilkunde-Zuschüsse 2027'],
+    ['Stand: 10. Oktober 2026.', 'Stand: 1. Januar 2027.'],
+    ['https://cdn.ikk-classic.de/exporter/19145-teilnahmebedingungen-ikk-bonus-website-2026.pdf', 'https://cdn.ikk-classic.de/exporter/20379-teilnahmebedingungen-ikk-bonus-2027.pdf'],
   ],
   'krankenhauszusatzversicherung-sportverein-best-ager': [
     ['die gesetzliche Krankenhauszuzahlung von 10 EUR pro Tag', 'die gesetzliche Krankenhauszuzahlung, seit 2027 sind das 15 EUR pro Tag'],
@@ -29,8 +37,19 @@ export const BLOG_JAHRESWERTE_2027 = {
 export function applyBlogJahreswerte2027(article) {
   const paare = BLOG_JAHRESWERTE_2027[article?.slug];
   if (!paare || typeof article.content_html !== 'string') return article;
+  const ersetze = (wert) => {
+    if (typeof wert === 'string') return paare.reduce((text, [alt, neu]) => text.split(alt).join(neu), wert);
+    if (Array.isArray(wert)) return wert.map(ersetze);
+    if (wert && typeof wert === 'object') {
+      return Object.fromEntries(Object.entries(wert).map(([schluessel, eintrag]) => [schluessel, ersetze(eintrag)]));
+    }
+    return wert;
+  };
   return {
     ...article,
-    content_html: paare.reduce((text, [alt, neu]) => text.split(alt).join(neu), article.content_html),
+    title: ersetze(article.title),
+    meta_description: ersetze(article.meta_description),
+    structured_data: ersetze(article.structured_data),
+    content_html: ersetze(article.content_html),
   };
 }

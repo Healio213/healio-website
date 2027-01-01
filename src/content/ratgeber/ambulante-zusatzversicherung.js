@@ -252,9 +252,9 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Bekannte Tarife mit allen Werten nebeneinander stehen im ' },
-            { text: 'Heilpraktiker Zusatzversicherung Vergleich 2026', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
+            { text: 'Heilpraktiker Zusatzversicherung Vergleich', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
             { text: ', reine Vorsorgetarife im Ratgeber ' },
-            { text: 'Vorsorge Zusatzversicherung 2026', to: '/ratgeber/vorsorge-zusatzversicherung-2026' },
+            { text: 'Vorsorge Zusatzversicherung', to: '/ratgeber/vorsorge-zusatzversicherung-2026' },
             { text: '. Zum Weiterlesen: ' },
             { text: 'Brillenversicherung: lohnt sie sich?', to: '/ratgeber/brillenversicherung' },
             { text: ' und, wenn du schwanger bist, ' },
@@ -270,7 +270,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei vielen Kassen ja, zumindest zum Teil. Einige Krankenkassen zahlen ihren Bonus auf Wunsch als Zuschuss zu einer privaten Zusatzversicherung aus. Bei der IKK classic ist dieser Zuschuss laut Satzung das Dreifache der Bonuszahlung, höchstens aber die tatsächlichen Kosten. Ausgezahlt wird dabei höchstens der Beitrag, den du nachweislich gezahlt hast. Ob und wie viel, regelt die Satzung deiner Kasse.',
+          text: 'Bei vielen Kassen ja, zumindest zum Teil. Einige Krankenkassen zahlen ihren Bonus auf Wunsch als Zuschuss zu einer privaten Zusatzversicherung aus. Bei der IKK classic ist dieser Zuschuss laut Satzung das Dreifache der Bonuszahlung, höchstens aber die tatsächlichen Kosten und 500 EUR im Jahr. Ausgezahlt wird dabei höchstens der Beitrag, den du nachweislich gezahlt hast. Ob und wie viel, regelt die Satzung deiner Kasse.',
         },
         {
           type: 'paragraph',
@@ -280,8 +280,8 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Die Regeln stehen in der ' },
-            { text: 'Satzung der IKK classic', href: 'https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf' },
-            { text: ' (Stand 01.08.2026). Was dein Kassenbonus bringen kann, siehst du auf ' },
+            { text: 'Satzung der IKK classic', href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf' },
+            { text: ' (Stand 01.01.2027). Was dein Kassenbonus bringen kann, siehst du auf ' },
             { text: 'healio.de/kassenbonus', to: '/kassenbonus' },
             { text: '.' },
           ],
@@ -346,7 +346,7 @@ export const article = {
             {
               icon: 'comparison',
               tone: 'lavender',
-              title: 'Heilpraktiker Zusatzversicherung Vergleich 2026',
+              title: 'Heilpraktiker Zusatzversicherung Vergleich',
               text: 'Bekannte ambulante Tarife nebeneinander, jeder Wert mit Quelle.',
               to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026',
               linkLabel: 'Ratgeber lesen',

@@ -36,7 +36,7 @@ export const article = {
   slug: 'zahnzusatzversicherung-fehlender-zahn',
   kind: 'ratgeber',
 
-  metaTitle: 'Zahnzusatzversicherung trotz fehlender Zähne 2026 | Healio',
+  metaTitle: 'Zahnzusatzversicherung trotz fehlender Zähne | Healio',
   metaDescription:
     'Zahnzusatzversicherung trotz fehlender Zähne: welcher Versicherer bis zu drei fehlende Zähne annimmt, was der Zuschlag je Zahn kostet und wo der Sofortschutz endet.',
 
@@ -302,7 +302,7 @@ export const article = {
       { text: '. Hast du Fragen zu deiner Lücke oder zu einem älteren Heil- und Kostenplan, sprich vorher über die ' },
       { text: 'Kontaktseite', to: '/kontakt' },
       { text: ' mit uns. Ob dein Kassenbonus den Beitrag mitträgt, rechnest du im ' },
-      { text: 'Ratgeber zum IKK-Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+      { text: 'Ratgeber zum IKK-Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
       { text: ', und welche Kasse in deinem Fall am meisten zahlt, vergleichst du quellenbelegt auf ' },
       { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
       { text: '.' },

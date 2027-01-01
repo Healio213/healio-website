@@ -10,7 +10,7 @@
  * sdkAmbulantBeitraege.js, Stand 29.09.2026), UKV ZahnPRIVAT
  * (dentalContent.js), SDK SP1/SP2/SPU (stationaer.json). Kassenbonus als
  * zweckgebundener Zuschuss, nie als Auszahlung: § 65a SGB V, BARMER-Satzung
- * (38. Nachtrag), wie barmer-bonusprogramm-2026.js.
+ * (39. bis 42. Nachtrag, geprüft 01.01.2027, 200 EUR unverändert), wie barmer-bonusprogramm-2026.js.
  */
 export const article = {
   slug: 'krankenzusatzversicherung-vergleichen',
@@ -20,6 +20,8 @@ export const article = {
   metaDescription: 'Krankenzusatzversicherung vergleichen: Welche Kriterien zählen, welcher Baustein zuerst passt und wie dein Kassenbonus den Beitrag mittragen kann.',
   publishedAt: '2026-10-14',
   publishedAtLabel: '14. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 8,
   listTitle: 'Krankenzusatzversicherung vergleichen',
   listTeaser: 'Leistung, Grenzen, Wartezeit, Gesundheitsfragen und Beitrag: worauf es beim Vergleich wirklich ankommt.',
@@ -102,7 +104,7 @@ export const article = {
         { type: 'paragraph', text: 'Die 3.000 EUR im ambulanten Tarif sind kein frei verfügbares Guthaben. Der Betrag verteilt sich auf 1.000 EUR für Naturheilverfahren, 500 EUR für Sehhilfen, 500 EUR für Vorsorge und 1.000 EUR für Hilfsmittel und gesetzliche Zuzahlungen, je zwei Kalenderjahre ab Versicherungsbeginn.' },
         { type: 'segments', segments: [
           { text: 'Wie der ambulante SDK-Tarif neben anderen bekannten Heilpraktiker-Tarifen steht, zeigt der ' },
-          { text: 'Heilpraktiker Zusatzversicherung Vergleich 2026', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
+          { text: 'Heilpraktiker Zusatzversicherung Vergleich', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
           { text: '.' }
         ] },
         { type: 'path', to: '/ambulant#tarifwahl', icon: 'calculator', text: 'Stufe wählen, Geburtsjahr eingeben und den Beitrag neben die Töpfe legen.', label: 'Zum ambulanten Rechner' }
@@ -118,7 +120,7 @@ export const article = {
           { text: 'Wie Bonus und Zusatzversicherung zusammenspielen, zeigt der Ratgeber ' },
           { text: 'Krankenkassenbonus und Zusatzversicherung', to: '/ratgeber/krankenkassen-bonus-zusatzversicherung' },
           { text: '. Gegenzurechnen ist immer der Zusatzbeitrag deiner Kasse, mehr dazu unter ' },
-          { text: 'Zusatzbeitrag 2026', to: '/ratgeber/zusatzbeitrag-krankenkasse-2026' },
+          { text: 'Zusatzbeitrag 2027', to: '/ratgeber/zusatzbeitrag-krankenkasse-2026' },
           { text: '. Welche Kasse mit Bonus und Beitrag am besten zu deinem Tarif passt, vergleichst du auf ' },
           { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
           { text: '.' }
@@ -186,13 +188,13 @@ export const article = {
     items: [
       { label: 'Zusatzversicherungen zur gesetzlichen Krankenversicherung', publisher: 'Verbraucherzentrale', href: 'https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/krankenversicherung/zusatzversicherungen-zur-gesetzlichen-krankenversicherung-sinnvoll-oder-nicht-10425', stand: '19. August 2025', accessedAt: '14.10.2026' },
       { label: 'Vereinbarte Wartezeiten, § 197 VVG', publisher: 'Gesetze im Internet', href: 'https://www.gesetze-im-internet.de/vvg_2008/__197.html', stand: 'Geltende Fassung', accessedAt: '14.10.2026' },
-      { label: 'Bonus für gesundheitsbewusstes Verhalten, § 65a SGB V', publisher: 'Gesetze im Internet', href: 'https://www.gesetze-im-internet.de/sgb_5/__65a.html', stand: 'Geltende Fassung', accessedAt: '14.10.2026' },
-      { label: 'Satzung der BARMER, Bonusprogramm', publisher: 'BARMER', href: 'https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf', stand: '38. Nachtrag, Stand 21.07.2026', accessedAt: '07.10.2026' },
+      { label: 'Bonus für gesundheitsbewusstes Verhalten, § 65a SGB V', publisher: 'Gesetze im Internet', href: 'https://www.gesetze-im-internet.de/sgb_5/__65a.html', stand: 'Geltende Fassung', accessedAt: '01.01.2027' },
+      { label: 'Satzung der BARMER, Bonusprogramm', publisher: 'BARMER', href: 'https://www.barmer.de/ueberuns/barmer/satzungen-1003580', stand: 'Satzung mit 39. bis 42. Nachtrag', accessedAt: '01.01.2027' },
       { label: 'Ambulanter Schutz und SDK-Beiträge', publisher: 'Healio', href: 'https://healio.de/ambulant', stand: 'Live-Abruf 14. Oktober 2026, Beiträge 29. September 2026', accessedAt: '14.10.2026' },
       { label: 'AVB Zusatzversicherung AP-Tarife', publisher: 'SDK', href: 'https://www.sdk.de/downloads/Bedingungen/AVB-Zusatzversicherung-AP-Tarife-1.753a.pdf', stand: '1.753a, Stand 1. Januar 2023', accessedAt: '14.10.2026' },
       { label: 'Zahntarife UKV ZahnPRIVAT', publisher: 'Healio', href: 'https://healio.de/zahn', stand: 'Live-Abruf 14. Oktober 2026', accessedAt: '14.10.2026' },
       { label: 'Klinik-Tarife SP1, SP2 und SPU', publisher: 'Healio', href: 'https://healio.de/stationaer', stand: 'Live-Abruf 14. Oktober 2026', accessedAt: '14.10.2026' }
     ]
   },
-  footnote: 'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 14. Oktober 2026. Maßgeblich sind die Satzung deiner Kasse und die vereinbarten Bedingungen des Versicherers.'
+  footnote: 'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die Satzung deiner Kasse und die vereinbarten Bedingungen des Versicherers.'
 };

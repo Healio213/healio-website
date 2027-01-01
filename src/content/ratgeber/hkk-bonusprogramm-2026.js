@@ -1,7 +1,10 @@
 /**
- * Welle C, Feld kasse_bonus. Recherche: 7. Oktober 2026.
+ * Welle C, Feld kasse_bonus. Recherche: 7. Oktober 2026, auf das Bonusjahr 2027 umgestellt am
+ * 1. Januar 2027 (92. bis 95. Nachtrag). Neu: hkk-Challenges zweimal im Jahr (6 EUR Zuschuss),
+ * Tracker-Zuschuss alle zwei Jahre statt einmalig, Nachweis auch per App oder Originaldokument,
+ * keine automatische Verlängerung mehr. Die Adresse der Seite bleibt -2026.
  * Belege: hkk-bonusprogramm-2026.belege.md. Nur zweckgebundener Gesundheitszuschuss.
- * Maßgeblich: HKK-Anlage zu § 37 vom 27.05.2026, aktuelle Satzungsseite bestätigt.
+ * Maßgeblich: HKK-Anlage zu § 37 vom 22.12.2026, aktuelle Satzungsseite bestätigt.
  * Wortlautwiderspruch Rechnungsdatum: Nr. 7b Bonus-/Folgejahr, Nr. 8c Teilnahmejahr.
  * Keine Folgejahr-Rechnung zugesagt. Tracker 280 EUR ersetzt andere Zuschüsse.
  * Keine pauschale Jahreshöchstsumme und keine private Tarifleistungsbehauptung.
@@ -10,14 +13,16 @@ export const article = {
   "slug": "hkk-bonusprogramm-2026",
   "kind": "ratgeber",
   "group": "kasse-bonus",
-  "metaTitle": "HKK-Bonusprogramm 2026: Zuschuss und Fristen | Healio",
-  "metaDescription": "HKK-Bonusprogramm 2026: Aktivitäten, Gesundheitszuschuss und Tracker-Regeln nach Satzung. Nachweise, Fristen und Rechnungsgrenzen klar erklärt.",
+  "metaTitle": "HKK-Bonusprogramm 2027: Zuschuss und Fristen | Healio",
+  "metaDescription": "HKK-Bonusprogramm 2027: Aktivitäten, Gesundheitszuschuss und Tracker-Regeln nach Satzung. Nachweise, Fristen und Rechnungsgrenzen klar erklärt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "HKK-Bonusprogramm: Was zählt für deinen Gesundheitszuschuss?",
   "listTeaser": "Aktivitäten, Fristen und anerkannte Ausgaben nach der aktuellen Satzungsanlage prüfen.",
-  "headline": "HKK-Bonusprogramm 2026: Welche Aktivitäten zählen und wie nutzt du den Zuschuss?",
+  "headline": "HKK-Bonusprogramm 2027: Welche Aktivitäten zählen und wie nutzt du den Zuschuss?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -49,7 +54,7 @@ export const article = {
   "sections": [
     {
       "id": "grundlage",
-      "heading": "Wie funktioniert das HKK-Bonusprogramm 2026?",
+      "heading": "Wie funktioniert das HKK-Bonusprogramm 2027?",
       "blocks": [
         {
           "type": "paragraph",
@@ -57,7 +62,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Maßgeblich ist die auf der HKK-Satzungsseite veröffentlichte Anlage zu § 37, gültig ab 27. Mai 2026. § 65a SGB V gibt den gesetzlichen Rahmen; die konkrete Höhe und die Nachweise stehen in der Kassenregelung. Ein Bonusbetrag aus einem Vergleich ist deshalb erst eine Orientierung. Dein Anspruch hängt von den tatsächlich erfüllten Bedingungen und den eingereichten Belegen ab."
+          "text": "Maßgeblich ist die auf der HKK-Satzungsseite veröffentlichte Anlage zu § 37, gültig ab 1. Januar 2027. § 65a SGB V gibt den gesetzlichen Rahmen; die konkrete Höhe und die Nachweise stehen in der Kassenregelung. Ein Bonusbetrag aus einem Vergleich ist deshalb erst eine Orientierung. Dein Anspruch hängt von den tatsächlich erfüllten Bedingungen und den eingereichten Belegen ab."
         },
         {
           "type": "paragraph",
@@ -103,9 +108,14 @@ export const article = {
               "Anerkannter Präventionskurs",
               "12,50 EUR",
               "Einmal jährlich, Bedingungen des Aktivbonus erfüllen"
+            ],
+            [
+              "Digitale Challenge der HKK, neu seit 2027",
+              "6 EUR",
+              "Zweimal jährlich, erfolgreich abgeschlossen und nachgewiesen"
             ]
           ],
-          "note": "Quelle: Anlage zu § 37 der HKK-Satzung vom 27.05.2026, Nr. 8a und 8b. Auswahl für Erwachsene ab 18 Jahren, kein vollständiger Maßnahmenkatalog und keine persönliche Gesamtzusage. Zuschüsse setzen anerkannte Ausgaben und geprüfte Nachweise voraus."
+          "note": "Quelle: Anlage zu § 37 der HKK-Satzung vom 22.12.2026, Nr. 8a und 8b. Auswahl für Erwachsene ab 18 Jahren, kein vollständiger Maßnahmenkatalog und keine persönliche Gesamtzusage. Zuschüsse setzen anerkannte Ausgaben und geprüfte Nachweise voraus."
         },
         {
           "type": "paragraph",
@@ -130,7 +140,7 @@ export const article = {
             },
             {
               "title": "Aktivitäten bestätigen lassen",
-              "text": "Nutze das Bonusheft und hole die vorgesehenen Bestätigungen bei Arzt, Zahnarzt oder Anbieter ein. Bewahre ergänzende Nachweise geordnet auf."
+              "text": "Hole die vorgesehenen Bestätigungen bei Arzt, Zahnarzt oder Anbieter ein. Einreichen kannst du sie über die App, mit dem Bonusheft oder als Originaldokument. Bewahre ergänzende Nachweise geordnet auf."
             },
             {
               "title": "Vollständig einreichen",
@@ -155,11 +165,11 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die absolvierten Maßnahmen müssen spätestens bis zum 31. März des Folgejahres nachgewiesen werden. Für den Gesundheitszuschuss nennt die Anlage zusätzlich den 31. Dezember des Folgejahres als Verfallstermin. Trage beide Termine ein: Die spätere Rechnungsfrist ersetzt nicht die frühere Frist für deine Aktivitäten."
+          "text": "Die absolvierten Maßnahmen müssen spätestens bis zum 31. März des Folgejahres nachgewiesen werden, für 2027 also bis zum 31. März 2028. Für Maßnahmen aus 2026 läuft die Frist noch bis zum 31. März 2027. Für den Gesundheitszuschuss nennt die Anlage zusätzlich den 31. Dezember des Folgejahres als Verfallstermin. Trage beide Termine ein: Die spätere Rechnungsfrist ersetzt nicht die frühere Frist für deine Aktivitäten."
         },
         {
           "type": "paragraph",
-          "text": "Bei rechtzeitiger Einreichung der Aktivitäten verlängert sich die Teilnahme unter den Bedingungen der Anlage um ein weiteres Kalenderjahr, sofern du die Fortsetzung nicht ablehnst. Mit dem Ende der HKK-Versicherung endet auch die Teilnahme. Wenn du einen Kassenwechsel planst, lass dir die Behandlung offener Ansprüche und Rechnungen vor dem Wechsel erklären."
+          "text": "Die Teilnahme läuft jeweils bis zum Ende des Kalenderjahres. Eine automatische Verlängerung mit dem Bonusheft nennt die Anlage seit 2027 nicht mehr, erkläre deine Teilnahme für das nächste Jahr deshalb rechtzeitig neu. Mit dem Ende der HKK-Versicherung endet auch die Teilnahme. Wenn du einen Kassenwechsel planst, lass dir die Behandlung offener Ansprüche und Rechnungen vor dem Wechsel erklären."
         },
         {
           "type": "honest",
@@ -175,7 +185,7 @@ export const article = {
             },
             {
               "lead": "Frühe Einreichung kann Aktivitäten abschließen",
-              "text": "Reiche das Bonusheft erst ein, wenn deine vorgesehenen Nachweise vollständig sind. Weitere Maßnahmen werden anschließend für diesen Zeitraum nicht berücksichtigt."
+              "text": "Reiche deine Nachweise erst ein, wenn sie vollständig sind. Weitere Maßnahmen werden anschließend für diesen Zeitraum nicht berücksichtigt."
             }
           ]
         },
@@ -216,7 +226,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die Anlage sieht einen einmaligen zweckgebundenen Zuschuss von bis zu 280 EUR für einen Fitness-Tracker vor. Dafür müssen im Teilnahme-Kalenderjahr zwei Maßnahmen aus dem Vorsorgebonus und drei aus dem Aktivbonus nachgewiesen sein. Zusätzlich gehört die Entscheidung für den Gesundheitszuschuss zu den Voraussetzungen."
+          "text": "Die Anlage sieht einen zweckgebundenen Zuschuss von bis zu 280 EUR für einen Fitness-Tracker vor, seit 2027 alle zwei Jahre erneut. Dafür müssen im Teilnahme-Kalenderjahr zwei Maßnahmen aus dem Vorsorgebonus und drei aus dem Aktivbonus nachgewiesen sein. Zusätzlich gehört die Entscheidung für den Gesundheitszuschuss zu den Voraussetzungen."
         },
         {
           "type": "paragraph",
@@ -267,7 +277,7 @@ export const article = {
   ],
   "faqs": [
     {
-      "question": "Wie hoch ist der HKK-Gesundheitszuschuss 2026?",
+      "question": "Wie hoch ist der HKK-Gesundheitszuschuss 2027?",
       "answer": "Die Höhe hängt von den nachgewiesenen Maßnahmen ab. Die jährliche Zahnvorsorge eines Erwachsenen bringt nach dem aktuellen Katalog 12,50 EUR. Für die Verwendung brauchst du anerkannte Gesundheitsausgaben; eine allgemeine persönliche Gesamtsumme lässt sich daraus nicht ableiten."
     },
     {
@@ -276,11 +286,11 @@ export const article = {
     },
     {
       "question": "Bis wann muss ich meine Aktivitäten einreichen?",
-      "answer": "Die Anlage verlangt den Nachweis bis spätestens 31. März des Folgejahres. Für den Gesundheitszuschuss nennt sie zusätzlich den 31. Dezember des Folgejahres. Beim zulässigen Rechnungsjahr besteht ein Wortlautwiderspruch, den du vor der Ausgabe klären solltest."
+      "answer": "Die Anlage verlangt den Nachweis bis spätestens 31. März des Folgejahres, für 2027 also bis zum 31. März 2028. Für den Gesundheitszuschuss nennt sie zusätzlich den 31. Dezember des Folgejahres. Beim zulässigen Rechnungsjahr besteht ein Wortlautwiderspruch, den du vor der Ausgabe klären solltest."
     },
     {
       "question": "Kann ich den Tracker-Zuschuss und andere Zuschüsse zusammen nutzen?",
-      "answer": "Die erhöhte Tracker-Erstattung schließt laut Anlage den Anspruch auf Zuschüsse zu anderen Gesundheitsleistungen aus. Die Erstattungsgrenze beträgt einmalig bis zu 280 EUR und setzt zwei Vorsorge- sowie drei Aktivmaßnahmen im Teilnahme-Kalenderjahr voraus."
+      "answer": "Die erhöhte Tracker-Erstattung schließt laut Anlage den Anspruch auf Zuschüsse zu anderen Gesundheitsleistungen aus. Die Erstattungsgrenze beträgt bis zu 280 EUR, möglich alle zwei Jahre, und setzt zwei Vorsorge- sowie drei Aktivmaßnahmen im Teilnahme-Kalenderjahr voraus."
     },
     {
       "question": "Kann ich einen Rest auf mein Kind oder ins nächste Bonusjahr übertragen?",
@@ -304,37 +314,37 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Aktuelle HKK-Satzung und Teilnahmebedingungen bilden die Grundlage. Die Rechnungsdatumsgrenze ist im Original nicht widerspruchsfrei.",
     "items": [
       {
         "label": "HKK: aktuelle Satzung und Anlagen",
         "publisher": "HKK",
         "href": "https://www.hkk.de/ueber-uns/satzung",
-        "stand": "aktueller Abruf 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "aktueller Abruf 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "HKK-Satzung: Bonus und Nachweise",
         "publisher": "HKK",
-        "href": "https://assets.hkk.de/fileadmin/dateien/hkk.de/unternehmen/satzung/2026/satzung_incl._genehmigtem_90._und_91._nachtrag_20260527.pdf",
-        "stand": "90. und 91. Nachtrag, 27.05.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://assets.hkk.de/fileadmin/dateien/hkk.de/unternehmen/satzung/2026/20261230_satzung_incl._genehmigtem_92._-_95._nachtrag.pdf",
+        "stand": "92. bis 95. Nachtrag, gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "HKK: Teilnahmebedingungen Gesundheitsbonus",
         "publisher": "HKK",
-        "href": "https://assets.hkk.de/fileadmin/dateien/hkk.de/unternehmen/satzung/2026/anlage_zur_satzung_teilnahmebedingungen_bonusmodell_20260527.pdf",
-        "stand": "Anlage zu § 37, gültig ab 27.05.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://assets.hkk.de/fileadmin/dateien/hkk.de/unternehmen/satzung/2026/20261230_anlage_zur_satzung_teilnahmebedingungen_bonusmodell_20261222.pdf",
+        "stand": "Anlage zu § 37, Stand 22.12.2026, gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 65a: Bonusprogramme",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "geltende Fassung am 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Bonusprogramme: Aufwand, Fristen und Wechsel",
@@ -352,7 +362,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den am 7. Oktober 2026 geprüften Quellen. Maßgeblich bleiben die geltende HKK-Satzung, die Teilnahmebedingungen und die individuelle Prüfung der Nachweise."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den am 1. Januar 2027 geprüften Quellen. Maßgeblich bleiben die geltende HKK-Satzung, die Teilnahmebedingungen und die individuelle Prüfung der Nachweise."
 };
 
 export default article;

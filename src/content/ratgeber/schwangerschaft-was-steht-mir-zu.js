@@ -59,6 +59,12 @@
  *     (ikk-classic-bonusprogramm-2026.js), TK- und Barmer-Punkte
  *     (tk-/barmer-bonusprogramm-2026.js), IKK-Frist 31.03.2027.
  *
+ * Umstellung 01.01.2027: Extras-Tabelle gegen die 2027 geltenden Satzungen
+ * gelesen (IKK classic §§ 34c, 34g, 34h; TK § 27g; BARMER § 28d mit 41. Nachtrag;
+ * AOK Bayern §§ 10e, 10m; AOK Hessen 5./6. Nachtrag; AOK NordWest §§ 8, 8e;
+ * AOK PLUS § 11a; AOK Rheinland/Hamburg §§ 12a, 12c). mkk nach ihren
+ * Leistungsseiten, eine Satzung 2027 ist dort noch nicht veröffentlicht.
+ *
  * Bewusste Festlegungen:
  *   - Ehrliche Wechsel-Rechnung (4.3) ohne Euro-Spanne und ohne Terminzahl:
  *     Wie viele Vorsorgen die IKK classic anerkennt, ist [Annahme] (4.3,
@@ -106,8 +112,8 @@ export const article = {
 
   publishedAt: '2026-10-06',
   publishedAtLabel: '6. Oktober 2026',
-  updatedAt: '2026-10-27',
-  updatedAtLabel: '27. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 15,
 
   listTitle: 'Was steht mir in der Schwangerschaft zu? Leistungen, Extras und Fristen',
@@ -285,7 +291,7 @@ export const article = {
           items: [
             { lead: 'AOK Bayern:', text: 'bis zu 75 EUR für die Geburtsvorbereitung des Partners.' },
             { lead: 'AOK Hessen:', text: 'bis zu 200 EUR für die Geburtsvorbereitung deiner Begleitperson, wenn sie selbst bei der AOK Hessen versichert ist.' },
-            { lead: 'Barmer:', text: 'aus dem Budget Familie Plus von 200 EUR je Schwangerschaft.' },
+            { lead: 'Barmer:', text: 'aus dem Budget Familie Plus von 400 EUR je Schwangerschaft.' },
             { lead: 'AOK NordWest:', text: 'anteilig aus dem Gesundheitsbudget, das für das ganze Kalenderjahr gilt.' },
             { lead: 'IKK classic:', text: 'Ist dein Partner oder deine Partnerin selbst bei der IKK classic versichert, kann er oder sie den eigenen Kurs als Zuschussleistung im Bonusprogramm einreichen.' },
           ],
@@ -334,11 +340,11 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Alles, was über das Gesetz hinausgeht, regelt jede Kasse in ihrer Satzung. Die Tabelle zeigt große Kassen mit dem Stand vom 6. Oktober 2026, nachgelesen auf den Seiten der Kassen. Maßgeblich ist immer die aktuelle Satzung deiner Kasse.',
+          text: 'Alles, was über das Gesetz hinausgeht, regelt jede Kasse in ihrer Satzung. Die Tabelle zeigt große Kassen mit dem Stand vom 1. Januar 2027, nachgelesen in den Satzungen und auf den Seiten der Kassen. Maßgeblich ist immer die aktuelle Satzung deiner Kasse.',
         },
         {
           type: 'table',
-          caption: 'Schwangerschafts-Extras großer Krankenkassen, Stand 06.10.2026',
+          caption: 'Schwangerschafts-Extras großer Krankenkassen, Stand 01.01.2027',
           head: ['Kasse', 'Extras in der Schwangerschaft', 'Hebammen-Rufbereitschaft', 'Bonus für die Vorsorge'],
           rows: [
             [
@@ -355,15 +361,15 @@ export const article = {
             ],
             [
               'Barmer',
-              'Familie Plus: 200 EUR je Schwangerschaft, etwa für Osteopathie, Toxoplasmose, B-Streptokokken, Zytomegalie (Satzung §§ 28a und 28d)',
-              'aus den 200 EUR',
+              'Familie Plus: 400 EUR je Schwangerschaft, etwa für Osteopathie, Toxoplasmose, B-Streptokokken, Zytomegalie und neu eine zusätzliche Untersuchung auf das Risiko einer Präeklampsie (Satzung § 28d)',
+              'aus den 400 EUR',
               'vollständige Vorsorge 100 Punkte, als Zuschuss 20 EUR bis zur Höhe nachgewiesener Kosten; Rückbildung 150 Punkte',
             ],
             [
               'mkk',
-              'Laut Satzung (§ 13) Gesamtanspruch von 600 EUR für Leistungen in der Schwangerschaft',
-              'anteilig bis 600 EUR',
-              'Babybonus laut Satzung (§ 15 Abs. 3) einmalig 190 EUR, wenn Mutter und Kind bei der mkk sind und Vorsorgen, U1 bis U6 und Impfungen im ersten Lebensjahr nachgewiesen sind; nicht zusätzlich zum regulären Bonusprogramm; Antrag bis zum 14. Lebensmonat',
+              'Baby+: bis 600 EUR je Kalenderjahr, nennt die mkk auf ihrer Leistungsseite, etwa für zusätzliche Untersuchungen und den Partnerkurs',
+              'aus den 600 EUR, wenn du im Geburtshaus, zu Hause oder mit eigener Beleghebamme entbindest',
+              'meinBonus Baby: einmalig 190 EUR für die vollständige Vorsorge in der Schwangerschaft, U1 bis U6 und die Impfungen im ersten Lebensjahr, dazu je 10 EUR für Babyschwimmen und Eltern-Baby-Kurs; Nachweise bis zum Ende des 14. Lebensmonats; dein eigenes Bonusprogramm läuft parallel',
             ],
             [
               'AOK Bayern',
@@ -392,11 +398,11 @@ export const article = {
             [
               'AOK Rheinland/Hamburg',
               'Baby-Bonus: 80 Prozent bis 250 EUR je Schwangerschaft, wenn Mutter und Kind bei der AOK sind',
-              'nicht genannt',
+              'bis 250 EUR je Schwangerschaft',
               'eigenes Bonusprogramm der AOK, hier nicht verglichen',
             ],
           ],
-          note: 'Stand 06.10.2026 nach den Seiten der Kassen. Maßgeblich sind Satzung und Leistungsbedingungen deiner Krankenkasse. Weitere Kassen regeln ihre Extras anders, die Angaben stehen in deren Satzung.',
+          note: 'Stand 01.01.2027 nach den Satzungen und Seiten der Kassen. Maßgeblich sind Satzung und Leistungsbedingungen deiner Krankenkasse. Weitere Kassen regeln ihre Extras anders, die Angaben stehen in deren Satzung.',
         },
         {
           type: 'paragraph',
@@ -600,7 +606,7 @@ export const article = {
             ['In den ersten 6 Monaten', 'Kindergeld beantragen, rückwirkend wird es nur für sechs Monate gezahlt', '§ 70 EStG'],
             ['Bis 12 Wochen nach der Geburt', 'Hebammenhilfe im Wochenbett nutzen; danach bis zu acht Kontakte bei Still- oder Ernährungsproblemen, alles Weitere auf ärztliche Anordnung', '§ 24d SGB V, Hebammenhilfevertrag'],
             ['Bis 31.03.2027', 'Nur IKK classic: Bonusantrag für 2026 einreichen, die Mutterschaftsvorsorge mit Nachweis aus dem Mutterpass; für 2027 gilt die Frist 31.03.2028', 'Bonusprogramm der IKK classic'],
-            ['Bis zum 14. Lebensmonat', 'Nur mkk: Babybonus beantragen', 'Satzung der mkk'],
+            ['Bis zum Ende des 14. Lebensmonats', 'Nur mkk: Nachweise für meinBonus Baby einreichen', 'Leistungsseite der mkk'],
           ],
         },
       ],
@@ -709,7 +715,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Kassenwerte Stand 06.10.2026 nach den Seiten der Kassen, maßgeblich sind immer Satzung und Leistungsbedingungen deiner Krankenkasse sowie die geltenden Gesetze. Dieser Text ersetzt keine medizinische Beratung.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Kassenwerte Stand 01.01.2027 nach den Satzungen und Seiten der Kassen, maßgeblich sind immer Satzung und Leistungsbedingungen deiner Krankenkasse sowie die geltenden Gesetze. Dieser Text ersetzt keine medizinische Beratung.',
 };
 
 export default article;

@@ -566,9 +566,9 @@ export const article = {
       {
         "label": "IKK classic, Satzung § 34 Absatz 8, Zuschuss zu Zusatzversicherungsbeiträgen",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "01.08.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "HGB § 93, Handelsmakler",

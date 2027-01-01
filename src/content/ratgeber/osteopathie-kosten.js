@@ -11,6 +11,8 @@ export const article = {
   "metaDescription": "Osteopathie-Kosten einordnen: Praxisrechnung, Kassenzuschuss und eigener Anteil. Mit Rechnungstabelle und Tarifgrenzen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Osteopathie: Was kostet eine Behandlung und wer zahlt?",
   "listTeaser": "Die Kosten deiner Osteopathie-Behandlung hängen von der vereinbarten Leistung und der Vergütung deiner Praxis ab. Dein Eigenanteil ergibt sich aus der tatsächlichen Rechnung abzüglich der Erstattung, die deine Krankenkasse oder dein privater Tarif unter den jeweiligen Voraussetzungen anerkennt.",
@@ -282,8 +284,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Satzungszuschuss, Bonusweg und private Erstattung haben eigene Voraussetzungen. Die Originalquellen zeigen die Grundlagen.",
     "items": [
       {"label": "SDK: Originalbedingungen der AP-Tarife", "publisher": "SDK", "href": "https://www.sdk.de/downloads/Bedingungen/AVB-Zusatzversicherung-AP-Tarife-1.753a.pdf", "stand": "01.01.2023; aktuell sichtbarer Zeitraum mit Healio abgeglichen", "accessedAt": "07.10.2026"},
@@ -297,9 +299,9 @@ export const article = {
       {
         "label": "TK-Satzung: Osteopathie",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17.04.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, dazu 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 11: zusätzliche Satzungsleistungen",

@@ -239,14 +239,14 @@ export const article = {
   slug: 'heilpraktiker-zusatzversicherung-vergleich-2026',
   kind: 'ratgeber',
   group: 'ambulant',
-  metaTitle: 'Heilpraktiker Zusatzversicherung Vergleich 2026 | Healio',
-  metaDescription: 'Heilpraktiker Zusatzversicherung Vergleich 2026: acht ambulante Tarife mit Erstattung, Höchstbetrag, Wartezeit, Brille und Annahme, jeder Wert mit Quelle.',
+  metaTitle: 'Heilpraktiker Zusatzversicherung Vergleich | Healio',
+  metaDescription: 'Heilpraktiker Zusatzversicherung Vergleich: acht ambulante Tarife mit Erstattung, Höchstbetrag, Wartezeit, Brille und Annahme, jeder Wert mit Quelle.',
   publishedAt: '2026-10-15',
   publishedAtLabel: '15. Oktober 2026',
   readingTimeMinutes: 9,
-  listTitle: 'Heilpraktiker Zusatzversicherung Vergleich 2026',
+  listTitle: 'Heilpraktiker Zusatzversicherung Vergleich',
   listTeaser: 'Bekannte ambulante Tarife nebeneinander, mit Quelle zu jedem Wert und einer Auswahlhilfe nach deinem Schwerpunkt.',
-  headline: 'Heilpraktiker Zusatzversicherung Vergleich 2026: bekannte Tarife mit Quelle nebeneinander',
+  headline: 'Heilpraktiker Zusatzversicherung Vergleich: bekannte Tarife mit Quelle nebeneinander',
   author: 'frank-steinfurt',
   toc: 'auto',
   faqStyle: 'accordion',
@@ -369,7 +369,7 @@ export const article = {
       ]
     }
   ],
-  factNugget: 'Healio ist ein unabhängiger Versicherungsmakler. Im Heilpraktiker Zusatzversicherung Vergleich 2026 erstatten die verglichenen Tarife 80 bis 100 Prozent beim Heilpraktiker. Die SDK-Tarife AP5 bis AP1 haben keine Wartezeit, eigene Töpfe und nehmen Vorerkrankungen laut SDK per Zuschlag ohne Ablehnung an. ARAG 483 und HanseMerkur EST haben drei Monate Wartezeit, Barmenia 2.000 D drei Monate für Heilpraktiker und keine Brille.',
+  factNugget: 'Healio ist ein unabhängiger Versicherungsmakler. Im Heilpraktiker Zusatzversicherung Vergleich erstatten die verglichenen Tarife 80 bis 100 Prozent beim Heilpraktiker. Die SDK-Tarife AP5 bis AP1 haben keine Wartezeit, eigene Töpfe und nehmen Vorerkrankungen laut SDK per Zuschlag ohne Ablehnung an. ARAG 483 und HanseMerkur EST haben drei Monate Wartezeit, Barmenia 2.000 D drei Monate für Heilpraktiker und keine Brille.',
   faqs: [
     { question: 'Welche Heilpraktiker-Zusatzversicherung ist die beste?', answer: 'Das hängt von deinem Bedarf ab. Für viel Heilpraktiker ohne Wartezeit und mit Vorgeschichte passt die SDK, für einen großen Jahrestopf ohne Brille Barmenia 2.000 D. Eine allgemeine Bestnote vergeben wir nicht.' },
     { question: 'Welche Heilpraktiker-Tarife haben keine Wartezeit?', answer: 'In dieser Übersicht die SDK-Tarife AP5 bis AP1, SIGNAL IDUNA AmbulantPLUSpur und UKV NaturPRIVAT. ARAG 483, DKV KABN und HanseMerkur EST haben drei Monate, Barmenia 2.000 D drei Monate für Heilpraktiker und Naturheilverfahren.' },

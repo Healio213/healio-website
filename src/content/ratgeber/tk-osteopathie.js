@@ -9,6 +9,9 @@
  * KassenBoost satzungs-leistungen.server.ts, erhoben 26.08.2026, und
  * Erstattungs-Kompass build.py), VOD (Preisorientierung), SDK AVB Teil I und II.
  *
+ * Umstellung 01.01.2027: § 27b in der Satzung Stand 01.10.2026 und im 131. bis
+ * 134. Nachtrag geprüft, TK-Seiten neu abgerufen, alle Werte unverändert.
+ *
  * Bewusste Grenzen:
  *   - Werte nur wie in der TK-Satzung und auf tk.de belegt: 40 EUR je Sitzung,
  *     höchstens 3 Sitzungen, höchstens 120 EUR im Kalenderjahr, ärztliche
@@ -33,10 +36,12 @@ export const article = {
 
   metaTitle: 'Techniker Krankenkasse Osteopathie: Zuschuss, Ablauf | Healio',
   metaDescription:
-    'TK Osteopathie 2026: 40 EUR je Sitzung, höchstens 3 Sitzungen und 120 EUR im Jahr, ärztliche Bescheinigung vor Beginn, Osteopathen finden und Rechnung einreichen.',
+    'TK Osteopathie 2027: 40 EUR je Sitzung, höchstens 3 Sitzungen und 120 EUR im Jahr, ärztliche Bescheinigung vor Beginn, Osteopathen finden und Rechnung einreichen.',
 
   publishedAt: '2026-10-07',
   publishedAtLabel: '7. Oktober 2026',
+  updatedAt: '2027-01-01',
+  updatedAtLabel: '1. Januar 2027',
   readingTimeMinutes: 8,
 
   listTitle: 'TK und Osteopathie: Zuschuss, Voraussetzungen, Osteopathen finden und Einreichen',
@@ -87,7 +92,7 @@ export const article = {
             ['100 EUR', '40 EUR', '60 EUR', '180 EUR'],
             ['150 EUR', '40 EUR', '110 EUR', '330 EUR'],
           ],
-          note: 'Eigene Rechnung mit angenommenen Preisen, keine Preisangabe. Zuschuss nach der Leistungsseite der TK (Stand 02.03.2026) und TK-Satzung § 27 b, Abruf 07.10.2026. Die Preisspanne 80 bis 150 EUR nennt der Verband der Osteopathen Deutschland als Orientierung.',
+          note: 'Eigene Rechnung mit angenommenen Preisen, keine Preisangabe. Zuschuss nach der Leistungsseite der TK (Stand 02.03.2026) und TK-Satzung § 27 b, Abruf 01.01.2027. Die Preisspanne 80 bis 150 EUR nennt der Verband der Osteopathen Deutschland als Orientierung.',
         },
       ],
     },
@@ -238,7 +243,7 @@ export const article = {
             {
               icon: 'bonus',
               tone: 'lavender',
-              title: 'TK Bonusprogramm 2026',
+              title: 'TK Bonusprogramm 2027',
               text: 'Punkte, Gesundheitsdividende, Nachweise und Fristen.',
               to: '/ratgeber/tk-bonusprogramm-2026',
               linkLabel: 'Ratgeber lesen',
@@ -293,7 +298,7 @@ export const article = {
       { text: '. Alle Kostenfragen rund um Heilpraktiker sammelt die Seite ' },
       { text: 'Heilpraktiker Kosten', to: '/ratgeber/heilpraktiker-kosten' },
       { text: ', mehr zum Bonus der TK steht im ' },
-      { text: 'Ratgeber TK Bonusprogramm 2026', to: '/ratgeber/tk-bonusprogramm-2026' },
+      { text: 'Ratgeber TK Bonusprogramm 2027', to: '/ratgeber/tk-bonusprogramm-2026' },
       { text: ', und welche Kasse zu dir passt, vergleichst du auf ' },
       { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
       { text: '.' },
@@ -301,8 +306,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Zuschuss und Voraussetzungen stammen von der TK selbst und aus der TK-Satzung, die Preisorientierung vom Verband der Osteopathen, die Tarifregeln aus den SDK-Bedingungen.',
     items: [
       {
@@ -310,35 +315,35 @@ export const article = {
         publisher: 'Techniker Krankenkasse (TK)',
         href: 'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/zuzahlung-osteopathie-2001882',
         stand: '02.03.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Unter welchen Voraussetzungen beteiligt sich die TK an den Kosten für Osteopathie?',
         publisher: 'Techniker Krankenkasse (TK)',
         href: 'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/bedingungen-tk-zuschuss-osteopathie-2001884',
         stand: '02.03.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Osteopath oder Osteopathin finden',
         publisher: 'Techniker Krankenkasse (TK)',
         href: 'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/osteopathen-finden-2001886',
         stand: '10.08.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Wie lang kann ich meine Rechnungen zur Kostenerstattung einreichen?',
         publisher: 'Techniker Krankenkasse (TK)',
         href: 'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/verjaehrung-leistungen-rechnung-einreichen-2013346',
         stand: '22.01.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Übernimmt die TK auch Kosten für die osteopathische Therapie bei Kindern?',
         publisher: 'Techniker Krankenkasse (TK)',
         href: 'https://www.tk.de/techniker/service/leistungen-und-mitgliedschaft/zuzahlung-und-erstattung/osteopathie/kostenuebernahme-osteopathie-kinder-2001890',
         stand: '02.03.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Osteopathische Behandlung: Kosten und Dauer',
@@ -365,16 +370,16 @@ export const article = {
       {
         label: 'Satzung der Techniker Krankenkasse, § 27b Osteopathie',
         publisher: 'Techniker Krankenkasse (TK)',
-        href: 'https://www.tk.de/resource/blob/2077108/4e7ed5157f5fdbdc74cf14a044c0afdc/tk-satzung-data.pdf',
-        stand: '17.04.2026',
-        accessedAt: '07.10.2026',
-        note: 'Werte deckungsgleich mit tk.de und der KassenBoost-Erhebung vom 26.08.2026',
+        href: 'https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf',
+        stand: '01.10.2026, dazu 131. bis 134. Nachtrag',
+        accessedAt: '01.01.2027',
+        note: 'Werte deckungsgleich mit tk.de',
       },
     ],
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. Oktober 2026, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 1. Januar 2027, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

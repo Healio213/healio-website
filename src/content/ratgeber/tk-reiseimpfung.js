@@ -16,7 +16,7 @@
  * Statusangabe wie Zahn-Welle 1.
  *
  * Quellen (Belege: tk-reiseimpfung.belege.md, Abruf 07.10.2026):
- * TK-Satzung Stand 17.04.2026 (§ 19 Abs. 1 und 2, selbst gelesen), tk.de
+ * TK-Satzung Stand 01.10.2026 (§ 19 Abs. 1 und 2, selbst gelesen), tk.de
  * (Voraussetzungen 22.01.2026, Kosten 27.07.2026, Rechnung einreichen
  * 19.03.2026, Zuzahlung 06.02.2026), SGB V § 20i Abs. 1 und 2 (Pflichtleistung
  * nur bei beruflich oder durch Ausbildung bedingtem Aufenthalt, private
@@ -232,7 +232,7 @@ export const article = {
             {
               icon: 'bonus',
               tone: 'butter',
-              title: 'TK-Bonusprogramm 2026',
+              title: 'TK-Bonusprogramm',
               text: 'Wie Impfungen und Vorsorge bei der TK Punkte bringen.',
               to: '/ratgeber/tk-bonusprogramm-2026',
               linkLabel: 'Ratgeber lesen',
@@ -309,8 +309,8 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-07',
-    checkedAtLabel: '7. Oktober 2026',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
     intro: 'Voraussetzungen, Zuzahlung und Weg der Erstattung stammen von der TK selbst und aus ihrer Satzung, die Rechtsgrundlage aus dem Gesetz.',
     items: [
       {
@@ -351,9 +351,9 @@ export const article = {
       {
         label: 'Satzung der Techniker Krankenkasse, § 19 (Schutzimpfungen und andere Maßnahmen der spezifischen Prophylaxe) und Anlage 3',
         publisher: 'Techniker Krankenkasse',
-        href: 'https://www.tk.de/tk/unternehmen-und-karriere/ueber-die-tk/satzung-der-tk/149038',
-        stand: 'Stand 17.04.2026',
-        accessedAt: '07.10.2026',
+        href: 'https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400',
+        stand: 'Stand 01.10.2026, 131. bis 134. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'SGB V § 20i Leistungen zur Verhütung übertragbarer Krankheiten, Absätze 1 und 2',

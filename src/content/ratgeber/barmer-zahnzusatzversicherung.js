@@ -409,7 +409,7 @@ export const article = {
           "type": "segments",
           "segments": [
             { "text": "Alle Maßnahmen und Punkte stehen im Ratgeber " },
-            { "text": "Barmer Bonusprogramm 2026", "to": "/ratgeber/barmer-bonusprogramm-2026" },
+            { "text": "Barmer Bonusprogramm", "to": "/ratgeber/barmer-bonusprogramm-2026" },
             { "text": ", was die Barmer zur Zahnreinigung zahlt, im Ratgeber " },
             { "text": "Barmer Zahnreinigung", "to": "/ratgeber/barmer-zahnreinigung" },
             { "text": "." }
@@ -423,7 +423,7 @@ export const article = {
           "type": "segments",
           "segments": [
             { "text": "Die Rechnung steht im Ratgeber " },
-            { "text": "IKK classic Bonusprogramm 2026", "to": "/ratgeber/ikk-classic-bonusprogramm-2026" },
+            { "text": "IKK classic Bonusprogramm", "to": "/ratgeber/ikk-classic-bonusprogramm-2026" },
             { "text": ", einen Vergleich nach Satzungen bietet " },
             { "text": "kassenboost.de", "href": "https://kassenboost.de/" },
             { "text": ". Du kannst genauso bei der Barmer bleiben, denn ein Wechsel lohnt sich nicht für jeden." }
@@ -490,7 +490,7 @@ export const article = {
     },
     {
       "question": "Zahlt die Barmer die professionelle Zahnreinigung?",
-      "answer": "Einen allgemeinen Satzungszuschuss für Erwachsene außerhalb der Schwangerschaft gibt es nicht. Im Bonusprogramm bringt die Zahnreinigung 100 Punkte, und die Rechnung kann aus deinen Punkten bezuschusst werden, höchstens mit 200 EUR im Jahr. Wer im Erfolgsbonus Erfolge bei vier Gesundheitsfaktoren nachweist, bekommt nach § 38 Abs. 11 bis zu 300 EUR für zwei Kalenderjahre, unter anderem für die Zahnreinigung. UKV ZahnPRIVAT 90 und 100 erstatten sie ohne Jahresdeckel."
+      "answer": "Einen allgemeinen Satzungszuschuss für Erwachsene außerhalb der Schwangerschaft gibt es nicht. Im Bonusprogramm bringt die Zahnreinigung 100 Punkte, und die Rechnung kann aus deinen Punkten bezuschusst werden, höchstens mit 200 EUR im Jahr. Wer im Erfolgsbonus Erfolge bei drei Gesundheitsfaktoren nachweist, bekommt nach § 38 Abs. 11 bis zu 300 EUR für zwei Kalenderjahre, unter anderem für die Zahnreinigung. UKV ZahnPRIVAT 90 und 100 erstatten sie ohne Jahresdeckel."
     },
     {
       "question": "Kann ich den Barmer-Bonus für die Zahnzusatzversicherung nutzen?",
@@ -525,8 +525,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-21",
-    "checkedAtLabel": "21. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Originalquellen und Leistungsregeln direkt gelesen. Tarifangaben stammen aus den Unterlagen der Versicherer und von healio.de/zahn, eigene Rechenbeispiele sind als Beispiel gekennzeichnet.",
     "items": [
       {
@@ -546,9 +546,9 @@ export const article = {
       {
         "label": "Satzung der Barmer: § 37 mit Anlage Teile 1 bis 4, § 38 Abs. 11 und § 40",
         "publisher": "Barmer",
-        "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "stand": "Stand 15.10.2026, Fassung des 39. und 40. Nachtrages",
-        "accessedAt": "2026-10-21",
+        "href": "https://www.barmer.de/ueberuns/barmer/satzungen-1003580",
+        "stand": "Stand 01.01.2027, mit 41. und 42. Nachtrag",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {
@@ -621,9 +621,9 @@ export const article = {
       {
         "label": "Satzung der IKK classic, Bonus als Zuschuss",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Stand 01.08.2026",
-        "accessedAt": "2026-10-07",
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "2027-01-01",
         "note": ""
       },
       {

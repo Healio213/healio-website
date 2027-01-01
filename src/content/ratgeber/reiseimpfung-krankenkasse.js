@@ -85,7 +85,7 @@ export const article = {
               "Regel gilt, soweit noch kein Anspruch nach § 20i Abs. 1 besteht; Abrechnung und Nachweise vorab klären"
             ]
           ],
-          "note": "Quellen: TK-Satzung § 19, BARMER-Satzung § 32 und DAK-Satzung § 17 Abs. 2, jeweils aktuell am 07.10.2026 gelesen. Auswahl, kein vollständiger Kassenvergleich. Empfehlung und individuelle Indikation müssen zur Satzungsregel passen. Beratungskosten gesondert klären."
+          "note": "Quellen: TK-Satzung § 19, BARMER-Satzung § 32 und DAK-Satzung § 17 Abs. 2, jeweils in der am 1. Januar 2027 geltenden Fassung. Auswahl, kein vollständiger Kassenvergleich. Empfehlung und individuelle Indikation müssen zur Satzungsregel passen. Beratungskosten gesondert klären."
         },
         {
           "type": "paragraph",
@@ -307,9 +307,9 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
-    "intro": "Reguläre Impfleistungen, Reise-Satzungsleistungen und private Verträge haben eigene Voraussetzungen. Diese Originalquellen wurden für den Entwurf geprüft.",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
+    "intro": "Reguläre Impfleistungen, Reise-Satzungsleistungen und private Verträge haben eigene Voraussetzungen. Hier sind die Originalquellen.",
     "items": [
       {
         "label": "SGB V § 20i: Impfleistungen und Satzungsleistungen",
@@ -328,23 +328,23 @@ export const article = {
       {
         "label": "TK-Satzung: Reiseimpfungen und Malariaprophylaxe",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17.04.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BARMER-Satzung: private Reiseimpfungen",
         "publisher": "BARMER",
-        "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "stand": "38. Nachtrag, Stand 21.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.barmer.de/ueberuns/barmer/satzungen-1003580",
+        "stand": "Stand 01.01.2027, mit 41. und 42. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "DAK-Satzung: Reiseimpfungen und rezeptpflichtige Prophylaxe",
         "publisher": "DAK-Gesundheit",
-        "href": "https://caas.content.dak.de/caas/v1/media/227064/data/a7fdcf5826965a284c8e25e049c6dfbf/satzung-der-dak-gesundheit-vom-01-07-2016-in-der-fassung-67-nachtrag-stand-01-09-2026.pdf",
-        "stand": "67. Nachtrag, Stand 01.09.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.dak.de/dak/unternehmen/verwaltungsrat/satzungen-und-bekanntmachungen_12060",
+        "stand": "67. Nachtrag, Stand 01.09.2026, mit 70. Nachtrag ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 31: Arzneimittelzuzahlung",

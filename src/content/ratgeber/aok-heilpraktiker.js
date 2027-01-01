@@ -17,6 +17,8 @@ export const article = {
   "metaDescription": "Was zahlt die AOK beim Heilpraktiker? Regionale Satzung, Osteopathiezuschuss und private Zusatzversicherung unterscheiden. Mit Kostenwegen und FAQ.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 8,
   "listTitle": "AOK und Heilpraktiker: Leistungen richtig prüfen",
   "listTeaser": "Regionale Kassenextras, private Ergänzungsverträge und konkrete Rechnungen auseinanderhalten.",
@@ -305,8 +307,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetze und eine regionale AOK-Satzung wurden direkt gelesen. Private Angebote bleiben nach Region und Tarif getrennt. Healio-Angaben wurden aktuell live abgeglichen.",
     "items": [
       {"label": "SDK AP-Tarife: Naturheilverfahren und Wartezeiten", "publisher": "SDK", "href": "https://www.sdk.de/downloads/Bedingungen/AVB-Zusatzversicherung-AP-Tarife-1.753a.pdf", "stand": "1.753a/01.23, Stand 1. Januar 2023, I.5/6/10 und II; frisch 07.10.2026 abgeglichen", "accessedAt": "07.10.2026"},
@@ -328,8 +330,8 @@ export const article = {
         "label": "Zusätzliche Satzungsleistungen nach § 11 Absatz 6",
         "publisher": "SGB V",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__11.html",
-        "stand": "Geltende Fassung, Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Regionale Satzungen der Kranken- und Pflegekassen",
@@ -341,9 +343,9 @@ export const article = {
       {
         "label": "Osteopathie § 8c und gemeinsamer Topf § 8 Absatz 3 Nummer 3",
         "publisher": "AOK NordWest, Satzung",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf",
-        "stand": "16. Dezember 2025, einschließlich Nachträge mit Wirkung 1. Januar 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf",
+        "stand": "42. Nachtrag, 15. Dezember 2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Gesetzliche Akupunktur, Anlage I Nummer 12",

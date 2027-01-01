@@ -2,6 +2,9 @@
  * Welle C, Feld schwangerschaft_familie, CSV-Zeile 145. Originalquellen am 07.10.2026 gelesen.
  * Belege: aok-babybonus.belege.md.
  * Sperrlisten-Kandidat für Google Ads und Analytics; GOOGLE_ADS_EXCLUDED_PATHS beim Einbau prüfen.
+ * 01.01.2027: gegen die Fassungen ab 01.01.2027 geprüft (Hessen 5./6. Nachtrag, Baden-Württemberg
+ * 98. Änderung, Niedersachsen 145. Änderung, Bayern 72. Nachtrag; Rheinland/Hamburg 18. Nachtrag und
+ * PLUS 17.09.2026 weiter gültig). Alle genannten Beträge und Fristen bleiben gleich.
  * Regionale Satzungsleistungen und tatsächliche zweckgebundene Zuschusswege getrennt. Keine Umdeutung freier Prämien in Kostenbudgets.
  * Keine gesperrten pränatalen Verfahren oder unbelegten Kursmarktpreise im Lesetext. Allgemeine Bonusvarianten ohne Zweckbindung nicht als Angebot dargestellt.
  */
@@ -16,6 +19,8 @@ export const article = {
   "metaDescription": "AOK-Babybonus einordnen: Hessen, Rheinland/Hamburg, Bayern, Baden-Württemberg, Niedersachsen und PLUS, mit Kostenwegen, Nachweisen und Grenzen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "AOK-Babybonus: regionale Zuschüsse richtig einordnen",
   "listTeaser": "Einen einheitlichen AOK-Babybonus gibt es nicht: Die regionalen AOKs regeln Programme und zusätzliche Leistungen in ihren eigenen Satzungen. Die AOK Hessen erstattet beispielsweise ausgewählte Baby-Kurse bis 150 EUR, während Rheinland/Hamburg einen gemeinsamen Kostenrahmen von 250 EUR für bestimmte Schwangerschafts- und Babyleistungen vorsieht.",
@@ -70,7 +75,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Ausgewählte regionale AOK-Regeln, geprüft am 7. Oktober 2026",
+          "caption": "Ausgewählte regionale AOK-Regeln, geprüft am 1. Januar 2027",
           "head": [
             "AOK und Regel",
             "Kostenrahmen oder Leistungsweg",
@@ -311,72 +316,72 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Regionale Originalsatzungen und gesetzliche Leistungsarten geprüft. Baby-Kostenwege, allgemeine Bonusprogramme und Gesundheitskonten getrennt eingeordnet.",
     "items": [
       {
         "label": "Bonusprogramme: Satzungsvoraussetzungen, § 65a SGB V",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung am 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zusätzliche Satzungsleistungen, § 11 Abs. 6 SGB V",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__11.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung am 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Hessen: Baby-Bonus, § 32",
         "publisher": "AOK Hessen",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/satzung-kv.pdf",
-        "stand": "Satzung Stand 01.07.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Satzung Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Hessen: aktueller Baby-Bonus-Nachweiscoupon",
         "publisher": "AOK Hessen",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/baby-bonus-bonuscoupon.pdf",
         "stand": "Stand Juni 2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Rheinland/Hamburg: Baby-Bonus, § 12a",
         "publisher": "AOK Rheinland/Hamburg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf",
         "stand": "18. Nachtrag vom 07.07.2026, in Kraft 01.07.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Baden-Württemberg: allgemeines Programm und Gesundheitskonto",
         "publisher": "AOK Baden-Württemberg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/baden-wuerttemberg/pdf/Satzung.pdf",
-        "stand": "Onlinefassung am 07.10.2026, §§ 8a und 14",
-        "accessedAt": "07.10.2026"
+        "stand": "98. Änderung, gültig ab 01.01.2027, §§ 8a und 14",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Niedersachsen: gemeinsame Grenzen und Schwangerschaftsleistungen",
         "publisher": "AOK Niedersachsen",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/niedersachsen/pdf/Satzung_AOK_Niedersachsen.pdf",
-        "stand": "Onlinefassung am 07.10.2026, §§ 10a und 10d",
-        "accessedAt": "07.10.2026"
+        "stand": "145. Änderung, gültig ab 01.01.2027, §§ 10a und 10d",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Bayern: Bonusanerkennung und Leistungspflicht getrennt",
         "publisher": "AOK Bayern",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf",
-        "stand": "PDF-Seitenstand 27.02.2026, § 13a",
-        "accessedAt": "07.10.2026"
+        "stand": "72. Nachtrag, Stand 01.01.2027, § 13a",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "PLUS: zweckgebundener Zuschussweg und Schwangerschaftspaket",
         "publisher": "AOK PLUS",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf",
         "stand": "Satzung Stand 17.09.2026, §§ 19a und 11a",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Ambulante Zusatzversicherung: individuelle Vertragsprüfung",
@@ -386,5 +391,5 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Aktuelle regionale Satzung und einschlägige Vertragsbedingungen sind maßgeblich. Konkrete Anbieterqualifikation, Ausgaben, Versicherungsstatus und Fristen müssen passen. Keine individuelle Erstattungszusage. Stand 7. Oktober 2026."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Aktuelle regionale Satzung und einschlägige Vertragsbedingungen sind maßgeblich. Konkrete Anbieterqualifikation, Ausgaben, Versicherungsstatus und Fristen müssen passen. Keine individuelle Erstattungszusage. Stand 1. Januar 2027."
 };

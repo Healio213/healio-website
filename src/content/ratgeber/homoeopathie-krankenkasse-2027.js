@@ -61,7 +61,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Für Rechnungen aus dem Jahr 2026 kann es noch sein, dass deine Kasse eine Erstattung auf Privatrezept leistet, wenn ihre Satzung das damals vorsah. Frag am besten direkt bei deiner Kasse nach und reiche offene Rechnungen bald ein. Für Mittel, die du ab 2027 kaufst, ist dieser Weg für alle gesetzlich Versicherten zu.',
+          text: 'Für Rechnungen aus dem Jahr 2026 kann es noch sein, dass deine Kasse eine Erstattung auf Privatrezept leistet, wenn ihre Satzung das damals vorsah. Frag am besten direkt bei deiner Kasse nach und reiche offene Rechnungen bald ein. Für Mittel, die du ab 2027 kaufst, ist dieser Weg für alle gesetzlich Versicherten zu. Beim Bonus geht es noch: KKH und SECURVITA nennen Homöopathie 2027 weiter als Leistung, für die du deinen Bonuszuschuss einsetzen kannst.',
         },
       ],
     },
@@ -259,7 +259,7 @@ export const article = {
     {
       question: 'Zahlt die Krankenkasse 2027 noch Homöopathie?',
       answer:
-        'Nein. Seit dem 1. Januar 2027 dürfen gesetzliche Krankenkassen homöopathische und anthroposophische Arzneimittel nicht mehr übernehmen, auch nicht als freiwillige Satzungsleistung. Auf Kassenrezept gibt es sie schon seit dem 30. Juli 2026 nicht mehr.',
+        'Als Kassenleistung nicht mehr. Seit dem 1. Januar 2027 dürfen gesetzliche Krankenkassen homöopathische und anthroposophische Arzneimittel nicht mehr übernehmen, auch nicht als freiwillige Satzungsleistung. Auf Kassenrezept gibt es sie schon seit dem 30. Juli 2026 nicht mehr. Beim Bonus geht es noch: KKH und SECURVITA nennen Homöopathie 2027 weiter als Leistung, für die du deinen Bonuszuschuss einsetzen kannst.',
     },
     {
       question: 'Welche Zusatzversicherung zahlt Homöopathie?',

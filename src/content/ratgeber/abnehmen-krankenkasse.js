@@ -4,6 +4,7 @@
  * Präventionskurs, krankheitsbezogene Ernährungstherapie und DMP getrennt.
  * TK-Zuschuss als begrenztes Satzungsbeispiel, keine vollständige Kassenliste oder erfundene Kursgebühr.
  * Bonus ausschließlich als zweckgebundener Zuschuss. Keine Kilo-, Zeit- oder Wirksamkeitszusage.
+ * 01.01.2027: TK-Werte gegen die Satzung mit 131. bis 134. Nachtrag geprüft, unverändert.
  * Belege und Grenzen: abnehmen-krankenkasse.belege.md. Keine private Abnehm-Tarifleistung behauptet.
  */
 export const article = {
@@ -14,6 +15,8 @@ export const article = {
   "metaDescription": "Welche Hilfe zahlt die Krankenkasse beim Abnehmen? Prüfe zertifizierte Kurse, Ernährungstherapie, den TK-Zuschuss und zweckgebundene Bonusleistungen.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Abnehmen mit der Krankenkasse: Kurse, Programme und Zuschüsse",
   "listTeaser": "Den anerkannten Kurs, eine Therapie und den passenden Kostenweg vor der Anmeldung auseinanderhalten.",
@@ -219,7 +222,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "TK-Bonusprogramm 2026",
+              "title": "TK-Bonusprogramm 2027",
               "text": "Den Aktivitätsnachweis vom späteren Zuschuss unterscheiden.",
               "to": "/ratgeber/tk-bonusprogramm-2026",
               "icon": "bonus",
@@ -270,14 +273,14 @@ export const article = {
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__20.html",
         "stand": "Geltende Fassung",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Prävention und Bonus, §§ 18 und 26 mit Anlagen",
         "publisher": "Techniker Krankenkasse, Satzung",
-        "href": "https://www.tk.de/resource/blob/2077108/f12d255c99f0c1b3194ebb217d31aa4f/tk-satzung-data.pdf",
-        "stand": "17. April 2026, 130. Nachtrag",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
+        "stand": "Satzung mit 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Qualifizierte Ernährungsberatung finden",
@@ -316,7 +319,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen vom 7. Oktober 2026. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den genannten Quellen mit dem dort genannten Stand. Maßgeblich sind die gesetzlichen Voraussetzungen, die aktuelle Kassensatzung und bei privaten Verträgen die vereinbarten Bedingungen."
 };
 
 export default article;

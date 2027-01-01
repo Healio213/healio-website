@@ -10,17 +10,20 @@
  * Ambulant 100 statt angenommener 80 Prozent. Suchbegriffe: osteopathie
  * krankenkasse, welche krankenkasse zahlt osteopathie, versicherung osteopathie.
  * Grenzen: Sperrlisten-Kandidat für Google Ads und Analytics wegen Schwangerschafts- und Säuglingsregeln. 39 Kassen aus der KassenBoost-Vorarbeit, aktuelle Originalsatzungen neu geprüft. Keine medizinische Wirkung zugesagt. Keine bestätigte Ablehnung aus fehlenden Regeln abgeleitet. Linde, VerbundPlus und Innovationskasse: nur konkrete Leistungsanfrage, kein Zuschussbetrag oder Ausschluss behauptet. Private Angaben ausschließlich Live-Produktseite; belegter Kalenderjahresbezug ab Versicherungsbeginn.
+ * Umstellung 01.01.2027: alle Kassen gegen die 2027 geltenden Satzungen gelesen.
+ * BKK Pfalz entfernt (Zusammenschluss mit der mkk), deshalb 44 statt 45 Kassen.
+ * Bei der mkk ist die Leistungsseite der Beleg, eine Satzung 2027 fehlt noch.
  */
 export const article = {
   "slug": "osteopathie-krankenkasse",
   "kind": "ratgeber",
   "group": "ambulant",
-  "metaTitle": "Osteopathie Krankenkasse: Welche Kasse zahlt 2026? | Healio",
-  "metaDescription": "Welche Krankenkasse zahlt Osteopathie? 45 Kassen mit Euro je Sitzung, Sitzungen im Jahr und Nachweisen, dazu was eine Zusatzversicherung erstattet.",
+  "metaTitle": "Osteopathie Krankenkasse: Welche Kasse zahlt 2027? | Healio",
+  "metaDescription": "Welche Krankenkasse zahlt Osteopathie? 44 Kassen mit Euro je Sitzung, Sitzungen im Jahr und Nachweisen, dazu was eine Zusatzversicherung erstattet.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
-  "updatedAt": "2026-11-10",
-  "updatedAtLabel": "10. November 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 16,
   "listTitle": "Osteopathie: Welche Krankenkasse übernimmt welche Kosten?",
   "listTeaser": "Viele Krankenkassen bezuschussen Osteopathie nach ihrer Satzung: Die TK nennt bis 40 EUR für höchstens drei Sitzungen im Kalenderjahr, die KKH bis 60 EUR für höchstens vier Sitzungen. Ob du einen Zuschuss erhältst, hängt außerdem von ärztlichem Nachweis, Behandlerqualifikation, möglichen Altersgrenzen und einem noch verfügbaren gemeinsamen Budget ab.",
@@ -41,7 +44,7 @@ export const article = {
         "label": "KKH je Sitzung, höchstens vier im Kalenderjahr"
       },
       {
-        "value": "45 Kassen",
+        "value": "44 Kassen",
         "label": "Ausgewählte Kassen mit Erstattungsregeln oder Anfragehinweisen"
       }
     ],
@@ -60,12 +63,12 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Osteopathie ist keine Regelleistung der gesetzlichen Krankenversicherung. Viele Kassen zahlen trotzdem einen Zuschuss als Satzungsleistung, nach § 11 Abs. 6 SGB V darf jede Kasse solche Mehrleistungen anbieten. Die Kurzübersicht zeigt große Kassen mit Euro je Sitzung, Sitzungen im Kalenderjahr und dem Höchstbetrag im Jahr. Alle 45 geprüften Kassen mit Nachweisen und Satzungsfundstelle stehen in der großen Tabelle darunter."
+          "text": "Osteopathie ist keine Regelleistung der gesetzlichen Krankenversicherung. Viele Kassen zahlen trotzdem einen Zuschuss als Satzungsleistung, nach § 11 Abs. 6 SGB V darf jede Kasse solche Mehrleistungen anbieten. Die Kurzübersicht zeigt große Kassen mit Euro je Sitzung, Sitzungen im Kalenderjahr und dem Höchstbetrag im Jahr. Alle 44 geprüften Kassen mit Nachweisen und Satzungsfundstelle stehen in der großen Tabelle darunter."
         },
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Osteopathie und Krankenkasse: Zuschuss großer Kassen 2026",
+          "caption": "Osteopathie und Krankenkasse: Zuschuss großer Kassen 2027",
           "head": [
             "Krankenkasse",
             "Zuschuss je Sitzung",
@@ -161,10 +164,10 @@ export const article = {
               "BARMER",
               "Erwachsene außerhalb der Schwangerschaft: kein Zuschuss",
               "nach Satzungsweg",
-              "Säuglinge und Schwangere: bis 200 EUR gemeinsam mit weiteren Leistungen"
+              "Säuglinge bis 200 EUR, Schwangere bis 400 EUR, jeweils gemeinsam mit weiteren Leistungen"
             ]
           ],
-          "note": "Stand 14.10.2026. Werte aus den Satzungen der Kassen, Fundstellen und Quellen in der großen Tabelle und in der Quellenliste; KKH, KNAPPSCHAFT, AOK NordWest, AOK Bayern und BARMER am 14.10.2026 gegengeprüft. Höchstens im Jahr ist eigene Rechnung aus Betrag und Sitzungszahl, soweit die Satzung keinen Jahresbetrag nennt. Alle Beträge sind Obergrenzen und gelten nur, wenn Nachweis und Behandlerqualifikation stimmen. Maßgeblich ist die aktuelle Satzung."
+          "note": "Stand 01.01.2027. Werte aus den Satzungen der Kassen, Fundstellen und Quellen in der großen Tabelle und in der Quellenliste. Höchstens im Jahr ist eigene Rechnung aus Betrag und Sitzungszahl, soweit die Satzung keinen Jahresbetrag nennt. Alle Beträge sind Obergrenzen und gelten nur, wenn Nachweis und Behandlerqualifikation stimmen. Maßgeblich ist die aktuelle Satzung."
         },
         {
           "type": "segments",
@@ -225,7 +228,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Die folgende Übersicht vergleicht Erstattungsregeln und Anfragehinweise für 45 ausgewählte Kassen mit Stand 7. Oktober 2026. Die sechs AOKs Baden-Württemberg, Bremen/Bremerhaven, Hessen, Niedersachsen, Rheinland-Pfalz/Saarland und Sachsen-Anhalt sind mit Stand 9. November 2026 ergänzt. Vergleiche stets die gesamte Zeile. Ein Betrag je Sitzung, eine Prozentquote und ein gemeinsamer Jahrestopf begrenzen die Leistung auf unterschiedliche Weise. Ein hoher Jahresrahmen kann deshalb für deinen Termin weniger bedeuten als ein niedrigerer Betrag mit passenden Voraussetzungen."
+          "text": "Die folgende Übersicht vergleicht Erstattungsregeln und Anfragehinweise für 44 ausgewählte Kassen mit Stand 1. Januar 2027. Vergleiche stets die gesamte Zeile. Ein Betrag je Sitzung, eine Prozentquote und ein gemeinsamer Jahrestopf begrenzen die Leistung auf unterschiedliche Weise. Ein hoher Jahresrahmen kann deshalb für deinen Termin weniger bedeuten als ein niedrigerer Betrag mit passenden Voraussetzungen."
         },
         {
           "type": "paragraph",
@@ -247,50 +250,50 @@ export const article = {
               "AOK Baden-Württemberg",
               "Bis 60 EUR je Sitzung, höchstens 300 EUR im Kalenderjahr.",
               "Vertragsärztliche Veranlassung; zugelassener Arzt oder Heilmittelerbringer mit Verbandsmitgliedschaft oder beitrittsberechtigender Ausbildung, Heilpraktiker in der Satzung nicht genannt.",
-              "Gemeinsamer Topf Gesundheitskonto allgemein von 300 EUR im Jahr, zusammen mit Reiseimpfungen und alternativen Arzneimitteln.",
-              "§ 14 Abs. 2 und Abs. 7, 97. Satzungsänderung, Stand 01.01.2026"
+              "Gemeinsamer Topf Gesundheitskonto allgemein von 300 EUR im Jahr, zusammen mit Reiseimpfungen und pflanzlichen Arzneimitteln.",
+              "§ 14 Abs. 2 und Abs. 7, 98. Satzungsänderung, Stand 01.01.2027"
             ],
             [
               "AOK Bayern",
               "Unter 18 Jahren: sechs Sitzungen im Kalenderjahr bis je 50 EUR; Schwangere: sechs Behandlungen je Schwangerschaft bis je 50 EUR.",
               "Privatrezept und Rechnung mit Zusatzqualifikation; berechtigter Behandler mit Verbandsmitgliedschaft oder beitrittsberechtigender Ausbildung.",
               "Bei Arztbindung nach § 19c oder § 19d braucht der gewählte Arzt die Osteopathie-Zusatzqualifikation.",
-              "§ 10j Abs. 1 bis 3, S. 3.23; § 10e Abs. 7 und 8, S. 3.17 bis 3.18"
+              "§ 10j Abs. 1 bis 3; § 10e Abs. 7 und 8, 72. Nachtrag, Stand 01.01.2027"
             ],
             [
               "AOK Bremen/Bremerhaven",
               "80 Prozent der Rechnung, höchstens drei Behandlungen im Kalenderjahr; kein Eurobetrag je Sitzung in der Satzung.",
               "Behandler zur Ausübung der Heilkunde berechtigt und mit abgeschlossener osteopathischer Ausbildung; keine ärztliche Verordnung in der Satzung genannt; personifizierte Rechnung.",
               "Kein Eurodeckel in der Satzung.",
-              "§ 10a Abs. 1 und 2 in Verbindung mit § 10 Abs. 1, 55. Änderung vom 16.03.2026"
+              "§ 10a Abs. 1 und 2 in Verbindung mit § 10 Abs. 1, 56. Änderung vom 15.12.2026"
             ],
             [
               "AOK Hessen",
               "60 EUR je Sitzung, bis zu vier Sitzungen im Kalenderjahr; im ersten Lebensjahr bis zu vier weitere Sitzungen.",
               "Ärztliche Bescheinigung der medizinischen Eignung, die Kosten dafür trägt der Versicherte; zugelassener Arzt oder Heilpraktiker mit Osteopathie-Zusatzqualifikation, die zum Verbandsbeitritt berechtigt.",
               "Rechnerisch 240 EUR im Kalenderjahr, für Säuglinge bis 480 EUR; Teil des Gesundheitskontos.",
-              "§ 12f Abs. 5 Buchst. a, Lesefassung Stand 01.07.2026"
+              "§ 12f Abs. 5, 5. und 6. Nachtrag, Stand 01.01.2027"
             ],
             [
               "AOK Niedersachsen",
               "80 Prozent der Rechnung, höchstens 75 EUR je Behandlung, bis zu vier Behandlungen im Kalenderjahr.",
               "Behandler mit Verbandsmitgliedschaft oder beitrittsberechtigender Ausbildung; keine ärztliche Bescheinigung in der Satzung genannt.",
               "Rechnerisch 300 EUR im Kalenderjahr; zählt auf den gemeinsamen Jahrestopf von 500 EUR (§ 10a Abs. 1).",
-              "§ 10b Abs. 1 bis 3 in Verbindung mit § 10a Abs. 1, 142. Änderung vom 10.03.2026"
+              "§ 10b Abs. 1 bis 3 in Verbindung mit § 10a Abs. 1, 145. Änderung vom 06.10.2026"
             ],
             [
               "AOK Nordost",
               "Bis 40 EUR im Kalenderjahr; vor dem ersten Geburtstag bei den ausdrücklich genannten Regulationsstörungen oder KISS bis 150 EUR.",
               "Ärztliche Bescheinigung/Anordnung und Originalrechnung; abgeschlossene Osteopathieausbildung mit Verbandsmitgliedschaft oder Beitrittsberechtigung.",
               "Gemeinsam 218 EUR pro Kalenderjahr; Kürzung bei Teiljahresversicherung. Antrag bis 31. März des Folgejahres.",
-              "§ 19b Abs. 1 bis 4, S. 19; § 19 Abs. 2 und 4, S. 18"
+              "§ 19b Abs. 1 bis 4; § 19 Abs. 2 und 4, 53. Nachtrag, Stand 01.01.2027"
             ],
             [
               "AOK NordWest",
               "Bis 50 EUR je Behandlung für höchstens sechs Behandlungen im Kalenderjahr; keine Kürzung auf eine Erstattungsquote.",
               "Ärztliche Bescheinigung; Ärzte, Heilpraktiker oder Physiotherapeuten mit abgeschlossener Ausbildung nach BAO-Empfehlungen.",
               "Gemeinsamer Jahrestopf 500 EUR für die dort zusammengefassten Leistungen.",
-              "§ 8c Abs. 1 bis 3, S. 10; § 8 Abs. 3 Nr. 3, S. 8"
+              "§ 8c Abs. 1 bis 3; § 8 Abs. 3 Nr. 3, 42. Nachtrag, Stand 15.12.2026"
             ],
             [
               "AOK PLUS",
@@ -324,29 +327,29 @@ export const article = {
               "Audi BKK",
               "Bis 30 EUR je Sitzung, höchstens vier Sitzungen im Kalenderjahr.",
               "Ärztliche Verordnung und Rechnung; umfassende Osteopathieausbildung mit Verbandsmitgliedschaft oder Beitrittsberechtigung.",
-              "Gemeinsam 200 EUR für die dort zusammengefassten Zusatzleistungen; Nachweise bis 31. März des Folgejahres.",
-              "§ 12b I.1 bis I.3 und IV.1 bis IV.2; PDF-Seiten 28 und 29"
+              "Rechnerisch 120 EUR im Kalenderjahr; Rechnung und ärztliche Bescheinigung einreichen.",
+              "§ 12b Abs. III Nr. 1 und 2, Stand 01.01.2027"
             ],
             [
               "BAHN-BKK",
               "80 Prozent der Rechnung im gemeinsamen Jahresbudget bis 200 EUR.",
               "Ärztliche Verordnung, spezifizierte und quittierte Rechnung; Verbandsmitgliedschaft oder beitrittsberechtigende Ausbildung.",
-              "200 EUR gemeinsam mit Chiropraktik und kinesiologischem Taping; keine Sitzungszahl im Abschnitt festgelegt.",
-              "§ 22b I, II und V; Absätze III und IV für den gemeinsamen Topf"
+              "200 EUR gemeinsam mit Chiropraktik und kinesiologischem Taping, im ersten Lebensjahr 100 EUR zusätzlich; keine Sitzungszahl im Abschnitt festgelegt.",
+              "§ 22b Abs. I, II und V, Nachtrag 120, Stand 01.01.2027"
             ],
             [
               "BARMER",
-              "Satzungsweg für Säuglinge vor erstem Geburtstag und Schwangere; zusammen mit den Schwangerschaftsleistungen bis 200 EUR.",
+              "Schwangere bis 400 EUR, zusammen mit den übrigen Schwangerschaftsleistungen; Säuglinge vor erstem Geburtstag bis 200 EUR, ebenfalls zusammen mit den Leistungen aus der Schwangerschaft.",
               "Vertragsärztliches Privatrezept; berechtigte Ärzte/Physiotherapeuten mit Abschluss in parietaler, viszeraler und cranialer Osteopathie und Verbandsqualifikation.",
               "Säuglingsunterlagen binnen drei Monaten nach Rechnungsstellung; bei Schwangerschaft individuelle medizinische Voraussetzungen und gemeinsame Grenze beachten.",
-              "§ 28a Abs. 1 und 4, S. 17 bis 18; § 28d Abs. 1 Nr. 10 und Abs. 3, S. 19 bis 20"
+              "§ 28a Abs. 1 und 4; § 28d Abs. 1 Nr. 11 und Abs. 3, 41. Nachtrag, Stand 01.01.2027"
             ],
             [
               "BKK GILDEMEISTER SEIDENSTICKER",
               "Bis 40 EUR je Sitzung, höchstens drei Sitzungen im Kalenderjahr.",
               "Schriftliche ärztliche Verordnung und Originalrechnungen; Verbandsmitgliedschaft oder beitrittsberechtigende Ausbildung.",
               "Gemeinsamer Jahrestopf 250 EUR für § 12d und Schutzimpfungen nach § 12a.",
-              "§ 12d einleitender Satz 2 und Absatz 1; PDF-Seite 20"
+              "§ 12d einleitender Satz 2 und Absatz 1, 40. Nachtrag, Stand 01.01.2027"
             ],
             [
               "BKK Linde",
@@ -356,18 +359,11 @@ export const article = {
               "Konkrete Leistungsantwort der BKK Linde einholen"
             ],
             [
-              "BKK Pfalz",
-              "Bis 40 EUR je Behandlung, drei Behandlungen im Jahr, höchstens 120 EUR im Kalenderjahr.",
-              "Ärztliche Verordnung; qualifizierter osteopathischer Behandler nach vollständigem Satzungswortlaut, mit Abschluss in parietaler/viszeraler Osteopathie und Verbandsqualifikation.",
-              "Arzt/Physiotherapeut ausdrücklich genannt; offene erste Behandlerkategorie bedeutet keine pauschale Zusage für jede Praxis.",
-              "§ 12b II, PDF-Seite 31; allgemeiner Eingang des § 12b auf Seite 30"
-            ],
-            [
               "BKK ProVita",
               "100 Prozent der Rechnung bis 150 EUR im Kalenderjahr; vor dem 21. Geburtstag bis 250 EUR.",
               "Ärztliche Verordnung und Rechnungsbelege; abgeschlossene Ausbildung mit Beitrittsberechtigung oder Verbandsmitgliedschaft.",
-              "Gemeinsam 500 EUR mit bestimmten Naturheil-Arzneimitteln und zusätzlichen Schutzimpfungen.",
-              "§ 12a Absatz 1 und 2, PDF-Seite 26"
+              "Gemeinsam 500 EUR mit bestimmten pflanzlichen Arzneimitteln, Zahnreinigung und zusätzlichen Schutzimpfungen.",
+              "§ 12a Absatz 1 und 2, 94. Nachtrag, Stand 01.01.2027"
             ],
             [
               "BKK VerbundPlus",
@@ -381,77 +377,77 @@ export const article = {
               "80 Prozent der Rechnung bis 60 EUR je Sitzung, höchstens sechs Sitzungen im Kalenderjahr.",
               "Ärztliche Veranlassung und Bescheinigung; Abschlussprüfung in parietaler, viszeraler und cranialer Osteopathie und Verbandsqualifikation.",
               "Besondere Erbringervorgaben bei Neugeborenen; Anerkennung der konkreten Praxis vorher klären.",
-              "§ 11 VII Nr. 2 a und b, S. 25 bis 26"
+              "§ 11 VII Nr. 2 a und b, 47. Nachtrag, Stand 01.01.2027"
             ],
             [
               "Continentale BKK",
               "Bis 40 EUR je Sitzung; vier Sitzungen im Kalenderjahr gemeinsam für Osteopathie, Chiropraktik und Taping.",
               "Ärztliche Verordnung und spezifizierte Rechnung; Verbandsmitgliedschaft oder beitrittsberechtigende Ausbildung.",
               "Zusätzlich gemeinsamer Jahrestopf 400 EUR für §§ 23a bis 23d und § 16.",
-              "§ 23b Abs. 1 a und Abs. 2 bis 3, S. 26; § 23 Abs. 2, S. 25"
+              "§ 23b Abs. 1 a und Abs. 2 bis 3; § 23 Abs. 2, 22. Nachtrag"
             ],
             [
               "DAK-Gesundheit",
               "Bis 40 EUR je Sitzung, höchstens drei Sitzungen im Kalenderjahr.",
               "Ärztliche Anordnung und Rechnung; Abschluss in parietaler, viszeraler und cranialer Osteopathie und Verbandsqualifikation.",
               "Antrag bis 31. März des Folgejahres; bei entsprechend berechtigtem behandelndem Arzt kann die gesonderte Anordnung entfallen.",
-              "§ 19 Abs. 2, S. 15 bis 16"
+              "§ 19 Abs. 2, 67. Nachtrag, geändert bis zum 70. Nachtrag"
             ],
             [
               "Debeka BKK",
               "80 Prozent der Rechnung bis 40 EUR je Sitzung, höchstens sechs Sitzungen im Kalenderjahr.",
               "Ärztliche Anordnung und Rechnung; Verbandsmitgliedschaft oder beitrittsberechtigende Osteopathieausbildung.",
               "Prozentquote und Sitzungshöchstbetrag zusammen beachten.",
-              "§ 13c I a und b, S. 25"
+              "§ 13c I a und b, 49. Nachtrag, Stand 22.12.2026"
             ],
             [
               "energie-BKK",
               "Bis 30 EUR je Sitzung für drei Sitzungen im Kalenderjahr; vor erstem Geburtstag bis acht Sitzungen, je bis 60 EUR.",
               "Ärztliche Verordnung und personalisierte Rechnung; mindestens 1.350 Ausbildungsstunden, Abschlussprüfung und Verbandsqualifikation.",
               "Qualifizierte ordentliche Mitgliedschaft kann den Ausbildungsnachweis ersetzen; besondere Säuglingsgrenze beachten.",
-              "§ 13a Nr. 10 Abs. 1 bis 3, S. 21; Eingangsvorschrift S. 17"
+              "§ 13a Nr. 10 Abs. 1 bis 3, 19. Nachtrag, Stand 05.11.2026"
             ],
             [
               "BKK firmus",
               "Bis 50 EUR je Sitzung, höchstens drei Sitzungen im Kalenderjahr.",
-              "Ärztliche Verordnung und Originalrechnung; berechtigte Ärzte/Physiotherapeuten mit osteopathischer Abschlussprüfung und Verbandsqualifikation.",
+              "Ärztliche Verordnung und Rechnung; berechtigte Ärzte/Physiotherapeuten mit osteopathischer Abschlussprüfung und Verbandsqualifikation.",
               "Antrag bis 31. März des Folgejahres; Heilpraktikererlaubnis allein erfüllt die genannten Grundberufe nicht.",
-              "§ 12 XIII Abs. 1 bis 3, S. 26"
+              "§ 14 Abs. 12 Nr. 1 bis 3, Stand 01.01.2027"
             ],
             [
               "Heimat Krankenkasse",
               "Bis 40 EUR je Sitzung, höchstens drei Sitzungen im Kalenderjahr.",
               "Ärztliche Verordnung und Rechnung; Verbandsmitgliedschaft oder zum Beitritt berechtigende Osteopathieausbildung.",
               "Tatsächliche Rechnungskosten bilden eine weitere Grenze.",
-              "§ 12 Abschnitt V Nr. 3, S. 18 bis 19"
+              "§ 12 Abschnitt V Nr. 3, 92. Nachtrag, Stand Januar 2027"
             ],
             [
               "HEK",
               "Bis 30 EUR je Sitzung, höchstens drei Sitzungen jährlich.",
               "Ärztliche Verordnung; berechtigte Ärzte/Physiotherapeuten mit Abschluss in parietaler und viszeraler Osteopathie und Verbandsqualifikation.",
               "Spezifizierte Rechnung und Verordnung einreichen.",
-              "§ 24f Nr. 1, S. 20"
+              "§ 24f Nr. 1, 118. Nachtrag"
             ],
             [
               "hkk",
               "100 Prozent der Rechnung bis 40 EUR je Sitzung, höchstens vier Sitzungen im Kalenderjahr.",
               "Ärztliche Verordnung und Rechnung; Verbandsmitgliedschaft oder zum Beitritt berechtigende Osteopathieausbildung.",
               "Sitzungszahl und Betrag je Sitzung gemeinsam anwenden.",
-              "§ 25b Abs. 1, S. 12; Abs. 4 zur Einreichung"
+              "§ 25b Abs. 1; Abs. 4 zur Einreichung, 95. Nachtrag, Stand 30.12.2026"
             ],
             [
               "IKK classic",
               "Bis 40 EUR je Sitzung, höchstens vier Sitzungen im Kalenderjahr.",
               "Schriftliche ärztliche Anordnung; abgeschlossene Osteopathieausbildung mit Verbandsmitgliedschaft oder Beitrittsberechtigung.",
               "Bei Behandlung durch einen Arzt ist die ärztliche Veranlassung nicht erforderlich.",
-              "§ 34f Abs. 1 und 2, S. 37"
+              "§ 34f Abs. 1 und 2, Stand 01.01.2027"
             ],
             [
               "IKK gesund plus",
               "Bis 60 EUR je Sitzung, höchstens vier Sitzungen im Kalenderjahr.",
               "Ärztliche Verordnung/Bescheinigung und Rechnung; Verbandsmitgliedschaft oder erfolgreich abgeschlossene, zum Beitritt berechtigende Ausbildung.",
-              "Neue Satzung seit Oktober 2026; frühere Fundstelle § 8a ersetzt.",
-              "§ 13a Abs. 1 bis 3, S. 23"
+              "Rechnerisch 240 EUR im Kalenderjahr.",
+              "§ 13a Abs. 1 bis 3, 1. Nachtrag, Stand 01.01.2027"
             ],
             [
               "IKK Die Innovationskasse",
@@ -465,49 +461,49 @@ export const article = {
               "Bis 60 EUR je Sitzung, höchstens vier Sitzungen im Kalenderjahr.",
               "Privatrezept eines Vertragsarztes oder nach § 13 Abs. 4 SGB V berechtigten Arztes; Abschlussprüfung und Verbandsqualifikation.",
               "Rechnung und Verordnung in Papierform oder elektronisch einreichen.",
-              "§ 29x Abs. 1 bis 3, S. 43 bis 44"
+              "§ 29x Abs. 1 bis 3, Stand Januar 2027"
             ],
             [
               "KNAPPSCHAFT",
               "80 Prozent der Rechnung bis 30 EUR je Behandlung, insgesamt bis 150 EUR im Kalenderjahr.",
               "Ärztliche Bescheinigung; Vertragsarzt oder entsprechend berechtigte Ärzte/Physiotherapeuten, mit Verordnung und einschlägiger osteopathischer Abschlussprüfung/Verbandsqualifikation.",
               "150 EUR gemeinsam mit weiteren Naturheilverfahren; davon höchstens 50 EUR für diese weiteren Heilmittel.",
-              "§ 57k Abs. 1 bis 3, S. 56 bis 57"
+              "§ 57k Abs. 1 bis 3, 135. Nachtrag, Stand 17.12.2026"
             ],
             [
               "mkk",
               "Bis 60 EUR je Sitzung, höchstens sechs Sitzungen, zusammen höchstens 240 EUR im Kalenderjahr.",
-              "Ärztliche Verordnung und Rechnung; Verbandsmitgliedschaft oder zum Beitritt berechtigende Osteopathieausbildung.",
-              "Zusätzlich gemeinsamer Jahrestopf 500 EUR für Leistungen nach § 13 Abs. 12 bis 19.",
-              "§ 13 Abs. 14 und Abs. 11 Nr. 2, S. 25 und 27"
+              "Ärztliche Bescheinigung und Rechnung; Verbandsmitgliedschaft oder gleichwertige Osteopathieausbildung.",
+              "Teil des mkk Gesundheitskontos. Gilt auch für Babys und Kinder. Die frühere BKK Pfalz gehört seit Januar 2027 zur mkk.",
+              "Leistungsseite der mkk zur Osteopathie, abgerufen am 01.01.2027"
             ],
             [
               "Mobil Krankenkasse",
               "100 Prozent der Rechnung bis 60 EUR je Sitzung; höchstens drei Sitzungen im Kalenderjahr.",
               "Ärztliche Verordnung, spezifizierte Rechnung; zugelassener oder nach § 13 Abs. 4 SGB V berechtigter Behandler mit Verbandsqualifikation.",
-              "Gemeinsam 200 EUR mit PZR und festsitzenden Retainern; Unterlagen bis 31. März des Folgejahres. Bei jahresübergreifender Behandlung zählt das Kalenderjahr ihres Abschlusses.",
-              "§ 10b Abs. 8 Nr. 1, S. 17 bis 18"
+              "Gemeinsam 200 EUR mit PZR und festsitzenden Retainern; Unterlagen bis 30. Juni des Folgejahres. Bei jahresübergreifender Behandlung zählt das Kalenderjahr ihres Abschlusses.",
+              "§ 10b Abs. 8 Nr. 1, 41. Nachtrag, Stand 01.01.2027"
             ],
             [
               "novitas bkk",
               "Bis 50 EUR im Kalenderjahr als gemeinsamer Zuschuss; keine eigene Sitzungsgrenze in dieser Regel.",
               "Verordnung eines Vertragsarztes oder nach § 13 Abs. 4 SGB V berechtigten Arztes; Ausbildung mit mindestens 1.350 Stunden, Abschlussprüfung und Verbandsqualifikation. Qualifizierte Mitgliedschaft kann den Ausbildungsnachweis ersetzen.",
               "50 EUR gemeinsam für die dort zusammengefassten Zusatzleistungen, einschließlich PZR; Rechnung und Verordnung einreichen.",
-              "§ 13 Abs. 7 Satz 3 und Nr. 4, S. 17 bis 19"
+              "§ 13 Abs. 7 Satz 3 und Nr. 4, 5. und 6. Nachtrag"
             ],
             [
               "Pronova BKK",
               "Bis 40 EUR je Behandlungseinheit, höchstens vier Einheiten im Kalenderjahr.",
               "Ärztliche Veranlassung und Bescheinigung, Rechnung; Verbandsmitgliedschaft oder abgeschlossene beitrittsberechtigende Ausbildung.",
               "Rechnungshöhe und Einheitenzahl begrenzen den Zuschuss.",
-              "§ 14 III Nr. 1 und 2, S. 21"
+              "§ 14 III Nr. 1 und 2, 41. Nachtrag, Stand 01.01.2027"
             ],
             [
               "R+V BKK",
               "100 Prozent der Rechnung bis 40 EUR je Sitzung, höchstens drei Sitzungen im Kalenderjahr.",
               "Ärztliche Bescheinigung und Rechnung; Verbandsmitgliedschaft oder zum Beitritt berechtigende Osteopathieausbildung.",
               "Tatsächliche Rechnungskosten und Sitzungsgrenze beachten.",
-              "§ 12 Abs. 5, S. 16"
+              "§ 12 Abs. 5, 46. Nachtrag, Stand 24.12.2026"
             ],
             [
               "Salus BKK",
@@ -521,35 +517,35 @@ export const article = {
               "Bis 30 EUR je Behandlung, höchstens sechs Sitzungen im Kalenderjahr.",
               "Ärztliche Veranlassung; Abschlussprüfung in parietaler, viszeraler und cranialer Osteopathie und Verbandsqualifikation.",
               "Rechnung und gegebenenfalls ärztliche Bescheinigung; keine stets zusätzliche Bescheinigung aus dem Wort gegebenenfalls ableiten.",
-              "§ 22a I und II, S. 32 bis 33"
+              "§ 22a I und II, 4. Nachtrag"
             ],
             [
               "TK",
               "Bis 40 EUR je Sitzung, höchstens drei Sitzungen im Kalenderjahr.",
               "Schriftliche ärztliche Anordnung und Originalrechnungen; Abschlussprüfung in parietaler, viszeraler und cranialer Osteopathie und Verbandsqualifikation.",
               "Rechnung und Behandlerqualifikation müssen die Satzung erfüllen.",
-              "§ 27b Abs. 1 und 2, S. 17"
+              "§ 27b Abs. 1 und 2, Stand 01.10.2026, geändert bis zum 134. Nachtrag"
             ],
             [
               "TUI BKK",
               "75 Prozent einer Kostenbasis bis 180 EUR pro Kalenderjahr, also bis 135 EUR Erstattung.",
               "Ärztliche Verordnung und personalisierte Rechnung; Verbandsmitgliedschaft oder beitrittsberechtigende Ausbildung.",
               "Gemeinsamer Jahresrahmen 400 EUR; Unterlagen bis 31. März des Folgejahres. Keine Sitzungszahl in dieser Regel.",
-              "§ 12 VI Sätze 2 und 3 sowie Nr. 3, S. 14 bis 15"
+              "§ 12 VI Sätze 2 und 3 sowie Nr. 3, 99. Nachtrag"
             ],
             [
               "VIACTIV",
               "80 Prozent der Rechnung bis 50 EUR je Sitzung, höchstens acht Sitzungen im Kalenderjahr.",
               "Ärztliche Bescheinigung und Originalrechnung; Verbandsmitgliedschaft oder zum Beitritt berechtigende Osteopathieausbildung.",
               "Prozentquote bleibt auch vor Erreichen des Sitzungshöchstbetrags wirksam.",
-              "§ 12e I und II, S. 13 bis 14"
+              "§ 12e I und II, 20. Nachtrag, Stand 01.01.2027"
             ],
             [
               "vivida bkk",
               "Bis 40 EUR je Sitzung, höchstens vier Sitzungen jährlich.",
               "Ärztliche Verordnung; mindestens 1.350 Ausbildungsstunden, Abschlussprüfung und Verbandsqualifikation. Qualifizierte Mitgliedschaft kann Ausbildungsnachweis ersetzen.",
-              "Spezifizierte Rechnungen und Verordnungen bis 31. März des Folgejahres.",
-              "§ 12 Abs. 5 Nr. 2, S. 23"
+              "Spezifizierte Rechnungen und Verordnungen einreichen.",
+              "§ 12 Abs. 5 Nr. 2, 34. Nachtrag, Stand 01.01.2027"
             ],
             [
               "WMF BKK",
@@ -559,7 +555,7 @@ export const article = {
               "§ 16f I und II, S. 53; § 16d I und II, S. 51"
             ]
           ],
-          "note": "Quellen: jeweils genannte Originalsatzung in der Quellenliste, Abruf 07.10.2026. Erstattungsgrenzen beschreiben Kassenleistungen und keine Praxispreise. TUI: 180 EUR Kostenbasis mal 75 Prozent ergibt 135 EUR Erstattung, eigene Rechnung anhand der Satzungswerte. Maßgeblich bleiben die vollständige Regel und die tatsächlichen Kosten."
+          "note": "Quellen: jeweils genannte Originalsatzung in der Quellenliste, bei der mkk ihre Leistungsseite, Abruf 01.01.2027. Erstattungsgrenzen beschreiben Kassenleistungen und keine Praxispreise. TUI: 180 EUR Kostenbasis mal 75 Prozent ergibt 135 EUR Erstattung, eigene Rechnung anhand der Satzungswerte. Maßgeblich bleiben die vollständige Regel und die tatsächlichen Kosten."
         },
         {
           "type": "kurzcheck",
@@ -601,7 +597,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Einige Regeln benennen Ärzte und Physiotherapeuten ausdrücklich. Andere sind hinsichtlich des Grundberufs offener. Die BKK Pfalz nennt zuerst einen qualifizierten osteopathischen Leistungserbringer und danach weitere Berufsgruppen. Die BKK24 formuliert die besonderen Erbringervorgaben mit Bezug auf Neugeborene. Kläre die konkrete Praxis mit der Kasse, statt aus einer verkürzten Liste eine pauschale Zusage oder Ablehnung für Heilpraktiker abzuleiten."
+          "text": "Einige Regeln benennen Ärzte und Physiotherapeuten ausdrücklich. Andere sind hinsichtlich des Grundberufs offener. Die BKK24 formuliert die besonderen Erbringervorgaben mit Bezug auf Neugeborene. Kläre die konkrete Praxis mit der Kasse, statt aus einer verkürzten Liste eine pauschale Zusage oder Ablehnung für Heilpraktiker abzuleiten."
         },
         {
           "type": "segments",
@@ -623,7 +619,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Ein gemeinsamer Topf steht für mehrere Leistungen zur Verfügung. Bei der mkk liegen die Osteopathiesitzungen innerhalb eines eigenen Jahreslimits von 240 EUR und zusätzlich im gemeinsamen Jahresrahmen von 500 EUR. Andere dort bereits genutzte Zusatzleistungen können den verbleibenden Gesamtbetrag reduzieren. Die Zahl von sechs Sitzungen bedeutet deshalb keine Erstattung von sechsmal 60 EUR."
+          "text": "Ein gemeinsamer Topf steht für mehrere Leistungen zur Verfügung. Bei der BKK ProVita liegen die 150 EUR für Osteopathie zusätzlich im gemeinsamen Jahresrahmen von 500 EUR. Andere dort bereits genutzte Zusatzleistungen können den verbleibenden Gesamtbetrag reduzieren. Die mkk nennt für Osteopathie ein eigenes Jahreslimit von 240 EUR. Die Zahl von sechs Sitzungen bedeutet deshalb keine Erstattung von sechsmal 60 EUR."
         },
         {
           "type": "paragraph",
@@ -819,7 +815,7 @@ export const article = {
     },
     {
       "question": "Ist ein gemeinsames Gesundheitsbudget zusätzlich zum Osteopathiezuschuss verfügbar?",
-      "answer": "Ein gemeinsamer Topf ist regelmäßig die übergeordnete Grenze für mehrere Leistungen. Bei der mkk liegen bis 240 EUR für Osteopathie innerhalb des gemeinsamen 500-EUR-Jahresrahmens. Bereits genutzte andere Leistungen können das Restbudget reduzieren; beide Beträge werden nicht addiert."
+      "answer": "Ein gemeinsamer Topf ist regelmäßig die übergeordnete Grenze für mehrere Leistungen. Bei der BKK ProVita liegen bis 150 EUR für Osteopathie innerhalb des gemeinsamen 500-EUR-Jahresrahmens. Bereits genutzte andere Leistungen können das Restbudget reduzieren; beide Beträge werden nicht addiert."
     },
     {
       "question": "Kann ich eine Kasse anhand des höchsten Osteopathiebetrags wählen?",
@@ -843,8 +839,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-14",
-    "checkedAtLabel": "14. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Satzungszuschuss, Bonusweg und private Erstattung haben eigene Voraussetzungen. Die Originalquellen zeigen die Grundlagen.",
     "items": [
       {"label": "Osteopathische Behandlung: Kosten und Dauer", "publisher": "Verband der Osteopathen Deutschland (VOD)", "href": "https://www.osteopathie.de/behandlung", "stand": "ohne Datum", "accessedAt": "14.10.2026", "note": "Preisorientierung des Verbands, keine Marktpreiserhebung"},
@@ -855,323 +851,316 @@ export const article = {
         "label": "AOK Baden-Württemberg: Satzung und Osteopathie",
         "publisher": "AOK Baden-Württemberg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/baden-wuerttemberg/pdf/Satzung.pdf",
-        "stand": "97. Satzungsänderung, 01.01.2026",
-        "accessedAt": "09.11.2026"
+        "stand": "98. Satzungsänderung, 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Bayern: Satzung und Osteopathie",
         "publisher": "AOK Bayern",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bayern/pdf/noindex/Satzung/satzung.pdf",
-        "stand": "Stand 27.02.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "72. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Bremen/Bremerhaven: Satzung und Osteopathie",
         "publisher": "AOK Bremen/Bremerhaven",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/2026/PDF/55._%C3%84nderung_der_Satzung_Stand_01.04.2026.pdf",
-        "stand": "55. Änderung vom 16.03.2026, Stand 01.04.2026",
-        "accessedAt": "09.11.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/bremen-bremerhaven/pdf/56._%C3%84nderung_der_Satzung_Stand_01.01.2027.pdf",
+        "stand": "56. Änderung vom 15.12.2026, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Hessen: Satzung und Osteopathie",
         "publisher": "AOK Hessen",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/satzung-kv.pdf",
-        "stand": "Lesefassung Stand 01.07.2026",
-        "accessedAt": "09.11.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/hessen/pdf/Satzung_AOK_Hessen_KV_5.___6._Nachtrag_01.01.2027.pdf",
+        "stand": "5. und 6. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Niedersachsen: Satzung und Osteopathie",
         "publisher": "AOK Niedersachsen",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/niedersachsen/pdf/Satzung_AOK_Niedersachsen.pdf",
-        "stand": "142. Änderung vom 10.03.2026",
-        "accessedAt": "09.11.2026"
+        "stand": "145. Änderung vom 06.10.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Nordost: Satzung und Osteopathie",
         "publisher": "AOK Nordost",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/aok-no-satzung-krankenkasse.pdf",
-        "stand": "52. Nachtrag, aktuell abgerufene Fassung",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordost/pdf/noindex/Satzung_Krankenkasse_53._Nachtrag_01.01.2027_Final.pdf",
+        "stand": "53. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK NordWest: Satzung und Osteopathie",
         "publisher": "AOK NordWest",
-        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf",
-        "stand": "41. Nachtrag, Stand 16.12.2025",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf",
+        "stand": "42. Nachtrag, Stand 15.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK PLUS: Satzung und Osteopathie",
         "publisher": "AOK PLUS",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/plus/pdf/satzung.pdf",
         "stand": "Fassung 17.09.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Rheinland/Hamburg: Satzung und Osteopathie",
         "publisher": "AOK Rheinland/Hamburg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf",
         "stand": "18. Nachtrag vom 07.07.2026, ab 01.07.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Rheinland-Pfalz/Saarland: Satzung und Osteopathie",
         "publisher": "AOK Rheinland-Pfalz/Saarland",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-pfalz-saarland/pdf/Satzung/Satzung.pdf",
         "stand": "Lesefassung, PDF vom 03.08.2026",
-        "accessedAt": "09.11.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "AOK Sachsen-Anhalt: Satzung und Osteopathie",
         "publisher": "AOK Sachsen-Anhalt",
         "href": "https://www.deine-gesundheitswelt.de/die-aok/satzung/satzung-der-aok-sachsen-anhalt-die-gesundheitskasse",
         "stand": "52. Änderung, Beschluss des Verwaltungsrates vom 16.12.2025",
-        "accessedAt": "09.11.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Audi BKK: Satzung und Osteopathie",
         "publisher": "Audi BKK",
-        "href": "https://www.audibkk.de/fileadmin/user_upload/Audi_BKK/Website/Quicklinks-Footer/UEber_uns/Bekanntmachungen/Satzungen/Satzung_KV_Audi_BKK_01.01.2023_Stand_20260819.pdf",
-        "stand": "19.08.2026, einschließlich 19. Nachtrag; aktuell auf der Satzungsseite verlinkt",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.audibkk.de/fileadmin/user_upload/Audi_BKK/Website/Quicklinks-Footer/UEber_uns/Bekanntmachungen/Satzungen/Satzung_KV_Audi_BKK_01.01.2023_Stand_20270101.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BAHN-BKK: Satzung und Osteopathie",
         "publisher": "BAHN-BKK",
-        "href": "https://www.bahn-bkk.de/die-bahn-bkk/satzung/satzung-der-bahn-bkk-artikel-i.html",
-        "stand": "Artikel I, direkter Abruf 07.10.2026; Artikel II listet als letzte Nachträge 112 bis 115, Nachträge 113 bis 115 gültig ab 01.01.2026. Keine separate Standangabe auf Artikel I gefunden.",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bahn-bkk.de/_Resources/Persistent/e78f3b37cf190f23226076f6ca5266f75bee1a47/Satzung%20der%20BAHN-BKK%20einschl.%20SN%20120_Stand%2001.01.2027.pdf",
+        "stand": "Nachtrag 120, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BARMER: Satzung und Osteopathie",
         "publisher": "BARMER",
-        "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "stand": "38. Nachtrag, Stand 21.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.barmer.de/resource/blob/1547746/ce1e5e702f03c2f49c271415db026723/barmer-satzungsnachtrag-41-barrierefrei-data.pdf",
+        "stand": "41. Nachtrag, gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BKK GILDEMEISTER SEIDENSTICKER: Satzung und Osteopathie",
         "publisher": "BKK GILDEMEISTER SEIDENSTICKER",
-        "href": "https://www.bkkgs.de/fileadmin/user_upload/Downloads/Bekanntmachung-Satzung/bkkgs-satzung-kv-stand-11-08-2026.pdf",
-        "stand": "11.08.2026; Satzungsseite zuletzt aktualisiert 17.09.2026 und verlinkt dieselbe Satzung",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bkkgs.de/fileadmin/user_upload/Downloads/Bekanntmachung-Satzung/bkkgs-satzung-kv-stand-01-01-2027.pdf",
+        "stand": "40. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BKK Linde: Satzung und Osteopathie",
         "publisher": "BKK Linde",
         "href": "https://media.bkk-linde.de/assets/12372/1767617761-bkk-linde_satzung_jan26-1.pdf",
-        "stand": "Stand Januar 2026; Originalfassung direkt gelesen",
-        "accessedAt": "07.10.2026"
-      },
-      {
-        "label": "BKK Pfalz: Satzung und Osteopathie",
-        "publisher": "BKK Pfalz",
-        "href": "https://www.bkkpfalz.de/sites/default/files/2025-01/Satzung%20Stand%20Januar%202025.pdf",
-        "stand": "01.01.2025; die aktuelle Satzungsseite verlinkt weiterhin diesen Stand. Letzter dort gelisteter Nachtrag Nr. 24 tritt am 01.01.2025 in Kraft und ändert Osteopathie nicht.",
-        "accessedAt": "07.10.2026"
+        "stand": "Stand Januar 2026, dazu Nachträge bis Nr. 17",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BKK ProVita: Satzung und Osteopathie",
         "publisher": "BKK ProVita",
-        "href": "https://bkk-provita.de/wp-content/uploads/2026/09/SATZUNG-BKK-PROVITA_KV-10.09.2026-neues-Design.pdf",
-        "stand": "10.09.2026, einschließlich 88. Satzungsnachtrag, PDF-Seite 1. Vorarbeit verwendet ältere Datei 11.08.2026.",
-        "accessedAt": "07.10.2026"
+        "href": "https://bkk-provita.de/wp-content/uploads/2026/12/SATZUNG-BKK-PROVITA_KV-01.01.2027-neues-Design-2.pdf",
+        "stand": "94. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BKK VerbundPlus: Satzung und Osteopathie",
         "publisher": "BKK VerbundPlus",
-        "href": "https://www.bkk-verbundplus.de/fileadmin/medien/2026_Dokumente/Satzung_Satzungsnachtrag/Satzung_inkl._10._Nachtrag_formatiert.pdf",
-        "stand": "10. Nachtrag, genehmigt 27.08.2026, Bekanntmachung 31.08.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bkk-verbundplus.de/fileadmin/medien/2027_Dokumente/Satzung_Satzungsnachtrag/Satzung_inkl._12._Nachtrag_formatiert.pdf",
+        "stand": "12. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BKK24: Satzung und Osteopathie",
         "publisher": "BKK24",
-        "href": "https://www.bkk24.de/fileadmin/user_upload/Inhalte/Bekanntmachungen/BKK24-Satzung_14.07.2026.pdf",
-        "stand": "Stand 14.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bkk24.de/fileadmin/user_upload/Inhalte/Bekanntmachungen/BKK24-Satzung_01.01.2027.pdf",
+        "stand": "47. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Continentale BKK: Satzung und Osteopathie",
         "publisher": "Continentale BKK",
-        "href": "https://www.continentale-bkk.de/fileadmin/Redakteur/Dokumente/7._Ueber_uns/Satzung/KV/KV-Satzung_inkl._21._Nachtrag.pdf",
-        "stand": "21. Nachtrag, Stand 29.12.2025, ab 01.01.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.continentale-bkk.de/fileadmin/Redakteur/Dokumente/7._Ueber_uns/Satzung/KV/KV-Satzung_inkl.22.Nachtrag.pdf",
+        "stand": "22. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "DAK-Gesundheit: Satzung und Osteopathie",
         "publisher": "DAK-Gesundheit",
         "href": "https://caas.content.dak.de/caas/v1/media/227064/data/a7fdcf5826965a284c8e25e049c6dfbf/satzung-der-dak-gesundheit-vom-01-07-2016-in-der-fassung-67-nachtrag-stand-01-09-2026.pdf",
-        "stand": "67. Nachtrag, Stand 01.09.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "67. Nachtrag, Stand 01.09.2026, dazu 68. bis 70. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Debeka BKK: Satzung und Osteopathie",
         "publisher": "Debeka BKK",
-        "href": "https://www.debeka-bkk.de/fileadmin/data_debekabkk/Dokumente/Unternehmen/Satzungen/Satzung_der_Debeka_BKK__48._Nachtrag__2025_07_01_.pdf",
-        "stand": "48. Nachtrag, Stand 01.07.2025, aktuell verlinkte Fassung",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.debeka-bkk.de/fileadmin/data_debekabkk/Dokumente/Unternehmen/Satzungen/Satzung_der_Debeka_BKK__49._Nachtrag__2026_12_22_.pdf",
+        "stand": "49. Nachtrag, Stand 22.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "energie-BKK: Satzung und Osteopathie",
         "publisher": "energie-BKK",
         "href": "https://www.energie-bkk.de/downloads/satzung_der_energie-bkk.pdf",
-        "stand": "18. Nachtrag, ab 18.08.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "19. Nachtrag, Stand 05.11.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "BKK firmus: Satzung und Osteopathie",
         "publisher": "BKK firmus",
-        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus__Stand_17.07.2026.pdf",
-        "stand": "Stand 17.07.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.bkk-firmus.de/fileadmin/user_upload/pdf/satzung/Satzung_der_BKK_firmus_01.01.2027.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Heimat Krankenkasse: Satzung und Osteopathie",
         "publisher": "Heimat Krankenkasse",
-        "href": "https://www.heimat-krankenkasse.de/fileadmin/user_upload/ueber_uns/satzung_geschaeftsberichte/Satzung_der_Heimat_Krankenkasse_Stand_2026-10_inkl._Anlagen.pdf",
-        "stand": "Nachträge 1 bis 88 und 90, Stand Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.heimat-krankenkasse.de/fileadmin/user_upload/ueber_uns/satzung_geschaeftsberichte/Satzung_der_Heimat_Krankenkasse_Stand_2027-01.pdf",
+        "stand": "92. Nachtrag, Stand Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "HEK: Satzung und Osteopathie",
         "publisher": "HEK",
-        "href": "https://www.hek.de/fileadmin/user_upload/data/Dokumente_Website/Satzung/satzung-fassung-117-nachtrag-hek_01.pdf",
-        "stand": "117. Nachtrag, Stand 07.09.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.hek.de/fileadmin/user_upload/data/Dokumente_Website/Satzung/satzung-fassung-118-nachtrag-hek.pdf",
+        "stand": "118. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "hkk: Satzung und Osteopathie",
         "publisher": "hkk",
-        "href": "https://assets.hkk.de/fileadmin/dateien/hkk.de/unternehmen/satzung/2026/satzung_incl._genehmigtem_90._und_91._nachtrag_20260527.pdf",
-        "stand": "90. und 91. Nachtrag, Stand 27.05.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://assets.hkk.de/fileadmin/dateien/hkk.de/unternehmen/satzung/2026/20261230_satzung_incl._genehmigtem_92._-_95._nachtrag.pdf",
+        "stand": "92. bis 95. Nachtrag, Stand 30.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "IKK classic: Satzung und Osteopathie",
         "publisher": "IKK classic",
-        "href": "https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf",
-        "stand": "Stand 01.08.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf",
+        "stand": "Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "IKK gesund plus: Satzung und Osteopathie",
         "publisher": "IKK gesund plus",
-        "href": "https://www.ikk-gesundplus.de/fileadmin/redaktion/ikk-gesundplus.de/dokumente/Satzungen/Sa20261001.pdf",
-        "stand": "Stand 01.10.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.ikk-gesundplus.de/fileadmin/redaktion/ikk-gesundplus.de/dokumente/Satzungen/Sa20270101.pdf",
+        "stand": "1. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "IKK Die Innovationskasse: Satzung und Osteopathie",
         "publisher": "IKK Die Innovationskasse",
-        "href": "https://www.die-ik.de/index.php?eID=dumpFile&t=f&f=24193&token=d8f99ad56dad8cc96c9a3c44da01dc8e22b0bc31",
-        "stand": "Stand 02.07.2026, ab 05.08.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.die-ik.de/ueber-uns/satzungen",
+        "stand": "133. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "KKH: Satzung und Osteopathie",
         "publisher": "KKH",
-        "href": "https://www.kkh.de/content/dam/kkh/dokumente/satzung/satzung-kkh-05-26.pdf",
-        "stand": "Stand Mai 2026, 99. Nachtrag vom 27.03.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.kkh.de/content/dam/kkh/dokumente/satzung/satzung-kkh-01-27.pdf",
+        "stand": "101. Nachtrag, Stand Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "KNAPPSCHAFT: Satzung und Osteopathie",
         "publisher": "KNAPPSCHAFT",
-        "href": "https://www.kbs.de/SharedDocs/Downloads/DE/Satzungen/KBS/Satzung_KBS_21_08_2026_bf.pdf?__blob=publicationFile",
-        "stand": "130. Nachtrag, Stand 21.08.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.kbs.de/SharedDocs/Downloads/DE/Satzungen/KBS/Satzung_KBS_17_12_2026_bf.pdf?__blob=publicationFile",
+        "stand": "135. Nachtrag, Stand 17.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
-        "label": "mkk: Satzung und Osteopathie",
+        "label": "mkk: Osteopathie, Leistungsseite",
         "publisher": "mkk",
-        "href": "https://www.meine-krankenkasse.de/fileadmin/Dokumente/Infothek/Ueber_die_mkk/satzung-mkk-januar-2026.pdf",
-        "stand": "38. Nachtrag, Genehmigungsbescheid 17.12.2025, Stand Januar 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.meine-krankenkasse.de/leistungen/unsere-leistungen/leistungen-von-a-bis-z/osteopathie",
+        "stand": "ohne Datum",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Mobil Krankenkasse: Satzung und Osteopathie",
         "publisher": "Mobil Krankenkasse",
-        "href": "https://mobil-krankenkasse.de/dam/jcr:a3a5e774-f11a-4137-abf1-9e0bace283bf/Satzung%20i.%20d.%20F.%20d.%20Nachtr%C3%A4ge%20Nr.%2037%20bis%20Nr.%2039_Stand%2001.01.2026.pdf",
-        "stand": "01.01.2026, Nachträge 37 bis 39",
-        "accessedAt": "07.10.2026"
+        "href": "https://mobil-krankenkasse.de/dam/jcr:db9f2ebd-575a-495e-88e1-810fe2f67358/Satzung%20i.%20d.%20F.%20d.%20Nachtr%C3%A4ge%20Nr.%2040%20und%20Nr.%2041_Stand%2001.01.2027.pdf",
+        "stand": "41. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "novitas bkk: Satzung und Osteopathie",
         "publisher": "novitas bkk",
         "href": "https://media.novitas-bkk.de/documents/2026-10/Satzung_novitas%20bkk_g%C3%BCltig%20ab%2017.10.2026.pdf",
-        "stand": "17.10.2026; § 13 Abs. 7 Satz 3 und Nr. 4 am 27.10.2026 erneut geprüft, Zuschuss und Voraussetzungen unverändert",
-        "accessedAt": "27.10.2026"
+        "stand": "Fassung ab 17.10.2026 mit 5. und 6. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Pronova BKK: Satzung und Osteopathie",
         "publisher": "Pronova BKK",
-        "href": "https://www.pronovabkk.de/media/pdf-downloads/pronova-bkk/satzung-der-pronova-bkk-stand-01-01-2026-inkl--35--bis-38--nachtrag.pdf",
-        "stand": "Stand 01.01.2026, Nachträge 35 bis 38",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.pronovabkk.de/media/pdf-downloads/pronova-bkk/satzung-der-pronova-bkk-stand-01-01-2027-inkl--40--und-41--nachtrag.pdf",
+        "stand": "41. Nachtrag, Stand 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "R+V BKK: Satzung und Osteopathie",
         "publisher": "R+V BKK",
         "href": "https://www.ruv-bkk.de/bekanntmachungen/S_RuV-BKK.pdf",
-        "stand": "Stand 27.08.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "46. Nachtrag, Stand 24.12.2026",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Salus BKK: Satzung und Osteopathie",
         "publisher": "Salus BKK",
         "href": "https://www.salus-bkk.de/fileadmin/user_upload/Dokumente/satzungen/Salus_BKK_Satzung_67_Nachtrag.pdf",
         "stand": "67. Nachtrag, Genehmigung 15.12.2025",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SBK: Satzung und Osteopathie",
         "publisher": "SBK",
-        "href": "https://www.sbk.org/fileadmin/user_upload/UK/03_Satzung/Krankenkasse/Satzung_SBK_vom_1.1.2026_Stand_19.3.2026_mit_1._SN.pdf",
-        "stand": "Stand 19.03.2026, einschließlich 1. Nachtrag",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.sbk.org/fileadmin/user_upload/UK/03_Satzung/Krankenkasse/Satzung_SBK_vom_1.1.2026_Stand_22.07.2026_mit_3._und_4._SN.pdf",
+        "stand": "3. und 4. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "TK: Satzung und Osteopathie",
         "publisher": "TK",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17.04.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, dazu 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "TUI BKK: Satzung und Osteopathie",
         "publisher": "TUI BKK",
-        "href": "https://www.tui-bkk.de/fileadmin/downloads/Satzung__TUI_BKK_idF_97._Nachtrag_.pdf",
-        "stand": "97. Nachtrag vom 19.08.2025, aktuell verlinkte Fassung",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tui-bkk.de/fileadmin/downloads/Satzung__TUI_BKK_idF_99._Nachtrag.pdf",
+        "stand": "99. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "VIACTIV: Satzung und Osteopathie",
         "publisher": "VIACTIV",
-        "href": "https://www.viactiv.de/download/satzung-vom-01-juli-2021-i-d-f-des-18-nachtrags",
-        "stand": "18. Nachtrag, gültig ab 01.01.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.viactiv.de/download/satzung-vom-01-07-2021-i-d-f-des-20-nachtrags",
+        "stand": "20. Nachtrag, gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "vivida bkk: Satzung und Osteopathie",
         "publisher": "vivida bkk",
-        "href": "https://www.vividabkk.de/fileadmin/user_upload/Privatkunden/vividabkk/Bekanntmachungen/PDF/VOST_Satzung_KVStand_251208.pdf",
-        "stand": "Stand 08.12.2025",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.vividabkk.de/fileadmin/user_upload/Privatkunden/vividabkk/Bekanntmachungen/Bekanntmachung_SN_34_261222.pdf",
+        "stand": "34. Nachtrag, gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "WMF BKK: Satzung und Osteopathie",
         "publisher": "WMF BKK",
         "href": "https://www.wmf-bkk.de/fileadmin/medien_2019/dateien/satzung/2026-01-07_Satzung_2.pdf",
         "stand": "39. Nachtrag, Stand 07.01.2026",
-        "accessedAt": "07.10.2026"
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 11: zusätzliche Satzungsleistungen",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__11.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "geltende Fassung",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Ambulante Zusatzversicherung und Naturheilverfahren",

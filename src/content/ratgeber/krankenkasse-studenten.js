@@ -299,8 +299,8 @@ export const article = {
         "label": "Satzungsgrundlage von Bonusprogrammen",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Versicherungspflicht im Studium",
@@ -334,8 +334,8 @@ export const article = {
         "label": "Beitragstabelle einschließlich Studenten",
         "publisher": "BKK firmus",
         "href": "https://www.bkk-firmus.de/leistungen/beitragssaetze/uebersicht-beitragssaetze",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Beiträge ab 01.01.2027, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Ende und mögliche Verlängerung des Studierendenbeitrags",
@@ -355,8 +355,8 @@ export const article = {
         "label": "Gesetzlicher Kassenwechsel",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Krankenkassenliste und Wählbarkeit",

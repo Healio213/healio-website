@@ -1,7 +1,8 @@
 /**
  * Welle C, Feld kasse_bonus. Recherche: 7. Oktober 2026.
  * Belege: hek-bonusprogramm-2026.belege.md. Nur zweckgebundene Zuschüsse.
- * Original: HEK 117. Nachtrag, Stand 07.09.2026; lokale Bonusdatei noch 116.
+ * Original: HEK 118. Nachtrag, in Kraft ab 01.01.2027; Bonusregeln gleich wie im 117. Nachtrag.
+ * Am 01.01.2027 auf 2027 umgestellt, die Adresse der Seite bleibt -2026.
  * 228 EUR erstmaliger vollständiger Vorsorgebonus, 250 EUR Gesundheitsbonus bedingt.
  * Stufen nicht addiert, keine allgemeine Zusatz-Nachreichfrist aus Satzung behauptet.
  * PZR-Sonderzeile nicht pauschal verdoppelt. Keine privaten Tarifleistungen zugesagt.
@@ -10,14 +11,16 @@ export const article = {
   "slug": "hek-bonusprogramm-2026",
   "kind": "ratgeber",
   "group": "kasse-bonus",
-  "metaTitle": "HEK-Bonusprogramm 2026: Zuschüsse und Nachweise | Healio",
-  "metaDescription": "HEK-Bonusprogramm 2026: Vorsorge- und Gesundheitszuschuss nach aktueller Satzung. Stufen, zwölfmonatiger Zeitraum und anerkannte Ausgaben erklärt.",
+  "metaTitle": "HEK-Bonusprogramm 2027: Zuschüsse und Nachweise | Healio",
+  "metaDescription": "HEK-Bonusprogramm 2027: Vorsorge- und Gesundheitszuschuss nach aktueller Satzung. Stufen, zwölfmonatiger Zeitraum und anerkannte Ausgaben erklärt.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "HEK-Bonusprogramm: Welche Zuschussstufe passt zu dir?",
-  "listTeaser": "Vorsorge, Sport und anerkannte Ausgaben nach dem aktuellen 117. Nachtrag prüfen.",
-  "headline": "HEK-Bonusprogramm 2026: Welche Zuschüsse kannst du nutzen?",
+  "listTeaser": "Vorsorge, Sport und anerkannte Ausgaben nach dem aktuellen 118. Nachtrag prüfen.",
+  "headline": "HEK-Bonusprogramm 2027: Welche Zuschüsse kannst du nutzen?",
   "author": "frank-steinfurt",
   "toc": "auto",
   "faqStyle": "accordion",
@@ -57,7 +60,7 @@ export const article = {
         },
         {
           "type": "paragraph",
-          "text": "Die aktuellen Regeln stehen in der Gesamtfassung des 117. Nachtrags mit Stand 7. September 2026. § 65a SGB V bildet den gesetzlichen Rahmen. Für deine Planung zählt, welche Voraussetzungen du persönlich nachweisen kannst und wofür der erreichte Zuschuss verwendet werden darf. Ein Betrag in einem Vergleich ist keine individuelle Bewilligung."
+          "text": "Die aktuellen Regeln stehen in der Gesamtfassung des 118. Nachtrags, gültig ab 1. Januar 2027. § 65a SGB V bildet den gesetzlichen Rahmen. Für deine Planung zählt, welche Voraussetzungen du persönlich nachweisen kannst und wofür der erreichte Zuschuss verwendet werden darf. Ein Betrag in einem Vergleich ist keine individuelle Bewilligung."
         },
         {
           "type": "paragraph",
@@ -105,7 +108,7 @@ export const article = {
               "Vier anerkannte Aktivmaßnahmen, darunter ein Präventionskurs, und eine Passivmaßnahme"
             ]
           ],
-          "note": "Quelle: HEK-Satzung, 117. Nachtrag, § 25a Abs. 2 und § 25b Abs. 2. Erwachsene ab 18 Jahren. Stufen innerhalb desselben Programms nicht addieren. Anerkannte Ausgaben und Nachweise bleiben nötig; keine Preise für Behandlungen oder Kurse."
+          "note": "Quelle: HEK-Satzung, 118. Nachtrag, § 25a Abs. 2 und § 25b Abs. 2. Erwachsene ab 18 Jahren. Stufen innerhalb desselben Programms nicht addieren. Anerkannte Ausgaben und Nachweise bleiben nötig; keine Preise für Behandlungen oder Kurse."
         },
         {
           "type": "paragraph",
@@ -296,30 +299,30 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Die aktuelle HEK-Satzung bestimmt Maßnahmen, Stufen und Verwendung. Allgemeine Vergleichsangaben ersetzen die Prüfung deiner Nachweise nicht.",
     "items": [
       {
         "label": "HEK: aktuelle Satzung und Nachträge",
         "publisher": "HEK",
         "href": "https://www.hek.de/service-footer-menu/unternehmen/ueber-uns/daten-und-fakten/satzung-der-hek/",
-        "stand": "aktueller Abruf 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "aktueller Abruf 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "HEK-Satzung: Vorsorge- und Gesundheitsbonus",
         "publisher": "HEK",
-        "href": "https://www.hek.de/fileadmin/user_upload/data/Dokumente_Website/Satzung/satzung-fassung-117-nachtrag-hek_01.pdf",
-        "stand": "117. Nachtrag, Stand 07.09.2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.hek.de/fileadmin/user_upload/data/Dokumente_Website/Satzung/satzung-fassung-118-nachtrag-hek.pdf",
+        "stand": "118. Nachtrag, gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "SGB V § 65a: Bonus für gesundheitsbewusstes Verhalten",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "geltende Fassung am 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Bonusprogramme: Aufwand und Fristen prüfen",
@@ -337,7 +340,7 @@ export const article = {
       }
     ]
   },
-  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den am 7. Oktober 2026 geprüften Quellen. Maßgeblich sind aktuelle Satzung, Teilnahmezeitraum, anerkannte Kosten und individuelle Prüfung der Nachweise."
+  "footnote": "Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den am 1. Januar 2027 geprüften Quellen. Maßgeblich sind aktuelle Satzung, Teilnahmezeitraum, anerkannte Kosten und individuelle Prüfung der Nachweise."
 };
 
 export default article;

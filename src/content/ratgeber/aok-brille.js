@@ -130,7 +130,7 @@ export const article = {
               "Versicherungsbeginn, konkrete Leistung und verbleibender Betrag"
             ]
           ],
-          "note": "Quellen: § 33 SGB V, § 61 SGB V, G-BA-Hilfsmittel-Richtlinie, AOK-Satzungen und Healio /ambulant. Abruf 07.10.2026. Keine privaten Brillenpreise angesetzt. Die regionalen Beispiele gelten ausschließlich unter den jeweiligen Voraussetzungen."
+          "note": "Quellen: § 33 SGB V, § 61 SGB V, G-BA-Hilfsmittel-Richtlinie, AOK-Satzungen und Healio /ambulant. Abruf 01.01.2027. Keine privaten Brillenpreise angesetzt. Die regionalen Beispiele gelten ausschließlich unter den jeweiligen Voraussetzungen."
         },
         {
           "type": "paragraph",
@@ -317,8 +317,8 @@ export const article = {
   ],
   "factNugget": "Healio ist ein unabhängiger Versicherungsmakler und verbindet Zusatzversicherungen mit dem Bonusprogramm der Krankenkasse. Der gesetzliche Brillenanspruch, ein zweckgebundener AOK-Bonuszuschuss und eine private Sehhilfenleistung sind verschiedene Kostenwege. Kläre medizinische Voraussetzungen, Vertragspartner und deine eigene regionale Satzung vor dem Kauf. Gestell, Zuzahlung und gewählte Extras sollten einzeln auf der Kostenübersicht stehen.",
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Originalquellen und Leistungsregeln für diesen Entwurf direkt gelesen. Eigene Rechenbeispiele sind ausdrücklich als Annahmen gekennzeichnet.",
     "items": [
       {
@@ -346,14 +346,14 @@ export const article = {
         "label": "Satzung und AOK-Vital+",
         "publisher": "AOK Rheinland/Hamburg",
         "href": "https://www.aok.de/pk/magazin/cms/fileadmin/pk/rheinland-hamburg/pdf/satzung.pdf",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": "18. Nachtrag vom 07.07.2026; Anhang 3 Nr. 6 und Nr. 6.6."
       },
       {
         "label": "Satzung: Brillenentspiegelung",
         "publisher": "AOK Sachsen-Anhalt",
         "href": "https://www.deine-gesundheitswelt.de/die-aok/satzung/satzung-der-aok-sachsen-anhalt-die-gesundheitskasse",
-        "accessedAt": "2026-10-07",
+        "accessedAt": "2027-01-01",
         "note": "Aktuelle Online-Satzung, 52. Änderung; § 11c."
       },
       {

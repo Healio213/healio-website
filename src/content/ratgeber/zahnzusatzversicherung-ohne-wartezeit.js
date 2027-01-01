@@ -268,7 +268,7 @@ export const article = {
             {
               icon: 'prevention',
               tone: 'lavender',
-              title: 'Zahnzusatzversicherung sofort 2026',
+              title: 'Zahnzusatzversicherung sofort',
               text: 'Staffel im ersten Jahr und Sofortbaustein für Angeratenes.',
               to: '/ratgeber/zahnzusatzversicherung-sofort-2026',
               linkLabel: 'Ratgeber lesen',

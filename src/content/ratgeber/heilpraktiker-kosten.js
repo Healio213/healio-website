@@ -55,6 +55,9 @@
  *     Akupunktur, Zuschuss doppelt, höchstens 200 EUR je Kalenderjahr;
  *     AOK NordWest § 8c (Stand 16.12.2025, Beleg aok-heilpraktiker.belege.md,
  *     Abruf 07.10.2026; am 21.10.2026 war aok.de in Wartung).
+ *   - Umstellung 01.01.2027: DAK 70. Nachtrag, BARMER 41. Nachtrag, AOK NordWest
+ *     42. Nachtrag und IKK classic Satzung Stand 01.01.2027 gelesen, Beträge
+ *     unverändert.
  *   - SDK AVB Teil II, Abschnitt II: "Es bestehen keine Wartezeiten."
  *   - IKK classic Satzung Stand 15.10.2026 (81. Nachtrag), § 34: Zuschuss in
  *     dreifacher Höhe, auch für Krankenzusatzversicherungen, ab 2027
@@ -188,7 +191,7 @@ export const article = {
             ['Barmer', 'Bonusprogramm: Zuschuss statt Auszahlung (§ 37 Abs. 3 mit Anlage Teil 4)', 'Osteopathie und Akupunktur als Leistung außerhalb der Kassenleistung. Heilpraktiker allgemein stehen nicht in der Liste', 'Zuschuss doppelt so hoch wie die Auszahlung, höchstens 200 EUR je Kalenderjahr (1.000 Bonuspunkte)'],
             ['AOK NordWest', 'Satzungsleistung Osteopathie (§ 8c)', 'Osteopathie mit ärztlicher Bescheinigung, auch bei Heilpraktikern mit der Osteopathie-Ausbildung, die die Satzung verlangt', 'bis 50 EUR je Behandlung, höchstens sechs im Kalenderjahr, aus einem gemeinsamen Topf von 500 EUR für mehrere Extras'],
           ],
-          note: 'Quellen: DAK-Gesundheit, Anlage zu § 25 der Satzung, Fassung 07/2026 (65. Nachtrag), Abruf 21.10.2026; BARMER, Satzung in der Fassung des 39. und 40. Nachtrags, Stand 15.10.2026, § 37 Abs. 3 und Anlage Teil 1 und 4, Abruf 21.10.2026; AOK NordWest, Satzung Stand 16.12.2025, § 8c und § 8 Abs. 3, Abruf 07.10.2026. Jede Kasse regelt das selbst, andere AOKs und Kassen haben eigene Regeln. Gezahlt wird nur gegen Rechnung und die geforderten Nachweise.',
+          note: 'Quellen: DAK-Gesundheit, Anlage zu § 25 der Satzung, Fassung 07/2026 mit 70. Nachtrag; BARMER, Satzung mit 41. Nachtrag, gültig ab 01.01.2027, § 37 Abs. 3 und Anlage Teil 1 und 4; AOK NordWest, Satzung Stand 15.12.2026, § 8c und § 8 Abs. 3. Abruf jeweils 01.01.2027. Jede Kasse regelt das selbst, andere AOKs und Kassen haben eigene Regeln. Gezahlt wird nur gegen Rechnung und die geforderten Nachweise.',
         },
         {
           type: 'paragraph',
@@ -237,7 +240,7 @@ export const article = {
             { text: '. Er zeigt Kriterien statt einer Rangliste und sagt ehrlich, was zu den Gesundheitsfragen im Antrag und zu bestehenden Beschwerden gehört. Was die vier Töpfe zusammen leisten und für wen sie passen, steht im ' },
             { text: 'Ratgeber zur ambulanten Zusatzversicherung', to: '/ratgeber/ambulante-zusatzversicherung' },
             { text: '. Tarife anderer Versicherer mit Quelle nebeneinander findest du im ' },
-            { text: 'Heilpraktiker Zusatzversicherung Vergleich 2026', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
+            { text: 'Heilpraktiker Zusatzversicherung Vergleich', to: '/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026' },
             { text: '.' },
           ],
         },
@@ -335,13 +338,13 @@ export const article = {
             ['Beitrag Ambulant 100 (31,64 EUR mal 12)', '379,68 EUR'],
             ['Erstattet wird höchstens der gezahlte Beitrag', '379,68 EUR'],
           ],
-          note: 'Zuschusswerte nach der Satzung der IKK classic in der Fassung des 81. Nachtrags, gültig ab 01.01.2027 (Zuschuss in dreifacher Höhe des Bonus, höchstens 500 EUR im Jahr und höchstens die nachgewiesenen Kosten). Beitrag nach der Beitragstabelle der SDK wie auf healio.de/ambulant, Stand 29.09.2026. Modellbeispiel, kein Versprechen: Was du erreichst, hängt von deinen Maßnahmen und Nachweisen ab.',
+          note: 'Zuschusswerte nach der Satzung der IKK classic, § 34 Abs. 8, Stand 01.01.2027 (Zuschuss in dreifacher Höhe des Bonus, höchstens 500 EUR im Jahr und höchstens die nachgewiesenen Kosten). Beitrag nach der Beitragstabelle der SDK wie auf healio.de/ambulant, Stand 29.09.2026. Modellbeispiel, kein Versprechen: Was du erreichst, hängt von deinen Maßnahmen und Nachweisen ab.',
         },
         {
           type: 'segments',
           segments: [
             { text: 'Zwei Dinge gehören ehrlich dazu. Der Zuschuss kommt erst nach dem Antrag im Folgejahr, den Beitrag zahlst du bis dahin selbst. Und bei der IKK classic ist der Zusatzbeitrag von 3,85 Prozent gegenzurechnen. Wie das Bonusprogramm im Detail funktioniert, steht im Ratgeber ' },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '. Für die Zusatzversicherung musst du die Kasse übrigens nicht wechseln: Der Tarif ist ein eigener Vertrag und läuft neben jeder gesetzlichen Kasse. Auch DAK und Barmer nennen die private Krankenzusatzversicherung in ihren Zuschusskatalogen (DAK Anlage zu § 25, Barmer Anlage zu § 37 Teil 4). Ob sie deinen Tarif anerkennen, entscheiden sie bei der Erstattung.' },
           ],
         },
@@ -383,7 +386,7 @@ export const article = {
       {
         "icon": "comparison",
         "tone": "mint",
-        "title": "Heilpraktiker Zusatzversicherung Vergleich 2026",
+        "title": "Heilpraktiker Zusatzversicherung Vergleich",
         "text": "Bekannte ambulante Tarife nebeneinander, jeder Wert mit Quelle.",
         "to": "/ratgeber/heilpraktiker-zusatzversicherung-vergleich-2026",
         "linkLabel": "Zum Vergleich"
@@ -563,7 +566,7 @@ export const article = {
       {
         "icon": "calculator",
         "tone": "butter",
-        "title": "IKK classic Bonusprogramm 2026",
+        "title": "IKK classic Bonusprogramm",
         "text": "Alle Positionen, der dreifache Zuschuss und wie er den Beitrag einer Zusatzversicherung tragen kann.",
         "to": "/ratgeber/ikk-classic-bonusprogramm-2026",
         "linkLabel": "Ratgeber lesen"
@@ -657,9 +660,9 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-21',
-    checkedAtLabel: '21. Oktober 2026',
-    intro: 'Die meisten Zahlen dieser Übersicht stammen aus den Einzelseiten dieses Bereichs, dort steht jeder Rechenweg mit Quelle. GebüH-Rahmen, Kassenbeispiele und Wartezeit haben wir am 21. Oktober 2026 direkt im Verzeichnis, in den Satzungen und in den Bedingungen nachgelesen.',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
+    intro: 'Die meisten Zahlen dieser Übersicht stammen aus den Einzelseiten dieses Bereichs, dort steht jeder Rechenweg mit Quelle. GebüH-Rahmen und Wartezeit haben wir am 21. Oktober 2026 direkt im Verzeichnis und in den Bedingungen nachgelesen, die Kassenbeispiele am 1. Januar 2027 in den Satzungen.',
     items: [
       {
         label: 'Allgemeine Versicherungsbedingungen für die Kranken-Zusatzversicherung, Teil II: Tarife AP5, AP7, AP9 und AP1 (1.753a/01.23)',
@@ -681,30 +684,37 @@ export const article = {
         label: 'Anlage zu § 25 der Satzung: Bonusprogramm und Katalog der Gesundheitsleistungen',
         publisher: 'DAK-Gesundheit',
         href: 'https://caas.content.dak.de/caas/v1/media/224230/data/b3363239bea3a9d0e92d2b5cb2110299/anlage-zu-25-der-satzung-dak-g-bonusprogramm-stand-25-07-2026.pdf',
-        stand: '07/2026, zuletzt geändert mit dem 65. Nachtrag',
-        accessedAt: '21.10.2026',
+        stand: '07/2026, dazu 70. Nachtrag vom 28.12.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung der BARMER, § 37 Bonus für gesundheitsbewusstes Verhalten und Anlage zu § 37',
         publisher: 'BARMER',
         href: 'https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf',
         stand: '15.10.2026, Fassung des 39. und 40. Nachtrags',
-        accessedAt: '21.10.2026',
+        accessedAt: '01.01.2027',
+      },
+      {
+        label: 'BARMER: 41. Nachtrag zur Satzung, Anlage zu § 37 Teil 4',
+        publisher: 'BARMER',
+        href: 'https://www.barmer.de/resource/blob/1547746/ce1e5e702f03c2f49c271415db026723/barmer-satzungsnachtrag-41-barrierefrei-data.pdf',
+        stand: 'gültig ab 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung der AOK NordWest, § 8c Osteopathie',
         publisher: 'AOK NordWest',
-        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/satzung.pdf',
-        stand: '16.12.2025',
-        accessedAt: '07.10.2026',
+        href: 'https://www.aok.de/pk/magazin/cms/fileadmin/pk/nordwest/pdf/Satzung_der_AOK_NordWest_Die_Gesundheitskasse.pdf',
+        stand: '15.12.2026, 42. Nachtrag',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Satzung der IKK classic, § 34 Bonus für gesundheitsbewusstes Verhalten',
         publisher: 'IKK classic',
-        href: 'https://cdn.ikk-classic.de/exporter/20152-satzung-kv-incl-sana-81-2026-10-15.pdf',
-        stand: '15.10.2026, 81. Nachtrag',
-        accessedAt: '21.10.2026',
-        note: 'Zuschuss in dreifacher Höhe, auch zum Beitrag einer Krankenzusatzversicherung',
+        href: 'https://cdn.ikk-classic.de/exporter/20401-satzung-kv-incl-sana-78-81-82-85-2027-01-01.pdf',
+        stand: '01.01.2027',
+        accessedAt: '01.01.2027',
+        note: 'Zuschuss in dreifacher Höhe, auch zum Beitrag einer Krankenzusatzversicherung, Grundlage des Bonusbeispiels',
       },
       {
         label: 'Zusatzversicherungen zur gesetzlichen Krankenversicherung: Sinnvoll oder nicht?',
@@ -746,14 +756,14 @@ export const article = {
         publisher: 'Techniker Krankenkasse (TK)',
         href: 'https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/alternative-medizin/osteopathie/zuzahlung-osteopathie-2001882',
         stand: '02.03.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Chirotherapie: Wir tragen die Kosten',
         publisher: 'DAK-Gesundheit',
         href: 'https://www.dak.de/dak/leistungen/alternative-heilmethoden/chirotherapie-wir-tragen-die-kosten_10722',
         stand: '01.10.2026',
-        accessedAt: '07.10.2026',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Osteopathische Behandlung: Kosten und Dauer',
@@ -762,14 +772,6 @@ export const article = {
         stand: 'ohne Datum',
         accessedAt: '07.10.2026',
         note: 'Preisorientierung des Verbands, keine Marktpreiserhebung',
-      },
-      {
-        label: 'Infoblatt zum IKK Bonus 2026',
-        publisher: 'IKK classic',
-        href: 'https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf',
-        stand: '04/2026',
-        accessedAt: '14.10.2026',
-        note: 'Zuschusswerte des Bonus-Beispiels',
       },
       {
         label: 'SGB V § 61 Zuzahlungen',
@@ -793,7 +795,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 7. und 21. Oktober 2026, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben zur Kassenleistung nach den genannten Quellen vom 1. Januar 2027, zu Tarifen nach dem Stand der Bedingungen. Maßgeblich sind immer dein Befund, die Entscheidung deiner Kasse und die Bedingungen des Versicherers.',
 };
 
 export default article;

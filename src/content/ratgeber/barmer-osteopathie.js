@@ -3,15 +3,19 @@
  * Belege: barmer-osteopathie.belege.md.
  * Gesundheits-, Säuglings- und Schwangerschaftsbezug: Sperrlisten-Kandidat für Google Ads/Analytics. Claude prüft vor Einbau.
  * Familienanspruch und zweckgebundener Bonus getrennt, keine pauschale Nichtleistung für sämtliche anderen Wege, keine erfundenen Preise und keine Wirkungsaussage.
+ * Umstellung 01.01.2027: 41. Nachtrag, § 28d Abs. 3 jetzt 400 EUR je Schwangerschaft,
+ * § 28a Abs. 4 (Säugling) weiter 200 EUR zusammen mit den Leistungen nach § 28d.
  */
 export const article = {
   "slug": "barmer-osteopathie",
   "kind": "ratgeber",
   "group": "ambulant",
-  "metaTitle": "Barmer Osteopathie: Wer bis 200 EUR bekommt | Healio",
-  "metaDescription": "Barmer Osteopathie: Schwangere und Babys im ersten Lebensjahr bekommen aus einem Topf bis 200 EUR. Sonst hilft der Bonuszuschuss beim Zusatzschutz.",
+  "metaTitle": "Barmer Osteopathie: Wer bis 400 EUR bekommt | Healio",
+  "metaDescription": "Barmer Osteopathie: Schwangere bekommen aus einem Topf bis 400 EUR, Babys im ersten Lebensjahr bis 200 EUR. Sonst hilft der Bonuszuschuss beim Zusatzschutz.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 6,
   "listTitle": "Barmer und Osteopathie: passende Erstattungswege",
   "listTeaser": "Die Barmer-Satzung sieht besondere Osteopathiewege für Säuglinge und während der Schwangerschaft vor; einen pauschalen Zuschuss für sämtliche Erwachsenen belegen diese Regeln nicht. Daneben kannst du einen zweckgebundenen Bonuszuschuss prüfen, für den eigene Teilnahme-, Nachweis- und Kostenbedingungen gelten.",
@@ -24,8 +28,8 @@ export const article = {
     "icon": "ambulant",
     "facts": [
       {
-        "value": "200 EUR",
-        "label": "Gemeinsamer Rahmen: Schwangerschaftsleistungen und Säuglingsweg"
+        "value": "400 EUR",
+        "label": "Gemeinsamer Rahmen je Schwangerschaft, für dein Baby bis 200 EUR"
       },
       {
         "value": "1. Geburtstag",
@@ -79,7 +83,7 @@ export const article = {
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§ 28d Abs. 1 Nr. 10 nennt osteopathische Leistungen während der Schwangerschaft und verweist auf die Verordnungs- und Qualifikationsregeln des § 28a. Zusätzlich gelten die dortigen medizinischen Voraussetzungen: kein bereits bestehender Anspruch nach den Mutterschafts-Richtlinien und ein entsprechender gesundheitlicher oder einzelfallbezogener Untersuchungsanlass. Schwangerschaft allein ist keine pauschale Erstattung für jede selbst gewählte Anwendung."
+          "text": "§ 28d Abs. 1 Nr. 11 nennt osteopathische Leistungen während der Schwangerschaft und verweist auf die Verordnungs- und Qualifikationsregeln des § 28a. Zusätzlich gelten die dortigen medizinischen Voraussetzungen: kein bereits bestehender Anspruch nach den Mutterschafts-Richtlinien und ein entsprechender gesundheitlicher oder einzelfallbezogener Untersuchungsanlass. Schwangerschaft allein ist keine pauschale Erstattung für jede selbst gewählte Anwendung."
         },
         {
           "type": "paragraph",
@@ -94,7 +98,7 @@ export const article = {
         {
           "type": "table",
           "mobile": "cards",
-          "caption": "Osteopathie-Kostenwege bei Barmer, Stand 7. Oktober 2026",
+          "caption": "Osteopathie-Kostenwege bei Barmer, Stand 1. Januar 2027",
           "head": [
             "Weg",
             "Grenze oder Kostenbasis",
@@ -108,7 +112,7 @@ export const article = {
             ],
             [
               "Schwangerschaft, § 28d",
-              "Gemeinsam höchstens 200 EUR je Schwangerschaft für erfasste Familienleistungen",
+              "Gemeinsam höchstens 400 EUR je Schwangerschaft für erfasste Familienleistungen",
               "Medizinische Voraussetzungen, Nachweise und gemeinsame Anrechnung"
             ],
             [
@@ -127,11 +131,11 @@ export const article = {
               "Tatsächlichen Preis vor dem Termin erfragen"
             ]
           ],
-          "note": "Quelle: Barmer-Satzung, 38. Nachtrag, Stand 21.07.2026, §§ 28a/28d/37 und Anlage; private Einordnung nach https://healio.de/ambulant. Keine Praxispreise und keine Addition zweier eigenständiger 200-EUR-Töpfe."
+          "note": "Quelle: Barmer-Satzung mit 41. Nachtrag, gültig ab 01.01.2027, §§ 28a/28d/37 und Anlage; private Einordnung nach https://healio.de/ambulant. Keine Praxispreise. Die beiden Beträge werden nicht addiert."
         },
         {
           "type": "paragraph",
-          "text": "Die Grenze von 200 EUR wird nicht für Schwangerschaft und Säugling jeweils neu als eigener Osteopathiebetrag zugesagt. Ebenso darf eine geplante Sitzung nicht schon mit einer ungeprüften Bonusleistung verrechnet werden. Bitte die Barmer um eine konkrete Einordnung deiner Rechnung und bisheriger Erstattungen. Halte Praxispreis, bestätigten Kassenanteil und verbleibende Kosten als getrennte Positionen fest."
+          "text": "Für die Schwangerschaft stehen seit Januar 2027 bis 400 EUR bereit. Für die Osteopathie deines Babys zählt, was du in der Schwangerschaft schon bekommen hast: Zusammen dürfen es dann höchstens 200 EUR sein. Hast du diese 200 EUR bereits genutzt, bleibt für dein Baby nichts übrig. Ebenso darf eine geplante Sitzung nicht schon mit einer ungeprüften Bonusleistung verrechnet werden. Bitte die Barmer um eine konkrete Einordnung deiner Rechnung und bisheriger Erstattungen. Halte Praxispreis, bestätigten Kassenanteil und verbleibende Kosten als getrennte Positionen fest."
         }
       ]
     },
@@ -267,8 +271,8 @@ export const article = {
       "answer": "Die beschriebenen direkten Satzungswege gelten für Säuglinge und während der Schwangerschaft unter ihren Voraussetzungen. Daraus folgt kein allgemeiner Zuschuss für alle Erwachsenen. Ein zweckgebundener Bonus- oder besonderer Vertragsweg ist gesondert zu prüfen."
     },
     {
-      "question": "Sind die 200 EUR ein eigener Osteopathietopf?",
-      "answer": "Die Familienregel arbeitet mit einem gemeinsamen Rahmen. Bereits erfasste Schwangerschaftsleistungen beeinflussen den Säuglingsweg. Plane nicht mit zwei eigenständigen Zusatzbeträgen und kläre den noch verfügbaren Rahmen bei der Barmer."
+      "question": "Sind die 400 EUR ein eigener Osteopathietopf?",
+      "answer": "Nein. Aus den 400 EUR je Schwangerschaft zahlt die Barmer auch Tests, Zahnreinigung, Partnerkurs und Rufbereitschaft. Für dein Baby sind es höchstens 200 EUR, und bereits erfasste Schwangerschaftsleistungen beeinflussen den Säuglingsweg. Plane nicht mit zwei eigenen Beträgen und kläre den noch verfügbaren Rahmen bei der Barmer."
     },
     {
       "question": "Brauche ich ein Privatrezept?",
@@ -300,23 +304,30 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Familien-Satzungswege und zweckgebundenen Bonus anhand des aktuellen Originals getrennt geprüft; private Aussage nur nach aktueller Produktseite. Keine erfundenen Preise und keine Therapieempfehlung.",
     "items": [
       {
         "label": "Barmer: Familienleistungen und zweckgebundener Bonus",
         "publisher": "Barmer",
         "href": "https://www.barmer.de/resource/blob/1022552/b2c26cec88be1e70caad268f9961fd09/barmer-satzung-der-barmer-barrierefrei-19-data.pdf",
-        "stand": "38. Nachtrag, Stand 21.07.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "39. und 40. Nachtrag, Stand 15.10.2026",
+        "accessedAt": "01.01.2027"
+      },
+      {
+        "label": "Barmer: 41. Nachtrag zur Satzung, § 28d",
+        "publisher": "Barmer",
+        "href": "https://www.barmer.de/resource/blob/1547746/ce1e5e702f03c2f49c271415db026723/barmer-satzungsnachtrag-41-barrierefrei-data.pdf",
+        "stand": "gültig ab 01.01.2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Zusätzliche Satzungsleistungen, § 11 Abs. 6 SGB V",
         "publisher": "Gesetze im Internet, BMJV",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__11.html",
-        "stand": "Geltende Fassung am 07.10.2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Geltende Fassung",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Ambulante Ergänzung: Naturheilverfahren",

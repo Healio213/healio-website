@@ -227,7 +227,7 @@ export const article = {
               "linkLabel": "Ratgeber lesen"
             },
             {
-              "title": "DAK AktivBonus 2026",
+              "title": "DAK AktivBonus 2027",
               "text": "Punkte und zweckgebundene Zuschüsse nach Satzung.",
               "to": "/ratgeber/dak-bonusprogramm-2026",
               "icon": "document",
@@ -324,15 +324,15 @@ export const article = {
         "label": "§ 65a Bonusbedingungen",
         "publisher": "Gesetze im Internet",
         "href": "https://www.gesetze-im-internet.de/sgb_5/__65a.html",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Beitragssätze BKK firmus",
         "publisher": "BKK firmus",
         "href": "https://www.bkk-firmus.de/leistungen/beitragssaetze/uebersicht-beitragssaetze",
-        "stand": "Abruf 7. Oktober 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Beiträge ab 01.01.2027, Abruf 1. Januar 2027",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Abweichende Eigenangabe zum Öffnungsgebiet",

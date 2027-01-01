@@ -1,5 +1,5 @@
 /**
- * Ratgeberartikel AOK Bonusprogramm 2026. Organischer Ratgeber, keine
+ * Ratgeberartikel AOK Bonusprogramm 2027 (Adresse bleibt -2026). Organischer Ratgeber, keine
  * bezahlte Werbung: Die Seite soll über die Google-Suche gefunden und in
  * KI-Antworten zitiert werden. Kein interner Button (internalCta), weil nur
  * die drei Artikel aus INTERNAL_BUTTONS in scripts/check-ratgeber-contract.mjs
@@ -24,7 +24,17 @@
  * Dokumenten steht (BW, Hessen, Nordost, RPS, Sachsen-Anhalt), sagt der Text
  * das und verweist auf die aktuelle Fassung.
  *
- * Stand des Artikels: 05.10.2026.
+ * Umstellung auf das Bonusjahr 2027 am 01.01.2027, Belege in
+ * GKV-Vergleichskampagne/claude-research/bonus-2027/aok-<kasse>/befund.md:
+ * Bayern 72. Nachtrag, Bremen/Bremerhaven 56. Änderung, BW 98. Änderung,
+ * Hessen 5. und 6. Nachtrag, Niedersachsen 145. Änderung mit
+ * Ausführungsbestimmungen ab 01.01.2027, Nordost 53. Nachtrag, NordWest 42.
+ * Nachtrag, PLUS 17.09.2026, Rheinland/Hamburg 18. Nachtrag, RPS Satzung
+ * 29.07.2026, Sachsen-Anhalt 52. Änderung. Alle Beträge sind gleich geblieben.
+ * Neu: BW streicht den Ausschluss des Wahltarifs (§ 8a Abs. 2, § 17d),
+ * Niedersachsen zahlt auch für Baby- und Kinderschwimmkurse (Ziff. 2.1.14).
+ *
+ * Stand des Artikels: 01.01.2027.
  *
  * Suchbegriffe (Semrush DE, 05.10.2026, Suchen im Monat): aok bonusprogramm
  * 6.600; bonusprogramm aok 2.400; bonusprogramm der aok 1.300; aok bayern
@@ -75,9 +85,9 @@ export const article = {
   slug: 'aok-bonusprogramm-2026',
   kind: 'ratgeber',
 
-  metaTitle: 'AOK Bonusprogramm 2026: alle 11 AOKs im Vergleich | Healio',
+  metaTitle: 'AOK Bonusprogramm 2027: alle 11 AOKs im Vergleich | Healio',
   metaDescription:
-    'AOK Bonus 2026: Jede der elf AOKs hat ein eigenes Programm. Beträge, Bonusheft, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann.',
+    'AOK Bonus 2027: Jede der elf AOKs hat ein eigenes Programm. Beträge, Bonusheft, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann.',
 
   publishedAt: '2026-10-05',
   publishedAtLabel: '5. Oktober 2026',
@@ -85,14 +95,14 @@ export const article = {
   updatedAtLabel: "1. Januar 2027",
   readingTimeMinutes: 18,
 
-  listTitle: 'AOK Bonusprogramm 2026: alle elf AOKs mit Beträgen, Bonusheft und Fristen',
+  listTitle: 'AOK Bonusprogramm 2027: alle elf AOKs mit Beträgen, Bonusheft und Fristen',
   listTeaser:
     'Welche AOK für dich zuständig ist, was sie je Maßnahme zahlt, bis wann du einreichst und wo der Bonus als Zuschuss in eine Zusatzversicherung fließen kann.',
 
   headline:
-    'AOK Bonusprogramm 2026: alle elf AOKs, ihre Beträge, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann',
+    'AOK Bonusprogramm 2027: alle elf AOKs, ihre Beträge, Fristen und wo der Bonus eine Zusatzversicherung mitfinanzieren kann',
   lead:
-    'Ein einheitliches AOK-Bonusprogramm gibt es nicht. Hinter dem Namen AOK stehen elf regionale Krankenkassen, und jede hat 2026 ein eigenes Bonusprogramm mit eigenen Beträgen, Fristen und Nachweiswegen; welches für dich gilt, hängt davon ab, bei welcher AOK du versichert bist. Neun AOKs zahlen den Bonus als Geld, nur die AOK PLUS (Sachsen, Thüringen) und die AOK Rheinland/Hamburg (Rheinland, Hamburg) bieten wahlweise einen zweckgebundenen Zuschuss, der laut ihren Bonusregeln auch private Zusatzversicherungen umfassen kann. Wie viel zusammenkommt, hängt von deinen Maßnahmen und deiner AOK ab.',
+    'Ein einheitliches AOK-Bonusprogramm gibt es nicht. Hinter dem Namen AOK stehen elf regionale Krankenkassen, und jede hat 2027 ein eigenes Bonusprogramm mit eigenen Beträgen, Fristen und Nachweiswegen; welches für dich gilt, hängt davon ab, bei welcher AOK du versichert bist. Neun AOKs zahlen den Bonus als Geld, nur die AOK PLUS (Sachsen, Thüringen) und die AOK Rheinland/Hamburg (Rheinland, Hamburg) bieten wahlweise einen zweckgebundenen Zuschuss, der laut ihren Bonusregeln auch private Zusatzversicherungen umfassen kann. Wie viel zusammenkommt, hängt von deinen Maßnahmen und deiner AOK ab.',
 
   sections: [
     {
@@ -116,14 +126,14 @@ export const article = {
             },
             {
               lead: 'Gleiche Maßnahmen, sehr unterschiedliche Beträge.',
-              text: 'Für zwei Zahnarzttermine, Check-up, Impfung, Sport und einen Präventionskurs ergeben die Bonusregeln 2026 zwischen 20 EUR (Rheinland-Pfalz/Saarland) und 100 EUR Zuschuss (Rheinland/Hamburg). Das sind Beispielwerte, die Höhe hängt von deinen Maßnahmen und deiner AOK ab.',
+              text: 'Für zwei Zahnarzttermine, Check-up, Impfung, Sport und einen Präventionskurs ergeben die Bonusregeln 2027 zwischen 20 EUR (Rheinland-Pfalz/Saarland) und 100 EUR Zuschuss (Rheinland/Hamburg). Das sind Beispielwerte, die Höhe hängt von deinen Maßnahmen und deiner AOK ab.',
             },
             {
-              lead: 'Fristen von Februar bis Dezember 2027.',
-              text: 'Die AOK Baden-Württemberg will die Nachweise für 2026 bis 28.02.2027, die meisten AOKs bis 31.03.2027, Niedersachsen und Sachsen-Anhalt bis 30.06.2027, Rheinland/Hamburg bis 31.12.2027.',
+              lead: 'Fristen von Februar bis Dezember 2028.',
+              text: 'Die AOK Baden-Württemberg will die Nachweise für 2027 bis 28.02.2028, die meisten AOKs bis 31.03.2028, Niedersachsen und Sachsen-Anhalt bis 30.06.2028, Rheinland/Hamburg bis 31.12.2028. Für Maßnahmen aus 2026 enden dieselben Fristen ein Jahr früher, bei der AOK Baden-Württemberg also schon am 28.02.2027.',
             },
             {
-              lead: 'Ein Prämienprogramm mit Sachprämien gibt es 2026 nicht.',
+              lead: 'Ein Prämienprogramm mit Sachprämien gibt es 2027 nicht.',
               text: 'Das frühere Prämienprogramm der AOK Bayern endete laut Satzung zum 31.12.2024.',
             },
           ],
@@ -164,11 +174,11 @@ export const article = {
     },
     {
       id: 'ueberblick',
-      heading: 'AOK-Bonusprogramme 2026 im Überblick',
+      heading: 'AOK-Bonusprogramme 2027 im Überblick',
       blocks: [
         {
           type: 'table',
-          caption: 'Die elf AOK-Bonusprogramme 2026',
+          caption: 'Die elf AOK-Bonusprogramme 2027',
           head: ['AOK', 'Region', 'Programm', 'Auszahlung', 'Zuschuss für private Zusatzversicherung'],
           rows: [
             ['AOK Baden-Württemberg', 'Baden-Württemberg', 'AOK-Bonusprogramm', 'Geld, Eurobeträge je Maßnahme', 'nein'],
@@ -192,15 +202,15 @@ export const article = {
     },
     {
       id: 'hoehe',
-      heading: 'Wie viel Bonus zahlt die AOK 2026?',
+      heading: 'Wie viel Bonus zahlt die AOK 2027?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Das hängt von deiner AOK und deinen Maßnahmen ab. Zum Vergleich ist für alle elf AOKs derselbe Beispielkorb einer 38-jährigen Versicherten nach den Bonusregeln 2026 durchgerechnet: zwei Zahnarzttermine, ein Check-up, eine Impfung, eine Mitgliedschaft in Sportverein oder Studio und ein Präventionskurs. Jede AOK zahlt davon nur, was ihr Katalog vorsieht; Sport zählt nur dort, wo keine nachgewiesene Trainingshäufigkeit verlangt wird.',
+          text: 'Das hängt von deiner AOK und deinen Maßnahmen ab. Zum Vergleich ist für alle elf AOKs derselbe Beispielkorb einer 38-jährigen Versicherten nach den Bonusregeln 2027 durchgerechnet: zwei Zahnarzttermine, ein Check-up, eine Impfung, eine Mitgliedschaft in Sportverein oder Studio und ein Präventionskurs. Jede AOK zahlt davon nur, was ihr Katalog vorsieht; Sport zählt nur dort, wo keine nachgewiesene Trainingshäufigkeit verlangt wird.',
         },
         {
           type: 'table',
-          caption: 'Beispielkorb 2026 je AOK',
+          caption: 'Beispielkorb 2027 je AOK',
           head: ['AOK', 'Beispielwert', 'Was davon zählt'],
           rows: [
             ['AOK Rheinland/Hamburg', '90 EUR Geld (Fit+) oder 100 EUR Zuschuss (Vital+)', 'zwei Zahntermine, Check-up, Impfung, Kurs; Sport nur mit Trainingshäufigkeit'],
@@ -233,7 +243,7 @@ export const article = {
         },
         {
           type: 'table',
-          caption: 'Nachweiswege der elf AOKs 2026',
+          caption: 'Nachweiswege der elf AOKs 2027',
           head: ['AOK', 'So weist du deine Maßnahmen nach'],
           rows: [
             ['AOK Baden-Württemberg', 'digital im AOK-Bonusprogramm der Kasse oder mit ausgefüllten Maßnahmencoupons; vor dem 15. Geburtstag nur analog'],
@@ -245,7 +255,7 @@ export const article = {
             ['AOK NordWest', 'Nachweisformular der AOK mit Bestätigung von Praxis, Kursleitung, Verein oder Studio'],
             ['AOK PLUS', 'Bonusheft oder elektronisch; Fitnesstracking und Gesundheitsziele über die App der Kasse; Zuschuss gegen Rechnung und Zahlungsbeleg'],
             ['AOK Rheinland/Hamburg', 'Bestätigung der Leistungserbringer oder Scheckbogen der AOK, daneben die App; Zuschuss gegen Zahlungsbeleg'],
-            ['AOK Rheinland-Pfalz/Saarland', 'Bonusheft, Foto-Coupon 2026 oder elektronisch; Fitnesstracker über die App Meine AOK; Kinder unter 15 sammeln beim Stammversicherten mit'],
+            ['AOK Rheinland-Pfalz/Saarland', 'Bonusheft, Foto-Coupon oder elektronisch; Fitnesstracker über die App Meine AOK; Kinder unter 15 sammeln beim Stammversicherten mit'],
             ['AOK Sachsen-Anhalt', 'gedrucktes Bonusheft aus dem Kundencenter oder über das Servicetelefon, daneben Nachweise der Leistung; keine App und kein Heft zum Herunterladen'],
           ],
         },
@@ -261,7 +271,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Viele suchen noch nach dem AOK-Prämienprogramm. Für 2026 sehen die Bonusregeln der elf AOKs keine Sachprämien und keinen Prämienshop vor. Es gibt Geld und bei zwei AOKs wahlweise einen zweckgebundenen Zuschuss. Drei Fälle, die oft für Verwirrung sorgen:',
+          text: 'Viele suchen noch nach dem AOK-Prämienprogramm. Für 2027 sehen die Bonusregeln der elf AOKs keine Sachprämien und keinen Prämienshop vor. Es gibt Geld und bei zwei AOKs wahlweise einen zweckgebundenen Zuschuss. Drei Fälle, die oft für Verwirrung sorgen:',
         },
         {
           type: 'list',
@@ -272,17 +282,17 @@ export const article = {
             },
             {
               lead: 'AOK Baden-Württemberg:',
-              text: 'Das frühere Prämienprogramm ProFit ist ausgelaufen und existiert 2026 nicht mehr.',
+              text: 'Das frühere Prämienprogramm ProFit ist ausgelaufen und existiert nicht mehr.',
             },
             {
               lead: 'AOK NordWest:',
-              text: 'Unterlagen mit Prämienpunkten und Familienbonus stammen aus einer alten Fassung mit Stand 2018 und sind abgeschafft. Für 2026 gilt die Geldprämie nach Anhang 3 der Satzung.',
+              text: 'Unterlagen mit Prämienpunkten und Familienbonus stammen aus einer alten Fassung mit Stand 2018 und sind abgeschafft. Für 2027 gilt die Geldprämie nach Anhang 3 der Satzung.',
             },
           ],
         },
         {
           type: 'paragraph',
-          text: 'Nicht verwechseln solltest du das Bonusprogramm mit Wahltarifen, bei denen die Kasse eine Prämie gegen einen Selbstbehalt zahlt, etwa AOK PLUS aktiv. Solche Tarife haben teils eine Bindung von drei Jahren und schließen bei einigen AOKs das Bonusprogramm aus, so bei der AOK PLUS, der AOK Baden-Württemberg, der AOK Hessen und der AOK Sachsen-Anhalt.',
+          text: 'Nicht verwechseln solltest du das Bonusprogramm mit Wahltarifen, bei denen die Kasse eine Prämie gegen einen Selbstbehalt zahlt, etwa AOK PLUS aktiv. Solche Tarife haben teils eine Bindung von drei Jahren und schließen bei einigen AOKs das Bonusprogramm aus, so bei der AOK PLUS, der AOK Hessen und der AOK Sachsen-Anhalt.',
         },
       ],
     },
@@ -321,7 +331,7 @@ export const article = {
             {
               text: 'Wenn du den Bonus gezielt für eine Zusatzversicherung nutzen willst, lohnt der Blick über die AOK hinaus. Andere Kassen geben für vergleichbare Maßnahmen einen zweckgebundenen Zuschuss, der ausdrücklich den Beitrag einer Zusatzversicherung tragen kann. Die IKK classic etwa zahlt ihn in dreifacher Höhe des Geldbonus, höchstens bis zu den selbst nachgewiesenen Kosten; die Einzelheiten stehen im Ratgeber ',
             },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm 2027', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: '. Welche Kasse für deine Maßnahmen am meisten bringt, vergleichst du quellenbelegt auf ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: '.' },
@@ -352,7 +362,7 @@ export const article = {
     },
     {
       id: 'aok-bayern',
-      heading: 'AOK Bayern Bonusprogramm 2026: Punkte, Beträge und Frist',
+      heading: 'AOK Bayern Bonusprogramm 2027: Punkte, Beträge und Frist',
       blocks: [
         {
           type: 'paragraph',
@@ -381,13 +391,13 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Einen allgemeinen Präventionskurs bonifiziert die AOK Bayern nicht, nur den Rauchentwöhnungs- und den Erste-Hilfe-Kurs. Nachweise für 2026 reichst du bis 31.03.2027 ein. Für zwei Zahnarzttermine, Check-up, eine Impfung und eine Mitgliedschaft kommen 25 EUR zusammen; wie viel es bei dir wird, hängt von deinen Maßnahmen ab. Professionelle Zahnreinigung zahlt die AOK Bayern als eigene Satzungsleistung mit eigenen Grenzen, das ist kein Bonus.',
+          text: 'Einen allgemeinen Präventionskurs bonifiziert die AOK Bayern nicht, nur den Rauchentwöhnungs- und den Erste-Hilfe-Kurs. Nachweise für 2027 reichst du bis 31.03.2028 ein, die für 2026 bis 31.03.2027. Für zwei Zahnarzttermine, Check-up, eine Impfung und eine Mitgliedschaft kommen 25 EUR zusammen; wie viel es bei dir wird, hängt von deinen Maßnahmen ab. Professionelle Zahnreinigung zahlt die AOK Bayern als eigene Satzungsleistung mit eigenen Grenzen, das ist kein Bonus.',
         },
       ],
     },
     {
       id: 'aok-plus',
-      heading: 'AOK PLUS Bonusprogramm 2026: Geldbonus oder doppelter Zuschuss',
+      heading: 'AOK PLUS Bonusprogramm 2027: Geldbonus oder doppelter Zuschuss',
       blocks: [
         {
           type: 'paragraph',
@@ -420,13 +430,13 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Frist für Nachweise und Belege ist der 31.03.2027. Für zwei Zahnarzttermine, Check-up, eine Impfung und eine Mitgliedschaft ergeben sich 2.500 Punkte, also 25 EUR Geld oder bis zu 50 EUR Zuschuss. Einen allgemeinen Präventionskurs bonifiziert die AOK PLUS nicht. Wer den Wahltarif AOK PLUS aktiv mit Selbstbehalt hat, kann am Bonusprogramm nicht teilnehmen.',
+          text: 'Frist für Nachweise und Belege aus 2027 ist der 31.03.2028, für die aus 2026 der 31.03.2027. Für zwei Zahnarzttermine, Check-up, eine Impfung und eine Mitgliedschaft ergeben sich 2.500 Punkte, also 25 EUR Geld oder bis zu 50 EUR Zuschuss. Einen allgemeinen Präventionskurs bonifiziert die AOK PLUS nicht. Wer den Wahltarif AOK PLUS aktiv mit Selbstbehalt hat, kann am Bonusprogramm nicht teilnehmen.',
         },
       ],
     },
     {
       id: 'aok-bw',
-      heading: 'AOK Baden-Württemberg (AOK BW) Bonusprogramm 2026: was es je Maßnahme gibt',
+      heading: 'AOK Baden-Württemberg (AOK BW) Bonusprogramm 2027: was es je Maßnahme gibt',
       blocks: [
         {
           type: 'paragraph',
@@ -459,17 +469,17 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Einen allgemeinen Präventionskurs bonifiziert die AOK Baden-Württemberg nicht. Die Kasse wirbt mit bis zu 225 EUR; das ist die Summe der ganzen Erwachsenentabelle einschließlich dreier Mutterpass-Untersuchungen. Für zwei Zahnarzttermine, Check-up und eine Impfung kommen 30 EUR zusammen, Sport zählt nur mit bestätigter Regelmäßigkeit. Wichtig ist die frühe Frist: Nachweise für 2026 müssen bis 28.02.2027 bei der Kasse sein.',
+          text: 'Einen allgemeinen Präventionskurs bonifiziert die AOK Baden-Württemberg nicht. Die Kasse wirbt mit bis zu 225 EUR; das ist die Summe der ganzen Erwachsenentabelle einschließlich dreier Mutterpass-Untersuchungen. Für zwei Zahnarzttermine, Check-up und eine Impfung kommen 30 EUR zusammen, Sport zählt nur mit bestätigter Regelmäßigkeit. Wichtig ist die frühe Frist: Nachweise für 2027 müssen bis 28.02.2028 bei der Kasse sein, die für 2026 schon bis 28.02.2027.',
         },
         {
           type: 'paragraph',
-          text: 'Teilnehmen kannst du per Einschreibung, vor dem 15. Geburtstag nur analog mit Einverständnis der gesetzlichen Vertretung. Wer den Wahltarif Selbstbehalt mit Gesundheitsbonus gewählt hat, ist vom Bonusprogramm ausgeschlossen. Der Katalog steht in Ausführungsbestimmungen des Vorstandes (Stand Mai 2025), die die Kasse ohne Satzungsänderung anpassen kann; maßgeblich ist die jeweils aktuelle Fassung.',
+          text: 'Teilnehmen kannst du per Einschreibung, vor dem 15. Geburtstag nur analog mit Einverständnis der gesetzlichen Vertretung. Den Wahltarif Selbstbehalt mit Gesundheitsbonus, der das Bonusprogramm bis Ende 2026 ausschloss, gibt es nicht mehr. Der Katalog steht in Ausführungsbestimmungen des Vorstandes (Stand Mai 2025), die die Kasse ohne Satzungsänderung anpassen kann; maßgeblich ist die jeweils aktuelle Fassung.',
         },
       ],
     },
     {
       id: 'aok-niedersachsen',
-      heading: 'AOK Niedersachsen Bonusprogramm 2026: der AOK Aktiv-Bonus',
+      heading: 'AOK Niedersachsen Bonusprogramm 2027: der AOK Aktiv-Bonus',
       blocks: [
         {
           type: 'paragraph',
@@ -484,7 +494,7 @@ export const article = {
             },
             {
               lead: 'Kurse und Aktionen:',
-              text: 'Präventionskurse (bis zu zwei im Jahr), AOK Aktiv-Bonus-Veranstaltungen und ein Sport- oder Leistungsabzeichen oder eine öffentliche Sportveranstaltung (zusammen einmal im Jahr).',
+              text: 'Präventionskurse (bis zu zwei im Jahr), AOK Aktiv-Bonus-Veranstaltungen und ein Sport- oder Leistungsabzeichen oder eine öffentliche Sportveranstaltung (zusammen einmal im Jahr). Mit dem Bonusheft zählt ab 2027 zusätzlich einmal im Jahr ein Babyschwimmkurs bis 24 Monate oder ein Kinderschwimmkurs von 2 Jahren bis zum 15. Geburtstag.',
             },
             {
               lead: 'Sport:',
@@ -498,7 +508,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Du sammelst entweder analog im Bonusheft mit Stempel oder Unterschrift oder digital in Meine AOK, nicht beides zugleich. Das Bonusheft steht allen Versicherten offen, Kinder unter 15 sammeln über die stammversicherte Person; digital geht es erst ab 15. Die Nachweise sollen innerhalb von sechs Monaten nach Jahresende bei der Kasse sein, für 2026 also bis 30.06.2027.',
+          text: 'Du sammelst entweder analog im Bonusheft mit Stempel oder Unterschrift oder digital in Meine AOK, nicht beides zugleich. Das Bonusheft steht allen Versicherten offen, für Kinder unter 15 meldet die stammversicherte oder die erziehungsberechtigte Person die Teilnahme an; digital geht es erst ab 15. Die Nachweise sollen innerhalb von sechs Monaten nach Jahresende bei der Kasse sein, für 2027 also bis 30.06.2028 und für 2026 bis 30.06.2027.',
         },
         {
           type: 'paragraph',
@@ -508,7 +518,7 @@ export const article = {
     },
     {
       id: 'aok-nordwest',
-      heading: 'AOK NordWest Bonusprogramm 2026: Schleswig-Holstein und Westfalen-Lippe',
+      heading: 'AOK NordWest Bonusprogramm 2027: Schleswig-Holstein und Westfalen-Lippe',
       blocks: [
         {
           type: 'paragraph',
@@ -537,7 +547,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Kurse anderer Anbieter, etwa der Volkshochschule, zählen, wenn sie qualitätsgesichert sind. Den Nachweis führst du auf dem Nachweisformular der AOK. Die Nachweise sollen möglichst bis 31.03.2027 bei der Kasse sein; verjährt sind die Ansprüche erst vier Jahre nach Ablauf des Jahres, für 2026 also mit Ende 2030.',
+          text: 'Kurse anderer Anbieter, etwa der Volkshochschule, zählen, wenn sie qualitätsgesichert sind. Den Nachweis führst du auf dem Nachweisformular der AOK. Die Nachweise für 2027 sollen möglichst bis 31.03.2028 bei der Kasse sein, die für 2026 bis 31.03.2027; verjährt sind die Ansprüche erst vier Jahre nach Ablauf des Jahres, für 2027 also mit Ende 2031.',
         },
         {
           type: 'paragraph',
@@ -547,7 +557,7 @@ export const article = {
     },
     {
       id: 'aok-rheinland-hamburg',
-      heading: 'AOK Rheinland/Hamburg 2026: AOK-Fit+ oder AOK-Vital+?',
+      heading: 'AOK Rheinland/Hamburg 2027: AOK-Fit+ oder AOK-Vital+?',
       blocks: [
         {
           type: 'paragraph',
@@ -576,7 +586,7 @@ export const article = {
         },
         {
           type: 'paragraph',
-          text: 'Der Zuschuss ist nicht in jedem Fall höher als das Geld: Für Check-up, Impfung, Krebsfrüherkennung, Hautkrebsscreening ab 35 und Kinderuntersuchungen zahlt Fit+ 30 EUR, Vital+ 20 EUR, für die weiteren Maßnahmen zahlt Vital+ das Doppelte. Für zwei Zahnarzttermine, Check-up, eine Impfung und einen Präventionskurs ergeben sich 90 EUR im Fit+ oder 100 EUR Zuschuss im Vital+. Eingelöst wird ab 1.000 Punkten, die Nachweise für 2026 sollen spätestens bis 31.12.2027 bei der Kasse sein.',
+          text: 'Der Zuschuss ist nicht in jedem Fall höher als das Geld: Für Check-up, Impfung, Krebsfrüherkennung, Hautkrebsscreening ab 35 und Kinderuntersuchungen zahlt Fit+ 30 EUR, Vital+ 20 EUR, für die weiteren Maßnahmen zahlt Vital+ das Doppelte. Für zwei Zahnarzttermine, Check-up, eine Impfung und einen Präventionskurs ergeben sich 90 EUR im Fit+ oder 100 EUR Zuschuss im Vital+. Eingelöst wird ab 1.000 Punkten, die Nachweise für 2027 sollen spätestens bis 31.12.2028 bei der Kasse sein, die für 2026 bis 31.12.2027.',
         },
       ],
     },
@@ -589,29 +599,29 @@ export const article = {
           items: [
             {
               lead: 'AOK Hessen (BONUS fit):',
-              text: 'Ein Punkt ist 1 EUR. Zahnvorsorge 15 EUR einmal im Jahr, Impfung, Check-up und Krebsvorsorge je 10 EUR, Mitgliedschaft in Verein oder Studio 20 EUR gegen Zahlungsnachweis, Präventionskurs 5 EUR je Kurs bei bis zu drei Kursen, Mit dem Rad zur Arbeit 20 EUR, einmaliger Online-Startbonus 25 EUR. Teilnahme ab 15, Auszahlung ab 5 EUR, Frist 31.03.2027. Beispielwert: 60 EUR.',
+              text: 'Ein Punkt ist 1 EUR. Zahnvorsorge 15 EUR einmal im Jahr, Impfung, Check-up und Krebsvorsorge je 10 EUR, Mitgliedschaft in Verein oder Studio 20 EUR gegen Zahlungsnachweis, Präventionskurs 5 EUR je Kurs bei bis zu drei Kursen, Mit dem Rad zur Arbeit 20 EUR, einmaliger Online-Startbonus 25 EUR. Teilnahme ab 15, Auszahlung ab 5 EUR, Frist für 2027 ist der 31.03.2028. Beispielwert: 60 EUR.',
             },
             {
               lead: 'AOK Bremen/Bremerhaven:',
-              text: '100 Punkte sind 1 EUR. Check-up, Krebsfrüherkennung, Haut-Check und professionelle Zahnreinigung je 20 EUR, Zahnvorsorge 20 EUR zweimal im Jahr, Schutzimpfung 10 EUR je Impfung, Kinderuntersuchungen U1 bis J2 je 20 EUR, aktive Mitgliedschaft in Verein, Studio mit Gütesiegel oder Hochschulsport 30 EUR bei mindestens zweimal monatlicher Aktivität. Keine Mindestauszahlung, Nachweise möglichst bis 31.03.2027. Beispielwert: 70 EUR, mit Sport 100 EUR.',
+              text: '100 Punkte sind 1 EUR. Check-up, Krebsfrüherkennung, Haut-Check und professionelle Zahnreinigung je 20 EUR, Zahnvorsorge 20 EUR zweimal im Jahr, Schutzimpfung 10 EUR je Impfung, Kinderuntersuchungen U1 bis J2 je 20 EUR, aktive Mitgliedschaft in Verein, Studio mit Gütesiegel oder Hochschulsport 30 EUR bei mindestens zweimal monatlicher Aktivität. Keine Mindestauszahlung, Nachweise für 2027 möglichst bis 31.03.2028. Beispielwert: 70 EUR, mit Sport 100 EUR.',
             },
             {
               lead: 'AOK Nordost (Berlin, Brandenburg, Mecklenburg-Vorpommern):',
-              text: '100 Punkte sind 1 EUR. Fitnessstudio oder Sportverein je 25 EUR, Krebsvorsorge, Zahnvorsorge ab 15 und Erste-Hilfe-Kurs je 15 EUR, Blutspende 10 EUR, eine Impfung 5 EUR. Check-up und Präventionskurs stehen nicht im Katalog. Teilnahme ab 15 und erst ab dem Tag der Anmeldung, Auszahlung ab 10 EUR, Frist 31.03.2027, danach keine Gutschrift. Beispielwert: 45 EUR.',
+              text: '100 Punkte sind 1 EUR. Fitnessstudio oder Sportverein je 25 EUR, Krebsvorsorge, Zahnvorsorge ab 15 und Erste-Hilfe-Kurs je 15 EUR, Blutspende 10 EUR, eine Impfung 5 EUR. Check-up und Präventionskurs stehen nicht im Katalog. Teilnahme ab 15 und erst ab dem Tag der Anmeldung, Auszahlung ab 10 EUR, Frist für 2027 ist der 31.03.2028, danach keine Gutschrift. Beispielwert: 45 EUR.',
             },
             {
               lead: 'AOK Rheinland-Pfalz/Saarland:',
-              text: '100 Punkte sind 1 EUR. Check-up, Zahnvorsorge (einmal im Jahr), professionelle Zahnreinigung, Impfung, Präventionskurs (bis zu zwei) und viele weitere Positionen je 5 EUR; Mitgliedschaft in Verein, Studio, Hochschul- oder Betriebssport 50 EUR, laut Foto-Coupon 2026 nur mit mindestens 40 Trainingseinheiten im Jahr; Sehhilfe 40 EUR alle drei Jahre. Teilnahme ab 15 und nicht rückwirkend, Auszahlung ab 5 EUR, Frist 31.03.2027. Beispielwert: 20 EUR, mit erfüllter Trainingsauflage 70 EUR.',
+              text: '100 Punkte sind 1 EUR. Check-up, Zahnvorsorge (einmal im Jahr), professionelle Zahnreinigung, Impfung, Präventionskurs (bis zu zwei) und viele weitere Positionen je 5 EUR; Mitgliedschaft in Verein, Studio, Hochschul- oder Betriebssport 50 EUR, laut Merkblatt der Kasse nur mit mindestens 40 Trainingseinheiten im Jahr; Sehhilfe 40 EUR alle drei Jahre. Teilnahme ab 15 und nicht rückwirkend, Auszahlung ab 5 EUR, Frist für 2027 ist der 31.03.2028. Beispielwert: 20 EUR, mit erfüllter Trainingsauflage 70 EUR.',
             },
             {
               lead: 'AOK Sachsen-Anhalt (AOK-Gesundheitsbonus):',
-              text: 'Ein Punkt ist 1 EUR, höchstens 200 EUR im Jahr. Check-up, Schutzimpfung, Zahnvorsorge, Sehtest und Hautcheck je 10 EUR, Sport in Verein, Hochschulsport oder Studio 20 EUR, vollständige Mutterschaftsvorsorge 50 EUR. Gesammelt wird im gedruckten Bonusheft, eine App gibt es nicht; Bonusheft und Nachweise müssen bis 30.06.2027 bei der Kasse sein. Beispielwert: 60 EUR.',
+              text: 'Ein Punkt ist 1 EUR, höchstens 200 EUR im Jahr. Check-up, Schutzimpfung, Zahnvorsorge, Sehtest und Hautcheck je 10 EUR, Sport in Verein, Hochschulsport oder Studio 20 EUR, vollständige Mutterschaftsvorsorge 50 EUR. Gesammelt wird im gedruckten Bonusheft, eine App gibt es nicht; Bonusheft und Nachweise für 2027 müssen bis 30.06.2028 bei der Kasse sein. Beispielwert: 60 EUR.',
             },
           ],
         },
         {
           type: 'paragraph',
-          text: 'Bei Hessen, Nordost, Rheinland-Pfalz/Saarland und Sachsen-Anhalt stehen die Beträge je Maßnahme nicht in der Satzung selbst, sondern in Unterlagen der Kasse wie Ausführungsbestimmungen, Teilnahmebedingungen, Infoblatt oder Produktseite. Prüfe deshalb vor dem Einreichen die aktuelle Fassung.',
+          text: 'Bei Hessen, Nordost, Rheinland-Pfalz/Saarland und Sachsen-Anhalt stehen die Beträge je Maßnahme nicht in der Satzung selbst, sondern in Unterlagen der Kasse wie Ausführungsbestimmungen, Teilnahmebedingungen, Infoblatt oder Produktseite. Prüfe deshalb vor dem Einreichen die aktuelle Fassung. Für Maßnahmen aus 2026 enden die genannten Fristen jeweils ein Jahr früher, also am 31.03.2027 und bei der AOK Sachsen-Anhalt am 30.06.2027.',
         },
       ],
     },
@@ -621,7 +631,7 @@ export const article = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden willst, ist die IKK classic für uns ein besonders starker Weg. Unter den von kassenboost.de geprüften Satzungen ist sie die einzige Kasse, die ihren gesamten Bonus wahlweise in dreifacher Höhe als Zuschuss zahlt, auch für den Jahresbeitrag einer privaten Zusatzversicherung. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR; ausgezahlt wird dabei höchstens der Beitrag, den du tatsächlich gezahlt hast.',
+          text: 'Unsere Einschätzung bei Healio: Wenn du Bonus und Zusatzschutz verbinden willst, ist die IKK classic für uns ein besonders starker Weg. Unter den von kassenboost.de geprüften Satzungen ist sie die einzige frei wählbare Kasse, die ihren gesamten Bonus wahlweise in dreifacher Höhe als Zuschuss zahlt, auch für den Jahresbeitrag einer privaten Zusatzversicherung. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorgemaßnahmen drin, in der Regel 400 bis 500 EUR; ausgezahlt wird dabei höchstens der Beitrag, den du tatsächlich gezahlt hast.',
         },
         {
           type: 'paragraph',
@@ -631,7 +641,7 @@ export const article = {
           type: 'segments',
           segments: [
             { text: 'Die Rechnung steht im Ratgeber ' },
-            { text: 'IKK classic Bonusprogramm 2026', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
+            { text: 'IKK classic Bonusprogramm 2027', to: '/ratgeber/ikk-classic-bonusprogramm-2026' },
             { text: ', den Vergleich der Satzungen findest du auf ' },
             { text: 'kassenboost.de', href: 'https://kassenboost.de/' },
             { text: ', und du kannst genauso bei deiner AOK bleiben, denn ein Wechsel lohnt sich nicht für jeden.' },
@@ -641,28 +651,28 @@ export const article = {
     },
     {
       id: 'fristen',
-      heading: 'Bis wann muss ich den AOK-Bonus 2026 einreichen?',
+      heading: 'Bis wann muss ich den AOK-Bonus 2027 einreichen?',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Bei allen elf AOKs ist das Bonusjahr das Kalenderjahr, für den Bonus 2026 zählen also Maßnahmen aus 2026. Die Fristen für die Nachweise unterscheiden sich deutlich:',
+          text: 'Bei allen elf AOKs ist das Bonusjahr das Kalenderjahr, für den Bonus 2027 zählen also Maßnahmen aus 2027. Für Maßnahmen aus 2026 gelten dieselben Tage ein Jahr früher. Die Fristen für die Nachweise unterscheiden sich deutlich:',
         },
         {
           type: 'table',
-          caption: 'Fristen für den AOK-Bonus 2026',
-          head: ['AOK', 'Nachweise für 2026', 'Gut zu wissen'],
+          caption: 'Fristen für den AOK-Bonus 2027',
+          head: ['AOK', 'Nachweise für 2027', 'Gut zu wissen'],
           rows: [
-            ['AOK Baden-Württemberg', 'bis 28.02.2027', 'früheste Frist der elf AOKs'],
-            ['AOK Bayern', 'bis 31.03.2027', 'Auszahlung ab 500 Punkten (5 EUR)'],
-            ['AOK Bremen/Bremerhaven', 'möglichst bis 31.03.2027', 'Soll-Frist, Ansprüche verjähren nach vier Jahren'],
-            ['AOK Hessen', 'bis 31.03.2027', 'Auszahlung ab 5 EUR Guthaben'],
-            ['AOK Niedersachsen', 'bis 30.06.2027', 'sechs Monate nach Jahresende'],
-            ['AOK Nordost', 'bis 31.03.2027', 'danach keine Gutschrift, Auszahlung ab 10 EUR'],
-            ['AOK NordWest', 'möglichst bis 31.03.2027', 'Soll-Frist, Verjährung Ende 2030'],
-            ['AOK PLUS', 'bis 31.03.2027', 'gilt auch für Rechnungen beim Zuschuss, Geldbonus ab 500 Punkten'],
-            ['AOK Rheinland/Hamburg', 'spätestens bis 31.12.2027', 'Einlösung ab 1.000 Punkten'],
-            ['AOK Rheinland-Pfalz/Saarland', 'bis 31.03.2027', 'Auszahlung ab 500 Punkten (5 EUR)'],
-            ['AOK Sachsen-Anhalt', 'bis 30.06.2027', 'später eingereichte Bonushefte zählen nicht'],
+            ['AOK Baden-Württemberg', 'bis 28.02.2028', 'früheste Frist der elf AOKs'],
+            ['AOK Bayern', 'bis 31.03.2028', 'Auszahlung ab 500 Punkten (5 EUR)'],
+            ['AOK Bremen/Bremerhaven', 'möglichst bis 31.03.2028', 'Soll-Frist, Ansprüche verjähren nach vier Jahren'],
+            ['AOK Hessen', 'bis 31.03.2028', 'Auszahlung ab 5 EUR Guthaben'],
+            ['AOK Niedersachsen', 'bis 30.06.2028', 'sechs Monate nach Jahresende'],
+            ['AOK Nordost', 'bis 31.03.2028', 'danach keine Gutschrift, Auszahlung ab 10 EUR'],
+            ['AOK NordWest', 'möglichst bis 31.03.2028', 'Soll-Frist, Verjährung Ende 2031'],
+            ['AOK PLUS', 'bis 31.03.2028', 'gilt auch für Rechnungen beim Zuschuss, Geldbonus ab 500 Punkten'],
+            ['AOK Rheinland/Hamburg', 'spätestens bis 31.12.2028', 'Einlösung ab 1.000 Punkten'],
+            ['AOK Rheinland-Pfalz/Saarland', 'bis 31.03.2028', 'Auszahlung ab 500 Punkten (5 EUR)'],
+            ['AOK Sachsen-Anhalt', 'bis 30.06.2028', 'später eingereichte Bonushefte zählen nicht'],
           ],
         },
         {
@@ -699,9 +709,9 @@ export const article = {
 
   faqs: [
     {
-      question: 'Wie viel Bonus zahlt die AOK 2026?',
+      question: 'Wie viel Bonus zahlt die AOK 2027?',
       answer:
-        'Das hängt von deiner AOK und deinen Maßnahmen ab. Für denselben Beispielkorb mit zwei Zahnarztterminen, Check-up, Impfung, Sport und Präventionskurs ergeben die Bonusregeln 2026 zwischen 20 EUR bei der AOK Rheinland-Pfalz/Saarland und 90 EUR Geld oder 100 EUR Zuschuss bei der AOK Rheinland/Hamburg. Die AOK Sachsen-Anhalt begrenzt den Bonus auf 200 EUR im Jahr.',
+        'Das hängt von deiner AOK und deinen Maßnahmen ab. Für denselben Beispielkorb mit zwei Zahnarztterminen, Check-up, Impfung, Sport und Präventionskurs ergeben die Bonusregeln 2027 zwischen 20 EUR bei der AOK Rheinland-Pfalz/Saarland und 90 EUR Geld oder 100 EUR Zuschuss bei der AOK Rheinland/Hamburg. Die AOK Sachsen-Anhalt begrenzt den Bonus auf 200 EUR im Jahr.',
     },
     {
       question: 'Gibt es ein AOK-Bonusheft?',
@@ -709,9 +719,9 @@ export const article = {
         'Bei mehreren AOKs ja. Die AOK Niedersachsen bietet ein Bonusheft neben der App Meine AOK an, die AOK Sachsen-Anhalt ein gedrucktes Bonusheft aus dem Kundencenter oder über das Servicetelefon, eine App gibt es dort nicht. AOK PLUS, AOK Nordost und AOK Rheinland-Pfalz/Saarland nennen das Bonusheft neben dem digitalen Weg. Bayern, Baden-Württemberg und Hessen arbeiten mit Coupons, Rheinland/Hamburg mit einem Scheckbogen und NordWest mit einem Nachweisformular.',
     },
     {
-      question: 'Bis wann muss ich den AOK-Bonus 2026 einreichen?',
+      question: 'Bis wann muss ich den AOK-Bonus 2027 einreichen?',
       answer:
-        'Je nach AOK zwischen dem 28.02.2027 (Baden-Württemberg) und dem 31.12.2027 (Rheinland/Hamburg). Bayern, Hessen, Nordost, PLUS und Rheinland-Pfalz/Saarland verlangen die Nachweise bis 31.03.2027, Sachsen-Anhalt bis 30.06.2027. Niedersachsen nennt sechs Monate nach Jahresende, also den 30.06.2027, Bremen/Bremerhaven und NordWest bitten um Einreichung möglichst bis 31.03.2027.',
+        'Je nach AOK zwischen dem 28.02.2028 (Baden-Württemberg) und dem 31.12.2028 (Rheinland/Hamburg). Bayern, Hessen, Nordost, PLUS und Rheinland-Pfalz/Saarland verlangen die Nachweise bis 31.03.2028, Sachsen-Anhalt bis 30.06.2028. Niedersachsen nennt sechs Monate nach Jahresende, also den 30.06.2028, Bremen/Bremerhaven und NordWest bitten um Einreichung möglichst bis 31.03.2028. Für Maßnahmen aus 2026 enden dieselben Fristen ein Jahr früher.',
     },
     {
       question: 'Zahlt die AOK einen Zuschuss zur Zusatzversicherung?',
@@ -721,12 +731,12 @@ export const article = {
     {
       question: 'Gibt es noch ein AOK-Prämienprogramm?',
       answer:
-        'Nein. Das Prämienprogramm der AOK Bayern endete laut Satzung zum 31.12.2024, das Programm ProFit der AOK Baden-Württemberg gibt es 2026 nicht mehr. Sachprämien sehen die Bonusregeln der elf AOKs für 2026 nicht vor.',
+        'Nein. Das Prämienprogramm der AOK Bayern endete laut Satzung zum 31.12.2024, das Programm ProFit der AOK Baden-Württemberg gibt es nicht mehr. Sachprämien sehen die Bonusregeln der elf AOKs für 2027 nicht vor.',
     },
     {
       question: 'Zahlt die AOK einen Bonus fürs Fitnessstudio?',
       answer:
-        'Bei den meisten ja, aber mit unterschiedlichen Auflagen. Ohne Vorgabe zur Trainingshäufigkeit zahlen Hessen und Sachsen-Anhalt 20 EUR, Nordost 25 EUR, Bayern und PLUS 10 EUR Geld. Die AOK NordWest zahlt 50 EUR nur bei zertifiziertem Studio und mindestens zwei Trainingseinheiten im Monat, die AOK Rheinland-Pfalz/Saarland 50 EUR laut Foto-Coupon 2026 nur mit mindestens 40 Trainingseinheiten im Jahr.',
+        'Bei den meisten ja, aber mit unterschiedlichen Auflagen. Ohne Vorgabe zur Trainingshäufigkeit zahlen Hessen und Sachsen-Anhalt 20 EUR, Nordost 25 EUR, Bayern und PLUS 10 EUR Geld. Die AOK NordWest zahlt 50 EUR nur bei zertifiziertem Studio und mindestens zwei Trainingseinheiten im Monat, die AOK Rheinland-Pfalz/Saarland 50 EUR laut Merkblatt nur mit mindestens 40 Trainingseinheiten im Jahr.',
     },
     {
       question: 'Kann ich bei der AOK Geld und Zuschuss kombinieren?',
@@ -756,7 +766,7 @@ export const article = {
   },
 
   footnote:
-    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den Satzungen und Bonusbestimmungen der elf AOKs zum Bonusjahr 2026, Stand der ausgewerteten Fassungen 26.08.2026; maßgeblich sind immer die Originaldokumente der Kassen.',
+    'Healio GmbH, unabhängiger Versicherungsmakler nach Paragraf 93 HGB. Kein Vertreter einer einzelnen Gesellschaft. Angaben nach den Satzungen und Bonusbestimmungen der elf AOKs zum Bonusjahr 2027, Stand der ausgewerteten Fassungen 01.01.2027; maßgeblich sind immer die Originaldokumente der Kassen.',
 };
 
 export default article;

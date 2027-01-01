@@ -134,9 +134,9 @@ test('Fall 24: ungültige Eingaben ergeben null (R10)', () => {
   assert.equal(berechneOsteopathie(undefined, { heute: HEUTE }), null);
 });
 
-test('Fall 25: nach dem 31.01.2027 verschwindet die Kassenliste, eigene Eingabe bleibt', () => {
+test('Fall 25: nach dem 30.04.2027 verschwindet die Kassenliste, eigene Eingabe bleibt', () => {
   const eingabe = { behandler: 'heilpraktiker', preis: 90, sitzungen: 6, stufe: 100 };
-  const spaet = { heute: { jahr: 2027, monat: 2, tag: 1 } };
+  const spaet = { heute: { jahr: 2027, monat: 5, tag: 1 } };
   assert.equal(kassenlisteSichtbar(spaet.heute), false);
   assert.equal(rechne({ ...eingabe, kasse: 'tk' }, spaet), null, 'Kasse aus der Liste ergibt null');
   const erg = rechne({ ...eingabe, kasse: 'eigen', eigenZuschuss: 40, eigenSitzungen: 3 }, spaet);
@@ -149,14 +149,14 @@ test('Fall 25: nach dem 31.01.2027 verschwindet die Kassenliste, eigene Eingabe 
   assert.equal(rechne({ ...eingabe, kasse: 'tk' }, { heute: { jahr: 2028, monat: 1, tag: 1 } }), null);
 });
 
-test('Fall 26: 31.01.2027 ist der letzte gültige Tag, Ergebnis wie Fall 1', () => {
-  const tag = { jahr: 2027, monat: 1, tag: 31 };
+test('Fall 26: 30.04.2027 ist der letzte gültige Tag, Ergebnis wie Fall 1', () => {
+  const tag = { jahr: 2027, monat: 4, tag: 30 };
   assert.equal(kassenlisteSichtbar(tag), true);
   const erg = rechne({ kasse: 'tk', behandler: 'heilpraktiker', preis: 90, sitzungen: 6, stufe: 100 }, { heute: tag });
   assert.equal(erg.kasseCent, 12000);
   assert.equal(erg.tarifJahr1Cent, 42000);
   assert.equal(erg.eigenJahr1Cent, 0);
-  assert.equal(PRUEFEN_BIS, '2027-01-31');
+  assert.equal(PRUEFEN_BIS, '2027-04-30');
 });
 
 test('Beitrag ohne Geburtsjahr: Beispiel mit 21 bis 30 Jahren (alle Stufen)', () => {
@@ -270,7 +270,7 @@ test('Hinweistexte der Kasse nach Zustand und Behandler (4.3)', () => {
 
 test('Datendatei: 15 Kassen, alphabetisch, mit Fundstelle, Stand und https-Quelle', () => {
   assert.equal(OSTEOPATHIE_KASSEN.length, 15);
-  assert.equal(PRUEFEN_BIS, '2027-01-31');
+  assert.equal(PRUEFEN_BIS, '2027-04-30');
   const schluessel = (name) => name.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
   const namen = OSTEOPATHIE_KASSEN.map((kasse) => kasse.name);
   assert.deepEqual(namen, [...namen].sort((a, b) => schluessel(a).localeCompare(schluessel(b), 'de')));

@@ -4,7 +4,7 @@
  * Quellen und genaue Belege: tk-hautkrebsscreening.belege.md, Abruf 07.10.2026.
  * Gesetzliches Screening ab 35 mit Kalenderjahresregel; TK-Vertragsprogramme
  * und § 27n Rechnungserstattung bei Risikofaktoren ausdrücklich getrennt.
- * Maßgebliche TK-Satzung 130. Nachtrag, 17.04.2026; KFE-RL ab 12.03.2026.
+ * Maßgebliche TK-Satzung Stand 01.10.2026, 131. bis 134. Nachtrag; KFE-RL ab 12.03.2026.
  * Keine alte TK-Teaser-Altersgrenze und kein künftiges G-BA-Servicedokument.
  * Keine pauschalen Privatpreise, keine Nutzen- oder Heilungszusage.
  * AP1 nur nach aktueller Healio-Produktseite und read-only ConversionFlow;
@@ -18,6 +18,8 @@ export const article = {
   "metaDescription": "TK-Hautkrebsscreening: Altersgrenzen, Vertragsprogramme und Rechnungserstattung unterscheiden. So prüfst du Kassenleistung und private Kosten.",
   "publishedAt": "2026-10-07",
   "publishedAtLabel": "7. Oktober 2026",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "1. Januar 2027",
   "readingTimeMinutes": 7,
   "listTitle": "TK-Hautkrebsscreening: Alter, Kosten und Erstattung",
   "listTeaser": "TK-Hautkrebsscreening: Altersgrenzen, Vertragsprogramme und Rechnungserstattung unterscheiden. So prüfst du Kassenleistung und private Kosten.",
@@ -276,8 +278,8 @@ export const article = {
     ]
   },
   "sources": {
-    "checkedAt": "2026-10-07",
-    "checkedAtLabel": "7. Oktober 2026",
+    "checkedAt": "2027-01-01",
+    "checkedAtLabel": "1. Januar 2027",
     "intro": "Gesetzliche Früherkennung, regionale TK-Verträge und Satzungserstattung wurden getrennt geprüft. Medizinische Nutzen- und Risikoangaben stammen aus neutralen Quellen.",
     "items": [
       {
@@ -318,16 +320,16 @@ export const article = {
       {
         "label": "Satzung, § 27n, Risikofaktoren und Rechnungserstattung",
         "publisher": "Techniker Krankenkasse",
-        "href": "https://www.tk.de/resource/blob/2077108/5892771f11e082ade44439e64bbda68c/tk-satzung-data.pdf",
-        "stand": "130. Nachtrag, Stand 17. April 2026",
-        "accessedAt": "07.10.2026"
+        "href": "https://www.tk.de/resource/blob/2077108/fdcf5cdbdeab019c95a83100c141dcca/tk-satzung-data.pdf",
+        "stand": "Stand 01.10.2026, 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Aktuell veröffentlichte TK-Satzungsfassung",
         "publisher": "Techniker Krankenkasse",
         "href": "https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/satzung-tk-2024400",
-        "stand": "17. April 2026",
-        "accessedAt": "07.10.2026"
+        "stand": "Stand 01.10.2026, 131. bis 134. Nachtrag",
+        "accessedAt": "01.01.2027"
       },
       {
         "label": "Hautkrebsscreening, Nutzen und Privatleistungen",
