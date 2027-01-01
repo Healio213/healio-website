@@ -23,6 +23,8 @@ export const BLOG_JAHRESWERTE_2027 = {
     // Satzungen 2027: IKK classic § 34d nur noch pflanzliche Arzneimittel, BARMER § 28d Abs. 3 und § 28a Abs. 4.
     ['Alternative Arzneimittel bis zu 50 EUR/Jahr', 'Pflanzliche Arzneimittel bis zu 50 EUR/Jahr'],
     ['Familie Plus: gemeinsames Extra-Budget bis zu 200 EUR, unter anderem für Osteopathie bei Schwangeren und Babys', 'Familie Plus: gemeinsames Budget bis zu 400 EUR je Schwangerschaft, unter anderem für Osteopathie. Für Babys bis zum ersten Geburtstag sind es höchstens 200 EUR, Leistungen aus der Schwangerschaft zählen mit'],
+    // Franks Bestätigung 15.12.2026: Die 3.000 EUR kommen allein aus dem Tarif, Kasse und Bonus helfen nur beim Beitrag.
+    ['<p>Healio hat eine Lösung entwickelt: Das <strong>Gesundheitsbudget von bis zu 3.000 EUR in 2 Jahren</strong> kombiniert:</p>', '<p>Das <strong>Gesundheitsbudget von bis zu 3.000 EUR in 2 Jahren</strong> kommt allein aus der Zusatzversicherung. Kasse und Bonus können dir helfen, den Beitrag dafür ganz oder teilweise zu bezahlen. Die drei Bausteine:</p>'],
     ['Diese Krankenkassen zahlen 2026', 'Diese Krankenkassen zahlen 2027'],
     ['Naturheilkunde und Krankenkasse 2026:', 'Naturheilkunde und Krankenkasse 2027:'],
     ['Naturheilkunde-Zuschüsse 2026', 'Naturheilkunde-Zuschüsse 2027'],

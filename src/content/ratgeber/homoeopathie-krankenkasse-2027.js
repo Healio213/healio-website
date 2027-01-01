@@ -295,9 +295,9 @@ export const article = {
   },
 
   sources: {
-    checkedAt: '2026-10-11',
-    checkedAtLabel: '11. Oktober 2026',
-    intro: 'Die Neuregelung stammt aus der Praxisnachricht der Kassenärztlichen Bundesvereinigung, die Kassenleistung bei Akupunktur aus der Richtlinie des G-BA, die Tarifregeln aus den Versicherungsbedingungen der SDK.',
+    checkedAt: '2027-01-01',
+    checkedAtLabel: '1. Januar 2027',
+    intro: 'Die Neuregelung stammt aus der Praxisnachricht der Kassenärztlichen Bundesvereinigung, der Weg über den Bonus aus den Satzungen von KKH und SECURVITA, die Kassenleistung bei Akupunktur aus der Richtlinie des G-BA, die Tarifregeln aus den Versicherungsbedingungen der SDK.',
     items: [
       {
         label: 'Homöopathika, Anthroposophika und Cannabisblüten nicht mehr verordnungsfähig',
@@ -305,6 +305,20 @@ export const article = {
         href: 'https://www.kbv.de/praxis/tools-und-services/praxisnachrichten/2026/07-30/homoeopathika-anthroposophika-und-cannabisblueten-nicht-mehr-verordnungsfaehig',
         stand: 'Praxisnachricht vom 30.07.2026',
         accessedAt: '11.10.2026',
+      },
+      {
+        label: 'KKH: Satzung, Anlage 3 zum Bonusprogramm',
+        publisher: 'KKH',
+        href: 'https://www.kkh.de/content/dam/kkh/dokumente/satzung/satzung-kkh-01-27.pdf',
+        stand: '101. Nachtrag, Stand Januar 2027',
+        accessedAt: '01.01.2027',
+      },
+      {
+        label: 'SECURVITA: 188. Nachtrag zur Satzung, Leistungsbonus',
+        publisher: 'SECURVITA Krankenkasse',
+        href: 'https://www.securvita.de/fileadmin/inhalt/dokumente/krankenkasse/satzung-nachtrag-188.pdf',
+        stand: '188. Nachtrag, gültig seit 01.01.2027',
+        accessedAt: '01.01.2027',
       },
       {
         label: 'Richtlinie Methoden vertragsärztliche Versorgung, Anlage I Nr. 12 (Körperakupunktur)',
