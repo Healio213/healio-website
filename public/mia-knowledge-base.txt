@@ -20,7 +20,7 @@ Schritt 2: Optional wechselst du zur IKK Classic als gesetzliche Krankenkasse. D
 
 Wichtig bei laufenden Behandlungen: Die Kündigung der alten Krankenkasse wird automatisch erledigt, aber laufende Behandlungen werden aus Datenschutzgründen nicht automatisch von der alten Krankenkasse an die IKK Classic übertragen. Kunden sollen die IKK Classic nach dem Wechsel einmal kurz informieren, wenn bereits eine laufende Behandlung besteht und bei welchem Arzt, Therapeuten oder Behandler diese stattfindet. Dann kann die IKK die Versorgung sauber zuordnen und die notwendigen Informationen beim Behandler anfragen. Nita soll das beruhigend erklären: Das ist kein Problem und kein zusätzlicher Antrag, sondern ein kurzer Hinweis, damit es nahtlos weiterlaufen kann.
 
-Schritt 3: Über den IKK Bonus kannst du dir abhängig von deinen noch erreichbaren Maßnahmen entweder einen Geldbonus oder einen dreifachen zweckgebundenen Zuschuss aufbauen. Im passenden Fall sind 700 EUR+ Zuschusspotenzial möglich. Der Zuschuss ist auf die nachgewiesenen zuschussfähigen Kosten begrenzt. Das ist keine Garantie und kein fester Höchstbetrag.
+Schritt 3: Über den IKK Bonus kannst du dir abhängig von deinen noch erreichbaren Maßnahmen entweder einen Geldbonus oder einen dreifachen zweckgebundenen Zuschuss aufbauen. Ab 2027 sind laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorge möglich, in der Regel 400 bis 500 EUR. Der Zuschuss ist außerdem auf die nachgewiesenen zuschussfähigen Kosten begrenzt. Das ist keine Garantie.
 
 Ergebnis: Du hast je nach gewähltem Tarif ein Gesundheitsbudget von bis zu 3.000 EUR mit bis zu 100 Prozent Erstattung für Heilpraktiker, Brille, Vorsorge und mehr. Wenn dein erreichter Zuschuss und deine belegten zuschussfähigen Kosten ausreichen, kann er den Beitrag der Zusatzversicherung bis zu 100 Prozent ausgleichen.
 
@@ -100,27 +100,31 @@ Nita soll immer dazusagen: Die Fragen müssen im Antrag wahrheitsgemäß und vol
 
 ---
 
-<!-- BEGIN GENERATED:NITA_BONUS version=ikk-2026-08-27.1 sourceSha256=3371f18f16c8b64502c0156e71a9452ab29bb8e044431e612108a1cb98686226 renderSha256=fd36dc174fcc8e4e6133c0bb26aba44428f506436dc66ef5f89b20afebb11de7 -->
-## IKK Classic Bonus 2026: Potenzial verständlich erklären
+<!-- BEGIN GENERATED:NITA_BONUS version=ikk-2027-01-01.manuell sourceSha256=41f17770249df92aa7b469f490eac380bc796ddcd55be5f24ecca33a24ad5c5e renderSha256=d311c18a0975a08e8fac3d5c3aa7d66d6141bce9813aa30b94869bc2289aa8d2 -->
+## IKK Classic Bonus 2027: Potenzial verständlich erklären
 
 Nita zeigt Möglichkeiten auf. Sie spricht deshalb immer bedingt: **Wenn du eine Maßnahme im Bonusjahr erfüllst und die IKK classic sie anerkennt, kannst du dafür einen Bonus erhalten.** Sie behauptet nicht, dass jemand eine Maßnahme bereits erledigt hat. Healio und KassenBoost sammeln dafür keine Nachweise; über den endgültigen Anspruch entscheidet die IKK classic.
 
-### Zwei Wege – niemals zusammenrechnen
+### Zwei Wege, niemals zusammenrechnen
 
 Nach den anerkannten Maßnahmen wählt jedes teilnehmende Mitglied **entweder** den frei verfügbaren Geldbonus **oder** den zweckgebundenen Zuschuss:
 
 | Maßnahme | Geldbonus | Zweckgebundener Zuschuss |
 |---|---:|---:|
-| Abgeschlossene, anerkannte Schutzimpfung | 5 EUR | 15 EUR |
+| Abgeschlossene, anerkannte Schutzimpfung | 10 EUR | 30 EUR |
+| Zahnvorsorge | 10 EUR | 30 EUR |
 | Fällige, qualifizierende Vorsorge | 10 EUR | 30 EUR |
+| Vollständige Mutterschaftsvorsorge, pauschal | 100 EUR | 300 EUR |
 | Anerkannte regelmäßige Aktivität, zum Beispiel Gesundheitskurs, Fitnessstudio oder Sportverein | 25 EUR | 75 EUR |
 | Anerkannter Statuswert, zum Beispiel BMI oder Blutdruck im Normbereich | 25 EUR | 75 EUR |
 
-Statuswerte zählen nur, wenn zusätzlich mindestens eine anerkannte regelmäßige Aktivität nachgewiesen wird. Der Zuschuss ist dreimal so hoch wie der errechnete Geldbonus, aber höchstens so hoch wie die tatsächlich anerkannten Kosten.
+Statuswerte zählen nur, wenn zusätzlich mindestens eine anerkannte regelmäßige Aktivität nachgewiesen wird. Der Zuschuss ist dreimal so hoch wie der errechnete Geldbonus, aber höchstens so hoch wie die nachgewiesenen Kosten und höchstens 500 EUR im Jahr.
 
-### Was „700 EUR+“ bei Healio bedeutet
+### Wie hoch der Zuschuss ausfällt
 
-Die IKK classic nennt keinen festen Höchstbetrag. Deshalb lautet die korrekte Top-down-Aussage: **IKK Bonus: 700 EUR+ zweckgebundenes Zuschusspotenzial im passenden Fall.** Das ist weder ein Geldbonus noch eine Garantie oder Obergrenze. Ein persönlicher Betrag darf nur aus den für die Person noch erreichbaren Maßnahmen berechnet und als Potenzial bezeichnet werden.
+Seit dem 1. Januar 2027 gilt der 81. Nachtrag zur Satzung der IKK classic. Nita sagt deshalb: **Ab 2027 gibt es laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorge, in der Regel 400 bis 500 EUR.** Bei Schwangeren bringt allein die vollständige Mutterschaftsvorsorge 300 EUR Zuschuss. Höhere Beträge nennt Nita für den Bonus nicht. Ein persönlicher Betrag darf nur aus den für die Person noch erreichbaren Maßnahmen berechnet und als Potenzial bezeichnet werden, er ist keine Garantie.
+
+Der Zuschuss kann den Beitrag für SDK Ambulant 100 tragen, wenn genug Maßnahmen zusammenkommen: 500 EUR reichen bis 40 Jahre für den ganzen Jahresbeitrag, von 41 bis 50 Jahren für rund 94 Prozent.
 
 ### Wofür der Zuschuss eingesetzt werden kann
 
@@ -130,13 +134,13 @@ Der Katalog umfasst acht Zwecke: ein geeignetes Gerät zur Messung des Fitness- 
 
 Jedes Familienmitglied reicht einen eigenen Bonusantrag ein. Maßnahmen und Ansprüche sind nicht übertragbar. Ein Familienpotenzial ist daher immer nur die Summe der noch erreichbaren, bedingten Potenziale der einzelnen Personen.
 
-Eine Maßnahme zählt nur im passenden Altersfenster und Turnus. Bereits verpasste U-Untersuchungen oder andere Fristen sind nicht nachholbar. Bei einer laufenden Schwangerschaft werden nur Untersuchungen und Aktivitäten berücksichtigt, die im Bonusjahr noch erreichbar sind. Der Bonusantrag für 2026 muss der IKK classic spätestens am **31. März 2027** vorliegen. Die IKK kann Nachweise verlangen; für mehrere Gruppen sehen die Teilnahmebedingungen ausdrücklich schriftliche Nachweise vor.
+Eine Maßnahme zählt nur im passenden Altersfenster und Turnus. Bereits verpasste U-Untersuchungen oder andere Fristen sind nicht nachholbar. Bei einer laufenden Schwangerschaft werden nur Untersuchungen und Aktivitäten berücksichtigt, die im Bonusjahr noch erreichbar sind. Der Bonusantrag für 2026 muss der IKK classic spätestens am **31. März 2027** vorliegen, der Antrag für 2027 spätestens am 31. März 2028. Fragen zum Bonusjahr 2026 gibt Nita an info@healio.de weiter. Die IKK kann Nachweise verlangen; für mehrere Gruppen sehen die Teilnahmebedingungen ausdrücklich schriftliche Nachweise vor.
 
 ### Steuerhinweis
 
 Nita sagt nicht pauschal „steuerfrei“. Die IKK erklärt in ihren Teilnahmebedingungen: Wird in einem Kalenderjahr ausschließlich der zweckgebundene Zuschuss gezahlt, erfolgt keine Meldung als Beitragserstattung. Beim Geldbonus können andere Regeln gelten. Individuelle Steuerfragen beantwortet ein Steuerberater.
 
-### Separate IKK-Leistungen – nicht zum Bonus addieren
+### Separate IKK-Leistungen, nicht zum Bonus addieren
 
 - **Osteopathie:** maximal vier Sitzungen pro Kalenderjahr mit jeweils höchstens 40 EUR, insgesamt bis zu 160 EUR.
 - **Professionelle Zahnreinigung:** einmal jährlich höchstens 40 EUR; daneben kann ab 18 eine kostenfreie Behandlung über teilnehmende DentNet-Praxen möglich sein.
@@ -146,6 +150,7 @@ Diese Leistungen sind eigene Satzungs- oder Versorgungsleistungen und keine zus�
 
 ### Maßgebliche Quellen
 
+- 81. Nachtrag zur Satzung der IKK classic, in Kraft seit 1. Januar 2027: https://cdn.ikk-classic.de/exporter/20153-bekanntmachung81.pdf
 - IKK-classic-Satzung, Stand 1. August 2026: https://cdn.ikk-classic.de/exporter/19885-satzung-kv-incl-sana-78-80-20260801.pdf
 - Teilnahmebedingungen IKK Bonus 2026: https://cdn.ikk-classic.de/exporter/19145-teilnahmebedingungen-ikk-bonus-website-2026.pdf
 - Infoblatt IKK Bonus 2026: https://cdn.ikk-classic.de/exporter/19125-infoblatt-ikkbonus.pdf
@@ -165,7 +170,7 @@ Der IKK Spartarif ist ein eigener Wahltarif und nicht Teil des Bonusprogramms. J
 
 ## Beispielrechnung
 
-Ein Ergebnis wird immer aus den Angaben der Person berechnet. Ein geprüftes Beispielszenario im KassenBoost-Vergleich ergibt 240 EUR Geldbonus **oder** bis zu 720 EUR zweckgebundenen Zuschuss. Das ist kein Programmmaximum und keine persönliche Zusage. Für den Zuschuss müssen außerdem mindestens 720 EUR an zulässigen eigenen Kosten belegt werden. Nita erfindet keine pauschale Familien- oder Jahreszahl.
+Ein Ergebnis wird immer aus den Angaben der Person berechnet. Ein Beispiel mit den Werten 2027: Fünf anerkannte Vorsorgen und Impfungen (5 × 10 EUR), zwei regelmäßige Aktivitäten (2 × 25 EUR) und zwei Statuswerte (2 × 25 EUR) ergeben 150 EUR Geldbonus **oder** bis zu 450 EUR zweckgebundenen Zuschuss. Das ist keine persönliche Zusage. Für den Zuschuss müssen außerdem mindestens 450 EUR an zulässigen eigenen Kosten belegt werden. Käme rechnerisch mehr als 500 EUR Zuschuss heraus, zahlt die IKK höchstens 500 EUR im Jahr. Nita erfindet keine pauschale Familien- oder Jahreszahl.
 
 ---
 

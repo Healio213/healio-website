@@ -25,7 +25,15 @@ const canonicalBlock = generatedBlock.replace(
 const actualRenderHash = createHash("sha256").update(canonicalBlock, "utf8").digest("hex");
 assert.equal(actualRenderHash, expectedRenderHash, "Der veröffentlichte Bonusblock wurde manuell verändert.");
 
-assert.match(generatedBlock, /700 EUR\+ zweckgebundenes Zuschusspotenzial im passenden Fall/);
+// Bonusjahr 2027 (81. Satzungsnachtrag): Der Block wurde am 01.01.2027 von Hand
+// auf den Wortlaut aus healio-app src/lib/ikk-bonus-stand.ts gebracht (Version
+// „manuell“, sourceSha256 = diese Datei). Der Generator in KassenBoost nennt noch
+// den Stand 2026 und darf erst nach seiner Umstellung wieder darüberlaufen.
+assert.match(generatedBlock, /laut Satzung bis zu 500 EUR Zuschuss im Jahr für Aktivitäten und Vorsorge, in der Regel 400 bis 500 EUR/);
+assert.match(generatedBlock, /\| Abgeschlossene, anerkannte Schutzimpfung \| 10 EUR \| 30 EUR \|/);
+assert.match(generatedBlock, /\| Zahnvorsorge \| 10 EUR \| 30 EUR \|/);
+assert.match(generatedBlock, /\| Vollständige Mutterschaftsvorsorge, pauschal \| 100 EUR \| 300 EUR \|/);
+assert.doesNotMatch(knowledge, /\b(?:700|705|720|810|1\.?155)\b/, 'Bonuswerte 2026 dürfen im Nita-Wissen nicht mehr stehen.');
 assert.match(generatedBlock, /entweder[\s\S]*Geldbonus[\s\S]*oder[\s\S]*zweckgebundenen Zuschuss/i);
 assert.match(generatedBlock, /31\. März 2027/);
 
