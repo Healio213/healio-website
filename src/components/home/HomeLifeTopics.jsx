@@ -12,7 +12,7 @@ const topics = [
     key: 'depot',
     icon: { kind: 'budget', tone: 'butter' },
     title: 'Was legt der Staat zu deiner Rente dazu?',
-    text: 'Das neue Altersvorsorgedepot löst Riester ab. Bist du förderberechtigt, gibt es ab 2027 bis zu 540 EUR Zulage im Jahr, dafür brauchst du 150 EUR im Monat. Sieh dir an, was mit Zinseszins daraus werden kann.',
+    text: 'Das neue Altersvorsorgedepot löst Riester ab. Bist du förderberechtigt, gibt es bis zu 540 EUR Zulage im Jahr, dafür brauchst du 150 EUR im Monat. Sieh dir an, was mit Zinseszins daraus werden kann.',
     links: [
       { to: '/altersvorsorgedepot', label: 'Zulage und Zinseszins ausrechnen' },
       { to: '/altersvorsorgedepot/riester', label: 'Ich habe schon Riester und will wechseln' },
@@ -22,7 +22,7 @@ const topics = [
     key: 'eltern',
     icon: { kind: 'family', tone: 'mint' },
     title: 'Was ist für deine Familie drin?',
-    text: 'Bist du förderberechtigt, legt der Staat ab 2027 für jedes Kind mit Kindergeld bis zu 300 EUR im Jahr dazu. Dafür reichen 25 EUR im Monat. Und bei der Zahnspange lohnt es sich, früh hinzusehen.',
+    text: 'Bist du förderberechtigt, legt der Staat für jedes Kind mit Kindergeld bis zu 300 EUR im Jahr dazu. Dafür reichen 25 EUR im Monat. Und bei der Zahnspange lohnt es sich, früh hinzusehen.',
     links: [
       { to: '/altersvorsorgedepot/eltern', label: 'Kinderzulage ausrechnen' },
       { to: '/ratgeber/zahnzusatzversicherung-kinder', label: 'Zahnschutz für Kinder verstehen' },

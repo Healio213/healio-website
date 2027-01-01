@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seoRoutes } from './seo-routes.mjs';
-import { applyBlogIkkBonus2027 } from '../src/lib/blogIkkBonus2027.js';
+import { applyBlogEditorialFixes } from '../src/lib/blogEditorialFixes.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(rootDir, 'dist');
@@ -15,8 +15,9 @@ const knownBlogSlugs = [...new Set(
     .filter(Boolean),
 )];
 
-// IKK-Bonus 2027: applyBlogIkkBonus2027 ersetzt seit 18.12.2026 ohne
-// Datumsschalter Titel und Beschreibung einzelner Artikel (Fassung 2027).
+// Titel und Beschreibung einzelner Artikel werden beim Anzeigen ersetzt (IKK-Bonus
+// seit 18.12.2026, Jahreswerte 2027 seit 01.01.2027). Geprüft wird gegen dieselbe
+// Ersetzung, mit der generate-seo-pages.mjs die Seiten baut.
 
 const readText = (filePath) => fs.readFileSync(filePath, 'utf8');
 
@@ -79,7 +80,7 @@ for (const slug of knownBlogSlugs) {
   assert.ok(fs.existsSync(htmlPath), `${route}: HTML-Datei fehlt.`);
 
   const html = readText(htmlPath);
-  const article = applyBlogIkkBonus2027(cachedBySlug.get(slug));
+  const article = applyBlogEditorialFixes(cachedBySlug.get(slug));
   const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   assert.ok(html.includes(`<title>${escapeHtml(article.title)}</title>`), `${route}: HTML-Titel entspricht nicht dem aktuellen CMS-Artikel.`);
   assert.ok(html.includes(`name="description" content="${escapeHtml(article.meta_description)}"`), `${route}: HTML-Beschreibung entspricht nicht dem aktuellen CMS-Artikel.`);
