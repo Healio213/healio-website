@@ -55,6 +55,10 @@ const DatenschutzPage = () => {
                 {t('datenschutz.intro')}
               </p>
               <p>
+                {t('datenschutz.gesundheitsAppPointer')}{' '}
+                <a href="#healio-app" className="text-healio-primary hover:underline">{t('datenschutz.gesundheitsAppPointerLink')}</a>.
+              </p>
+              <p>
                 {t('datenschutz.appPointer')}{' '}
                 <a href="#healio-tree" className="text-healio-primary hover:underline">{t('datenschutz.appPointerLink')}</a>.
               </p>
@@ -247,6 +251,22 @@ const DatenschutzPage = () => {
               <p>{t('datenschutz.partnerCodeText')}</p>
               <p>{t('datenschutz.partnerCodeLinks')}</p>
               <p>{t('datenschutz.partnerCodeLegalBasis')}</p>
+
+              <h2 id="healio-app" className="scroll-mt-28 text-2xl font-bold text-healio-slate mt-10 mb-4">{t('datenschutz.gesundheitsAppTitle')}</h2>
+              <p>{t('datenschutz.gesundheitsAppKonto')}</p>
+              <p>{t('datenschutz.gesundheitsAppTelefon')}</p>
+              <p>{t('datenschutz.gesundheitsAppGeraet')}</p>
+              <p><a href="#app-chat-nita" className="text-healio-primary hover:underline">{t('datenschutz.appChatTitle')}</a></p>
+
+              <h3 id="rechnungen-app" className="scroll-mt-28 text-xl font-semibold mt-6 mb-3">{t('datenschutz.gesundheitsAppBelegeTitle')}</h3>
+              <p>{t('datenschutz.gesundheitsAppBelege')}</p>
+              <p>{t('datenschutz.gesundheitsAppAuslesen')}</p>
+              <p>{t('datenschutz.gesundheitsAppPraxis')}</p>
+
+              <h3 id="loeschung-app" className="scroll-mt-28 text-xl font-semibold mt-6 mb-3">{t('datenschutz.gesundheitsAppSpeicherTitle')}</h3>
+              <p>{t('datenschutz.gesundheitsAppSpeicher')}</p>
+              <p>{t('datenschutz.gesundheitsAppLoeschung')}</p>
+              <p><Link to="/konto-loeschen" className="text-healio-primary hover:underline">{t('datenschutz.gesundheitsAppLoeschungLink')}</Link></p>
 
               <h2 id="healio-tree" className="scroll-mt-28 text-2xl font-bold text-healio-slate mt-10 mb-4">{t('datenschutz.appTitle')}</h2>
               <p>{t('datenschutz.appIntro')}</p>

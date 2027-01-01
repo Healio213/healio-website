@@ -24,7 +24,7 @@ const KontoLoeschenPage = () => {
             </h1>
 
             <p className="text-gray-600 mb-8 leading-relaxed">
-              Du kannst dein HEALIO Konto jederzeit löschen – direkt in der App oder
+              Du kannst dein HEALIO Konto jederzeit löschen, direkt in der App oder
               ohne App per E-Mail. Dabei werden dein Konto und die dazugehörigen
               operativen App-Daten unwiderruflich entfernt. Nur Unterlagen, die wir
               aufgrund gesetzlicher Pflichten aufbewahren müssen, bleiben für die
@@ -37,7 +37,7 @@ const KontoLoeschenPage = () => {
               </h2>
               <ol className="space-y-2 text-gray-700 list-decimal pl-5">
                 <li>Öffne die HEALIO App auf deinem Smartphone</li>
-                <li>Tippe auf <strong>Einstellungen</strong></li>
+                <li>Tippe auf <strong>Profil &amp; Einstellungen</strong></li>
                 <li>Scrolle nach unten und tippe auf <strong>Konto löschen</strong></li>
                 <li>Bestätige die Löschung mit <strong>Konto endgültig löschen</strong></li>
               </ol>
